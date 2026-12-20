@@ -1,0 +1,167 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+
+from polyglotspeech.data import fleurs
+from polyglotspeech.data.fleurs import (
+    FLEURS_REVISION,
+    FleursFormatError,
+    Split,
+    compute_split_stats,
+    decode_audio,
+    download_split,
+    iter_samples,
+    parquet_filename,
+)
+from polyglotspeech.languages import Language
+from tests.conftest import FleursParquetFactory, encode_wav
+
+
+@pytest.mark.parametrize(
+    ("language", "split", "expected"),
+    [
+        (Language.POLISH, Split.TEST, "parquet-data/pl_pl/test-00000-of-00001.parquet"),
+        (Language.ENGLISH, Split.TRAIN, "parquet-data/en_us/train-00000-of-00001.parquet"),
+        (
+            Language.TURKISH,
+            Split.VALIDATION,
+            "parquet-data/tr_tr/validation-00000-of-00001.parquet",
+        ),
+    ],
+)
+def test_parquet_filename(language: Language, split: Split, expected: str) -> None:
+    assert parquet_filename(language, split) == expected
+
+
+def test_revision_is_a_full_commit_hash() -> None:
+    assert len(FLEURS_REVISION) == 40
+    int(FLEURS_REVISION, 16)  # raises if not hexadecimal
+
+
+def test_download_split_pins_repository_and_revision(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    calls: list[dict[str, Any]] = []
+
+    def fake_download(**kwargs: Any) -> str:
+        calls.append(kwargs)
+        return str(tmp_path / "file.parquet")
+
+    monkeypatch.setattr(fleurs, "hf_hub_download", fake_download)
+
+    result = download_split(Language.POLISH, Split.VALIDATION, cache_dir=tmp_path)
+
+    assert result == tmp_path / "file.parquet"
+    assert calls == [
+        {
+            "repo_id": "google/fleurs",
+            "filename": "parquet-data/pl_pl/validation-00000-of-00001.parquet",
+            "repo_type": "dataset",
+            "revision": FLEURS_REVISION,
+            "cache_dir": tmp_path,
+        }
+    ]
+
+
+def test_iter_samples_decodes_all_rows(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0, 2.0, 0.5))
+
+    samples = list(iter_samples(path, Language.POLISH))
+
+    assert [s.sample_id for s in samples] == [1000, 1001, 1002]
+    assert [s.duration_seconds for s in samples] == pytest.approx([1.0, 2.0, 0.5])
+    first = samples[0]
+    assert first.language is Language.POLISH
+    assert first.sample_rate == 16_000
+    assert first.audio.dtype == np.float32
+    assert first.audio.ndim == 1
+    assert float(np.abs(first.audio).max()) <= 1.0
+    assert first.transcription == "sentence number 0"
+    assert first.raw_transcription == "Sentence number 0."
+
+
+@pytest.mark.parametrize(("limit", "expected"), [(1, 1), (2, 2), (10, 3)])
+def test_iter_samples_respects_limit(
+    make_fleurs_parquet: FleursParquetFactory, limit: int, expected: int
+) -> None:
+    path = make_fleurs_parquet(durations=(1.0, 1.0, 1.0))
+    assert len(list(iter_samples(path, Language.ENGLISH, limit=limit, batch_size=1))) == expected
+
+
+@pytest.mark.parametrize("kwargs", [{"limit": 0}, {"limit": -1}, {"batch_size": 0}])
+def test_iter_samples_rejects_invalid_arguments(
+    make_fleurs_parquet: FleursParquetFactory, kwargs: dict[str, int]
+) -> None:
+    path = make_fleurs_parquet()
+    with pytest.raises(ValueError, match="positive"):
+        list(iter_samples(path, Language.POLISH, **kwargs))
+
+
+def test_iter_samples_downmixes_stereo_to_mono(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), channels=2)
+    (sample,) = iter_samples(path, Language.TURKISH)
+    assert sample.audio.ndim == 1
+    assert sample.duration_seconds == pytest.approx(1.0)
+
+
+def test_iter_samples_rejects_wrong_sample_rate(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), sample_rate=8_000)
+    with pytest.raises(FleursFormatError, match="8000 Hz"):
+        list(iter_samples(path, Language.POLISH))
+
+
+def test_iter_samples_rejects_missing_columns(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(drop_columns=("raw_transcription",))
+    with pytest.raises(FleursFormatError, match="missing columns: raw_transcription"):
+        list(iter_samples(path, Language.POLISH))
+
+
+def test_iter_samples_rejects_rows_without_audio_bytes(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), audio_bytes=[None])
+    with pytest.raises(FleursFormatError, match="no embedded audio bytes"):
+        list(iter_samples(path, Language.POLISH))
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b"",
+        b"not audio at all",
+        b"RIFF\x00\x00\x00\x00WAVEfmt ",  # truncated WAV header
+        b"\x00" * 1024,
+    ],
+)
+def test_decode_audio_rejects_corrupt_bytes(payload: bytes) -> None:
+    with pytest.raises(FleursFormatError):
+        decode_audio(payload)
+
+
+def test_decode_audio_rejects_empty_audio() -> None:
+    with pytest.raises(FleursFormatError, match="no samples"):
+        decode_audio(encode_wav(0.0))
+
+
+def test_compute_split_stats(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0, 2.0, 3.0))
+
+    stats = compute_split_stats(path)
+
+    assert stats.num_utterances == 3
+    assert stats.total_hours == pytest.approx(6.0 / 3600)
+    assert stats.mean_seconds == pytest.approx(2.0)
+    assert stats.min_seconds == pytest.approx(1.0)
+    assert stats.max_seconds == pytest.approx(3.0)
+
+
+def test_compute_split_stats_rejects_empty_file(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    path = make_fleurs_parquet(durations=())
+    with pytest.raises(FleursFormatError, match="no utterances"):
+        compute_split_stats(path)

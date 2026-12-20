@@ -1,0 +1,90 @@
+[project]
+name = "polyglotspeech"
+version = "0.1.0"
+description = "Polish, English and Turkish speech recognition with NLP analysis, built to be measured."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "huggingface-hub>=2.8.0",
+    "numpy>=2.5.5",
+    # Capped at 23.x: Windows Smart App Control on the development machine blocks the
+    # newer, not-yet-reputable pyarrow 26 Parquet DLL. Revisit when 26.x is allowed.
+    "pyarrow>=23.0.1,<24",
+    "soundfile>=0.14.0",
+]
+
+[project.scripts]
+polyglotspeech = "polyglotspeech.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/polyglotspeech"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "S",        # bandit (security)
+    "SIM",      # simplify
+    "RUF",      # ruff-specific
+    "PTH",      # use pathlib
+    "N",        # naming
+    "C4",       # comprehensions
+    "PT",       # pytest style
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is the point of a test
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*", "soundfile"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=polyglotspeech",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["polyglotspeech"]
+omit = ["*/polyglotspeech/__main__.py"]

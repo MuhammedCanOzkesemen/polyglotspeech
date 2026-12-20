@@ -1,0 +1,86 @@
+"""Shared test fixtures.
+
+Unit tests never touch the network. ``make_fleurs_parquet`` writes a small Parquet file with
+the same schema as the real FLEURS files, using synthetic sine-wave audio.
+"""
+
+from __future__ import annotations
+
+import io
+from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+import pytest
+import soundfile as sf
+
+FleursParquetFactory = Callable[..., Path]
+
+# Column types of the real FLEURS Parquet files (class labels are stored as integers).
+FLEURS_SCHEMA = pa.schema(
+    [
+        ("id", pa.int32()),
+        ("num_samples", pa.int32()),
+        ("path", pa.string()),
+        ("audio", pa.struct([("bytes", pa.binary()), ("path", pa.string())])),
+        ("transcription", pa.string()),
+        ("raw_transcription", pa.string()),
+        ("gender", pa.int64()),
+    ]
+)
+
+
+def encode_wav(
+    seconds: float, sample_rate: int = 16_000, channels: int = 1, frequency: float = 440.0
+) -> bytes:
+    """Return WAV bytes containing a sine tone."""
+    num_samples = round(seconds * sample_rate)
+    time = np.arange(num_samples, dtype=np.float32) / sample_rate
+    tone = 0.5 * np.sin(2 * np.pi * frequency * time).astype(np.float32)
+    data = np.repeat(tone[:, None], channels, axis=1)
+    buffer = io.BytesIO()
+    sf.write(buffer, data, sample_rate, format="WAV", subtype="PCM_16")
+    return buffer.getvalue()
+
+
+@pytest.fixture
+def make_fleurs_parquet(tmp_path: Path) -> FleursParquetFactory:
+    """Return a factory that writes a FLEURS-like Parquet file and returns its path."""
+
+    def factory(
+        durations: Sequence[float] = (1.0, 2.0, 0.5),
+        sample_rate: int = 16_000,
+        channels: int = 1,
+        audio_bytes: Sequence[bytes | None] | None = None,
+        drop_columns: Sequence[str] = (),
+        name: str = "test.parquet",
+    ) -> Path:
+        rows: list[dict[str, Any]] = []
+        for index, seconds in enumerate(durations):
+            encoded = (
+                audio_bytes[index]
+                if audio_bytes is not None
+                else encode_wav(seconds, sample_rate, channels)
+            )
+            rows.append(
+                {
+                    "id": 1000 + index,
+                    "num_samples": round(seconds * 16_000),
+                    "path": f"{index}.wav",
+                    "audio": {"bytes": encoded, "path": f"{index}.wav"},
+                    "transcription": f"sentence number {index}",
+                    "raw_transcription": f"Sentence number {index}.",
+                    "gender": index % 2,
+                }
+            )
+        table = pa.Table.from_pylist(rows, schema=FLEURS_SCHEMA)
+        if drop_columns:
+            table = table.drop_columns(list(drop_columns))
+        path = tmp_path / name
+        pq.write_table(table, path)
+        return path
+
+    return factory
