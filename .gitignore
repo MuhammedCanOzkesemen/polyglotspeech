@@ -19,10 +19,12 @@ dist/
 coverage.xml
 htmlcov/
 
-# Data, models and audio never go into git
-data/
-models/
-checkpoints/
+# Data, models and audio never go into git.
+# Leading "/" anchors these to the repository root, so the source package
+# src/polyglotspeech/data/ is NOT ignored.
+/data/
+/models/
+/checkpoints/
 *.parquet
 *.wav
 *.flac

@@ -1,0 +1,207 @@
+"""Download and read the FLEURS speech dataset.
+
+FLEURS is read directly from its Parquet files on the Hugging Face Hub, pinned to a fixed
+revision. No dataset loading scripts are executed, so no remote code runs on this machine.
+
+Audio is decoded in memory and never written to disk by this module. Transcripts and audio
+are never logged; only counts and durations are.
+"""
+
+from __future__ import annotations
+
+import io
+import logging
+from collections.abc import Iterator
+from dataclasses import dataclass
+from enum import StrEnum
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+import pyarrow.parquet as pq
+import soundfile as sf
+from huggingface_hub import hf_hub_download
+
+from polyglotspeech.languages import Language, get_spec
+
+logger = logging.getLogger(__name__)
+
+FLEURS_REPO_ID = "google/fleurs"
+# Pinned dataset revision. Changing it invalidates every stored evaluation result.
+FLEURS_REVISION = "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+FLEURS_SAMPLE_RATE = 16_000
+
+_REQUIRED_COLUMNS = ("id", "num_samples", "audio", "transcription", "raw_transcription")
+
+
+class Split(StrEnum):
+    """Dataset splits. ``TEST`` is reserved for final evaluation only."""
+
+    TRAIN = "train"
+    VALIDATION = "validation"
+    TEST = "test"
+
+
+class FleursFormatError(ValueError):
+    """Raised when a FLEURS file or sample does not have the expected format."""
+
+
+@dataclass(frozen=True, slots=True)
+class FleursSample:
+    """One utterance from FLEURS.
+
+    Attributes:
+        sample_id: FLEURS sentence id. Several speakers may record the same sentence,
+            so this id is not unique within a split.
+        language: Language of the utterance.
+        audio: Mono waveform as float32 in the range [-1, 1].
+        sample_rate: Sampling rate of ``audio`` in Hz.
+        transcription: FLEURS-normalised transcription (lower case, no punctuation).
+        raw_transcription: Original transcription with casing and punctuation.
+    """
+
+    sample_id: int
+    language: Language
+    audio: npt.NDArray[np.float32]
+    sample_rate: int
+    transcription: str
+    raw_transcription: str
+
+    @property
+    def duration_seconds(self) -> float:
+        """Duration of the audio in seconds."""
+        return len(self.audio) / self.sample_rate
+
+
+@dataclass(frozen=True, slots=True)
+class SplitStats:
+    """Summary of one FLEURS split, computed without decoding audio."""
+
+    num_utterances: int
+    total_hours: float
+    mean_seconds: float
+    min_seconds: float
+    max_seconds: float
+
+
+def parquet_filename(language: Language, split: Split) -> str:
+    """Return the repository path of the Parquet file for a language and split."""
+    config = get_spec(language).fleurs_config
+    return f"parquet-data/{config}/{split.value}-00000-of-00001.parquet"
+
+
+def download_split(language: Language, split: Split, cache_dir: Path | None = None) -> Path:
+    """Download one FLEURS split at the pinned revision and return its local path.
+
+    Files are cached by ``huggingface_hub``; repeated calls do not download again.
+    """
+    filename = parquet_filename(language, split)
+    logger.info("Fetching FLEURS %s/%s at revision %s", language.value, split.value, FLEURS_REVISION)
+    local_path = hf_hub_download(
+        repo_id=FLEURS_REPO_ID,
+        filename=filename,
+        repo_type="dataset",
+        revision=FLEURS_REVISION,
+        cache_dir=cache_dir,
+    )
+    return Path(local_path)
+
+
+def _open_parquet(parquet_path: Path) -> Any:
+    """Open a Parquet file and check that it has the columns this module needs."""
+    parquet_file = pq.ParquetFile(parquet_path)
+    columns = set(parquet_file.schema_arrow.names)
+    missing = [name for name in _REQUIRED_COLUMNS if name not in columns]
+    if missing:
+        raise FleursFormatError(f"{parquet_path.name} is missing columns: {', '.join(missing)}")
+    return parquet_file
+
+
+def decode_audio(audio_bytes: bytes) -> tuple[npt.NDArray[np.float32], int]:
+    """Decode an encoded audio file held in memory into a mono float32 waveform.
+
+    Returns:
+        The waveform and its sampling rate in Hz.
+
+    Raises:
+        FleursFormatError: If the bytes cannot be decoded as audio or contain no samples.
+    """
+    try:
+        data, sample_rate = sf.read(io.BytesIO(audio_bytes), dtype="float32", always_2d=True)
+    except (sf.LibsndfileError, RuntimeError, TypeError) as error:
+        raise FleursFormatError("Audio bytes could not be decoded") from error
+    if data.shape[0] == 0:
+        raise FleursFormatError("Decoded audio contains no samples")
+    mono: npt.NDArray[np.float32] = data.mean(axis=1, dtype=np.float32)
+    return mono, int(sample_rate)
+
+
+def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
+    audio_field = row["audio"]
+    if not isinstance(audio_field, dict) or not isinstance(audio_field.get("bytes"), bytes):
+        raise FleursFormatError(f"Sample {row['id']} has no embedded audio bytes")
+    audio, sample_rate = decode_audio(audio_field["bytes"])
+    if sample_rate != FLEURS_SAMPLE_RATE:
+        raise FleursFormatError(
+            f"Sample {row['id']} has sample rate {sample_rate} Hz, "
+            f"expected {FLEURS_SAMPLE_RATE} Hz"
+        )
+    return FleursSample(
+        sample_id=int(row["id"]),
+        language=language,
+        audio=audio,
+        sample_rate=sample_rate,
+        transcription=str(row["transcription"]),
+        raw_transcription=str(row["raw_transcription"]),
+    )
+
+
+def iter_samples(
+    parquet_path: Path,
+    language: Language,
+    limit: int | None = None,
+    batch_size: int = 32,
+) -> Iterator[FleursSample]:
+    """Yield decoded samples from a FLEURS Parquet file, streaming in small batches.
+
+    Args:
+        parquet_path: Local path of a FLEURS Parquet file.
+        language: Language of the file.
+        limit: Maximum number of samples to yield; ``None`` yields all of them.
+        batch_size: Number of rows read from disk at a time; bounds memory use.
+
+    Raises:
+        ValueError: If ``limit`` or ``batch_size`` is not positive.
+        FleursFormatError: If the file or a sample has an unexpected format.
+    """
+    if limit is not None and limit <= 0:
+        raise ValueError("limit must be a positive integer or None")
+    if batch_size <= 0:
+        raise ValueError("batch_size must be a positive integer")
+
+    parquet_file = _open_parquet(parquet_path)
+    yielded = 0
+    for batch in parquet_file.iter_batches(batch_size=batch_size, columns=list(_REQUIRED_COLUMNS)):
+        for row in batch.to_pylist():
+            if limit is not None and yielded >= limit:
+                return
+            yield _to_sample(row, language)
+            yielded += 1
+
+
+def compute_split_stats(parquet_path: Path) -> SplitStats:
+    """Summarise a FLEURS split using the stored sample counts, without decoding audio."""
+    parquet_file = _open_parquet(parquet_path)
+    table = parquet_file.read(columns=["num_samples"])
+    counts = np.asarray(table.column("num_samples").to_numpy(), dtype=np.int64)
+    if counts.size == 0:
+        raise FleursFormatError(f"{parquet_path.name} contains no utterances")
+    seconds = counts / FLEURS_SAMPLE_RATE
+    return SplitStats(
+        num_utterances=int(counts.size),
+        total_hours=float(seconds.sum() / 3600),
+        mean_seconds=float(seconds.mean()),
+        min_seconds=float(seconds.min()),
+        max_seconds=float(seconds.max()),
+    )
