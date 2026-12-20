@@ -97,7 +97,9 @@ def download_split(language: Language, split: Split, cache_dir: Path | None = No
     Files are cached by ``huggingface_hub``; repeated calls do not download again.
     """
     filename = parquet_filename(language, split)
-    logger.info("Fetching FLEURS %s/%s at revision %s", language.value, split.value, FLEURS_REVISION)
+    logger.info(
+        "Fetching FLEURS %s/%s at revision %s", language.value, split.value, FLEURS_REVISION
+    )
     local_path = hf_hub_download(
         repo_id=FLEURS_REPO_ID,
         filename=filename,
@@ -144,8 +146,7 @@ def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
     audio, sample_rate = decode_audio(audio_field["bytes"])
     if sample_rate != FLEURS_SAMPLE_RATE:
         raise FleursFormatError(
-            f"Sample {row['id']} has sample rate {sample_rate} Hz, "
-            f"expected {FLEURS_SAMPLE_RATE} Hz"
+            f"Sample {row['id']} has sample rate {sample_rate} Hz, expected {FLEURS_SAMPLE_RATE} Hz"
         )
     return FleursSample(
         sample_id=int(row["id"]),
