@@ -68,9 +68,14 @@ Options considered:
 | Gradient checkpointing at 16 | activations recomputed in the backward pass | about 30–40% more compute per step; with PEFT it needs input gradients enabled; more moving parts |
 | `auto_find_batch_size` | halves the batch on OOM | rejected: it does not adjust accumulation, so the effective batch would silently change |
 
-With accumulation the update is the same as with a batch of 32: the trainer normalises the
-loss by the number of label tokens across all 8 micro-batches. Only the random draws of
-dropout and SpecAugment differ. Gradient checkpointing stays the fallback if 4 does not fit.
+With accumulation the update is the mean over the 32 utterances: the trainer divides each
+micro-batch's mean loss by 8 (see smoke test run 2 for why this needs a flag with Whisper).
+It differs from one batch of 32 only in weighting: each micro-batch's mean counts equally,
+instead of each label token, which matters little for FLEURS sentences of similar length; the
+random draws of dropout and SpecAugment differ too. Gradient checkpointing stays the fallback
+if 4 does not fit. (An earlier version of this section said the trainer normalises by label
+tokens across micro-batches; that holds only for models that use `num_items_in_batch`, which
+Whisper does not.)
 
 Safeguards: E1 and the smoke config must have identical model, LoRA, SpecAugment, batch and
 precision settings (a unit test enforces it), so the smoke test's measured peak memory is E1's;
@@ -81,6 +86,40 @@ The run also printed a warning about a missing `attention_mask`. The encoder ign
 inputs of at most 30 s, which is why the step-0 WER matched, but Whisper's SpecAugment uses it
 to place time masks within the audio. Without it, with a mean utterance of about 12 s, most
 masks would fall on padding. The collator now passes it, as `polyglotspeech eval` already did.
+
+### Smoke test run 2 (commit 8f28906)
+
+The run with micro-batch 4 × 8 completed all 20 steps, resumed in a new process at step 11 and
+reproduced the baseline at step 0 (23.03%). The notebook still failed, and reviewing its
+outputs found three problems, all confirmed in the transformers 5.27.1 source:
+
+1. **Peak memory not recorded.** `Trainer.log` appends a copy of each entry to the log history
+   before calling the callbacks, so the memory value was printed but absent from
+   `run_info.json`, and the gate read nothing. The printed peak is **5.48 GB** (tensors;
+   `max_memory_allocated`), far below the 14 GB limit. Fixed: the callback writes the value
+   into the history entry; a CPU test checks every entry, including those restored on resume.
+2. **Loss and gradients 8 times too large.** Whisper's `forward` accepts `**kwargs`, so the
+   trainer assumes the model normalises its loss over the accumulated batch
+   (`num_items_in_batch`) and does not divide by the accumulation steps. Whisper ignores that
+   argument and returns the micro-batch mean. The logged training loss was 5.09 against a
+   step-0 validation loss of 0.62 (ratio 8.3), and with `max_grad_norm = 1.0` every step was
+   clipped. AdamW is nearly invariant to a constant gradient scale, which is why the run still
+   learned, but it was not the configured optimisation. Fixed with
+   `accepts_loss_kwargs = False`; a CPU test checks that 2 accumulated micro-batches of one
+   give the loss and gradient norm of one batch of two. New smoke gate: the first training loss
+   is below twice the step-0 validation loss.
+3. **Compiled kernels from the Hub.** transformers 5 depends on `kernels` and by default
+   replaces GELU with a CUDA kernel downloaded at run time from `kernels-community/activation`
+   (a version tag, not a commit): native code outside `trust_remote_code`, and numerics that
+   can change between runs. Both loaders now pass `use_kernels=False`. The Day 2 baseline ran
+   with the default; the next smoke run's step-0 gate checks that the baseline does not move,
+   and the final comparison re-evaluates the baseline with the same loader.
+
+The Kaggle session ended before the report was downloaded; it was rebuilt without retraining
+from the printed log entries in the saved notebook. All eight original gates pass on the
+printed values; the new loss-scale gate fails, as expected. Because the optimisation changes,
+this run does not validate E1's training dynamics, so the smoke test is repeated at the fixed
+commit before E1 (about 10 minutes of the free GPU quota).
 
 ### Starting hyperparameters (review point 1)
 
@@ -175,7 +214,9 @@ E1 starts only if all gates pass. The gates check mechanics, not learning:
 - the step-0 validation WER matches the Day 2 baseline on the same 32 rows within 3 points.
   LoRA starts as the identity (its B matrices are zero), so step 0 *is* the baseline model; a
   bug in labels, the prompt or the metric would show up as a mismatch;
-- peak GPU memory stays below 14 GB of the T4's 15 GB.
+- peak GPU memory is recorded in every log entry and stays below 14 GB of the T4's 15 GB;
+- the first training loss is below twice the step-0 validation loss (same labels and loss;
+  a gradient-accumulation scaling bug shows up as a factor of the accumulation steps).
 
 A falling loss is **not** a gate (review feedback, agreed): over 20 steps the logged loss
 averages only 2 steps of different sentences, with SpecAugment, LoRA dropout and warm-up, so
@@ -183,7 +224,7 @@ it can rise by chance. It is reported for review. Whether training improves the 
 measured by E1's validation WER, which is the actual experiment.
 
 E1 also evaluates at step 0 on the full validation split, which re-measures the baseline with
-the training pipeline (expected: 17.27% up to FP16 noise).
+the training pipeline (expected: 17.27% up to FP16 noise and the kernel change above).
 
 ## 7. Experiments (in order, stop early if the answer is clear)
 
