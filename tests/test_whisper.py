@@ -86,10 +86,24 @@ class _FakeProcessor:
         self._torch = torch
         self.sampling_rates: list[int] = []
 
-    def feature_extractor(self, audios: list[Any], sampling_rate: int, return_tensors: str) -> Any:
+    def feature_extractor(
+        self,
+        audios: list[Any],
+        sampling_rate: int,
+        return_attention_mask: bool,
+        return_tensors: str,
+    ) -> Any:
+        # Mirrors WhisperFeatureExtractor: pad to 3000 frames (30 s, hop 160 samples) and
+        # mark each utterance's real frames in the attention mask.
         assert return_tensors == "pt"
+        assert return_attention_mask
         self.sampling_rates.append(sampling_rate)
-        return SimpleNamespace(input_features=self._torch.zeros((len(audios), 80, 3000)))
+        mask = self._torch.zeros((len(audios), 3000), dtype=self._torch.int32)
+        for row, audio in enumerate(audios):
+            mask[row, : len(audio) // 160] = 1
+        return SimpleNamespace(
+            input_features=self._torch.zeros((len(audios), 80, 3000)), attention_mask=mask
+        )
 
     def batch_decode(self, token_ids: Any, skip_special_tokens: bool) -> list[str]:
         assert skip_special_tokens
@@ -105,12 +119,26 @@ def test_transcribe_forces_language_and_task() -> None:
 
     assert texts == ["text 0", "text 1"]
     assert processor.sampling_rates == [WHISPER_SAMPLE_RATE]
-    assert model.generate_kwargs == {
+    kwargs = dict(model.generate_kwargs)
+    kwargs.pop("attention_mask")
+    assert kwargs == {
         "language": "turkish",
         "task": "transcribe",
         "num_beams": 1,
         "max_new_tokens": 440,
     }
+
+
+def test_transcribe_passes_the_attention_mask_for_utterances_of_different_lengths() -> None:
+    torch = pytest.importorskip("torch")
+    model = _FakeModel(torch)
+    transcriber = WhisperTranscriber(model, _FakeProcessor(torch), BASELINE_MODEL, "cpu")
+
+    transcriber.transcribe([_seconds(1.0), _seconds(12.5), _seconds(30.0)], Language.POLISH)
+
+    mask = model.generate_kwargs["attention_mask"]
+    assert mask.shape == (3, 3000)
+    assert mask.sum(dim=-1).tolist() == [100, 1250, 3000]
 
 
 def test_transcribe_validates_audio_before_inference() -> None:

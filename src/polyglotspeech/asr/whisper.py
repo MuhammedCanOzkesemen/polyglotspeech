@@ -154,13 +154,22 @@ class WhisperTranscriber:
         for audio in audios:
             validate_audio(audio)
 
-        features = self._processor.feature_extractor(
-            list(audios), sampling_rate=WHISPER_SAMPLE_RATE, return_tensors="pt"
-        ).input_features
-        features = features.to(self._device, dtype=self._model.dtype)
+        # The attention mask marks each utterance's real frames inside the 30 s padding.
+        # transformers recommends always passing it for batched inference; for audio up
+        # to 30 s the current Whisper encoder does not use it, so it only guards against
+        # behaviour that depends on it (long-form decoding, token timestamps).
+        inputs = self._processor.feature_extractor(
+            list(audios),
+            sampling_rate=WHISPER_SAMPLE_RATE,
+            return_attention_mask=True,
+            return_tensors="pt",
+        )
+        features = inputs.input_features.to(self._device, dtype=self._model.dtype)
+        attention_mask = inputs.attention_mask.to(self._device)
         with torch.inference_mode():
             token_ids = self._model.generate(
                 features,
+                attention_mask=attention_mask,
                 language=get_spec(language).whisper_language,
                 task="transcribe",
                 num_beams=self._decoding.num_beams,
