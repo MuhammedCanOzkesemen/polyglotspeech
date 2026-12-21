@@ -7,6 +7,7 @@ import pytest
 
 from polyglotspeech import cli
 from polyglotspeech.data import Split
+from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
 from tests.conftest import FleursParquetFactory
 from tests.fakes import ScriptedTranscriber
@@ -174,3 +175,50 @@ def test_eval_refuses_to_overwrite_a_run_before_loading_the_model(
 
 def test_device_name_is_only_queried_for_cuda() -> None:
     assert cli._device_name("cpu") is None
+
+
+_COMMIT = "6da00c2368d0ec9cb857b814bd3de261ebda7963"
+
+
+def _eval_argv(tmp_path: Path) -> list[str]:
+    return ["eval", "--lang", "en", "--split", "validation", "--output-dir", str(tmp_path / "r")]
+
+
+def test_eval_runs_when_the_installed_commit_matches(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(eval_run, "installed_commit", lambda: _COMMIT)
+
+    assert cli.main([*_eval_argv(tmp_path), "--expect-commit", _COMMIT]) == cli.EXIT_OK
+
+
+@pytest.mark.parametrize("installed", ["0" * 40, None])
+def test_eval_refuses_a_different_installed_commit(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    installed: str | None,
+) -> None:
+    # Regression: pip kept an older install of the same version, so a notebook pinned to
+    # a new commit ran old code.
+    monkeypatch.setattr(eval_run, "installed_commit", lambda: installed)
+
+    exit_code = cli.main([*_eval_argv(tmp_path), "--expect-commit", _COMMIT])
+
+    assert exit_code == cli.EXIT_USAGE_ERROR
+    assert f"not {_COMMIT}" in capsys.readouterr().err
+    assert offline_split == []  # stopped before any download
+    assert fake_transcriber.batches == []
+    assert not (tmp_path / "r").exists()
+
+
+@pytest.mark.parametrize("value", ["6da00c2", _COMMIT.upper(), _COMMIT + "0", "main"])
+def test_expect_commit_requires_a_full_hash(tmp_path: Path, value: str) -> None:
+    with pytest.raises(SystemExit) as raised:
+        cli.main([*_eval_argv(tmp_path), "--expect-commit", value])
+    assert raised.value.code == 2

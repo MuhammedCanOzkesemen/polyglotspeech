@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import re
 import sys
 import time
 from collections.abc import Sequence
@@ -41,6 +42,12 @@ def _positive_int(value: str) -> int:
     if number <= 0:
         raise argparse.ArgumentTypeError("must be a positive integer")
     return number
+
+
+def _commit_hash(value: str) -> str:
+    if not re.fullmatch(r"[0-9a-f]{40}", value):
+        raise argparse.ArgumentTypeError("must be a full 40-character lower-case commit hash")
+    return value
 
 
 def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
@@ -80,6 +87,13 @@ def _build_parser() -> argparse.ArgumentParser:
     evaluation.add_argument("--batch-size", type=_positive_int, default=16)
     evaluation.add_argument("--limit", type=_positive_int, default=None, metavar="N")
     evaluation.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+    evaluation.add_argument(
+        "--expect-commit",
+        type=_commit_hash,
+        default=None,
+        metavar="SHA",
+        help="refuse to run unless the installed package comes from this full Git commit",
+    )
     evaluation.add_argument(
         "--final-test",
         action="store_true",
@@ -128,6 +142,7 @@ def _evaluate(args: argparse.Namespace) -> int:
         RunConfig,
         environment_info,
         evaluate,
+        installed_commit,
         summarize,
         write_run,
     )
@@ -139,6 +154,15 @@ def _evaluate(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return EXIT_USAGE_ERROR
+    if args.expect_commit is not None:
+        actual = installed_commit()
+        if actual != args.expect_commit:
+            print(
+                f"error: the installed package comes from commit {actual or 'unknown'}, "
+                f"not {args.expect_commit}; reinstall it with pip --force-reinstall",
+                file=sys.stderr,
+            )
+            return EXIT_USAGE_ERROR
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
         return EXIT_USAGE_ERROR

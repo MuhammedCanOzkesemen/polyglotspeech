@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from importlib import metadata
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,7 @@ from polyglotspeech.eval.run import (
     RunConfig,
     environment_info,
     evaluate,
+    installed_commit,
     summarize,
     write_run,
 )
@@ -218,3 +220,39 @@ def test_environment_info_reports_versions() -> None:
     assert set(info["packages"]) >= {"polyglotspeech", "torch", "transformers"}
     # Installed from the working tree in tests, not from a Git URL.
     assert info["installed_commit"] is None
+
+
+class _FakeDistribution:
+    def __init__(self, direct_url: str | None) -> None:
+        self._direct_url = direct_url
+
+    def read_text(self, filename: str) -> str | None:
+        assert filename == "direct_url.json"
+        return self._direct_url
+
+
+@pytest.mark.parametrize(
+    ("direct_url", "expected"),
+    [
+        (
+            '{"url": "https://github.com/o/r", "vcs_info": {"vcs": "git", '
+            '"requested_revision": "abc", "commit_id": "' + "a" * 40 + '"}}',
+            "a" * 40,
+        ),
+        ('{"url": "file:///src", "dir_info": {"editable": true}}', None),
+        (None, None),
+    ],
+)
+def test_installed_commit_reads_pips_direct_url_record(
+    monkeypatch: pytest.MonkeyPatch, direct_url: str | None, expected: str | None
+) -> None:
+    monkeypatch.setattr(metadata, "distribution", lambda name: _FakeDistribution(direct_url))
+    assert installed_commit() == expected
+
+
+def test_installed_commit_without_the_package(monkeypatch: pytest.MonkeyPatch) -> None:
+    def missing(name: str) -> None:
+        raise metadata.PackageNotFoundError(name)
+
+    monkeypatch.setattr(metadata, "distribution", missing)
+    assert installed_commit() is None

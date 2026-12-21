@@ -121,8 +121,14 @@ def summarize(results: Iterable[UtteranceResult]) -> dict[str, Any]:
     }
 
 
-def _installed_commit() -> str | None:
-    """Commit hash recorded by pip when the package was installed from a Git URL."""
+def installed_commit() -> str | None:
+    """Commit hash of the installed package, as recorded by pip in ``direct_url.json``.
+
+    Only a package installed from a Git URL has one; ``None`` otherwise (for example in a
+    development checkout). Notebooks use it to check that the code they run is the code
+    they pinned: pip keeps an installed package of the same version even when the Git
+    commit differs, unless ``--force-reinstall`` is given.
+    """
     try:
         direct_url = metadata.distribution("polyglotspeech").read_text("direct_url.json")
     except metadata.PackageNotFoundError:
@@ -147,7 +153,7 @@ def environment_info(device: str, device_name: str | None) -> dict[str, Any]:
         "device": device,
         "device_name": device_name,
         "packages": versions,
-        "installed_commit": _installed_commit(),
+        "installed_commit": installed_commit(),
     }
 
 
