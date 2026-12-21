@@ -1,0 +1,168 @@
+# Day 3 plan: Polish LoRA fine-tuning of Whisper-small
+
+Status: **approved, implementation in progress** (day 3). No training has been run yet; E1
+starts only after the GPU smoke test (section 6) passes. The test split is not used anywhere in
+this plan.
+
+Decisions taken in review: checkpoints on a private Hugging Face Hub repo (option A); E1 on
+FLEURS only, E2 only if E1 needs it; MLS Polish first as an independent out-of-domain
+evaluation, E3 (MLS training data) decided after those results; the serving choice (CPU INT8
+or ZeroGPU) decided after measurements; NLP scope reduced in favour of ASR engineering.
+
+## 1. Measured starting point
+
+| Item | Value | Source |
+|---|---|---|
+| Baseline, FLEURS pl validation | WER 17.27%, CER 5.36% (338 utterances, 0.84 h) | `results/baseline-validation-36d303948781` |
+| FLEURS pl train | 2,841 utterances, 9.18 h, 1,446 sentences, none over 30 s, file 2.08 GB | measured from the pinned revision (text columns only) |
+| Train/validation overlap | 0 shared sentence ids, 0 shared transcripts | same |
+| Speakers | FLEURS publishes no speaker id; speaker overlap between splits cannot be checked | dataset card |
+| MLS Polish (`facebook/multilingual_librispeech`, config `polish`) | train 25,043 / dev 512 / test 520 utterances; CC BY 4.0; not gated | Hugging Face Hub API |
+
+## 2. Goal and success criteria
+
+- Primary metric: corpus WER on FLEURS pl **validation**, same normaliser (v2), same decoding,
+  same hardware (Kaggle T4) as the baseline.
+- A result counts as an improvement only if the paired bootstrap 95% CI of the WER difference
+  (day 4) excludes 0.
+- Guard metrics: CER, insertion rate and empty outputs (hallucination or truncation), and an
+  **out-of-domain** check on MLS Polish dev (audiobooks). This shows whether gains are more than
+  FLEURS domain or recording-setup adaptation.
+- English and Turkish keep the unmodified base model (the adapter is loaded only for Polish), so
+  they cannot regress.
+
+## 3. Method
+
+- **Model**: `openai/whisper-small` at the pinned revision, frozen. LoRA adapters via `peft` on
+  all linear layers of attention and MLP (`q_proj`, `k_proj`, `v_proj`, `out_proj`, `fc1`,
+  `fc2`) in encoder and decoder. r = 16, alpha = 32, dropout 0.05 (see "Starting
+  hyperparameters" below). The trainable parameter count is printed and recorded.
+- **Targets**: FLEURS `raw_transcription` (cased, punctuated), so the model keeps producing
+  readable text. Decoder prompt forced to `<|pl|><|transcribe|><|notimestamps|>`. Labels longer
+  than the decoder limit are rejected, never truncated (none expected).
+- **Regularisation**: SpecAugment through the Whisper config (`apply_spec_augment`, time
+  masking with `mask_time_prob` 0.05, no feature masking at first), LoRA dropout and early
+  stopping.
+- **Optimisation**: AdamW, learning rate 3e-4, linear warm-up over 10% of steps, then linear
+  decay; weight decay 0.01, gradient clipping 1.0. Effective batch 32 (16 × 2 accumulation).
+  FP16 mixed precision with the base weights in FP32 (the T4 has no bf16). At most 5 epochs
+  (≈ 445 optimiser steps).
+
+### Starting hyperparameters (review point 1)
+
+The first draft used r = 32 with learning rate 5e-4. On 9 h of audio (1,446 distinct
+sentences, each read about twice) that is the aggressive end of the usual range:
+
+- r = 32 on all linear layers adds about 13.0 M trainable parameters (5.4% of the 242 M; per
+  layer r × (inputs + outputs), summed over 12 encoder and 12 decoder layers). The
+  adapter's capacity is not the bottleneck with this little data; memorising the 1,446 sentences
+  is the risk.
+- With LoRA's scaling alpha / r fixed at 2, the size of an update grows with the learning rate.
+  5e-4 with FP16 risks early loss spikes, which early stopping cannot undo once the best
+  checkpoint is past.
+
+E1 therefore starts with **r = 16, alpha = 32 (same scaling 2), learning rate 3e-4** with
+10% warm-up. Reasoning: half the trainable parameters (about 6.5 M, 2.7%), a step size in the middle
+of the range commonly used for Whisper LoRA, and warm-up to protect the first steps. The main
+guard against overfitting remains early stopping on validation WER, evaluated every 50 steps.
+E2, if needed, changes one thing: the learning rate (1e-4 if E1 is unstable or overfits within
+the first epoch; 5e-4 if validation WER is still falling when E1 ends).
+- **Evaluation during training**: every 50 steps, greedy decoding on the full validation split
+  with the project's normaliser and metrics (the same code as `polyglotspeech eval`).
+- **Model selection / early stopping**: best validation WER; stop after 3 evaluations without
+  improvement. At most 3 configurations in total (protects the validation set from
+  over-selection), each recorded, including failures.
+- **Framework**: `transformers.Seq2SeqTrainer` with `EarlyStoppingCallback`. Checkpointing,
+  resume and RNG-state restoration are well tested there, and writing our own loop would add
+  risk without benefit. New dependencies `peft` and `accelerate` go into a separate `train`
+  extra, are locked, and are audited in CI like the others.
+
+## 4. Reproducibility
+
+- One committed config file per experiment (`configs/*.toml`, read with the standard library's
+  `tomllib`): model revision, dataset revision, hyperparameters, seed.
+- Seed fixed for Python, NumPy, PyTorch and the data order. Every run writes the resolved config,
+  installed commit (verified as in the evaluation notebook), package versions and GPU name.
+- Training logic lives in `src/polyglotspeech/train/`; the Kaggle notebook only installs a pinned
+  commit and calls `polyglotspeech train --config ...`.
+- Expected nondeterminism: cuDNN kernels in FP16 can make two runs differ slightly. Results are
+  compared with confidence intervals, not single digits.
+
+## 5. Persistent checkpoints and resume
+
+Decision: **option A**. The options considered:
+
+| | A. Hugging Face Hub private model repo | B. Kaggle notebook versions |
+|---|---|---|
+| How | Each checkpoint (adapter, optimiser, scheduler, RNG state; ≈ 100 MB) is pushed to a private repo; on start, the latest one is downloaded and training resumes | Run with *Save & Run All*; `/kaggle/working` is kept as the version's output; a later run attaches that output as input to resume |
+| Survives | Session loss, browser closing, switching to Colab | Session loss; Kaggle only |
+| Needs | A fine-grained HF write token for that one repo, stored as a Kaggle Secret | Nothing extra |
+| Later use | The adapter is already on the Hub for the demo (day 7–8) | Must be uploaded later |
+
+A works across Kaggle and Colab and is needed for the demo anyway. Both are free.
+
+Implementation (`src/polyglotspeech/train/hub.py`, review point 2):
+
+- The trainer writes each checkpoint: LoRA adapter, optimizer, learning-rate scheduler, gradient
+  scaler (FP16), RNG states of Python, NumPy, PyTorch and CUDA, trainer state and training
+  arguments. A callback uploads it to `checkpoints/checkpoint-<step>/` before training goes on.
+- `restore_callback_states_from_checkpoint=True`, so early stopping's patience counter is
+  restored as well (transformers' default is False).
+- transformers records the best checkpoint as an absolute local path and silently drops it on
+  resume if that path does not exist. On resume the latest **and** the best checkpoint are
+  downloaded and the recorded path is rewritten, so best-model selection survives a new machine.
+- A CPU unit test stops a tiny Whisper after 2 steps, resumes from the (fake) Hub in a new
+  output directory and checks that the losses of steps 3 and 4 equal an uninterrupted run.
+
+Token (review point 5): a fine-grained Hugging Face token with write access to the two private
+model repositories only (E1 and smoke), stored as the Kaggle Secret `HF_TOKEN`. It is read from
+the environment by `huggingface_hub`, never printed and never written to files.
+
+## 6. Tests
+
+CI (no downloads, no GPU):
+
+- Label and prompt construction, the collator (padding, `-100` masking, rejection of audio over
+  30 s and over-long labels), strict config parsing.
+- Hub persistence with an in-memory fake: upload, latest and best checkpoint download, path
+  rewrite, incomplete or missing checkpoints.
+- End-to-end: a tiny randomly initialised Whisper trains with LoRA on CPU, stops at step 2,
+  resumes from the fake Hub and reproduces the uninterrupted run's losses.
+
+GPU smoke test on Kaggle before E1 (review point 4, `configs/smoke_lora_pl.toml`): the real
+Whisper-small, 320 training utterances, 20 steps, evaluation on 32 validation utterances. It
+records peak GPU memory, losses and validation WER, stops at step 10, and resumes from the Hub
+in a **new Python process** with an empty output directory. E1 starts only if memory fits, the
+losses are finite and decreasing, and the resumed run continues at step 11.
+
+## 7. Experiments (in order, stop early if the answer is clear)
+
+1. **E1**: LoRA on FLEURS pl train (config above).
+2. **E2** (only if E1 requires it): one change, the learning rate (see section 3).
+3. **E3** (decided after the MLS out-of-domain results): add MLS Polish train data (subset,
+   CC BY 4.0) to test whether more and different data, rather than more tuning, gives a robust
+   gain on FLEURS validation and MLS dev.
+
+## 7a. Significance testing (day 4, review point 3)
+
+FLEURS has several recordings of the same sentence (338 validation utterances, 143 sentences),
+so utterances are not independent. The comparison uses a **paired cluster bootstrap**: resample
+sentence ids with replacement, take all recordings of each drawn sentence for **both** systems,
+and recompute the corpus WER difference (errors / reference words) per replicate. The 95% CI is
+the percentile interval of 10,000 replicates with a fixed seed. An utterance-level bootstrap
+would understate the uncertainty.
+
+Estimated cost (not yet measured): a few tens of minutes of T4 time per run; Kaggle's free
+GPU quota is enough. No paid service is needed.
+
+## 8. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Overfitting: 1,446 sentences, each read about twice | SpecAugment, LoRA dropout, early stopping on validation WER |
+| Gains are FLEURS domain adaptation only | MLS dev out-of-domain check; optional E3 |
+| Over-selection on a small validation set (338 utterances, 143 sentences) | ≤ 3 configurations, bootstrap CIs, test used once at the end |
+| Hidden speaker overlap with validation (not checkable) | Report it as a limitation; MLS check is speaker-independent of FLEURS |
+| Hallucination or repetition after fine-tuning | Track insertion rate and very long outputs per checkpoint |
+| FP16 instability | Loss scaling (default), gradient clipping 1.0, monitor NaN and stop |
+| Forgetting of punctuation or casing | Train on raw transcripts; inspect samples |
