@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "steps 2..20 logged across both sessions (resume continued at step 11)": true,
+    "evaluated at steps 0, 10, 20 only (no repeat on resume)": true,
+    "losses and gradient norms finite": true,
+    "step-0 WER within 3 points of the Day 2 baseline": true,
+    "no divergence: every loss below 2x the first": true,
+    "peak GPU memory recorded in every log entry": true,
+    "peak GPU memory below 14 GB (T4: 15 GB)": true,
+    "first training loss within 2x of the step-0 validation loss": true,
+    "resumed run reached step 20": true,
+    "best checkpoint recorded": true
+  },
+  "baseline_wer_same_rows": 0.23026315789473684,
+  "peak_memory_gb": 5.478,
+  "first_train_loss": 0.6366199851036072,
+  "step0_eval_loss": 0.6163462400436401
+}
