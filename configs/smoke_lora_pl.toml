@@ -1,0 +1,44 @@
+# Smoke test on Kaggle before E1: same model and settings as E1, a few steps on a subset.
+# Checks GPU memory, losses, checkpoint upload and resumption in a new session.
+# Uses its own Hub repository so that E1 starts from an empty one.
+
+[run]
+name = "smoke-lora-pl"
+seed = 42
+hub_repo = "MuhammedCanOzkesemen/whisper-small-pl-lora-smoke"
+
+[model]
+repo_id = "openai/whisper-small"
+revision = "973afd24965f72e36ca33b3055d56a652f456b4d"
+
+[data]
+language = "pl"
+revision = "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+train_limit = 320
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.05
+target_modules = ["q_proj", "k_proj", "v_proj", "out_proj", "fc1", "fc2"]
+
+[spec_augment]
+mask_time_prob = 0.05
+mask_feature_prob = 0.0
+
+[optimization]
+learning_rate = 3e-4
+warmup_ratio = 0.1
+weight_decay = 0.01
+max_grad_norm = 1.0
+num_train_epochs = 1
+max_steps = 20
+per_device_train_batch_size = 16
+gradient_accumulation_steps = 2
+fp16 = true
+
+[evaluation]
+eval_steps = 10
+early_stopping_patience = 3
+per_device_eval_batch_size = 16
+eval_limit = 32

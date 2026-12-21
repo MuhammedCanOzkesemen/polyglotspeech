@@ -222,3 +222,64 @@ def test_expect_commit_requires_a_full_hash(tmp_path: Path, value: str) -> None:
     with pytest.raises(SystemExit) as raised:
         cli.main([*_eval_argv(tmp_path), "--expect-commit", value])
     assert raised.value.code == 2
+
+
+_E1_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "e1_lora_pl.toml"
+
+
+def _train_argv(tmp_path: Path, config: Path = _E1_CONFIG) -> list[str]:
+    return ["train", "--config", str(config), "--output-dir", str(tmp_path / "run")]
+
+
+@pytest.fixture
+def recorded_training(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, Path, int | None]]:
+    """Replaces the GPU training run with a recorder."""
+    calls: list[tuple[str, Path, int | None]] = []
+
+    def fake_run(config: object, output_dir: Path, stop_after_step: int | None) -> int:
+        calls.append((getattr(config, "name", ""), output_dir, stop_after_step))
+        return cli.EXIT_OK
+
+    monkeypatch.setattr(cli, "_run_training", fake_run)
+    return calls
+
+
+def test_train_runs_a_valid_config(
+    recorded_training: list[tuple[str, Path, int | None]],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(eval_run, "installed_commit", lambda: _COMMIT)
+    argv = [*_train_argv(tmp_path), "--expect-commit", _COMMIT, "--stop-after-step", "5"]
+
+    assert cli.main(argv) == cli.EXIT_OK
+    assert recorded_training == [("e1-lora-pl", tmp_path / "run", 5)]
+
+
+def test_train_rejects_invalid_and_missing_configs(
+    recorded_training: list[tuple[str, Path, int | None]],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    broken = tmp_path / "broken.toml"
+    broken.write_text(
+        _E1_CONFIG.read_text(encoding="utf-8").replace("r = 16", "r = 0"), encoding="utf-8"
+    )
+
+    assert cli.main(_train_argv(tmp_path, broken)) == cli.EXIT_USAGE_ERROR
+    assert "lora.r must be positive" in capsys.readouterr().err
+    assert cli.main(_train_argv(tmp_path, tmp_path / "missing.toml")) == cli.EXIT_USAGE_ERROR
+    assert recorded_training == []
+
+
+def test_train_refuses_a_different_installed_commit(
+    recorded_training: list[tuple[str, Path, int | None]],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(eval_run, "installed_commit", lambda: "0" * 40)
+
+    exit_code = cli.main([*_train_argv(tmp_path), "--expect-commit", _COMMIT])
+
+    assert exit_code == cli.EXIT_USAGE_ERROR
+    assert recorded_training == []

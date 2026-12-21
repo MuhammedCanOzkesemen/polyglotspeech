@@ -1,0 +1,248 @@
+"""Training tests with a tiny randomly initialised Whisper on CPU.
+
+They need the ``train`` extra (PyTorch, transformers, peft) and run in CI; they are skipped on
+machines without it. No network access: the model is built from a config and the tokenizer is
+a small fake with Whisper's special-token layout.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import numpy as np
+import pytest
+
+torch = pytest.importorskip("torch")
+transformers = pytest.importorskip("transformers")
+pytest.importorskip("peft")
+
+from polyglotspeech.data.fleurs import FleursSample  # noqa: E402
+from polyglotspeech.languages import Language  # noqa: E402
+from polyglotspeech.train import runner  # noqa: E402
+from polyglotspeech.train.collator import IGNORE_INDEX, MAX_LABEL_TOKENS, WhisperCollator  # noqa: E402
+from polyglotspeech.train.config import TrainConfig, load_config  # noqa: E402
+from polyglotspeech.train.hub import download_for_resume  # noqa: E402
+from tests.fakes import REPO, FakeHub  # noqa: E402
+
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+
+# Whisper's special-token layout, with small ids.
+EOT, SOT, PL, TRANSCRIBE, NO_TIMESTAMPS, TRANSLATE = 1, 2, 3, 4, 5, 6
+_LETTERS = "abcdefghijklmnopqrstuvwxyz "
+_FIRST_TEXT_ID = 10
+VOCAB_SIZE = 64
+
+
+class FakeTokenizer:
+    """Character tokenizer that prepends Whisper's prompt tokens like the real one."""
+
+    pad_token_id = EOT
+
+    def __init__(self) -> None:
+        self.prefix: dict[str, Any] = {}
+
+    def set_prefix_tokens(self, **kwargs: Any) -> None:
+        self.prefix = kwargs
+
+    def __call__(self, text: str) -> SimpleNamespace:
+        body = [_FIRST_TEXT_ID + _LETTERS.index(c) for c in text.lower() if c in _LETTERS]
+        return SimpleNamespace(input_ids=[SOT, PL, TRANSCRIBE, NO_TIMESTAMPS, *body, EOT])
+
+    def batch_decode(self, rows: Any, skip_special_tokens: bool) -> list[str]:
+        assert skip_special_tokens
+        texts = []
+        for row in rows:
+            ids = [int(i) for i in row if int(i) >= _FIRST_TEXT_ID]
+            texts.append("".join(_LETTERS[(i - _FIRST_TEXT_ID) % len(_LETTERS)] for i in ids))
+        return texts
+
+
+def _processor() -> SimpleNamespace:
+    return SimpleNamespace(
+        feature_extractor=transformers.WhisperFeatureExtractor(), tokenizer=FakeTokenizer()
+    )
+
+
+def _tiny_whisper(seed: int = 0) -> Any:
+    torch.manual_seed(seed)
+    config = transformers.WhisperConfig(
+        vocab_size=VOCAB_SIZE,
+        num_mel_bins=80,
+        d_model=16,
+        encoder_layers=1,
+        decoder_layers=1,
+        encoder_attention_heads=2,
+        decoder_attention_heads=2,
+        encoder_ffn_dim=32,
+        decoder_ffn_dim=32,
+        max_source_positions=1500,
+        max_target_positions=448,
+        decoder_start_token_id=SOT,
+        pad_token_id=EOT,
+        bos_token_id=EOT,
+        eos_token_id=EOT,
+        suppress_tokens=[],
+        begin_suppress_tokens=[],
+    )
+    model = transformers.WhisperForConditionalGeneration(config)
+    generation = model.generation_config
+    generation.is_multilingual = True
+    generation.lang_to_id = {"<|pl|>": PL}
+    generation.task_to_id = {"transcribe": TRANSCRIBE, "translate": TRANSLATE}
+    generation.no_timestamps_token_id = NO_TIMESTAMPS
+    generation.decoder_start_token_id = SOT
+    generation.eos_token_id = EOT
+    generation.pad_token_id = EOT
+    return model
+
+
+def _sample(row_index: int, text: str, seconds: float = 0.5) -> FleursSample:
+    rng = np.random.default_rng(row_index)
+    audio = (0.1 * rng.standard_normal(int(16_000 * seconds))).astype(np.float32)
+    return FleursSample(
+        sample_id=row_index,
+        row_index=row_index,
+        language=Language.POLISH,
+        audio=audio,
+        sample_rate=16_000,
+        transcription=text,
+        raw_transcription=text,
+    )
+
+
+def _tiny_config() -> TrainConfig:
+    base = load_config(CONFIGS / "smoke_lora_pl.toml")
+    return replace(
+        base,
+        hub_repo=REPO,
+        lora=replace(base.lora, r=4, alpha=8),
+        optimization=replace(
+            base.optimization,
+            learning_rate=1e-2,
+            max_steps=4,
+            per_device_train_batch_size=2,
+            gradient_accumulation_steps=1,
+            fp16=False,
+        ),
+        evaluation=replace(base.evaluation, eval_steps=2, per_device_eval_batch_size=2),
+    )
+
+
+TRAIN = [_sample(i, text) for i, text in enumerate(["ala ma kota", "kot ma ale", "dom", "las"] * 2)]
+VALIDATION = [_sample(100 + i, text) for i, text in enumerate(["ala ma psa", "dom i las"])]
+
+
+def test_collator_builds_whisper_labels() -> None:
+    processor = _processor()
+    collator = WhisperCollator(processor, Language.POLISH, decoder_start_token_id=SOT)
+
+    batch = collator([_sample(0, "ab"), _sample(1, "abcd")])
+
+    assert processor.tokenizer.prefix == {
+        "language": "polish",
+        "task": "transcribe",
+        "predict_timestamps": False,
+    }
+    assert tuple(batch["input_features"].shape) == (2, 80, 3000)
+    assert batch["labels"].tolist() == [
+        [PL, TRANSCRIBE, NO_TIMESTAMPS, 10, 11, EOT, IGNORE_INDEX, IGNORE_INDEX],
+        [PL, TRANSCRIBE, NO_TIMESTAMPS, 10, 11, 12, 13, EOT],
+    ]
+
+
+def test_collator_rejects_long_audio_and_labels() -> None:
+    collator = WhisperCollator(_processor(), Language.POLISH, decoder_start_token_id=SOT)
+
+    with pytest.raises(ValueError, match="30 s"):
+        collator([_sample(0, "a", seconds=30.5)])
+    with pytest.raises(ValueError, match=f"at most {MAX_LABEL_TOKENS}"):
+        collator([_sample(1, "a" * MAX_LABEL_TOKENS)])
+
+
+def test_lora_freezes_the_base_model_and_configures_whisper() -> None:
+    config = _tiny_config()
+    model = runner.apply_lora(_tiny_whisper(), config)
+
+    trainable, total = runner.trainable_parameters(model)
+    names = [name for name, p in model.named_parameters() if p.requires_grad]
+    assert 0 < trainable < total
+    assert names
+    assert all("lora_" in name for name in names)
+    assert any("encoder" in name and "fc1" in name for name in names)
+    assert model.config.apply_spec_augment
+    assert model.config.mask_time_prob == pytest.approx(0.05)
+    assert model.generation_config.language == "polish"
+    assert model.generation_config.task == "transcribe"
+
+
+def test_compute_metrics_scores_like_the_evaluation_pipeline() -> None:
+    compute = runner.make_compute_metrics(FakeTokenizer(), Language.POLISH)
+    reference = [PL, TRANSCRIBE, NO_TIMESTAMPS, *FakeTokenizer()("ala ma kota").input_ids[4:]]
+    hypothesis = [SOT, PL, TRANSCRIBE, NO_TIMESTAMPS, *FakeTokenizer()("ala ma").input_ids[4:]]
+    empty = [SOT, PL, TRANSCRIBE, NO_TIMESTAMPS, EOT]
+    width = len(hypothesis)
+    prediction = SimpleNamespace(  # the trainer pads generated ids with -100
+        predictions=np.array([hypothesis, empty + [IGNORE_INDEX] * (width - len(empty))]),
+        label_ids=np.array([reference, reference]),
+    )
+
+    metrics = compute(prediction)
+
+    # "ala ma" vs "ala ma kota": 1 deletion; empty hypothesis: 3 deletions -> 4 / 6 words.
+    assert metrics["wer"] == pytest.approx(4 / 6)
+    assert metrics["empty_hypotheses"] == 1.0
+    assert metrics["insertion_rate"] == 0.0
+
+
+def _losses(trainer: Any) -> dict[int, float]:
+    return {e["step"]: e["loss"] for e in trainer.state.log_history if "loss" in e}
+
+
+def test_training_resumes_from_the_hub_exactly(tmp_path: Path) -> None:
+    config = _tiny_config()
+    processor = _processor()
+
+    def make_trainer(output: Path, hub: FakeHub | None, stop: int | None = None) -> Any:
+        model = runner.apply_lora(_tiny_whisper(), config)
+        return runner.build_trainer(
+            config, model, processor, TRAIN, VALIDATION, output, hub, stop, use_cpu=True
+        )
+
+    # Reference: four uninterrupted steps.
+    reference = make_trainer(tmp_path / "reference", None)
+    reference.train()
+    expected = _losses(reference)
+    assert sorted(expected) == [1, 2, 3, 4]
+
+    # Interrupted after step 2; the checkpoint goes to the (fake) Hub.
+    remote = tmp_path / "remote"
+    remote.mkdir()
+    hub = FakeHub(remote)
+    first = make_trainer(tmp_path / "session-1", hub, stop=2)
+    first.train()
+    assert first.state.global_step == 2
+    assert (remote / "checkpoints" / "checkpoint-2" / "optimizer.pt").is_file()
+    assert (remote / "checkpoints" / "checkpoint-2" / "rng_state.pth").is_file()
+
+    # A new session with an empty disk resumes from the Hub.
+    resume = download_for_resume(hub, REPO, tmp_path / "session-2")
+    assert resume is not None
+    second = make_trainer(tmp_path / "session-2", hub)
+    second.train(resume_from_checkpoint=str(resume))
+
+    resumed = _losses(second)
+    for step in (3, 4):
+        assert resumed[step] == pytest.approx(expected[step], rel=1e-5), step
+    assert second.state.best_model_checkpoint is not None
+    assert second.state.best_metric == pytest.approx(reference.state.best_metric)
+
+    adapter = runner.finish_run(second, config, tmp_path / "session-2", {"device": "cpu"}, hub)
+    info = json.loads((adapter / runner.RUN_INFO_FILE).read_text(encoding="utf-8"))
+    assert info["global_step"] == 4
+    assert info["config"]["name"] == config.name
+    assert (adapter / "adapter_config.json").is_file()
+    assert (remote / "adapter" / runner.RUN_INFO_FILE).is_file()

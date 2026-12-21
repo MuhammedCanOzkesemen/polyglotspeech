@@ -5,6 +5,7 @@ Usage examples::
     polyglotspeech data info --lang pl --split validation
     polyglotspeech eval --lang pl --split validation --output-dir results/validation/pl
     polyglotspeech eval --lang pl --split test --final-test --output-dir results/test/pl
+    polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import sys
 import time
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 from polyglotspeech import __version__
 from polyglotspeech.asr.whisper import BASELINE_MODEL, Transcriber
@@ -99,6 +101,27 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="required for --split test: the test split is for final evaluation only",
     )
+
+    training = commands.add_parser(
+        "train",
+        help="LoRA fine-tuning on the train split, selected on validation (needs [train])",
+    )
+    training.add_argument("--config", type=Path, required=True, help="TOML file in configs/")
+    training.add_argument("--output-dir", type=Path, required=True)
+    training.add_argument(
+        "--expect-commit",
+        type=_commit_hash,
+        default=None,
+        metavar="SHA",
+        help="refuse to run unless the installed package comes from this full Git commit",
+    )
+    training.add_argument(
+        "--stop-after-step",
+        type=_positive_int,
+        default=None,
+        metavar="N",
+        help="save, upload and stop at step N (tests resumption in a new session)",
+    )
     return parser
 
 
@@ -137,12 +160,88 @@ def _device_name(device: str) -> str | None:
     return str(torch.cuda.get_device_name(device))
 
 
+def _installed_commit_matches(expected: str | None) -> bool:
+    """True unless a commit is expected and the installed package comes from another one."""
+    if expected is None:
+        return True
+    from polyglotspeech.eval.run import installed_commit
+
+    actual = installed_commit()
+    if actual == expected:
+        return True
+    print(
+        f"error: the installed package comes from commit {actual or 'unknown'}, "
+        f"not {expected}; reinstall it with pip --force-reinstall",
+        file=sys.stderr,
+    )
+    return False
+
+
+# Downloads data and the model and trains on a GPU: exercised by the Kaggle smoke notebook
+# (notebooks/train_smoke.ipynb); unit tests cover its parts in tests/test_train_*.py.
+def _run_training(  # pragma: no cover
+    config: Any, output_dir: Path, stop_after_step: int | None
+) -> int:
+    """Train, resuming from the Hub. Only reachable with the ``train`` extra installed."""
+    from huggingface_hub import HfApi
+
+    from polyglotspeech.data import FleursSplit
+    from polyglotspeech.eval.run import environment_info
+    from polyglotspeech.train import runner
+    from polyglotspeech.train.hub import download_for_resume
+
+    api = HfApi()  # the token comes from the HF_TOKEN environment variable
+    resume = download_for_resume(api, config.hub_repo, output_dir)
+    language = config.language
+    train_split = FleursSplit(
+        download_split(language, Split.TRAIN), language, limit=config.train_limit
+    )
+    eval_split = FleursSplit(
+        download_split(language, Split.VALIDATION), language, limit=config.evaluation.eval_limit
+    )
+    model, processor = runner.load_base_model(config)
+    model = runner.apply_lora(model, config)
+    trainable, total = runner.trainable_parameters(model)
+    print(f"LoRA: {trainable:,} trainable of {total:,} parameters ({trainable / total:.2%})")
+    print(f"Data: {len(train_split)} train, {len(eval_split)} validation utterances")
+    print(f"Resuming from {resume.name}" if resume else "Starting from step 0")
+
+    trainer = runner.build_trainer(
+        config, model, processor, train_split, eval_split, output_dir, api, stop_after_step
+    )
+    trainer.train(resume_from_checkpoint=str(resume) if resume else None)
+    if stop_after_step is not None and trainer.state.global_step >= stop_after_step:
+        print(f"Stopped at step {trainer.state.global_step}; checkpoint uploaded for resumption")
+        return EXIT_OK
+
+    device = str(trainer.args.device)
+    environment = environment_info(device, _device_name(device))
+    adapter_dir = runner.finish_run(trainer, config, output_dir, environment, api)
+    print(
+        f"Best validation WER {trainer.state.best_metric:.2%} "
+        f"({adapter_dir.name} uploaded to {config.hub_repo})"
+    )
+    return EXIT_OK
+
+
+def _train(args: argparse.Namespace) -> int:
+    from polyglotspeech.train.config import ConfigError, load_config
+
+    try:
+        config = load_config(args.config)
+    except (ConfigError, OSError) as error:
+        print(f"error: {args.config}: {error}", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if not _installed_commit_matches(args.expect_commit):
+        return EXIT_USAGE_ERROR
+    return _run_training(config, args.output_dir, args.stop_after_step)
+
+
 def _evaluate(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.run import (
         RunConfig,
         environment_info,
         evaluate,
-        installed_commit,
         summarize,
         write_run,
     )
@@ -154,15 +253,8 @@ def _evaluate(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return EXIT_USAGE_ERROR
-    if args.expect_commit is not None:
-        actual = installed_commit()
-        if actual != args.expect_commit:
-            print(
-                f"error: the installed package comes from commit {actual or 'unknown'}, "
-                f"not {args.expect_commit}; reinstall it with pip --force-reinstall",
-                file=sys.stderr,
-            )
-            return EXIT_USAGE_ERROR
+    if not _installed_commit_matches(args.expect_commit):
+        return EXIT_USAGE_ERROR
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
         return EXIT_USAGE_ERROR
@@ -205,6 +297,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "eval":
             return _evaluate(args)
+        if args.command == "train":
+            return _train(args)
         return _data_info(args.lang, args.split, args.decode)
     except FleursFormatError as error:
         print(f"error: {error}", file=sys.stderr)
