@@ -379,12 +379,60 @@ def test_adapter_is_saved_only_if_it_beats_step_0(
     assert info["step0_wer"] == pytest.approx(scores[0])
     assert info["best_metric_wer"] == pytest.approx(min(scores[1:]))
     assert info["best_checkpoint"] == f"checkpoint-{best_step}"
+    assert info["outcome"] == (runner.IMPROVED if improved else runner.NOT_IMPROVED)
     assert info["improved_on_step_0"] is improved
     assert info["adapter_saved"] is improved
     # A checkpoint worse than the base model is not published as the "best" adapter.
     for folder in (adapter, remote / "adapter"):
         assert (folder / "adapter_config.json").is_file() is improved
         assert (folder / runner.RUN_INFO_FILE).is_file()
-    assert hub.commits[-1].startswith("Best adapter" if improved else "Run record")
-    outcome = runner.describe_outcome(adapter / runner.RUN_INFO_FILE, REPO)
-    assert outcome.startswith("Best adapter" if improved else "No checkpoint improved")
+    assert hub.commits[-1] == f"{config.name}: {runner.describe_outcome(adapter / 'run_info.json')}"
+
+
+def test_no_adapter_is_saved_without_a_step_0_evaluation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Regression: a missing step-0 WER used to count as an improvement.
+    monkeypatch.setattr(runner, "GENERATION_MAX_LENGTH", 16)
+    remaining = iter([0.2, 0.1])  # steps 2 and 4: training "improves", but on what?
+
+    def fake_metrics(tokenizer: Any, language: Language) -> Any:
+        def compute(prediction: Any) -> dict[str, float]:
+            wer = next(remaining)
+            return {"wer": wer, "cer": 0.0, "insertion_rate": 0.0, "empty_hypotheses": 0.0}
+
+        return compute
+
+    monkeypatch.setattr(runner, "make_compute_metrics", fake_metrics)
+    config = _tiny_config()
+    remote = tmp_path / "remote"
+    remote.mkdir()
+    hub = FakeHub(remote)
+    model = runner.apply_lora(_tiny_whisper(), config)
+    trainer = runner.build_trainer(
+        config,
+        model,
+        _processor(),
+        TRAIN,
+        VALIDATION,
+        tmp_path / "run",
+        hub,
+        use_cpu=True,
+        evaluate_at_start=False,
+    )
+    trainer.train()
+    assert _eval_steps(trainer) == [2, 4]
+    assert Path(trainer.state.best_model_checkpoint).name == "checkpoint-4"
+
+    adapter = runner.finish_run(trainer, config, tmp_path / "run", {"device": "cpu"}, hub)
+
+    info = json.loads((adapter / runner.RUN_INFO_FILE).read_text(encoding="utf-8"))
+    assert info["outcome"] == runner.NOT_COMPARED
+    assert info["step0_wer"] is None
+    assert info["improved_on_step_0"] is None
+    assert info["adapter_saved"] is False
+    assert info["best_checkpoint"] == "checkpoint-4"
+    for folder in (adapter, remote / "adapter"):
+        assert not (folder / "adapter_config.json").exists()
+        assert (folder / runner.RUN_INFO_FILE).is_file()
+    assert "Not compared with step 0" in hub.commits[-1]
