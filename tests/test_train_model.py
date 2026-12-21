@@ -201,7 +201,11 @@ def test_compute_metrics_scores_like_the_evaluation_pipeline() -> None:
     assert metrics["insertion_rate"] == 0.0
 
 
-def test_gradient_accumulation_matches_one_full_batch(tmp_path: Path) -> None:
+def test_gradient_accumulation_matches_one_full_batch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The trainer evaluates when training ends; short generation keeps that fast.
+    monkeypatch.setattr(runner, "GENERATION_MAX_LENGTH", 16)
     # Two samples with equal label lengths: the mean of the two per-sample means is then the
     # token mean of one batch of two. No dropout or SpecAugment, so both runs see the same
     # computation; one step from the same initial weights.
