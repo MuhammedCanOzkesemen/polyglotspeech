@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import errno
+from collections.abc import Generator, Iterator
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pyarrow.parquet as pq
 import pytest
 
 from polyglotspeech.data import fleurs
@@ -165,3 +168,189 @@ def test_compute_split_stats_rejects_empty_file(
     path = make_fleurs_parquet(durations=())
     with pytest.raises(FleursFormatError, match="no utterances"):
         compute_split_stats(path)
+
+
+@pytest.mark.parametrize("column", ["transcription", "raw_transcription"])
+@pytest.mark.parametrize("value", [None, "", "   "])
+def test_iter_samples_rejects_missing_transcripts(
+    make_fleurs_parquet: FleursParquetFactory, column: str, value: str | None
+) -> None:
+    # Regression: str(None) used to turn a null transcript into the word "None".
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {column: value}})
+    with pytest.raises(FleursFormatError, match=f"empty {column}"):
+        list(iter_samples(path, Language.POLISH))
+
+
+@pytest.mark.parametrize("value", [None, 0, -1])
+def test_iter_samples_rejects_invalid_num_samples(
+    make_fleurs_parquet: FleursParquetFactory, value: int | None
+) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {"num_samples": value}})
+    with pytest.raises(FleursFormatError, match="invalid num_samples"):
+        list(iter_samples(path, Language.POLISH))
+
+
+def test_iter_samples_rejects_audio_length_mismatch(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # The stored count drives split statistics, so it must match the decoded audio.
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {"num_samples": 16_001}})
+    with pytest.raises(FleursFormatError, match="16000 decoded samples but num_samples is 16001"):
+        list(iter_samples(path, Language.POLISH))
+
+
+def test_iter_samples_rejects_null_id(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {"id": None}})
+    with pytest.raises(FleursFormatError, match="null id"):
+        list(iter_samples(path, Language.POLISH))
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        ({1: {"num_samples": None}}, "1 null num_samples"),
+        ({0: {"num_samples": 0}, 2: {"num_samples": -5}}, "2 non-positive num_samples"),
+    ],
+)
+def test_compute_split_stats_rejects_invalid_num_samples(
+    make_fleurs_parquet: FleursParquetFactory,
+    overrides: dict[int, dict[str, int | None]],
+    message: str,
+) -> None:
+    # Regression: a null count was cast to a huge negative number of hours.
+    path = make_fleurs_parquet(durations=(1.0, 2.0, 3.0), row_overrides=overrides)
+    with pytest.raises(FleursFormatError, match=message):
+        compute_split_stats(path)
+
+
+def _corrupt_middle(path: Path) -> None:
+    """Overwrite bytes in the middle of the file, leaving header and footer intact."""
+    data = bytearray(path.read_bytes())
+    start = len(data) // 3
+    data[start : start + len(data) // 3] = b"\x00" * (len(data) // 3)
+    path.write_bytes(bytes(data))
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        lambda path: path.write_bytes(b"this is not a parquet file"),
+        lambda path: path.write_bytes(path.read_bytes()[: path.stat().st_size // 2]),
+    ],
+    ids=["garbage", "truncated"],
+)
+def test_unopenable_parquet_raises_format_error(
+    make_fleurs_parquet: FleursParquetFactory, damage: Any
+) -> None:
+    # Regression: PyArrow's ArrowInvalid used to escape unhandled when opening the file.
+    path = make_fleurs_parquet(durations=(1.0,) * 8)
+    damage(path)
+    with pytest.raises(FleursFormatError, match="not a readable Parquet file"):
+        list(iter_samples(path, Language.POLISH))
+    with pytest.raises(FleursFormatError, match="not a readable Parquet file"):
+        compute_split_stats(path)
+
+
+def test_corrupt_page_raises_format_error_while_streaming(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # Regression: a damaged data page raised a plain OSError midway through iteration.
+    # compute_split_stats is not checked here: it reads only num_samples, which this
+    # damage leaves intact, so succeeding is correct.
+    path = make_fleurs_parquet(durations=(1.0,) * 8)
+    _corrupt_middle(path)
+    with pytest.raises(FleursFormatError):
+        list(iter_samples(path, Language.POLISH, batch_size=1))
+
+
+def test_missing_file_is_not_reported_as_corrupt(tmp_path: Path) -> None:
+    # FileNotFoundError is an OSError, but it must not be disguised as a format error.
+    missing = tmp_path / "missing.parquet"
+    with pytest.raises(FileNotFoundError):
+        list(iter_samples(missing, Language.POLISH))
+    with pytest.raises(FileNotFoundError):
+        compute_split_stats(missing)
+
+
+def test_iter_samples_stops_reading_once_limit_is_reached(
+    monkeypatch: pytest.MonkeyPatch, make_fleurs_parquet: FleursParquetFactory
+) -> None:
+    # Regression: reaching the limit at the end of a batch still read the next batch.
+    path = make_fleurs_parquet(durations=(1.0,) * 6)
+    batches_read = 0
+    real_parquet_file = pq.ParquetFile
+
+    def counting_parquet_file(*args: Any, **kwargs: Any) -> Any:
+        parquet_file = real_parquet_file(*args, **kwargs)
+        real_iter_batches = parquet_file.iter_batches
+
+        def iter_batches(*batch_args: Any, **batch_kwargs: Any) -> Iterator[Any]:
+            nonlocal batches_read
+            for batch in real_iter_batches(*batch_args, **batch_kwargs):
+                batches_read += 1
+                yield batch
+
+        parquet_file.iter_batches = iter_batches
+        return parquet_file
+
+    monkeypatch.setattr(pq, "ParquetFile", counting_parquet_file)
+
+    samples = list(iter_samples(path, Language.POLISH, limit=2, batch_size=2))
+
+    assert len(samples) == 2
+    assert batches_read == 1
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        PermissionError(errno.EACCES, "Permission denied"),
+        IsADirectoryError(errno.EISDIR, "Is a directory"),
+        OSError(errno.EIO, "Input/output error"),
+    ],
+    ids=["permission", "is-directory", "disk-io"],
+)
+@pytest.mark.parametrize("stage", ["open", "read"])
+def test_system_errors_are_not_reported_as_corrupt_data(
+    monkeypatch: pytest.MonkeyPatch,
+    make_fleurs_parquet: FleursParquetFactory,
+    error: OSError,
+    stage: str,
+) -> None:
+    # Regression: any OSError, including PermissionError, was reported as a corrupt file.
+    path = make_fleurs_parquet()
+    real_parquet_file = pq.ParquetFile
+
+    def failing_parquet_file(*args: Any, **kwargs: Any) -> Any:
+        if stage == "open":
+            raise error
+        parquet_file = real_parquet_file(*args, **kwargs)
+
+        def failing_read(*read_args: Any, **read_kwargs: Any) -> Any:
+            raise error
+
+        parquet_file.iter_batches = failing_read
+        parquet_file.read = failing_read
+        return parquet_file
+
+    monkeypatch.setattr(pq, "ParquetFile", failing_parquet_file)
+
+    with pytest.raises(type(error)) as raised:
+        list(iter_samples(path, Language.POLISH))
+    assert raised.value is error
+    with pytest.raises(type(error)) as raised:
+        compute_split_stats(path)
+    assert raised.value is error
+
+
+def test_errors_thrown_into_the_generator_are_not_masked(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # An error raised by the caller at the yield point must surface unchanged.
+    samples = iter_samples(make_fleurs_parquet(), Language.POLISH)
+    assert isinstance(samples, Generator)
+    next(samples)
+    caller_error = OSError("raised by the caller")
+    with pytest.raises(OSError, match="raised by the caller") as raised:
+        samples.throw(caller_error)
+    assert raised.value is caller_error

@@ -12,6 +12,7 @@ from __future__ import annotations
 import io
 import logging
 from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -19,6 +20,7 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import pyarrow as pa
 import pyarrow.parquet as pq
 import soundfile as sf
 from huggingface_hub import hf_hub_download
@@ -110,9 +112,31 @@ def download_split(language: Language, split: Split, cache_dir: Path | None = No
     return Path(local_path)
 
 
+@contextmanager
+def _parquet_errors(parquet_path: Path) -> Iterator[None]:
+    """Translate PyArrow data-corruption failures into :class:`FleursFormatError`.
+
+    A damaged file can fail when it is opened (``ArrowInvalid``) or later, while a damaged
+    page is read: PyArrow then raises a *plain* ``OSError`` without an ``errno``.
+
+    Operating-system failures are a different problem from corrupt data and propagate
+    unchanged: ``OSError`` subclasses such as ``FileNotFoundError`` or ``PermissionError``,
+    and any ``OSError`` carrying an ``errno`` (for example a disk I/O error).
+    """
+    try:
+        yield
+    except pa.ArrowException as error:
+        raise FleursFormatError(f"{parquet_path.name} is not a readable Parquet file") from error
+    except OSError as error:
+        if type(error) is not OSError or error.errno is not None:
+            raise
+        raise FleursFormatError(f"{parquet_path.name} is not a readable Parquet file") from error
+
+
 def _open_parquet(parquet_path: Path) -> Any:
     """Open a Parquet file and check that it has the columns this module needs."""
-    parquet_file = pq.ParquetFile(parquet_path)
+    with _parquet_errors(parquet_path):
+        parquet_file = pq.ParquetFile(parquet_path)
     columns = set(parquet_file.schema_arrow.names)
     missing = [name for name in _REQUIRED_COLUMNS if name not in columns]
     if missing:
@@ -139,22 +163,42 @@ def decode_audio(audio_bytes: bytes) -> tuple[npt.NDArray[np.float32], int]:
     return mono, int(sample_rate)
 
 
+def _require_text(row: dict[str, Any], column: str) -> str:
+    """Return a non-empty string column value, rejecting nulls and blank strings."""
+    value = row[column]
+    if not isinstance(value, str) or not value.strip():
+        raise FleursFormatError(f"Sample {row['id']} has an empty {column}")
+    return value
+
+
 def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
+    sample_id = row["id"]
+    if not isinstance(sample_id, int):
+        raise FleursFormatError("Found a sample with a null id")
+    num_samples = row["num_samples"]
+    if not isinstance(num_samples, int) or num_samples <= 0:
+        raise FleursFormatError(f"Sample {sample_id} has invalid num_samples: {num_samples!r}")
+
     audio_field = row["audio"]
     if not isinstance(audio_field, dict) or not isinstance(audio_field.get("bytes"), bytes):
-        raise FleursFormatError(f"Sample {row['id']} has no embedded audio bytes")
+        raise FleursFormatError(f"Sample {sample_id} has no embedded audio bytes")
     audio, sample_rate = decode_audio(audio_field["bytes"])
     if sample_rate != FLEURS_SAMPLE_RATE:
         raise FleursFormatError(
-            f"Sample {row['id']} has sample rate {sample_rate} Hz, expected {FLEURS_SAMPLE_RATE} Hz"
+            f"Sample {sample_id} has sample rate {sample_rate} Hz, expected {FLEURS_SAMPLE_RATE} Hz"
+        )
+    # compute_split_stats trusts num_samples without decoding, so keep the two consistent.
+    if len(audio) != num_samples:
+        raise FleursFormatError(
+            f"Sample {sample_id} has {len(audio)} decoded samples but num_samples is {num_samples}"
         )
     return FleursSample(
-        sample_id=int(row["id"]),
+        sample_id=sample_id,
         language=language,
         audio=audio,
         sample_rate=sample_rate,
-        transcription=str(row["transcription"]),
-        raw_transcription=str(row["raw_transcription"]),
+        transcription=_require_text(row, "transcription"),
+        raw_transcription=_require_text(row, "raw_transcription"),
     )
 
 
@@ -182,22 +226,38 @@ def iter_samples(
         raise ValueError("batch_size must be a positive integer")
 
     parquet_file = _open_parquet(parquet_path)
+    batches = parquet_file.iter_batches(batch_size=batch_size, columns=list(_REQUIRED_COLUMNS))
     yielded = 0
-    for batch in parquet_file.iter_batches(batch_size=batch_size, columns=list(_REQUIRED_COLUMNS)):
+    while True:
+        # Only the read is guarded: errors raised by the caller at ``yield`` must pass through.
+        with _parquet_errors(parquet_path):
+            batch = next(batches, None)
+        if batch is None:
+            return
         for row in batch.to_pylist():
-            if limit is not None and yielded >= limit:
-                return
             yield _to_sample(row, language)
             yielded += 1
+            if limit is not None and yielded >= limit:
+                return  # stop before reading another batch
 
 
 def compute_split_stats(parquet_path: Path) -> SplitStats:
-    """Summarise a FLEURS split using the stored sample counts, without decoding audio."""
+    """Summarise a FLEURS split using the stored sample counts, without decoding audio.
+
+    The counts are checked to be present and positive. Whether they match the audio is
+    checked by :func:`iter_samples`, which decodes it.
+    """
     parquet_file = _open_parquet(parquet_path)
-    table = parquet_file.read(columns=["num_samples"])
-    counts = np.asarray(table.column("num_samples").to_numpy(), dtype=np.int64)
+    with _parquet_errors(parquet_path):
+        column = parquet_file.read(columns=["num_samples"]).column("num_samples")
+    if column.null_count:
+        raise FleursFormatError(f"{parquet_path.name} has {column.null_count} null num_samples")
+    counts = np.asarray(column.to_numpy(), dtype=np.int64)
     if counts.size == 0:
         raise FleursFormatError(f"{parquet_path.name} contains no utterances")
+    non_positive = int((counts <= 0).sum())
+    if non_positive:
+        raise FleursFormatError(f"{parquet_path.name} has {non_positive} non-positive num_samples")
     seconds = counts / FLEURS_SAMPLE_RATE
     return SplitStats(
         num_utterances=int(counts.size),

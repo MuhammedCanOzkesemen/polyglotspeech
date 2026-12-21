@@ -53,8 +53,15 @@ uv run ruff format --check .     # formatting
 uv run python -m mypy            # type check (strict)
 uv run pytest                    # tests with coverage
 uv run pip-audit                 # dependency vulnerability scan
-uv run pre-commit install        # run checks before every commit
+uv run python -m pre_commit install   # run all checks before every commit
 ```
+
+The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
+with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
+
+Tools are started with `python -m` where possible. On Windows machines with Smart App
+Control, freshly generated `.exe` launchers in `.venv\Scripts` (such as `mypy.exe`) can be
+blocked, while `python -m <tool>` runs the same code.
 
 ## Project documents
 
