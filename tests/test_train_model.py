@@ -322,22 +322,31 @@ def test_training_resumes_from_the_hub_exactly(
     assert info["log_history"]
     assert all(e[runner.GPU_PEAK_MEMORY_KEY] == 1.5 for e in info["log_history"])
     assert info["config"]["name"] == config.name
-    assert (adapter / "adapter_config.json").is_file()
     assert (remote / "adapter" / runner.RUN_INFO_FILE).is_file()
-    assert info["adapter_saved"] is True
     assert info["best_checkpoint"] == Path(second.state.best_model_checkpoint).name
+    # Whether the tiny model beats step 0 is not the point here (see the next test).
+    assert (adapter / "adapter_config.json").is_file() is info["adapter_saved"]
 
 
-def test_no_adapter_is_saved_when_no_checkpoint_beats_step_0(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(
+    ("scores", "improved"),
+    [
+        ([0.1, 0.5, 0.4], False),  # every checkpoint worse than the base model
+        ([0.3, 0.5, 0.3], False),  # a tie is no improvement
+        ([0.5, 0.2, 0.3], True),
+    ],
+)
+def test_adapter_is_saved_only_if_it_beats_step_0(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, scores: list[float], improved: bool
 ) -> None:
     monkeypatch.setattr(runner, "GENERATION_MAX_LENGTH", 16)
-    # Validation WER gets worse after step 0, so the untrained (base) model stays the best.
-    scores = iter([0.1, 0.5, 0.5])
+    # Validation WER at steps 0, 2 and 4, in that order.
+    remaining = iter(scores)
 
     def fake_metrics(tokenizer: Any, language: Language) -> Any:
         def compute(prediction: Any) -> dict[str, float]:
-            return {"wer": next(scores), "cer": 0.0, "insertion_rate": 0.0, "empty_hypotheses": 0.0}
+            wer = next(remaining)
+            return {"wer": wer, "cer": 0.0, "insertion_rate": 0.0, "empty_hypotheses": 0.0}
 
         return compute
 
@@ -360,16 +369,22 @@ def test_no_adapter_is_saved_when_no_checkpoint_beats_step_0(
     )
     trainer.train()
     assert _eval_steps(trainer) == [0, 2, 4]
-    assert trainer.state.best_model_checkpoint is None  # the trainer loaded nothing at the end
+    # The trainer ignores step 0 when it picks the best checkpoint (there is no checkpoint-0).
+    best_step = 2 if scores[1] <= scores[2] else 4
+    assert Path(trainer.state.best_model_checkpoint).name == f"checkpoint-{best_step}"
 
     adapter = runner.finish_run(trainer, config, tmp_path / "run", {"device": "cpu"}, hub)
 
     info = json.loads((adapter / runner.RUN_INFO_FILE).read_text(encoding="utf-8"))
-    assert info["adapter_saved"] is False
-    assert info["best_checkpoint"] is None
-    assert info["best_global_step"] == 0
-    assert info["best_metric_wer"] == pytest.approx(0.1)
-    # The last model is not published as a "best" adapter, locally or on the Hub.
-    assert [p.name for p in adapter.iterdir()] == [runner.RUN_INFO_FILE]
-    assert [p.name for p in (remote / "adapter").iterdir()] == [runner.RUN_INFO_FILE]
-    assert "no adapter" in hub.commits[-1]
+    assert info["step0_wer"] == pytest.approx(scores[0])
+    assert info["best_metric_wer"] == pytest.approx(min(scores[1:]))
+    assert info["best_checkpoint"] == f"checkpoint-{best_step}"
+    assert info["improved_on_step_0"] is improved
+    assert info["adapter_saved"] is improved
+    # A checkpoint worse than the base model is not published as the "best" adapter.
+    for folder in (adapter, remote / "adapter"):
+        assert (folder / "adapter_config.json").is_file() is improved
+        assert (folder / runner.RUN_INFO_FILE).is_file()
+    assert hub.commits[-1].startswith("Best adapter" if improved else "Run record")
+    outcome = runner.describe_outcome(adapter / runner.RUN_INFO_FILE, REPO)
+    assert outcome.startswith("Best adapter" if improved else "No checkpoint improved")

@@ -258,6 +258,11 @@ def build_trainer(
     )
 
 
+def step_zero_wer(log_history: Sequence[dict[str, Any]]) -> float | None:
+    """Validation WER of the untrained model (step 0), if it was evaluated."""
+    return next((e["eval_wer"] for e in log_history if e["step"] == 0 and "eval_wer" in e), None)
+
+
 def finish_run(
     trainer: Any,
     config: TrainConfig,
@@ -265,27 +270,31 @@ def finish_run(
     environment: dict[str, Any],
     api: HubApi | None,
 ) -> Path:
-    """Save the run record, and the best adapter if a checkpoint beat every earlier evaluation.
+    """Save the run record, and the best adapter if it beats the untrained model.
 
-    The trainer records a best checkpoint only for a saved step that improved on all previous
-    evaluations, step 0 (the untrained model) included. Without one, no fine-tuned model is
-    better than the base model: no adapter is saved (the model in memory is merely the last
-    one), and the run record says so. That is a valid experimental result, not an error.
+    The trainer selects (and loads at the end) the best *saved* checkpoint; it does not count
+    the step-0 evaluation, which has no checkpoint. Its best can therefore be worse than the
+    base model. The adapter is saved and published only if its validation WER is strictly
+    below step 0's; otherwise the run record says that no checkpoint improved on the base
+    model, which is a valid experimental result, not an error.
     """
     adapter_dir = output_dir / ADAPTER_DIR
     adapter_dir.mkdir(parents=True, exist_ok=True)
     state = trainer.state
     best = Path(state.best_model_checkpoint).name if state.best_model_checkpoint else None
-    if best is not None:
-        trainer.model.save_pretrained(str(adapter_dir))  # loaded at the end of training
+    baseline = step_zero_wer(state.log_history)
+    improved = best is not None and (baseline is None or state.best_metric < baseline)
+    if improved:
+        trainer.model.save_pretrained(str(adapter_dir))  # the best checkpoint, loaded at the end
     info = {
         "config": config.to_dict(),
         "normalizer_version": NORMALIZER_VERSION,
         "environment": environment,
+        "step0_wer": baseline,
         "best_metric_wer": state.best_metric,
-        "best_global_step": state.best_global_step,
         "best_checkpoint": best,
-        "adapter_saved": best is not None,
+        "improved_on_step_0": improved,
+        "adapter_saved": improved,
         "global_step": state.global_step,
         "log_history": state.log_history,
     }
@@ -293,9 +302,9 @@ def finish_run(
     if api is not None:
         message = (
             f"Best adapter of {config.name} ({best}, validation WER {state.best_metric})"
-            if best is not None
-            else f"Run record of {config.name}: no checkpoint improved on step "
-            f"{state.best_global_step} (validation WER {state.best_metric}); no adapter"
+            if improved
+            else f"Run record of {config.name}: no checkpoint improved on step 0 "
+            f"(validation WER {baseline}; best checkpoint {best}: {state.best_metric}); no adapter"
         )
         api.upload_folder(
             repo_id=config.hub_repo,
@@ -305,3 +314,21 @@ def finish_run(
             commit_message=message,
         )
     return adapter_dir
+
+
+def _percent(value: float | None) -> str:
+    return "n/a" if value is None else f"{value:.2%}"
+
+
+def describe_outcome(run_info: Path, hub_repo: str) -> str:
+    """One line on what a finished run produced, from its run record."""
+    info = json.loads(run_info.read_text(encoding="utf-8"))
+    best = f"{info['best_checkpoint']}, validation WER {_percent(info['best_metric_wer'])}"
+    if info["adapter_saved"]:
+        return (
+            f"Best adapter: {best} (step 0: {_percent(info['step0_wer'])}); uploaded to {hub_repo}"
+        )
+    return (
+        f"No checkpoint improved on step 0 ({_percent(info['step0_wer'])}; best {best}); "
+        f"run record uploaded to {hub_repo}, no adapter saved"
+    )
