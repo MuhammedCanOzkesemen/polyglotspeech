@@ -11,12 +11,12 @@ from __future__ import annotations
 
 import io
 import logging
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any
+from typing import Any, overload
 
 import numpy as np
 import numpy.typing as npt
@@ -272,3 +272,38 @@ def compute_split_stats(parquet_path: Path) -> SplitStats:
         min_seconds=float(seconds.min()),
         max_seconds=float(seconds.max()),
     )
+
+
+class FleursSplit(Sequence[FleursSample]):
+    """Random access to the utterances of a FLEURS Parquet file, for training.
+
+    The text and encoded audio columns are held in memory (about 2 GB for the Polish
+    training split); audio is decoded only when an utterance is accessed, with the same
+    validation as :func:`iter_samples`. ``row_index`` equals the position in the file.
+    """
+
+    def __init__(self, parquet_path: Path, language: Language, limit: int | None = None) -> None:
+        if limit is not None and limit <= 0:
+            raise ValueError("limit must be a positive integer or None")
+        parquet_file = _open_parquet(parquet_path)
+        with _parquet_errors(parquet_path):
+            table = parquet_file.read(columns=list(_REQUIRED_COLUMNS))
+        self._table = table if limit is None else table.slice(0, limit)
+        self._language = language
+
+    def __len__(self) -> int:
+        return int(self._table.num_rows)
+
+    @overload
+    def __getitem__(self, index: int) -> FleursSample: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> Sequence[FleursSample]: ...
+
+    def __getitem__(self, index: int | slice) -> FleursSample | Sequence[FleursSample]:
+        if isinstance(index, slice):
+            return [self[i] for i in range(*index.indices(len(self)))]
+        if not 0 <= index < len(self):
+            raise IndexError(f"Row {index} is out of range for {len(self)} rows")
+        row = self._table.slice(index, 1).to_pylist()[0]
+        return _to_sample(row, index, self._language)

@@ -13,6 +13,7 @@ from polyglotspeech.data import fleurs
 from polyglotspeech.data.fleurs import (
     FLEURS_REVISION,
     FleursFormatError,
+    FleursSplit,
     Split,
     compute_split_stats,
     decode_audio,
@@ -369,3 +370,53 @@ def test_errors_thrown_into_the_generator_are_not_masked(
     with pytest.raises(OSError, match="raised by the caller") as raised:
         samples.throw(caller_error)
     assert raised.value is caller_error
+
+
+def test_split_gives_random_access_matching_streaming(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    path = make_fleurs_parquet(durations=(1.0, 2.0, 0.5), row_overrides={2: {"id": 1000}})
+
+    split = FleursSplit(path, Language.TURKISH)
+    streamed = list(iter_samples(path, Language.TURKISH))
+
+    assert len(split) == 3
+    for index in (2, 0, 1):  # any order
+        sample = split[index]
+        assert sample.row_index == index
+        assert sample.sample_id == streamed[index].sample_id
+        assert sample.raw_transcription == streamed[index].raw_transcription
+        np.testing.assert_array_equal(sample.audio, streamed[index].audio)
+    assert [s.row_index for s in split[1:]] == [1, 2]
+
+
+def test_split_respects_limit_and_bounds(make_fleurs_parquet: FleursParquetFactory) -> None:
+    split = FleursSplit(make_fleurs_parquet(durations=(1.0, 1.0, 1.0)), Language.POLISH, limit=2)
+
+    assert len(split) == 2
+    with pytest.raises(IndexError):
+        split[2]
+    with pytest.raises(IndexError):
+        split[-1]
+    with pytest.raises(ValueError, match="positive"):
+        FleursSplit(make_fleurs_parquet(name="other.parquet"), Language.POLISH, limit=0)
+
+
+def test_split_validates_rows_on_access(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0, 1.0), row_overrides={1: {"raw_transcription": " "}})
+    split = FleursSplit(path, Language.POLISH)
+
+    assert split[0].row_index == 0
+    with pytest.raises(FleursFormatError, match="raw_transcription"):
+        split[1]
+
+
+def test_split_rejects_unreadable_and_incomplete_files(
+    make_fleurs_parquet: FleursParquetFactory, tmp_path: Path
+) -> None:
+    garbage = tmp_path / "garbage.parquet"
+    garbage.write_bytes(b"not parquet")
+    with pytest.raises(FleursFormatError, match="not a readable Parquet file"):
+        FleursSplit(garbage, Language.POLISH)
+    with pytest.raises(FleursFormatError, match="missing columns: audio"):
+        FleursSplit(make_fleurs_parquet(drop_columns=("audio",)), Language.POLISH)

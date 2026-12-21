@@ -78,6 +78,31 @@ Each run writes `summary.json` (configuration, versions, GPU, corpus WER/CER) an
 `utterances.jsonl` (per-utterance texts and error counts). The test split is refused unless
 `--final-test` is given; model selection uses the validation split only.
 
+## Training
+
+Polish LoRA fine-tuning needs the optional `train` extra (adds peft and accelerate) and runs
+on a Kaggle T4 notebook that installs a pinned commit and calls the CLI:
+
+```bash
+polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
+```
+
+The configuration file pins the base model, dataset revision, seed, LoRA, SpecAugment and
+optimiser settings. Checkpoints go to a private Hugging Face repository after every
+evaluation, and a new session resumes from the latest one. Validation WER, computed with the
+same normaliser and metrics as `polyglotspeech eval`, drives early stopping and checkpoint
+selection; the test split is never read during training. Plan, hyperparameter rationale and
+risks: [docs/training-plan.md](docs/training-plan.md).
+
+Before the real run, [notebooks/train_smoke.ipynb](notebooks/train_smoke.ipynb) trains 20
+steps, stops, resumes in a new process and checks the mechanics. Smoke run 3 passed all 10
+gates (peak GPU memory 5.48 GB of 15 GB; step-0 WER equal to the baseline on the same rows):
+[results/smoke-lora-pl-56b0ed820704](results/smoke-lora-pl-56b0ed820704). The first two runs
+found an out-of-memory error and three bugs, all fixed and documented in the plan.
+[notebooks/train_e1.ipynb](notebooks/train_e1.ipynb) runs E1. An adapter is published only
+if its validation WER beats the untrained model's; otherwise the run record says that the base
+model stays best. E1 results are *pending*.
+
 ## Development
 
 ```bash

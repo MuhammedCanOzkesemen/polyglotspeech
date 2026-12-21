@@ -125,7 +125,7 @@ class WhisperTranscriber:
         device: str | None = None,
         decoding: DecodingConfig | None = None,
     ) -> WhisperTranscriber:
-        """Load a pinned model. FP16 on CUDA, FP32 on CPU. Never runs remote code."""
+        """Load a pinned model. FP16 on CUDA, FP32 on CPU. Never runs remote code or kernels."""
         import torch  # optional dependency, imported on use
         from transformers import (
             WhisperForConditionalGeneration,
@@ -143,6 +143,10 @@ class WhisperTranscriber:
             dtype=dtype,
             use_safetensors=True,
             trust_remote_code=False,
+            # transformers 5 otherwise downloads and runs compiled kernels from the Hub (e.g.
+            # kernels-community/activation for GELU), not pinned to a commit: unreviewed
+            # native code, and numerics that can change between runs.
+            use_kernels=False,
         )
         model.to(device).eval()
         return cls(model, processor, spec, device, decoding)

@@ -1,0 +1,198 @@
+{
+  "config": {
+    "name": "smoke-lora-pl",
+    "language": "pl",
+    "base_model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "seed": 42,
+    "hub_repo": "muhammedozkesemen/PolyglotSpeech-Whisper-PL-Sandbox",
+    "train_limit": 320,
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "out_proj",
+        "fc1",
+        "fc2"
+      ]
+    },
+    "spec_augment": {
+      "mask_time_prob": 0.05,
+      "mask_feature_prob": 0.0
+    },
+    "optimization": {
+      "learning_rate": 0.0003,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "num_train_epochs": 1.0,
+      "per_device_train_batch_size": 4,
+      "gradient_accumulation_steps": 8,
+      "fp16": true,
+      "max_steps": 20
+    },
+    "evaluation": {
+      "eval_steps": 10,
+      "early_stopping_patience": 3,
+      "per_device_eval_batch_size": 16,
+      "eval_limit": 32
+    }
+  },
+  "normalizer_version": "2",
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "device": "cuda:0",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "56b0ed820704a0fe0eed58932d3b15e84f934ce8"
+  },
+  "best_metric_wer": 0.20394736842105263,
+  "best_checkpoint": "checkpoint-10",
+  "global_step": 20,
+  "log_history": [
+    {
+      "epoch": 0,
+      "eval_cer": 0.07456445993031359,
+      "eval_empty_hypotheses": 0.0,
+      "eval_insertion_rate": 0.03782894736842105,
+      "eval_loss": 0.6163462400436401,
+      "eval_runtime": 16.1555,
+      "eval_samples_per_second": 1.981,
+      "eval_steps_per_second": 0.124,
+      "eval_wer": 0.23026315789473684,
+      "gpu_peak_memory_gb": 3.03,
+      "step": 0
+    },
+    {
+      "epoch": 0.2,
+      "gpu_peak_memory_gb": 5.399,
+      "grad_norm": 0.6688312888145447,
+      "learning_rate": 0.00015,
+      "loss": 0.6366199851036072,
+      "step": 2
+    },
+    {
+      "epoch": 0.4,
+      "gpu_peak_memory_gb": 5.478,
+      "grad_norm": 0.592719554901123,
+      "learning_rate": 0.0002833333333333333,
+      "loss": 0.5600646734237671,
+      "step": 4
+    },
+    {
+      "epoch": 0.6,
+      "gpu_peak_memory_gb": 5.478,
+      "grad_norm": 0.652194619178772,
+      "learning_rate": 0.00025,
+      "loss": 0.4811970293521881,
+      "step": 6
+    },
+    {
+      "epoch": 0.8,
+      "gpu_peak_memory_gb": 5.478,
+      "grad_norm": 0.7380117177963257,
+      "learning_rate": 0.00021666666666666666,
+      "loss": 0.4389415979385376,
+      "step": 8
+    },
+    {
+      "epoch": 1.0,
+      "gpu_peak_memory_gb": 5.478,
+      "grad_norm": 0.7059463262557983,
+      "learning_rate": 0.00018333333333333334,
+      "loss": 0.3947935700416565,
+      "step": 10
+    },
+    {
+      "epoch": 1.0,
+      "eval_cer": 0.06341463414634146,
+      "eval_empty_hypotheses": 0.0,
+      "eval_insertion_rate": 0.01644736842105263,
+      "eval_loss": 0.37648698687553406,
+      "eval_runtime": 13.4743,
+      "eval_samples_per_second": 2.375,
+      "eval_steps_per_second": 0.148,
+      "eval_wer": 0.20394736842105263,
+      "gpu_peak_memory_gb": 5.478,
+      "step": 10
+    },
+    {
+      "loss": 0.2794914245605469,
+      "grad_norm": 0.5668458342552185,
+      "learning_rate": 0.00015,
+      "epoch": 1.2,
+      "step": 12,
+      "gpu_peak_memory_gb": 5.419
+    },
+    {
+      "loss": 0.2978218197822571,
+      "grad_norm": 0.6809594631195068,
+      "learning_rate": 0.00011666666666666665,
+      "epoch": 1.4,
+      "step": 14,
+      "gpu_peak_memory_gb": 5.419
+    },
+    {
+      "loss": 0.2961586117744446,
+      "grad_norm": 0.6627447605133057,
+      "learning_rate": 8.333333333333333e-05,
+      "epoch": 1.6,
+      "step": 16,
+      "gpu_peak_memory_gb": 5.419
+    },
+    {
+      "loss": 0.262506365776062,
+      "grad_norm": 0.6026244759559631,
+      "learning_rate": 4.9999999999999996e-05,
+      "epoch": 1.8,
+      "step": 18,
+      "gpu_peak_memory_gb": 5.419
+    },
+    {
+      "loss": 0.26901960372924805,
+      "grad_norm": 0.6885368824005127,
+      "learning_rate": 1.6666666666666664e-05,
+      "epoch": 2.0,
+      "step": 20,
+      "gpu_peak_memory_gb": 5.478
+    },
+    {
+      "eval_loss": 0.34829676151275635,
+      "eval_wer": 0.2138157894736842,
+      "eval_cer": 0.07154471544715447,
+      "eval_insertion_rate": 0.02138157894736842,
+      "eval_empty_hypotheses": 0.0,
+      "eval_runtime": 14.1227,
+      "eval_samples_per_second": 2.266,
+      "eval_steps_per_second": 0.142,
+      "epoch": 2.0,
+      "step": 20,
+      "gpu_peak_memory_gb": 5.478
+    },
+    {
+      "train_runtime": 72.6883,
+      "train_samples_per_second": 4.402,
+      "train_steps_per_second": 0.138,
+      "total_flos": 1.906740559872e+17,
+      "train_loss": 0.28099956512451174,
+      "epoch": 2.0,
+      "step": 20,
+      "gpu_peak_memory_gb": 5.478
+    }
+  ]
+}
