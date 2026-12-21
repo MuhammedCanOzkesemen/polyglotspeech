@@ -56,6 +56,9 @@ class FleursSample:
     Attributes:
         sample_id: FLEURS sentence id. Several speakers may record the same sentence,
             so this id is not unique within a split.
+        row_index: Position of the row in the split's Parquet file, counted from 0.
+            Unique within a split and stable for a pinned dataset revision; use it, not
+            ``sample_id``, to pair the same utterance across runs.
         language: Language of the utterance.
         audio: Mono waveform as float32 in the range [-1, 1].
         sample_rate: Sampling rate of ``audio`` in Hz.
@@ -64,6 +67,7 @@ class FleursSample:
     """
 
     sample_id: int
+    row_index: int
     language: Language
     audio: npt.NDArray[np.float32]
     sample_rate: int
@@ -171,7 +175,7 @@ def _require_text(row: dict[str, Any], column: str) -> str:
     return value
 
 
-def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
+def _to_sample(row: dict[str, Any], row_index: int, language: Language) -> FleursSample:
     sample_id = row["id"]
     if not isinstance(sample_id, int):
         raise FleursFormatError("Found a sample with a null id")
@@ -194,6 +198,7 @@ def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
         )
     return FleursSample(
         sample_id=sample_id,
+        row_index=row_index,
         language=language,
         audio=audio,
         sample_rate=sample_rate,
@@ -235,7 +240,8 @@ def iter_samples(
         if batch is None:
             return
         for row in batch.to_pylist():
-            yield _to_sample(row, language)
+            # Reading starts at the first row, so the count so far is the row's index.
+            yield _to_sample(row, yielded, language)
             yielded += 1
             if limit is not None and yielded >= limit:
                 return  # stop before reading another batch

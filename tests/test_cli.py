@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
 from polyglotspeech import cli
 from polyglotspeech.data import Split
+from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
 from tests.conftest import FleursParquetFactory
+from tests.fakes import ScriptedTranscriber
 
 
 @pytest.fixture
@@ -83,3 +86,139 @@ def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
         cli.main(["--version"])
     assert raised.value.code == 0
     assert "polyglotspeech 0.1.0" in capsys.readouterr().out
+
+
+@pytest.fixture
+def fake_transcriber(monkeypatch: pytest.MonkeyPatch) -> ScriptedTranscriber:
+    transcriber = ScriptedTranscriber(["sentence number 0", "sentence number one", "x"])
+    monkeypatch.setattr(cli, "_load_transcriber", lambda device: transcriber)
+    return transcriber
+
+
+def test_eval_writes_a_run(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output_dir = tmp_path / "pl"
+
+    exit_code = cli.main(
+        ["eval", "--lang", "pl", "--split", "validation", "--output-dir", str(output_dir)]
+    )
+
+    assert exit_code == cli.EXIT_OK
+    assert offline_split == [(Language.POLISH, Split.VALIDATION)]
+    summary = json.loads((output_dir / "summary.json").read_text(encoding="utf-8"))
+    assert summary["metrics"]["num_utterances"] == 3
+    assert summary["environment"]["device"] == "cpu"
+    assert summary["environment"]["device_name"] is None
+    # 1 substitution + 3 deletions over 9 reference words
+    assert "Polish / validation: 3 utterances, WER 44.44%" in capsys.readouterr().out
+
+
+def test_eval_respects_limit_and_batch_size(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    tmp_path: Path,
+) -> None:
+    argv = ["eval", "--lang", "pl", "--split", "validation", "--output-dir", str(tmp_path / "r")]
+    exit_code = cli.main([*argv, "--limit", "2", "--batch-size", "1"])
+
+    assert exit_code == cli.EXIT_OK
+    assert fake_transcriber.batches == [(1, Language.POLISH), (1, Language.POLISH)]
+
+
+def test_eval_refuses_the_test_split_without_final_flag(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    exit_code = cli.main(
+        ["eval", "--lang", "tr", "--split", "test", "--output-dir", str(tmp_path / "r")]
+    )
+
+    assert exit_code == cli.EXIT_USAGE_ERROR
+    assert "reserved for final evaluation" in capsys.readouterr().err
+    assert offline_split == []  # nothing was downloaded
+    assert fake_transcriber.batches == []
+
+
+def test_eval_on_the_test_split_with_final_flag(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    tmp_path: Path,
+) -> None:
+    argv = ["eval", "--lang", "tr", "--split", "test", "--output-dir", str(tmp_path / "r")]
+    assert cli.main([*argv, "--final-test"]) == cli.EXIT_OK
+    assert offline_split == [(Language.TURKISH, Split.TEST)]
+
+
+def test_eval_refuses_to_overwrite_a_run_before_loading_the_model(
+    offline_split: list[tuple[Language, Split]],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    (tmp_path / "summary.json").write_text("{}", encoding="utf-8")
+
+    def must_not_load(device: str | None) -> None:
+        raise AssertionError("model loaded")
+
+    monkeypatch.setattr(cli, "_load_transcriber", must_not_load)
+
+    argv = ["eval", "--lang", "pl", "--split", "validation", "--output-dir", str(tmp_path)]
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+    assert "already contains a run" in capsys.readouterr().err
+
+
+def test_device_name_is_only_queried_for_cuda() -> None:
+    assert cli._device_name("cpu") is None
+
+
+_COMMIT = "6da00c2368d0ec9cb857b814bd3de261ebda7963"
+
+
+def _eval_argv(tmp_path: Path) -> list[str]:
+    return ["eval", "--lang", "en", "--split", "validation", "--output-dir", str(tmp_path / "r")]
+
+
+def test_eval_runs_when_the_installed_commit_matches(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(eval_run, "installed_commit", lambda: _COMMIT)
+
+    assert cli.main([*_eval_argv(tmp_path), "--expect-commit", _COMMIT]) == cli.EXIT_OK
+
+
+@pytest.mark.parametrize("installed", ["0" * 40, None])
+def test_eval_refuses_a_different_installed_commit(
+    offline_split: list[tuple[Language, Split]],
+    fake_transcriber: ScriptedTranscriber,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    installed: str | None,
+) -> None:
+    # Regression: pip kept an older install of the same version, so a notebook pinned to
+    # a new commit ran old code.
+    monkeypatch.setattr(eval_run, "installed_commit", lambda: installed)
+
+    exit_code = cli.main([*_eval_argv(tmp_path), "--expect-commit", _COMMIT])
+
+    assert exit_code == cli.EXIT_USAGE_ERROR
+    assert f"not {_COMMIT}" in capsys.readouterr().err
+    assert offline_split == []  # stopped before any download
+    assert fake_transcriber.batches == []
+    assert not (tmp_path / "r").exists()
+
+
+@pytest.mark.parametrize("value", ["6da00c2", _COMMIT.upper(), _COMMIT + "0", "main"])
+def test_expect_commit_requires_a_full_hash(tmp_path: Path, value: str) -> None:
+    with pytest.raises(SystemExit) as raised:
+        cli.main([*_eval_argv(tmp_path), "--expect-commit", value])
+    assert raised.value.code == 2

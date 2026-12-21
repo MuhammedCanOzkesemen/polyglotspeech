@@ -6,10 +6,29 @@ PolyglotSpeech transcribes speech with Whisper, then extracts named entities, pa
 tags and keywords from the transcript. Polish ASR is improved with LoRA fine-tuning, and every
 result is measured on held-out data.
 
-> **Status:** work in progress (day 1 of 10). Sections marked *pending* are filled in only
+> **Status:** work in progress (day 3 of 10). Sections marked *pending* are filled in only
 > when the corresponding result has actually been measured.
 
 ## Results
+
+### Validation (used for model selection)
+
+FLEURS validation split, Whisper-small baseline, greedy decoding, measured on a Kaggle
+Tesla T4 with code commit `36d3039`. Raw results:
+[results/baseline-validation-36d303948781](results/baseline-validation-36d303948781).
+
+| Language | Model | Utterances | Audio | WER | CER |
+|---|---|---|---|---|---|
+| Polish | Whisper-small (baseline) | 338 | 0.84 h | 17.27% | 5.36% |
+| English | Whisper-small (baseline) | 394 | 1.05 h | 7.00% | 3.10% |
+| Turkish | Whisper-small (baseline) | 338 | 1.12 h | 16.06% | 4.31% |
+
+WER and CER are corpus-level (total errors / total reference length) after the project's
+normaliser (version 2); digits and number words are not unified, so "4" and "four" count
+as different words. One English and one Turkish recording are longer than 30 s and were
+decoded whole with Whisper's sequential long-form algorithm.
+
+### Test (final evaluation only)
 
 | Language | Model | WER | CER |
 |---|---|---|---|
@@ -18,7 +37,8 @@ result is measured on held-out data.
 | English | Whisper-small (baseline) | *pending* | *pending* |
 | Turkish | Whisper-small (baseline) | *pending* | *pending* |
 
-Evaluation data: FLEURS test split. Methodology: see [ARCHITECTURE.md](ARCHITECTURE.md#6-evaluation-methodology).
+The FLEURS test split is evaluated once, at the end. Methodology: see
+[ARCHITECTURE.md](ARCHITECTURE.md#6-evaluation-methodology).
 
 ## Live demo
 
@@ -26,7 +46,7 @@ Evaluation data: FLEURS test split. Methodology: see [ARCHITECTURE.md](ARCHITECT
 
 ## Quick start
 
-Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Requirements: Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
@@ -44,20 +64,38 @@ FLEURS pl_pl / validation (revision 70bb2e84b976)
   decoded    : 50 utterances, 458.2 s, all 16 kHz mono
 ```
 
+## Evaluation
+
+Model inference needs the optional `asr` extra (PyTorch and transformers) and is run on a GPU
+notebook rather than locally: [notebooks/baseline_eval.ipynb](notebooks/baseline_eval.ipynb)
+(Kaggle, with Colab as fallback) installs a pinned commit and calls the CLI:
+
+```bash
+polyglotspeech eval --lang pl --split validation --output-dir results/baseline/pl
+```
+
+Each run writes `summary.json` (configuration, versions, GPU, corpus WER/CER) and
+`utterances.jsonl` (per-utterance texts and error counts). The test split is refused unless
+`--final-test` is given; model selection uses the validation split only.
+
 ## Development
 
 ```bash
-uv sync                          # install locked dependencies
+uv sync                          # install locked dependencies (add --extra asr for models)
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
 uv run python -m mypy            # type check (strict)
-uv run pytest                    # tests with coverage
+uv run pytest                    # tests (CI also enforces >= 80% coverage)
 uv run pip-audit                 # dependency vulnerability scan
 uv run python -m pre_commit install   # run all checks before every commit
 ```
 
 The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
 with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
+
+On Windows the tests use rapidfuzz's pure-Python implementation (set in
+`tests/conftest.py`), because Smart App Control can block its newly released native modules;
+CI on Linux tests the native implementation.
 
 Tools are started with `python -m` where possible. On Windows machines with Smart App
 Control, freshly generated `.exe` launchers in `.venv\Scripts` (such as `mypy.exe`) can be
@@ -72,5 +110,6 @@ blocked, while `python -m <tool>` runs the same code.
 
 - [FLEURS](https://huggingface.co/datasets/google/fleurs) — Conneau et al., 2022, licensed
   under CC-BY-4.0. Revision pinned in `src/polyglotspeech/data/fleurs.py`.
-- [Whisper](https://github.com/openai/whisper) — MIT.
+- [Whisper](https://github.com/openai/whisper) — code MIT; the
+  [whisper-small weights](https://huggingface.co/openai/whisper-small) used here are Apache-2.0.
 - This project is licensed under the MIT licence. See [LICENSE](LICENSE).

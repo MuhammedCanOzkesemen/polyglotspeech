@@ -87,6 +87,21 @@ def test_iter_samples_decodes_all_rows(make_fleurs_parquet: FleursParquetFactory
     assert first.raw_transcription == "Sentence number 0."
 
 
+def test_row_index_is_unique_when_sentence_ids_repeat(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # FLEURS has several speakers per sentence, so ids repeat within a split.
+    path = make_fleurs_parquet(
+        durations=(1.0, 1.0, 1.0, 1.0),
+        row_overrides={1: {"id": 1000}, 3: {"id": 1000}},
+    )
+
+    samples = list(iter_samples(path, Language.POLISH, batch_size=3))
+
+    assert [s.sample_id for s in samples] == [1000, 1000, 1002, 1000]
+    assert [s.row_index for s in samples] == [0, 1, 2, 3]
+
+
 @pytest.mark.parametrize(("limit", "expected"), [(1, 1), (2, 2), (10, 3)])
 def test_iter_samples_respects_limit(
     make_fleurs_parquet: FleursParquetFactory, limit: int, expected: int

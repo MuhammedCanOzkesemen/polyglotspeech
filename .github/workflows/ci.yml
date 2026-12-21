@@ -15,7 +15,13 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    # 3.12 is the development version; 3.13 is the Python of the Kaggle and Colab images
+    # where models are evaluated and trained.
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,11 +29,18 @@ jobs:
 
       - uses: astral-sh/setup-uv@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
 
-      - name: Install locked dependencies
-        run: uv sync --locked
+      # CI installs every extra, so the ASR code is linted, type-checked and tested here
+      # even though it is not installed on the Windows development machine.
+      - name: Install locked dependencies (all extras)
+        run: uv sync --locked --all-extras
+
+      - name: Notebook constraints match the lockfile
+        run: |
+          bash scripts/export-notebook-constraints.sh "$RUNNER_TEMP/constraints.txt"
+          diff -u requirements/notebook-constraints.txt "$RUNNER_TEMP/constraints.txt"
 
       - name: Lint
         run: uv run ruff check .
@@ -38,8 +51,15 @@ jobs:
       - name: Type check
         run: uv run mypy
 
+      # The coverage gate is enforced here, where no test is skipped for a missing extra.
       - name: Tests
-        run: uv run pytest
+        run: uv run pytest --cov-fail-under=80
 
-      - name: Dependency audit
-        run: uv export --locked --no-emit-project --format requirements-txt > requirements-audit.txt && uv run pip-audit --strict --requirement requirements-audit.txt
+      # Audits the whole lockfile, extras included. PyTorch comes from the CPU index as
+      # "X.Y.Z+cpu", which PyPI's advisory data does not know; it is built from the same
+      # source release as "X.Y.Z", so the local label is stripped for the lookup.
+      - name: Dependency audit (all extras)
+        run: |
+          uv export --locked --all-extras --no-emit-project --format requirements-txt \
+            | sed -E 's/^(torch==[0-9.]+)\+cpu/\1/' > requirements-audit.txt
+          uv run pip-audit --strict --disable-pip --requirement requirements-audit.txt

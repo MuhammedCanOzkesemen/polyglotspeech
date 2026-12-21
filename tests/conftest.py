@@ -7,9 +7,18 @@ the same schema as the real FLEURS files, using synthetic sine-wave audio.
 from __future__ import annotations
 
 import io
+import os
+import sys
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
+
+# On Windows, use rapidfuzz's pure-Python implementation (an option rapidfuzz supports and
+# tests upstream), set before jiwer imports rapidfuzz. Smart App Control blocks the native
+# modules of recent rapidfuzz releases on the development machine; their files match the
+# PyPI wheels byte for byte. Results are identical; Linux CI tests the native code.
+if sys.platform == "win32":  # pragma: no cover - platform specific
+    os.environ.setdefault("RAPIDFUZZ_IMPLEMENTATION", "python")
 
 import numpy as np
 import pyarrow as pa
