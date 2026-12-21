@@ -12,7 +12,7 @@ import json
 import logging
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from polyglotspeech.data.fleurs import FleursSample
 from polyglotspeech.eval.metrics import ErrorCounts, char_errors, total, word_errors
@@ -209,8 +209,10 @@ def build_trainer(
     return Seq2SeqTrainer(
         model=model,
         args=args,
-        train_dataset=train_dataset,
-        eval_dataset=eval_dataset,
+        # PyTorch's DataLoader accepts any map-style sequence (__getitem__ and __len__); the
+        # annotations ask for torch.utils.data.Dataset, which the data module does not import.
+        train_dataset=cast("Any", train_dataset),
+        eval_dataset=cast("Any", eval_dataset),
         data_collator=collator,
         compute_metrics=make_compute_metrics(processor.tokenizer, config.language),
         callbacks=_callbacks(api, config, stop_after_step),
