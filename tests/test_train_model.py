@@ -201,6 +201,40 @@ def test_compute_metrics_scores_like_the_evaluation_pipeline() -> None:
     assert metrics["insertion_rate"] == 0.0
 
 
+def test_gradient_accumulation_matches_one_full_batch(tmp_path: Path) -> None:
+    # Two samples with equal label lengths: the mean of the two per-sample means is then the
+    # token mean of one batch of two. No dropout or SpecAugment, so both runs see the same
+    # computation; one step from the same initial weights.
+    data = [_sample(0, "ala"), _sample(1, "kot")]
+    base = _tiny_config()
+
+    def first_log(batch_size: int, accumulation: int, output: Path) -> Any:
+        config = replace(
+            base,
+            lora=replace(base.lora, dropout=0.0),
+            spec_augment=replace(base.spec_augment, mask_time_prob=0.0, mask_feature_prob=0.0),
+            optimization=replace(
+                base.optimization,
+                max_steps=1,
+                per_device_train_batch_size=batch_size,
+                gradient_accumulation_steps=accumulation,
+            ),
+        )
+        model = runner.apply_lora(_tiny_whisper(), config)
+        trainer = runner.build_trainer(
+            config, model, _processor(), data, data, output, None, use_cpu=True
+        )
+        trainer.train()
+        return next(e for e in trainer.state.log_history if "loss" in e)
+
+    full = first_log(2, 1, tmp_path / "full")
+    accumulated = first_log(1, 2, tmp_path / "accumulated")
+
+    # Without Whisper's accepts_loss_kwargs = False, both would be twice as large.
+    assert accumulated["loss"] == pytest.approx(full["loss"], rel=1e-4)
+    assert accumulated["grad_norm"] == pytest.approx(full["grad_norm"], rel=1e-4)
+
+
 def _eval_steps(trainer: Any) -> list[int]:
     return [e["step"] for e in trainer.state.log_history if "eval_wer" in e]
 

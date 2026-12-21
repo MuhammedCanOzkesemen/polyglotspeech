@@ -73,6 +73,13 @@ def apply_lora(model: Any, config: TrainConfig) -> Any:
     model.generation_config.task = "transcribe"
     model.generation_config.forced_decoder_ids = None
     model.config.use_cache = False  # caching is useless while training
+    # Whisper's forward takes **kwargs, so the trainer would assume that it normalises the loss
+    # over the whole accumulated batch (num_items_in_batch) and skip dividing it by the number
+    # of accumulation steps. Whisper ignores num_items_in_batch and returns the micro-batch
+    # mean: loss and gradients would be gradient_accumulation_steps times too large, and
+    # max_grad_norm would clip every step. With this flag the trainer divides each micro-batch
+    # mean by the number of accumulation steps, which is the mean over the effective batch.
+    model.accepts_loss_kwargs = False
 
     lora = LoraConfig(
         r=config.lora.r,
