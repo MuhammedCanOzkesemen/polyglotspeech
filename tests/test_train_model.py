@@ -324,3 +324,52 @@ def test_training_resumes_from_the_hub_exactly(
     assert info["config"]["name"] == config.name
     assert (adapter / "adapter_config.json").is_file()
     assert (remote / "adapter" / runner.RUN_INFO_FILE).is_file()
+    assert info["adapter_saved"] is True
+    assert info["best_checkpoint"] == Path(second.state.best_model_checkpoint).name
+
+
+def test_no_adapter_is_saved_when_no_checkpoint_beats_step_0(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(runner, "GENERATION_MAX_LENGTH", 16)
+    # Validation WER gets worse after step 0, so the untrained (base) model stays the best.
+    scores = iter([0.1, 0.5, 0.5])
+
+    def fake_metrics(tokenizer: Any, language: Language) -> Any:
+        def compute(prediction: Any) -> dict[str, float]:
+            return {"wer": next(scores), "cer": 0.0, "insertion_rate": 0.0, "empty_hypotheses": 0.0}
+
+        return compute
+
+    monkeypatch.setattr(runner, "make_compute_metrics", fake_metrics)
+    config = _tiny_config()
+    remote = tmp_path / "remote"
+    remote.mkdir()
+    hub = FakeHub(remote)
+    model = runner.apply_lora(_tiny_whisper(), config)
+    trainer = runner.build_trainer(
+        config,
+        model,
+        _processor(),
+        TRAIN,
+        VALIDATION,
+        tmp_path / "run",
+        hub,
+        use_cpu=True,
+        evaluate_at_start=True,
+    )
+    trainer.train()
+    assert _eval_steps(trainer) == [0, 2, 4]
+    assert trainer.state.best_model_checkpoint is None  # the trainer loaded nothing at the end
+
+    adapter = runner.finish_run(trainer, config, tmp_path / "run", {"device": "cpu"}, hub)
+
+    info = json.loads((adapter / runner.RUN_INFO_FILE).read_text(encoding="utf-8"))
+    assert info["adapter_saved"] is False
+    assert info["best_checkpoint"] is None
+    assert info["best_global_step"] == 0
+    assert info["best_metric_wer"] == pytest.approx(0.1)
+    # The last model is not published as a "best" adapter, locally or on the Hub.
+    assert [p.name for p in adapter.iterdir()] == [runner.RUN_INFO_FILE]
+    assert [p.name for p in (remote / "adapter").iterdir()] == [runner.RUN_INFO_FILE]
+    assert "no adapter" in hub.commits[-1]

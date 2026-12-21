@@ -265,28 +265,43 @@ def finish_run(
     environment: dict[str, Any],
     api: HubApi | None,
 ) -> Path:
-    """Save the best adapter (loaded at the end of training) with its run information."""
+    """Save the run record, and the best adapter if a checkpoint beat every earlier evaluation.
+
+    The trainer records a best checkpoint only for a saved step that improved on all previous
+    evaluations, step 0 (the untrained model) included. Without one, no fine-tuned model is
+    better than the base model: no adapter is saved (the model in memory is merely the last
+    one), and the run record says so. That is a valid experimental result, not an error.
+    """
     adapter_dir = output_dir / ADAPTER_DIR
-    trainer.model.save_pretrained(str(adapter_dir))
+    adapter_dir.mkdir(parents=True, exist_ok=True)
     state = trainer.state
+    best = Path(state.best_model_checkpoint).name if state.best_model_checkpoint else None
+    if best is not None:
+        trainer.model.save_pretrained(str(adapter_dir))  # loaded at the end of training
     info = {
         "config": config.to_dict(),
         "normalizer_version": NORMALIZER_VERSION,
         "environment": environment,
         "best_metric_wer": state.best_metric,
-        "best_checkpoint": Path(state.best_model_checkpoint).name
-        if state.best_model_checkpoint
-        else None,
+        "best_global_step": state.best_global_step,
+        "best_checkpoint": best,
+        "adapter_saved": best is not None,
         "global_step": state.global_step,
         "log_history": state.log_history,
     }
     (adapter_dir / RUN_INFO_FILE).write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     if api is not None:
+        message = (
+            f"Best adapter of {config.name} ({best}, validation WER {state.best_metric})"
+            if best is not None
+            else f"Run record of {config.name}: no checkpoint improved on step "
+            f"{state.best_global_step} (validation WER {state.best_metric}); no adapter"
+        )
         api.upload_folder(
             repo_id=config.hub_repo,
             repo_type="model",
             folder_path=str(adapter_dir),
             path_in_repo=ADAPTER_DIR,
-            commit_message=f"Best adapter of {config.name} (validation WER {state.best_metric})",
+            commit_message=message,
         )
     return adapter_dir

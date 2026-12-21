@@ -224,11 +224,18 @@ def _run_training(  # pragma: no cover
 
     device = str(trainer.args.device)
     environment = environment_info(device, _device_name(device))
-    adapter_dir = runner.finish_run(trainer, config, output_dir, environment, api)
-    print(
-        f"Best validation WER {trainer.state.best_metric:.2%} "
-        f"({adapter_dir.name} uploaded to {config.hub_repo})"
-    )
+    runner.finish_run(trainer, config, output_dir, environment, api)
+    state = trainer.state
+    if state.best_model_checkpoint:
+        print(
+            f"Best validation WER {state.best_metric:.2%} at step {state.best_global_step} "
+            f"(adapter uploaded to {config.hub_repo})"
+        )
+    else:
+        print(
+            f"No checkpoint improved on step {state.best_global_step} (validation WER "
+            f"{state.best_metric:.2%}); run record uploaded to {config.hub_repo}, no adapter"
+        )
     return EXIT_OK
 
 
