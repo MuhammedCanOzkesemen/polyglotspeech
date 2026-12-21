@@ -121,6 +121,24 @@ printed values; the new loss-scale gate fails, as expected. Because the optimisa
 this run does not validate E1's training dynamics, so the smoke test is repeated at the fixed
 commit before E1 (about 10 minutes of the free GPU quota).
 
+### Smoke test run 3 (commit 56b0ed8): passed
+
+All 10 gates passed ([results/smoke-lora-pl-56b0ed820704](../results/smoke-lora-pl-56b0ed820704)),
+and an independent review of the raw log history agrees:
+
+| Check | Run 3 | Note |
+|---|---|---|
+| Step-0 validation WER, 32 rows | 23.03% (140 / 608 words) | equal to the Day 2 baseline: disabling Hub kernels did not move it; eval loss 0.6163 as in run 2 |
+| First training loss (step 2) | 0.6366 | run 2 logged 5.093 = 8 × 0.6366: confirms the accumulation diagnosis exactly |
+| Gradient norm (step 2) | 0.669, all steps 0.57–0.74 | run 2: 5.381 = 8 × 0.67; clipping at 1.0 is no longer active |
+| Peak GPU memory | 5.48 GB of 15 GB, in every log entry | includes evaluation with batch 16 |
+| Resume | steps 12–20 continue the learning-rate schedule; session 1's entries restored | evaluation not repeated |
+| Throughput | about 4.5–5 s per optimiser step (32 utterances); 14 s per 32-utterance evaluation | |
+
+The WER at steps 10 and 20 (20.39%, 21.38%) is on 32 utterances, a difference of 6 words: noise,
+not a result. E1 runs **exactly the code the smoke test validated** (it pins `56b0ed8`; later
+commits change only documentation, results and notebooks).
+
 ### Starting hyperparameters (review point 1)
 
 The first draft used r = 32 with learning rate 5e-4. On 9 h of audio (1,446 distinct
@@ -243,8 +261,28 @@ and recompute the corpus WER difference (errors / reference words) per replicate
 the percentile interval of 10,000 replicates with a fixed seed. An utterance-level bootstrap
 would understate the uncertainty.
 
-Estimated cost (not yet measured): a few tens of minutes of T4 time per run; Kaggle's free
-GPU quota is enough. No paid service is needed.
+## 7b. Running E1
+
+[notebooks/train_e1.ipynb](../notebooks/train_e1.ipynb) installs `56b0ed8`, trains with
+`configs/e1_lora_pl.toml` on one T4 and writes `e1-report.zip`. It resumes from the Hub when
+the repository has checkpoints from an interrupted session, and stops if the run is already
+complete (`adapter/run_info.json` exists) instead of training again.
+
+Estimated time, from smoke run 3: 2,841 utterances / 32 ≈ 89 steps per epoch, at most 5 epochs
+≈ 445 steps × 4.5–5 s ≈ 35 min of training; 10 evaluations (steps 0, 50, …, 400 and the end) of
+338 utterances at about 2.5 min each ≈ 25 min; installation, downloads and uploads ≈ 5–10 min.
+**About 65–75 minutes**, less if early stopping ends the run; well within Kaggle's 12-hour
+session and free weekly GPU quota. No paid service is needed.
+
+The notebook should run as a Kaggle **Save Version → Save & Run All (Commit)**: the run then
+continues without an open browser, and the files in `/kaggle/working` (the report) are kept with
+the version, which avoids losing the report as in smoke run 2.
+
+Reported checks (mechanics, as in the smoke test): peak memory recorded and below 14 GB, finite
+losses, first training loss within 2× the step-0 validation loss, step-0 WER on the full
+validation split within 1 point of the Day 2 baseline (17.27%), best checkpoint recorded. The
+best validation WER and its difference from the baseline are reported, not gated; whether the
+difference is significant is decided by the day-4 bootstrap.
 
 ## 8. Risks
 
@@ -256,4 +294,8 @@ GPU quota is enough. No paid service is needed.
 | Hidden speaker overlap with validation (not checkable) | Report it as a limitation; MLS check is speaker-independent of FLEURS |
 | Hallucination or repetition after fine-tuning | Track insertion rate and very long outputs per checkpoint |
 | FP16 instability | Loss scaling (default), gradient clipping 1.0, monitor NaN and stop |
+| Validation WER is optimistic: it drives both early stopping and checkpoint selection | Report it as selection WER; the test split, used once at the end, gives the unbiased number |
+| Kaggle session ends during E1 | Run as a committed version; checkpoints every 50 steps on the Hub; the notebook resumes |
+| A Hub upload fails | The run stops with an error; rerunning resumes from the last uploaded checkpoint |
+| Repetition loops make evaluation slow (up to 448 tokens per utterance) | Generation limit 448; insertion rate and empty outputs per evaluation |
 | Forgetting of punctuation or casing | Train on raw transcripts; inspect samples |
