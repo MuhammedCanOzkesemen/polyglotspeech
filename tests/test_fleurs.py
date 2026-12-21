@@ -176,3 +176,45 @@ def test_iter_samples_rejects_missing_transcripts(
     path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {column: value}})
     with pytest.raises(FleursFormatError, match=f"empty {column}"):
         list(iter_samples(path, Language.POLISH))
+
+
+@pytest.mark.parametrize("value", [None, 0, -1])
+def test_iter_samples_rejects_invalid_num_samples(
+    make_fleurs_parquet: FleursParquetFactory, value: int | None
+) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {"num_samples": value}})
+    with pytest.raises(FleursFormatError, match="invalid num_samples"):
+        list(iter_samples(path, Language.POLISH))
+
+
+def test_iter_samples_rejects_audio_length_mismatch(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # The stored count drives split statistics, so it must match the decoded audio.
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {"num_samples": 16_001}})
+    with pytest.raises(FleursFormatError, match="16000 decoded samples but num_samples is 16001"):
+        list(iter_samples(path, Language.POLISH))
+
+
+def test_iter_samples_rejects_null_id(make_fleurs_parquet: FleursParquetFactory) -> None:
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {"id": None}})
+    with pytest.raises(FleursFormatError, match="null id"):
+        list(iter_samples(path, Language.POLISH))
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        ({1: {"num_samples": None}}, "1 null num_samples"),
+        ({0: {"num_samples": 0}, 2: {"num_samples": -5}}, "2 non-positive num_samples"),
+    ],
+)
+def test_compute_split_stats_rejects_invalid_num_samples(
+    make_fleurs_parquet: FleursParquetFactory,
+    overrides: dict[int, dict[str, int | None]],
+    message: str,
+) -> None:
+    # Regression: a null count was cast to a huge negative number of hours.
+    path = make_fleurs_parquet(durations=(1.0, 2.0, 3.0), row_overrides=overrides)
+    with pytest.raises(FleursFormatError, match=message):
+        compute_split_stats(path)
