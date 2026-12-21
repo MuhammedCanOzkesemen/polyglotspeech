@@ -218,3 +218,52 @@ def test_compute_split_stats_rejects_invalid_num_samples(
     path = make_fleurs_parquet(durations=(1.0, 2.0, 3.0), row_overrides=overrides)
     with pytest.raises(FleursFormatError, match=message):
         compute_split_stats(path)
+
+
+def _corrupt_middle(path: Path) -> None:
+    """Overwrite bytes in the middle of the file, leaving header and footer intact."""
+    data = bytearray(path.read_bytes())
+    start = len(data) // 3
+    data[start : start + len(data) // 3] = b"\x00" * (len(data) // 3)
+    path.write_bytes(bytes(data))
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        lambda path: path.write_bytes(b"this is not a parquet file"),
+        lambda path: path.write_bytes(path.read_bytes()[: path.stat().st_size // 2]),
+    ],
+    ids=["garbage", "truncated"],
+)
+def test_unopenable_parquet_raises_format_error(
+    make_fleurs_parquet: FleursParquetFactory, damage: Any
+) -> None:
+    # Regression: PyArrow's ArrowInvalid used to escape unhandled when opening the file.
+    path = make_fleurs_parquet(durations=(1.0,) * 8)
+    damage(path)
+    with pytest.raises(FleursFormatError, match="not a readable Parquet file"):
+        list(iter_samples(path, Language.POLISH))
+    with pytest.raises(FleursFormatError, match="not a readable Parquet file"):
+        compute_split_stats(path)
+
+
+def test_corrupt_page_raises_format_error_while_streaming(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # Regression: a damaged data page raised a plain OSError midway through iteration.
+    # compute_split_stats is not checked here: it reads only num_samples, which this
+    # damage leaves intact, so succeeding is correct.
+    path = make_fleurs_parquet(durations=(1.0,) * 8)
+    _corrupt_middle(path)
+    with pytest.raises(FleursFormatError):
+        list(iter_samples(path, Language.POLISH, batch_size=1))
+
+
+def test_missing_file_is_not_reported_as_corrupt(tmp_path: Path) -> None:
+    # FileNotFoundError is an OSError, but it must not be disguised as a format error.
+    missing = tmp_path / "missing.parquet"
+    with pytest.raises(FileNotFoundError):
+        list(iter_samples(missing, Language.POLISH))
+    with pytest.raises(FileNotFoundError):
+        compute_split_stats(missing)

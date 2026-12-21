@@ -12,6 +12,7 @@ from __future__ import annotations
 import io
 import logging
 from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -19,6 +20,7 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import pyarrow as pa
 import pyarrow.parquet as pq
 import soundfile as sf
 from huggingface_hub import hf_hub_download
@@ -110,9 +112,26 @@ def download_split(language: Language, split: Split, cache_dir: Path | None = No
     return Path(local_path)
 
 
+@contextmanager
+def _parquet_errors(parquet_path: Path) -> Iterator[None]:
+    """Translate PyArrow read failures into :class:`FleursFormatError`.
+
+    A damaged file can fail when it is opened (``ArrowInvalid``) or later, while a damaged
+    page is read (plain ``OSError``). A missing file is a different problem from a corrupt
+    one, so ``FileNotFoundError`` is re-raised unchanged.
+    """
+    try:
+        yield
+    except FileNotFoundError:
+        raise
+    except (pa.ArrowException, OSError) as error:
+        raise FleursFormatError(f"{parquet_path.name} is not a readable Parquet file") from error
+
+
 def _open_parquet(parquet_path: Path) -> Any:
     """Open a Parquet file and check that it has the columns this module needs."""
-    parquet_file = pq.ParquetFile(parquet_path)
+    with _parquet_errors(parquet_path):
+        parquet_file = pq.ParquetFile(parquet_path)
     columns = set(parquet_file.schema_arrow.names)
     missing = [name for name in _REQUIRED_COLUMNS if name not in columns]
     if missing:
@@ -202,8 +221,14 @@ def iter_samples(
         raise ValueError("batch_size must be a positive integer")
 
     parquet_file = _open_parquet(parquet_path)
+    batches = parquet_file.iter_batches(batch_size=batch_size, columns=list(_REQUIRED_COLUMNS))
     yielded = 0
-    for batch in parquet_file.iter_batches(batch_size=batch_size, columns=list(_REQUIRED_COLUMNS)):
+    while True:
+        # Only the read is guarded: errors raised by the caller at ``yield`` must pass through.
+        with _parquet_errors(parquet_path):
+            batch = next(batches, None)
+        if batch is None:
+            return
         for row in batch.to_pylist():
             if limit is not None and yielded >= limit:
                 return
@@ -218,7 +243,8 @@ def compute_split_stats(parquet_path: Path) -> SplitStats:
     checked by :func:`iter_samples`, which decodes it.
     """
     parquet_file = _open_parquet(parquet_path)
-    column = parquet_file.read(columns=["num_samples"]).column("num_samples")
+    with _parquet_errors(parquet_path):
+        column = parquet_file.read(columns=["num_samples"]).column("num_samples")
     if column.null_count:
         raise FleursFormatError(f"{parquet_path.name} has {column.null_count} null num_samples")
     counts = np.asarray(column.to_numpy(), dtype=np.int64)
