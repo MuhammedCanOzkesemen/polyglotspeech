@@ -3,7 +3,8 @@
 Usage examples::
 
     polyglotspeech data info --lang pl --split validation
-    polyglotspeech data info --lang tr --split test --decode 20
+    polyglotspeech eval --lang pl --split validation --output-dir results/validation/pl
+    polyglotspeech eval --lang pl --split test --final-test --output-dir results/test/pl
 """
 
 from __future__ import annotations
@@ -11,9 +12,12 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import time
 from collections.abc import Sequence
+from pathlib import Path
 
 from polyglotspeech import __version__
+from polyglotspeech.asr.whisper import BASELINE_MODEL, Transcriber
 from polyglotspeech.data import (
     FLEURS_REVISION,
     FleursFormatError,
@@ -23,9 +27,31 @@ from polyglotspeech.data import (
     iter_samples,
 )
 from polyglotspeech.languages import Language, get_spec, parse_language
+from polyglotspeech.text import NORMALIZER_VERSION
 
 EXIT_OK = 0
-EXIT_DATA_ERROR = 2
+EXIT_USAGE_ERROR = 2
+EXIT_DATA_ERROR = 3
+
+logger = logging.getLogger(__name__)
+
+
+def _positive_int(value: str) -> int:
+    number = int(value)
+    if number <= 0:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
+
+
+def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--lang",
+        type=parse_language,
+        required=True,
+        metavar="{" + ",".join(lang.value for lang in Language) + "}",
+        help="language code",
+    )
+    parser.add_argument("--split", type=Split, choices=list(Split), required=True)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -36,16 +62,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     data = commands.add_parser("data", help="dataset commands")
     data_commands = data.add_subparsers(dest="data_command", required=True)
-
     info = data_commands.add_parser("info", help="download a FLEURS split and summarise it")
-    info.add_argument(
-        "--lang",
-        type=parse_language,
-        required=True,
-        metavar="{" + ",".join(lang.value for lang in Language) + "}",
-        help="language code",
-    )
-    info.add_argument("--split", type=Split, choices=list(Split), required=True)
+    _add_language_and_split(info)
     info.add_argument(
         "--decode",
         type=_positive_int,
@@ -53,14 +71,21 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="also decode the first N utterances to verify the audio",
     )
+
+    evaluation = commands.add_parser(
+        "eval", help="transcribe a split with the baseline model and score it (needs [asr])"
+    )
+    _add_language_and_split(evaluation)
+    evaluation.add_argument("--output-dir", type=Path, required=True)
+    evaluation.add_argument("--batch-size", type=_positive_int, default=16)
+    evaluation.add_argument("--limit", type=_positive_int, default=None, metavar="N")
+    evaluation.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+    evaluation.add_argument(
+        "--final-test",
+        action="store_true",
+        help="required for --split test: the test split is for final evaluation only",
+    )
     return parser
-
-
-def _positive_int(value: str) -> int:
-    number = int(value)
-    if number <= 0:
-        raise argparse.ArgumentTypeError("must be a positive integer")
-    return number
 
 
 def _data_info(language: Language, split: Split, decode: int | None) -> int:
@@ -83,6 +108,69 @@ def _data_info(language: Language, split: Split, decode: int | None) -> int:
     return EXIT_OK
 
 
+def _load_transcriber(device: str | None) -> Transcriber:
+    """Load the baseline model. Separate function so that tests can replace it."""
+    from polyglotspeech.asr.whisper import WhisperTranscriber  # imports torch on use
+
+    return WhisperTranscriber.from_pretrained(BASELINE_MODEL, device=device)
+
+
+def _device_name(device: str) -> str | None:
+    if not device.startswith("cuda"):
+        return None
+    import torch  # optional dependency, only reached when CUDA is in use
+
+    return str(torch.cuda.get_device_name(device))
+
+
+def _evaluate(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.run import (
+        RunConfig,
+        environment_info,
+        evaluate,
+        summarize,
+        write_run,
+    )
+
+    if args.split is Split.TEST and not args.final_test:
+        print(
+            "error: the test split is reserved for final evaluation; "
+            "use --split validation, or pass --final-test deliberately",
+            file=sys.stderr,
+        )
+        return EXIT_USAGE_ERROR
+    if args.output_dir.exists() and any(args.output_dir.iterdir()):
+        print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+
+    transcriber = _load_transcriber(args.device)
+    config = RunConfig(
+        language=args.lang,
+        split=args.split,
+        model=transcriber.model,
+        decoding=transcriber.decoding,
+        batch_size=args.batch_size,
+        limit=args.limit,
+        dataset_revision=FLEURS_REVISION,
+        normalizer_version=NORMALIZER_VERSION,
+    )
+    path = download_split(args.lang, args.split)
+    samples = iter_samples(path, args.lang, limit=args.limit)
+
+    started = time.perf_counter()
+    results = list(evaluate(transcriber, samples, args.lang, args.batch_size))
+    elapsed = time.perf_counter() - started
+
+    environment = environment_info(transcriber.device, _device_name(transcriber.device))
+    summary_path = write_run(args.output_dir, config, environment, results, elapsed)
+    metrics = summarize(results)
+    print(
+        f"{get_spec(args.lang).display_name} / {args.split.value}: {len(results)} utterances, "
+        f"WER {metrics['wer']:.2%}, CER {metrics['cer']:.2%} ({elapsed:.0f} s) -> {summary_path}"
+    )
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command-line interface and return a process exit code."""
     args = _build_parser().parse_args(argv)
@@ -91,6 +179,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         format="%(levelname)s %(name)s: %(message)s",
     )
     try:
+        if args.command == "eval":
+            return _evaluate(args)
         return _data_info(args.lang, args.split, args.decode)
     except FleursFormatError as error:
         print(f"error: {error}", file=sys.stderr)
