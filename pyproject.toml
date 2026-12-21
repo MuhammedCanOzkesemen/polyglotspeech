@@ -69,6 +69,8 @@ select = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]  # assert is the point of a test
+# Turkish, Polish and typographic characters are the test data of the normaliser.
+"tests/test_normalize.py" = ["S101", "RUF001"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
