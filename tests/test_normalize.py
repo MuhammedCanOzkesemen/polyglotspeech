@@ -9,7 +9,7 @@ PL, EN, TR = Language.POLISH, Language.ENGLISH, Language.TURKISH
 
 
 def test_version_is_recorded() -> None:
-    assert NORMALIZER_VERSION == "1"
+    assert NORMALIZER_VERSION == "2"
 
 
 @pytest.mark.parametrize(
@@ -67,15 +67,62 @@ def test_hyphens_and_dashes_split_words(text: str, expected: str) -> None:
 @pytest.mark.parametrize(
     ("text", "language", "expected"),
     [
+        # Thousands separators of each language, as written in FLEURS validation.
+        ("19 500 osób", PL, "19500 osób"),
+        ("19\u00a0500 osób", PL, "19500 osób"),  # no-break space
+        ("19.500 kişi", PL, "19500 kişi"),
+        ("19,500 people", EN, "19500 people"),
+        ("400,000", EN, "400000"),
+        ("1,000,000", EN, "1000000"),
+        ("19.500 kişi", TR, "19500 kişi"),
         ("7.000 adaya", TR, "7000 adaya"),
-        ("1,400 people", EN, "1400 people"),
+        # Thousands and decimal separators together.
+        ("1,000.5", EN, "1000.5"),
+        ("1.400,5", TR, "1400,5"),
+        ("19 500,25", PL, "19500,25"),
+        # Not well-formed groups: left as separate numbers.
+        ("w latach 2010 200 osób", PL, "w latach 2010 200 osób"),
+        ("1,00", EN, "1 00"),
+        ("12.05.2010", PL, "12 05 2010"),
+        # Unrelated digits and punctuation.
         ("o 8% więcej", PL, "o 8 więcej"),
         ("w 2010 roku.", PL, "w 2010 roku"),
         ("end. 5 more", EN, "end 5 more"),
+        ("adasının 7. büyüğü", TR, "adasının 7 büyüğü"),
     ],
 )
-def test_digit_group_separators_are_removed(text: str, language: Language, expected: str) -> None:
+def test_thousands_separators_follow_the_language(
+    text: str, language: Language, expected: str
+) -> None:
     assert normalize(text, language) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "language", "expected"),
+    [
+        ("3,5", PL, "3,5"),
+        ("3,5", TR, "3,5"),
+        ("3.5", EN, "3.5"),
+        ("0,25 sekundy.", PL, "0,25 sekundy"),
+        ("costs 2.75.", EN, "costs 2.75"),
+        # A separator that is not the language's decimal mark splits the number.
+        ("3.5", PL, "3 5"),
+        ("3.5", TR, "3 5"),
+        ("3,5", EN, "3 5"),
+    ],
+)
+def test_decimal_separator_follows_the_language(
+    text: str, language: Language, expected: str
+) -> None:
+    assert normalize(text, language) == expected
+
+
+@pytest.mark.parametrize("language", [PL, EN, TR])
+def test_decimals_are_not_confused_with_integers(language: Language) -> None:
+    # Regression: version 1 normalised "3,5" and "3.5" to "35".
+    integer = normalize("35", language)
+    assert normalize("3,5", language) != integer
+    assert normalize("3.5", language) != integer
 
 
 @pytest.mark.parametrize(
@@ -105,6 +152,14 @@ def test_combining_and_precomposed_forms_match() -> None:
     assert normalize(decomposed, PL) == normalize("żółw", PL)
 
 
-def test_normalisation_is_idempotent() -> None:
-    once = normalize("„İstanbul’un” 7.000 Wi-Fi noktası…", TR)
-    assert normalize(once, TR) == once
+@pytest.mark.parametrize(
+    ("text", "language"),
+    [
+        ("„İstanbul’un” 7.000 Wi-Fi noktası… 3,5 km", TR),
+        ("„Tak” – 19 500 osób, 3,5 km, 3.5 i 12.05.2010", PL),
+        ("It's 1,000.5 km — or 3.5, 3,5!", EN),
+    ],
+)
+def test_normalisation_is_idempotent(text: str, language: Language) -> None:
+    once = normalize(text, language)
+    assert normalize(once, language) == once
