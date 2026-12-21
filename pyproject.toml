@@ -11,7 +11,7 @@ dependencies = [
     "numpy>=2.5.5",
     # Capped at 23.x: Windows Smart App Control on the development machine blocks the
     # newer, not-yet-reputable pyarrow 26 Parquet DLL. Revisit when 26.x is allowed.
-    "pyarrow>=23.0.1,<24",
+    "pyarrow>=23.0.1,<27",
     "soundfile>=0.14.0",
 ]
 
