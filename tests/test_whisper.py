@@ -244,7 +244,7 @@ def test_transcribe_of_no_audio_returns_nothing() -> None:
     assert model.calls == []
 
 
-def test_from_pretrained_pins_revision_and_disables_remote_code(
+def test_from_pretrained_pins_revision_and_disables_remote_code_and_kernels(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     torch = pytest.importorskip("torch")
@@ -281,6 +281,7 @@ def test_from_pretrained_pins_revision_and_disables_remote_code(
         "dtype": torch.float32,
         "use_safetensors": True,
         "trust_remote_code": False,
+        "use_kernels": False,
     }
     assert model.moved_to == "cpu"
     assert model.in_eval_mode

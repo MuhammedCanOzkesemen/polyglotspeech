@@ -56,6 +56,10 @@ def load_base_model(config: TrainConfig) -> tuple[Any, Any]:  # pragma: no cover
         dtype=torch.float32,
         use_safetensors=True,
         trust_remote_code=False,
+        # transformers 5 otherwise downloads and runs compiled kernels from the Hub (e.g.
+        # kernels-community/activation for GELU), not pinned to a commit: unreviewed
+        # native code, and numerics that can change between runs.
+        use_kernels=False,
     )
     return model, processor
 
