@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # pyarrow is capped below 24 in pyproject.toml: Windows Smart App Control on the
+      # development machine blocks newer pyarrow Parquet DLLs. Remove this rule together
+      # with the cap once a newer release is allowed.
+      - dependency-name: pyarrow
+        versions: [">=24"]
 
   - package-ecosystem: github-actions
     directory: /
