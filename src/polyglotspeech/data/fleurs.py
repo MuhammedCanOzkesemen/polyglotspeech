@@ -230,10 +230,10 @@ def iter_samples(
         if batch is None:
             return
         for row in batch.to_pylist():
-            if limit is not None and yielded >= limit:
-                return
             yield _to_sample(row, language)
             yielded += 1
+            if limit is not None and yielded >= limit:
+                return  # stop before reading another batch
 
 
 def compute_split_stats(parquet_path: Path) -> SplitStats:

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pyarrow.parquet as pq
 import pytest
 
 from polyglotspeech.data import fleurs
@@ -267,3 +269,32 @@ def test_missing_file_is_not_reported_as_corrupt(tmp_path: Path) -> None:
         list(iter_samples(missing, Language.POLISH))
     with pytest.raises(FileNotFoundError):
         compute_split_stats(missing)
+
+
+def test_iter_samples_stops_reading_once_limit_is_reached(
+    monkeypatch: pytest.MonkeyPatch, make_fleurs_parquet: FleursParquetFactory
+) -> None:
+    # Regression: reaching the limit at the end of a batch still read the next batch.
+    path = make_fleurs_parquet(durations=(1.0,) * 6)
+    batches_read = 0
+    real_parquet_file = pq.ParquetFile
+
+    def counting_parquet_file(*args: Any, **kwargs: Any) -> Any:
+        parquet_file = real_parquet_file(*args, **kwargs)
+        real_iter_batches = parquet_file.iter_batches
+
+        def iter_batches(*batch_args: Any, **batch_kwargs: Any) -> Iterator[Any]:
+            nonlocal batches_read
+            for batch in real_iter_batches(*batch_args, **batch_kwargs):
+                batches_read += 1
+                yield batch
+
+        parquet_file.iter_batches = iter_batches
+        return parquet_file
+
+    monkeypatch.setattr(pq, "ParquetFile", counting_parquet_file)
+
+    samples = list(iter_samples(path, Language.POLISH, limit=2, batch_size=2))
+
+    assert len(samples) == 2
+    assert batches_read == 1
