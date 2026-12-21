@@ -115,6 +115,14 @@ uv run pip-audit                 # dependency vulnerability scan
 uv run python -m pre_commit install   # run all checks before every commit
 ```
 
+`requirements/notebook-constraints.txt` is generated from `uv.lock` for the GPU notebooks;
+CI fails when it is stale. After a dependency update, including a Dependabot pull request
+that changes `uv.lock`, regenerate and commit it:
+
+```bash
+bash scripts/export-notebook-constraints.sh
+```
+
 The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
 with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
 
