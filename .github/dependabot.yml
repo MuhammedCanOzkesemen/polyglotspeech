@@ -11,6 +11,9 @@ updates:
       # with the cap once a newer release is allowed.
       - dependency-name: pyarrow
         versions: [">=24"]
+      # Same reason: the rapidfuzz 4.0.1 extension modules are blocked on that machine.
+      - dependency-name: rapidfuzz
+        versions: [">=4"]
 
   - package-ecosystem: github-actions
     directory: /

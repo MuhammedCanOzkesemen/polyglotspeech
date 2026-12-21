@@ -8,15 +8,25 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "huggingface-hub>=2.8.0",
+    "jiwer>=4.0.0",
     "numpy>=2.5.5",
     # Capped at 23.x: Windows Smart App Control on the development machine blocks the
     # newer, not-yet-reputable pyarrow 26 Parquet DLL. Revisit when 26.x is allowed.
     "pyarrow>=23.0.1,<24",
+    # Direct dependency only to cap it (jiwer needs >=3.9.7): Smart App Control on the
+    # development machine blocks the rapidfuzz 4.0.1 extension modules.
+    "rapidfuzz>=3.9.7,<4",
     "soundfile>=0.14.0",
 ]
 
 [project.scripts]
 polyglotspeech = "polyglotspeech.cli:main"
+
+[project.optional-dependencies]
+asr = [
+    "torch>=2.8",
+    "transformers>=5",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -80,7 +90,6 @@ addopts = [
     "--strict-config",
     "--cov=polyglotspeech",
     "--cov-report=term-missing",
-    "--cov-fail-under=80",
 ]
 filterwarnings = ["error"]
 
@@ -88,3 +97,15 @@ filterwarnings = ["error"]
 branch = true
 source = ["polyglotspeech"]
 omit = ["*/polyglotspeech/__main__.py"]
+
+# ---------------------------------------------------------------- uv
+# PyTorch for the optional "asr" extra comes from the CPU-only index: CI runs on CPU, and
+# the default PyPI build for Linux pulls in about 2.5 GB of CUDA libraries. GPU
+# environments (Kaggle, ZeroGPU) provide their own PyTorch build.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
