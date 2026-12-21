@@ -215,7 +215,11 @@ def _losses(trainer: Any) -> dict[int, float]:
     return {e["step"]: e["loss"] for e in trainer.state.log_history if "loss" in e}
 
 
-def test_training_resumes_from_the_hub_exactly(tmp_path: Path) -> None:
+def test_training_resumes_from_the_hub_exactly(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A random model never emits end-of-text; short generation keeps evaluation fast.
+    monkeypatch.setattr(runner, "GENERATION_MAX_LENGTH", 16)
     config = _tiny_config()
     processor = _processor()
 
