@@ -223,6 +223,8 @@ def test_training_resumes_from_the_hub_exactly(
 ) -> None:
     # A random model never emits end-of-text; short generation keeps evaluation fast.
     monkeypatch.setattr(runner, "GENERATION_MAX_LENGTH", 16)
+    # CI has no GPU; a fixed reading checks that the value is recorded, not only printed.
+    monkeypatch.setattr(runner, "peak_gpu_memory_gb", lambda: 1.5)
     config = _tiny_config()
     processor = _processor()
 
@@ -278,6 +280,9 @@ def test_training_resumes_from_the_hub_exactly(
     adapter = runner.finish_run(second, config, tmp_path / "session-2", {"device": "cpu"}, hub)
     info = json.loads((adapter / runner.RUN_INFO_FILE).read_text(encoding="utf-8"))
     assert info["global_step"] == 4
+    # Every train and eval entry, including those restored from session 1's checkpoint.
+    assert info["log_history"]
+    assert all(e[runner.GPU_PEAK_MEMORY_KEY] == 1.5 for e in info["log_history"])
     assert info["config"]["name"] == config.name
     assert (adapter / "adapter_config.json").is_file()
     assert (remote / "adapter" / runner.RUN_INFO_FILE).is_file()

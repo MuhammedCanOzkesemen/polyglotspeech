@@ -28,6 +28,17 @@ ADAPTER_DIR = "adapter"
 RUN_INFO_FILE = "run_info.json"
 # Greedy decoding with the decoder limit used for evaluation (see asr.whisper).
 GENERATION_MAX_LENGTH = 448
+# Log entry key for peak GPU memory in GB (see GpuMemoryLog).
+GPU_PEAK_MEMORY_KEY = "gpu_peak_memory_gb"
+
+
+def peak_gpu_memory_gb() -> float | None:
+    """Peak GPU memory allocated by tensors in this process, or None without CUDA."""
+    import torch
+
+    if not torch.cuda.is_available():
+        return None
+    return float(round(torch.cuda.max_memory_allocated() / 1e9, 3))
 
 
 def load_base_model(config: TrainConfig) -> tuple[Any, Any]:  # pragma: no cover (downloads)
@@ -131,13 +142,16 @@ def _callbacks(api: HubApi | None, config: TrainConfig, stop_after_step: int | N
             return control
 
     class GpuMemoryLog(TrainerCallback):  # type: ignore[misc, unused-ignore]  # see above
-        """Adds peak GPU memory to every log entry."""
+        """Adds peak GPU memory to every log entry, printed and recorded."""
 
         def on_log(self, args: Any, state: Any, control: Any, logs: Any = None, **kw: Any) -> Any:
-            import torch
-
-            if logs is not None and torch.cuda.is_available():
-                logs["gpu_peak_memory_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 3)
+            peak = peak_gpu_memory_gb()
+            if peak is not None and logs is not None:
+                logs[GPU_PEAK_MEMORY_KEY] = peak  # what the progress callback prints
+                # The trainer appends a copy of `logs` to the history before calling on_log,
+                # so changing `logs` alone would print the value without recording it.
+                if state.log_history and state.log_history[-1].get("step") == state.global_step:
+                    state.log_history[-1][GPU_PEAK_MEMORY_KEY] = peak
             return control
 
     class StopAfterStep(TrainerCallback):  # type: ignore[misc, unused-ignore]  # see above
