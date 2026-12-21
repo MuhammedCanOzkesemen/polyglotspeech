@@ -33,8 +33,13 @@ _REPORTED_PACKAGES = ("polyglotspeech", "torch", "transformers", "jiwer", "numpy
 
 @dataclass(frozen=True, slots=True)
 class UtteranceResult:
-    """Scoring of one utterance. ``reference`` is FLEURS' raw transcription."""
+    """Scoring of one utterance. ``reference`` is FLEURS' raw transcription.
 
+    ``row_index`` identifies the utterance; ``sample_id`` is shared by every recording
+    of the same sentence and must not be used to pair utterances across runs.
+    """
+
+    row_index: int
     sample_id: int
     duration_seconds: float
     reference: str
@@ -78,6 +83,7 @@ def evaluate(
             reference_normalized = normalize(sample.raw_transcription, language)
             hypothesis_normalized = normalize(hypothesis, language)
             yield UtteranceResult(
+                row_index=sample.row_index,
                 sample_id=sample.sample_id,
                 duration_seconds=sample.duration_seconds,
                 reference=sample.raw_transcription,
@@ -163,9 +169,15 @@ def write_run(
 ) -> Path:
     """Write ``summary.json`` and ``utterances.jsonl``; refuse to overwrite a run.
 
+    Each utterance is keyed by its unique ``row_index``; duplicates are rejected so that
+    later paired comparisons cannot mix up recordings of the same sentence.
+
     Returns:
         The path of ``summary.json``.
     """
+    row_indices = [result.row_index for result in results]
+    if len(set(row_indices)) != len(row_indices):
+        raise ValueError("Results contain the same row_index more than once")
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"{output_dir} already contains a run; choose another directory")
     output_dir.mkdir(parents=True, exist_ok=True)

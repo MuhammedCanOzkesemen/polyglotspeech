@@ -40,6 +40,7 @@ def test_evaluate_scores_each_utterance(samples_path: Path) -> None:
 
     assert transcriber.batches == [(2, PL), (1, PL)]
     assert [r.sample_id for r in results] == [1000, 1001, 1002]
+    assert [r.row_index for r in results] == [0, 1, 2]
     assert results[0].reference == "Sentence number 0."
     assert results[0].reference_normalized == "sentence number 0"
     assert results[0].words == ErrorCounts(hits=3)
@@ -119,9 +120,39 @@ def test_write_run_stores_summary_and_utterances(samples_path: Path, tmp_path: P
 
     lines = (output_dir / UTTERANCES_FILE).read_text(encoding="utf-8").splitlines()
     records = [json.loads(line) for line in lines]
+    assert [r["row_index"] for r in records] == [0, 1, 2]
     assert [r["sample_id"] for r in records] == [1000, 1001, 1002]
     assert records[1]["words"]["substitutions"] == 1
     assert records[1]["words"]["reference_length"] == 3
+
+
+def test_recordings_of_the_same_sentence_stay_separate(
+    make_fleurs_parquet: FleursParquetFactory, tmp_path: Path
+) -> None:
+    path = make_fleurs_parquet(durations=(1.0, 1.0), row_overrides={1: {"id": 1000}})
+    results = list(
+        evaluate(ScriptedTranscriber(["a", "b"]), iter_samples(path, PL), PL, batch_size=2)
+    )
+
+    write_run(tmp_path / "run", _config(), {}, results, 0.0)
+
+    lines = (tmp_path / "run" / UTTERANCES_FILE).read_text(encoding="utf-8").splitlines()
+    records = [json.loads(line) for line in lines]
+    assert [(r["row_index"], r["sample_id"], r["hypothesis"]) for r in records] == [
+        (0, 1000, "a"),
+        (1, 1000, "b"),
+    ]
+
+
+def test_write_run_rejects_duplicate_row_indices(samples_path: Path, tmp_path: Path) -> None:
+    results = list(
+        evaluate(ScriptedTranscriber(_HYPOTHESES), iter_samples(samples_path, PL), PL, 8)
+    )
+    duplicated = [results[0], results[1], results[0]]
+
+    with pytest.raises(ValueError, match="same row_index"):
+        write_run(tmp_path / "run", _config(), {}, duplicated, 0.0)
+    assert not (tmp_path / "run").exists()
 
 
 def test_write_run_refuses_to_overwrite(tmp_path: Path) -> None:
