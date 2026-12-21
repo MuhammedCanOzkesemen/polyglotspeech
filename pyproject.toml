@@ -71,6 +71,8 @@ select = [
 "tests/**" = ["S101"]  # assert is the point of a test
 # Turkish, Polish and typographic characters are the test data of the normaliser.
 "tests/test_normalize.py" = ["S101", "RUF001"]
+# Notebooks only launch pip and the CLI with fixed arguments defined in the notebook.
+"notebooks/*.ipynb" = ["S603"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
