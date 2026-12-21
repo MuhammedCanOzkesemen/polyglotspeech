@@ -6,7 +6,7 @@ PolyglotSpeech transcribes speech with Whisper, then extracts named entities, pa
 tags and keywords from the transcript. Polish ASR is improved with LoRA fine-tuning, and every
 result is measured on held-out data.
 
-> **Status:** work in progress (day 1 of 10). Sections marked *pending* are filled in only
+> **Status:** work in progress (day 2 of 10). Sections marked *pending* are filled in only
 > when the corresponding result has actually been measured.
 
 ## Results
@@ -26,7 +26,7 @@ Evaluation data: FLEURS test split. Methodology: see [ARCHITECTURE.md](ARCHITECT
 
 ## Quick start
 
-Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Requirements: Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
@@ -44,14 +44,28 @@ FLEURS pl_pl / validation (revision 70bb2e84b976)
   decoded    : 50 utterances, 458.2 s, all 16 kHz mono
 ```
 
+## Evaluation
+
+Model inference needs the optional `asr` extra (PyTorch and transformers) and is run on a GPU
+notebook rather than locally: [notebooks/baseline_eval.ipynb](notebooks/baseline_eval.ipynb)
+(Kaggle, with Colab as fallback) installs a pinned commit and calls the CLI:
+
+```bash
+polyglotspeech eval --lang pl --split validation --output-dir results/baseline/pl
+```
+
+Each run writes `summary.json` (configuration, versions, GPU, corpus WER/CER) and
+`utterances.jsonl` (per-utterance texts and error counts). The test split is refused unless
+`--final-test` is given; model selection uses the validation split only.
+
 ## Development
 
 ```bash
-uv sync                          # install locked dependencies
+uv sync                          # install locked dependencies (add --extra asr for models)
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
 uv run python -m mypy            # type check (strict)
-uv run pytest                    # tests with coverage
+uv run pytest                    # tests (CI also enforces >= 80% coverage)
 uv run pip-audit                 # dependency vulnerability scan
 uv run python -m pre_commit install   # run all checks before every commit
 ```
@@ -72,5 +86,6 @@ blocked, while `python -m <tool>` runs the same code.
 
 - [FLEURS](https://huggingface.co/datasets/google/fleurs) — Conneau et al., 2022, licensed
   under CC-BY-4.0. Revision pinned in `src/polyglotspeech/data/fleurs.py`.
-- [Whisper](https://github.com/openai/whisper) — MIT.
+- [Whisper](https://github.com/openai/whisper) — code MIT; the
+  [whisper-small weights](https://huggingface.co/openai/whisper-small) used here are Apache-2.0.
 - This project is licensed under the MIT licence. See [LICENSE](LICENSE).

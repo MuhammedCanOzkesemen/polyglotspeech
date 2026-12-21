@@ -158,5 +158,5 @@ are always scored identically.
 ## 10. Licences
 
 - FLEURS: CC-BY-4.0 (attribution in README).
-- Whisper: MIT.
+- Whisper: code MIT; `openai/whisper-small` weights Apache-2.0.
 - Other model licences are recorded in the README when each model is introduced.
