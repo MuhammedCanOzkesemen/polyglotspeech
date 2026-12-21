@@ -37,6 +37,11 @@ jobs:
       - name: Install locked dependencies (all extras)
         run: uv sync --locked --all-extras
 
+      - name: Notebook constraints match the lockfile
+        run: |
+          bash scripts/export-notebook-constraints.sh "$RUNNER_TEMP/constraints.txt"
+          diff -u requirements/notebook-constraints.txt "$RUNNER_TEMP/constraints.txt"
+
       - name: Lint
         run: uv run ruff check .
 
