@@ -16,6 +16,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # 3.12 is the development version; 3.13 is the Python of the Kaggle and Colab images
+    # where models are evaluated and trained.
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,7 +29,7 @@ jobs:
 
       - uses: astral-sh/setup-uv@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
 
       # CI installs every extra, so the ASR code is linted, type-checked and tested here

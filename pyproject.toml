@@ -5,7 +5,7 @@ description = "Polish, English and Turkish speech recognition with NLP analysis,
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "huggingface-hub>=2.8.0",
     "jiwer>=4.0.0",
