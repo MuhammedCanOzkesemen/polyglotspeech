@@ -73,6 +73,10 @@ uv run python -m pre_commit install   # run all checks before every commit
 The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
 with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
 
+On Windows the tests use rapidfuzz's pure-Python implementation (set in
+`tests/conftest.py`), because Smart App Control can block its newly released native modules;
+CI on Linux tests the native implementation.
+
 Tools are started with `python -m` where possible. On Windows machines with Smart App
 Control, freshly generated `.exe` launchers in `.venv\Scripts` (such as `mypy.exe`) can be
 blocked, while `python -m <tool>` runs the same code.
