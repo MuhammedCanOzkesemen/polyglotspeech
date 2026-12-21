@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Generated from uv.lock by scripts/export-notebook-constraints.sh. Dependabot once
+    # updated it on its own (PR #7) to a version the lock cannot resolve; updates come through
+    # uv.lock, which respects every package's requirements. A Dependabot PR that changes
+    # uv.lock fails CI's freshness check until the file is regenerated in that PR.
+    exclude-paths:
+      - "requirements/notebook-constraints.txt"
     ignore:
       # pyarrow is capped below 24 in pyproject.toml: Windows Smart App Control on the
       # development machine blocks newer pyarrow Parquet DLLs. Remove this rule together
