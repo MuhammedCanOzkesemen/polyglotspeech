@@ -205,6 +205,12 @@ def build_trainer(
         report_to=[],
         use_cpu=use_cpu,
     )
+    if args.n_gpu > 1:
+        # The trainer would use DataParallel and silently multiply the effective batch size.
+        raise ValueError(
+            f"{args.n_gpu} GPUs are visible; the configured batch size assumes one. "
+            "Set CUDA_VISIBLE_DEVICES=0."
+        )
     collator = WhisperCollator(processor, config.language, model.config.decoder_start_token_id)
     return Seq2SeqTrainer(
         model=model,
