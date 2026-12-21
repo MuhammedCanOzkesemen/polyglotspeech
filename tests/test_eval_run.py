@@ -112,7 +112,11 @@ def test_write_run_stores_summary_and_utterances(samples_path: Path, tmp_path: P
     assert summary["config"]["model"]["revision"] == BASELINE_MODEL.revision
     assert summary["config"]["dataset"]["revision"] == FLEURS_REVISION
     assert summary["config"]["split"] == "validation"
-    assert summary["config"]["decoding"] == {"num_beams": 1, "max_new_tokens": 440}
+    assert summary["config"]["decoding"] == {
+        "num_beams": 1,
+        "max_new_tokens": 440,
+        "long_form": "sequential",
+    }
     assert summary["config"]["normalizer_version"] == NORMALIZER_VERSION
     assert summary["environment"] == {"device": "cpu"}
     assert summary["elapsed_seconds"] == 1.5

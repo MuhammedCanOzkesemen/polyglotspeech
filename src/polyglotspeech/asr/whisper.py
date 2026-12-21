@@ -1,5 +1,12 @@
 """Whisper speech recognition with pinned model revisions.
 
+Audio of up to 30 seconds is decoded in one window (short-form). Longer audio is decoded
+with Whisper's sequential long-form algorithm (Radford et al., 2022, section 3.8), as
+implemented in transformers: the model predicts timestamps and the window moves to the last
+complete segment, so no audio is cut or dropped. Short-form and long-form utterances are
+always decoded in separate groups, so an utterance's transcript does not depend on which
+other utterances share its batch.
+
 Requires the optional ``asr`` extra (PyTorch and transformers). Those libraries are imported
 only when a model is loaded, so the rest of the package works without them.
 """
@@ -16,10 +23,11 @@ import numpy.typing as npt
 from polyglotspeech.languages import Language, get_spec
 
 WHISPER_SAMPLE_RATE = 16_000
-# Whisper encodes 30-second windows; longer audio needs chunking, which is not supported.
-MAX_AUDIO_SECONDS = 30.0
-# Decoder prompt (start, language, task, no-timestamps) plus new tokens must stay within
-# Whisper's 448 decoder positions.
+# Whisper's encoder window. Longer audio is decoded with the long-form algorithm.
+SHORT_FORM_MAX_SECONDS = 30.0
+_SHORT_FORM_MAX_SAMPLES = round(SHORT_FORM_MAX_SECONDS * WHISPER_SAMPLE_RATE)
+# Decoder prompt (start, language, task and, in short-form, no-timestamps) plus new tokens
+# must stay within Whisper's 448 decoder positions. In long-form the limit is per window.
 MAX_NEW_TOKENS = 440
 
 
@@ -41,10 +49,16 @@ BASELINE_MODEL = ModelSpec("openai/whisper-small", "973afd24965f72e36ca33b3055d5
 
 @dataclass(frozen=True, slots=True)
 class DecodingConfig:
-    """Decoding settings. Greedy decoding keeps runs deterministic and comparable."""
+    """Decoding settings. Greedy decoding keeps runs deterministic and comparable.
+
+    ``long_form`` names the algorithm used for audio over 30 s; it is recorded with every
+    result. "sequential" means Whisper's own algorithm with greedy decoding, without
+    temperature fallback and without conditioning on the previous window's text.
+    """
 
     num_beams: int = 1
     max_new_tokens: int = MAX_NEW_TOKENS
+    long_form: str = "sequential"
 
 
 class Transcriber(Protocol):
@@ -64,19 +78,21 @@ class Transcriber(Protocol):
     ) -> list[str]: ...
 
 
+def is_long_form(audio: npt.NDArray[np.float32]) -> bool:
+    """Whether a 16 kHz waveform is longer than one 30-second Whisper window."""
+    return audio.size > _SHORT_FORM_MAX_SAMPLES
+
+
 def validate_audio(audio: npt.NDArray[np.float32]) -> None:
-    """Check that a waveform can be transcribed in a single Whisper window.
+    """Check that a waveform can be transcribed. Any duration is accepted.
 
     Raises:
-        ValueError: If the waveform is not 1-D, is empty, too long or not finite.
+        ValueError: If the waveform is not 1-D, is empty or not finite.
     """
     if audio.ndim != 1:
         raise ValueError(f"Expected mono audio (1-D), got shape {audio.shape}")
     if audio.size == 0:
         raise ValueError("Audio is empty")
-    seconds = audio.size / WHISPER_SAMPLE_RATE
-    if seconds > MAX_AUDIO_SECONDS:
-        raise ValueError(f"Audio is {seconds:.1f} s; at most {MAX_AUDIO_SECONDS:.0f} s supported")
     if not np.isfinite(audio).all():
         raise ValueError("Audio contains NaN or infinite values")
 
@@ -146,26 +162,48 @@ class WhisperTranscriber:
     def transcribe(
         self, audios: Sequence[npt.NDArray[np.float32]], language: Language
     ) -> list[str]:
-        """Transcribe a batch of 16 kHz mono waveforms in the given language."""
-        import torch  # optional dependency, imported on use
+        """Transcribe a batch of 16 kHz mono waveforms in the given language.
 
-        if not audios:
-            return []
+        Utterances over 30 s are decoded separately with the long-form algorithm; the
+        results are returned in the input order.
+        """
         for audio in audios:
             validate_audio(audio)
 
-        # The attention mask marks each utterance's real frames inside the 30 s padding.
-        # transformers recommends always passing it for batched inference; for audio up
-        # to 30 s the current Whisper encoder does not use it, so it only guards against
-        # behaviour that depends on it (long-form decoding, token timestamps).
+        texts: list[str] = [""] * len(audios)
+        for long_form in (False, True):
+            indices = [i for i, audio in enumerate(audios) if is_long_form(audio) == long_form]
+            if not indices:
+                continue
+            group = self._generate([audios[i] for i in indices], language, long_form)
+            for index, text in zip(indices, group, strict=True):
+                texts[index] = text
+        return texts
+
+    def _generate(
+        self, audios: list[npt.NDArray[np.float32]], language: Language, long_form: bool
+    ) -> list[str]:
+        import torch  # optional dependency, imported on use
+
+        # The attention mask marks each utterance's real frames inside the padding.
+        # transformers requires it for batched long-form decoding and recommends it for
+        # all batched inference; the short-form Whisper encoder itself does not use it.
+        padding: dict[str, Any] = (
+            # Keep every frame (no truncation to 30 s); pad only to the longest utterance.
+            {"truncation": False, "padding": "longest"} if long_form else {}
+        )
         inputs = self._processor.feature_extractor(
-            list(audios),
+            audios,
             sampling_rate=WHISPER_SAMPLE_RATE,
             return_attention_mask=True,
             return_tensors="pt",
+            **padding,
         )
         features = inputs.input_features.to(self._device, dtype=self._model.dtype)
         attention_mask = inputs.attention_mask.to(self._device)
+        long_form_options: dict[str, Any] = (
+            {"return_timestamps": True, "condition_on_prev_tokens": False} if long_form else {}
+        )
         with torch.inference_mode():
             token_ids = self._model.generate(
                 features,
@@ -174,6 +212,8 @@ class WhisperTranscriber:
                 task="transcribe",
                 num_beams=self._decoding.num_beams,
                 max_new_tokens=self._decoding.max_new_tokens,
+                **long_form_options,
             )
+        # Timestamp tokens are removed from the text by the tokenizer.
         texts = self._processor.batch_decode(token_ids, skip_special_tokens=True)
         return [str(text).strip() for text in texts]

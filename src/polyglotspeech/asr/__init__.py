@@ -6,6 +6,7 @@ from polyglotspeech.asr.whisper import (
     ModelSpec,
     Transcriber,
     WhisperTranscriber,
+    is_long_form,
     validate_audio,
 )
 
@@ -15,5 +16,6 @@ __all__ = [
     "ModelSpec",
     "Transcriber",
     "WhisperTranscriber",
+    "is_long_form",
     "validate_audio",
 ]
