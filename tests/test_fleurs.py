@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Iterator
+import errno
+from collections.abc import Generator, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -298,3 +299,58 @@ def test_iter_samples_stops_reading_once_limit_is_reached(
 
     assert len(samples) == 2
     assert batches_read == 1
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        PermissionError(errno.EACCES, "Permission denied"),
+        IsADirectoryError(errno.EISDIR, "Is a directory"),
+        OSError(errno.EIO, "Input/output error"),
+    ],
+    ids=["permission", "is-directory", "disk-io"],
+)
+@pytest.mark.parametrize("stage", ["open", "read"])
+def test_system_errors_are_not_reported_as_corrupt_data(
+    monkeypatch: pytest.MonkeyPatch,
+    make_fleurs_parquet: FleursParquetFactory,
+    error: OSError,
+    stage: str,
+) -> None:
+    # Regression: any OSError, including PermissionError, was reported as a corrupt file.
+    path = make_fleurs_parquet()
+    real_parquet_file = pq.ParquetFile
+
+    def failing_parquet_file(*args: Any, **kwargs: Any) -> Any:
+        if stage == "open":
+            raise error
+        parquet_file = real_parquet_file(*args, **kwargs)
+
+        def failing_read(*read_args: Any, **read_kwargs: Any) -> Any:
+            raise error
+
+        parquet_file.iter_batches = failing_read
+        parquet_file.read = failing_read
+        return parquet_file
+
+    monkeypatch.setattr(pq, "ParquetFile", failing_parquet_file)
+
+    with pytest.raises(type(error)) as raised:
+        list(iter_samples(path, Language.POLISH))
+    assert raised.value is error
+    with pytest.raises(type(error)) as raised:
+        compute_split_stats(path)
+    assert raised.value is error
+
+
+def test_errors_thrown_into_the_generator_are_not_masked(
+    make_fleurs_parquet: FleursParquetFactory,
+) -> None:
+    # An error raised by the caller at the yield point must surface unchanged.
+    samples = iter_samples(make_fleurs_parquet(), Language.POLISH)
+    assert isinstance(samples, Generator)
+    next(samples)
+    caller_error = OSError("raised by the caller")
+    with pytest.raises(OSError, match="raised by the caller") as raised:
+        samples.throw(caller_error)
+    assert raised.value is caller_error

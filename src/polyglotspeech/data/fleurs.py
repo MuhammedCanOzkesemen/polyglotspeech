@@ -114,17 +114,22 @@ def download_split(language: Language, split: Split, cache_dir: Path | None = No
 
 @contextmanager
 def _parquet_errors(parquet_path: Path) -> Iterator[None]:
-    """Translate PyArrow read failures into :class:`FleursFormatError`.
+    """Translate PyArrow data-corruption failures into :class:`FleursFormatError`.
 
     A damaged file can fail when it is opened (``ArrowInvalid``) or later, while a damaged
-    page is read (plain ``OSError``). A missing file is a different problem from a corrupt
-    one, so ``FileNotFoundError`` is re-raised unchanged.
+    page is read: PyArrow then raises a *plain* ``OSError`` without an ``errno``.
+
+    Operating-system failures are a different problem from corrupt data and propagate
+    unchanged: ``OSError`` subclasses such as ``FileNotFoundError`` or ``PermissionError``,
+    and any ``OSError`` carrying an ``errno`` (for example a disk I/O error).
     """
     try:
         yield
-    except FileNotFoundError:
-        raise
-    except (pa.ArrowException, OSError) as error:
+    except pa.ArrowException as error:
+        raise FleursFormatError(f"{parquet_path.name} is not a readable Parquet file") from error
+    except OSError as error:
+        if type(error) is not OSError or error.errno is not None:
+            raise
         raise FleursFormatError(f"{parquet_path.name} is not a readable Parquet file") from error
 
 
