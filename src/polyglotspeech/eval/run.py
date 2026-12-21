@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import platform
+import shutil
 import sys
 from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
@@ -20,7 +21,7 @@ from itertools import batched
 from pathlib import Path
 from typing import Any
 
-from polyglotspeech.asr.whisper import DecodingConfig, ModelSpec, Transcriber
+from polyglotspeech.asr.whisper import DecodingConfig, ModelSpec, Transcriber, is_long_form
 from polyglotspeech.data.fleurs import FleursSample, Split
 from polyglotspeech.eval.metrics import ErrorCounts, char_errors, total, word_errors
 from polyglotspeech.languages import Language
@@ -42,6 +43,7 @@ class UtteranceResult:
     row_index: int
     sample_id: int
     duration_seconds: float
+    long_form: bool
     reference: str
     hypothesis: str
     reference_normalized: str
@@ -86,6 +88,7 @@ def evaluate(
                 row_index=sample.row_index,
                 sample_id=sample.sample_id,
                 duration_seconds=sample.duration_seconds,
+                long_form=is_long_form(sample.audio),
                 reference=sample.raw_transcription,
                 hypothesis=hypothesis,
                 reference_normalized=reference_normalized,
@@ -114,6 +117,7 @@ def summarize(results: Iterable[UtteranceResult]) -> dict[str, Any]:
         "words": _counts_dict(words),
         "chars": _counts_dict(chars),
         "empty_hypotheses": sum(not r.hypothesis_normalized for r in results),
+        "long_form_utterances": sum(r.long_form for r in results),
     }
 
 
@@ -180,23 +184,32 @@ def write_run(
         raise ValueError("Results contain the same row_index more than once")
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"{output_dir} already contains a run; choose another directory")
-    output_dir.mkdir(parents=True, exist_ok=True)
+    summary = {
+        "config": _config_dict(config),
+        "environment": environment,
+        "elapsed_seconds": elapsed_seconds,
+        "metrics": summarize(results),  # validates the results before anything is written
+    }
 
-    with (output_dir / UTTERANCES_FILE).open("w", encoding="utf-8") as handle:
+    # Files are written to a sibling directory that is renamed into place at the end, so
+    # output_dir exists only for a complete run and an interrupted run leaves no partial
+    # result behind that could be mistaken for a finished one.
+    staging_dir = output_dir.with_name(f".{output_dir.name}.partial")
+    if staging_dir.exists():
+        shutil.rmtree(staging_dir)  # left over from an interrupted run
+    staging_dir.mkdir(parents=True)
+
+    with (staging_dir / UTTERANCES_FILE).open("w", encoding="utf-8") as handle:
         for result in results:
             record = asdict(result)
             record["words"] = _counts_dict(result.words)
             record["chars"] = _counts_dict(result.chars)
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-    summary = {
-        "config": _config_dict(config),
-        "environment": environment,
-        "elapsed_seconds": elapsed_seconds,
-        "metrics": summarize(results),
-    }
-    summary_path = output_dir / SUMMARY_FILE
-    summary_path.write_text(
+    (staging_dir / SUMMARY_FILE).write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    return summary_path
+    if output_dir.exists():
+        output_dir.rmdir()  # empty, checked above; a directory cannot replace another
+    staging_dir.rename(output_dir)
+    return output_dir / SUMMARY_FILE

@@ -79,6 +79,7 @@ def test_summary_uses_corpus_totals(samples_path: Path) -> None:
     }
     assert summary["wer"] == pytest.approx(4 / 9)
     assert summary["empty_hypotheses"] == 1
+    assert summary["long_form_utterances"] == 0
 
 
 def test_summary_of_nothing_is_an_error() -> None:
@@ -117,6 +118,7 @@ def test_write_run_stores_summary_and_utterances(samples_path: Path, tmp_path: P
         "max_new_tokens": 440,
         "long_form": "sequential",
     }
+    assert summary["metrics"]["long_form_utterances"] == 0
     assert summary["config"]["normalizer_version"] == NORMALIZER_VERSION
     assert summary["environment"] == {"device": "cpu"}
     assert summary["elapsed_seconds"] == 1.5
@@ -157,6 +159,48 @@ def test_write_run_rejects_duplicate_row_indices(samples_path: Path, tmp_path: P
     with pytest.raises(ValueError, match="same row_index"):
         write_run(tmp_path / "run", _config(), {}, duplicated, 0.0)
     assert not (tmp_path / "run").exists()
+
+
+def test_long_recordings_are_scored_and_flagged(
+    make_fleurs_parquet: FleursParquetFactory, tmp_path: Path
+) -> None:
+    # Regression: a 31.74 s recording stopped the English validation run in version 1.
+    path = make_fleurs_parquet(durations=(2.0, 31.74))
+    results = list(
+        evaluate(
+            ScriptedTranscriber(["sentence number 0", "sentence number 1"]),
+            iter_samples(path, PL),
+            PL,
+            batch_size=2,
+        )
+    )
+
+    assert [r.long_form for r in results] == [False, True]
+    assert results[1].duration_seconds == pytest.approx(31.74)
+    assert results[1].words == ErrorCounts(hits=3)
+    assert summarize(results)["long_form_utterances"] == 1
+
+
+def test_write_run_leaves_no_partial_directory(samples_path: Path, tmp_path: Path) -> None:
+    results = list(
+        evaluate(ScriptedTranscriber(_HYPOTHESES), iter_samples(samples_path, PL), PL, 8)
+    )
+    runs = tmp_path / "runs"
+    leftover = runs / ".run.partial"
+    leftover.mkdir(parents=True)
+    (leftover / UTTERANCES_FILE).write_text("interrupted", encoding="utf-8")
+    (runs / "run").mkdir()  # an empty output directory is allowed
+
+    write_run(runs / "run", _config(), {}, results, 0.0)
+
+    assert sorted(p.name for p in runs.iterdir()) == ["run"]
+    assert sorted(p.name for p in (runs / "run").iterdir()) == [SUMMARY_FILE, UTTERANCES_FILE]
+
+
+def test_write_run_writes_nothing_for_an_empty_run(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="empty run"):
+        write_run(tmp_path / "run", _config(), {}, [], 0.0)
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_write_run_refuses_to_overwrite(tmp_path: Path) -> None:
