@@ -167,8 +167,15 @@ def build_trainer(
     api: HubApi | None,
     stop_after_step: int | None = None,
     use_cpu: bool = False,
+    evaluate_at_start: bool = False,
 ) -> Any:
-    """Create a ``Seq2SeqTrainer`` for a model that already has LoRA adapters."""
+    """Create a ``Seq2SeqTrainer`` for a model that already has LoRA adapters.
+
+    ``evaluate_at_start`` scores the untrained model at step 0. LoRA starts as an identity
+    (its B matrices are zero), so this is the baseline measured by the training pipeline. Pass
+    it only for a fresh run: transformers would repeat the evaluation when resuming, and early
+    stopping would count the repeated, non-improving score against its patience.
+    """
     from transformers import Seq2SeqTrainer, Seq2SeqTrainingArguments
 
     optim, evaluation = config.optimization, config.evaluation
@@ -192,6 +199,7 @@ def build_trainer(
         save_strategy="steps",
         save_steps=evaluation.eval_steps,
         logging_steps=max(1, evaluation.eval_steps // 5),
+        eval_on_start=evaluate_at_start,
         load_best_model_at_end=True,
         metric_for_best_model="wer",
         greater_is_better=False,

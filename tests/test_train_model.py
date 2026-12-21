@@ -198,6 +198,19 @@ def test_compute_metrics_scores_like_the_evaluation_pipeline() -> None:
     assert metrics["insertion_rate"] == 0.0
 
 
+def _eval_steps(trainer: Any) -> list[int]:
+    return [e["step"] for e in trainer.state.log_history if "eval_wer" in e]
+
+
+def _patience_after(trainer: Any) -> int:
+    stopping = next(
+        cb
+        for cb in trainer.callback_handler.callbacks
+        if type(cb).__name__ == "EarlyStoppingCallback"
+    )
+    return int(stopping.early_stopping_patience_counter)
+
+
 def _losses(trainer: Any) -> dict[int, float]:
     return {e["step"]: e["loss"] for e in trainer.state.log_history if "loss" in e}
 
@@ -206,10 +219,21 @@ def test_training_resumes_from_the_hub_exactly(tmp_path: Path) -> None:
     config = _tiny_config()
     processor = _processor()
 
-    def make_trainer(output: Path, hub: FakeHub | None, stop: int | None = None) -> Any:
+    def make_trainer(
+        output: Path, hub: FakeHub | None, stop: int | None = None, *, fresh: bool = True
+    ) -> Any:
         model = runner.apply_lora(_tiny_whisper(), config)
         return runner.build_trainer(
-            config, model, processor, TRAIN, VALIDATION, output, hub, stop, use_cpu=True
+            config,
+            model,
+            processor,
+            TRAIN,
+            VALIDATION,
+            output,
+            hub,
+            stop,
+            use_cpu=True,
+            evaluate_at_start=fresh,
         )
 
     # Reference: four uninterrupted steps.
@@ -231,7 +255,7 @@ def test_training_resumes_from_the_hub_exactly(tmp_path: Path) -> None:
     # A new session with an empty disk resumes from the Hub.
     resume = download_for_resume(hub, REPO, tmp_path / "session-2")
     assert resume is not None
-    second = make_trainer(tmp_path / "session-2", hub)
+    second = make_trainer(tmp_path / "session-2", hub, fresh=False)
     second.train(resume_from_checkpoint=str(resume))
 
     resumed = _losses(second)
@@ -239,6 +263,10 @@ def test_training_resumes_from_the_hub_exactly(tmp_path: Path) -> None:
         assert resumed[step] == pytest.approx(expected[step], rel=1e-5), step
     assert second.state.best_model_checkpoint is not None
     assert second.state.best_metric == pytest.approx(reference.state.best_metric)
+    # Step 0 is evaluated once (fresh start), not again when resuming at step 2.
+    assert _eval_steps(reference) == [0, 2, 4]
+    assert _eval_steps(second) == [0, 2, 4]
+    assert _patience_after(second) == _patience_after(reference)
 
     adapter = runner.finish_run(second, config, tmp_path / "session-2", {"device": "cpu"}, hub)
     info = json.loads((adapter / runner.RUN_INFO_FILE).read_text(encoding="utf-8"))

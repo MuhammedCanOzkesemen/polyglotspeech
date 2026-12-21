@@ -5,7 +5,7 @@
 [run]
 name = "e1-lora-pl"
 seed = 42
-hub_repo = "MuhammedCanOzkesemen/whisper-small-pl-lora"
+hub_repo = "muhammedozkesemen/whisper-small-pl-lora"
 
 [model]
 repo_id = "openai/whisper-small"

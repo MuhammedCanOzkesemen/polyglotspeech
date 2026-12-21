@@ -132,8 +132,24 @@ CI (no downloads, no GPU):
 GPU smoke test on Kaggle before E1 (review point 4, `configs/smoke_lora_pl.toml`): the real
 Whisper-small, 320 training utterances, 20 steps, evaluation on 32 validation utterances. It
 records peak GPU memory, losses and validation WER, stops at step 10, and resumes from the Hub
-in a **new Python process** with an empty output directory. E1 starts only if memory fits, the
-losses are finite and decreasing, and the resumed run continues at step 11.
+in a **new Python process** with an empty output directory.
+
+E1 starts only if all gates pass. The gates check mechanics, not learning:
+
+- the resumed run continues at step 11 and evaluation is not repeated on resume;
+- losses and gradient norms are finite, and no loss exceeds twice the first (divergence);
+- the step-0 validation WER matches the Day 2 baseline on the same 32 rows within 3 points.
+  LoRA starts as the identity (its B matrices are zero), so step 0 *is* the baseline model; a
+  bug in labels, the prompt or the metric would show up as a mismatch;
+- peak GPU memory stays below 14 GB of the T4's 15 GB.
+
+A falling loss is **not** a gate (review feedback, agreed): over 20 steps the logged loss
+averages only 2 steps of different sentences, with SpecAugment, LoRA dropout and warm-up, so
+it can rise by chance. It is reported for review. Whether training improves the model is
+measured by E1's validation WER, which is the actual experiment.
+
+E1 also evaluates at step 0 on the full validation split, which re-measures the baseline with
+the training pipeline (expected: 17.27% up to FP16 noise).
 
 ## 7. Experiments (in order, stop early if the answer is clear)
 

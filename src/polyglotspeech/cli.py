@@ -207,7 +207,15 @@ def _run_training(  # pragma: no cover
     print(f"Resuming from {resume.name}" if resume else "Starting from step 0")
 
     trainer = runner.build_trainer(
-        config, model, processor, train_split, eval_split, output_dir, api, stop_after_step
+        config,
+        model,
+        processor,
+        train_split,
+        eval_split,
+        output_dir,
+        api,
+        stop_after_step,
+        evaluate_at_start=resume is None,
     )
     trainer.train(resume_from_checkpoint=str(resume) if resume else None)
     if stop_after_step is not None and trainer.state.global_step >= stop_after_step:
