@@ -44,9 +44,43 @@ or ZeroGPU) decided after measurements; NLP scope reduced in favour of ASR engin
   masking with `mask_time_prob` 0.05, no feature masking at first), LoRA dropout and early
   stopping.
 - **Optimisation**: AdamW, learning rate 3e-4, linear warm-up over 10% of steps, then linear
-  decay; weight decay 0.01, gradient clipping 1.0. Effective batch 32 (16 × 2 accumulation).
+  decay; weight decay 0.01, gradient clipping 1.0. Effective batch 32 (4 × 8 accumulation;
+  see "GPU memory" below).
   FP16 mixed precision with the base weights in FP32 (the T4 has no bf16). At most 5 epochs
   (≈ 445 optimiser steps).
+
+### GPU memory (smoke test run 1)
+
+The first smoke run passed the step-0 check (WER 23.03%, equal to the Day 2 baseline on the
+same 32 rows) and then ran out of memory at the first training step with a micro-batch of 16:
+14.51 of 14.56 GiB in use. Whisper pads every input to 30 s, so the encoder always processes
+1,500 positions per utterance, and the activations of its 12 layers must be kept for the
+backward pass even though the base weights are frozen (LoRA layers in early encoder layers
+need the gradients that flow through them). Memory per step is therefore fixed by the
+micro-batch size, not by the data.
+
+Options considered:
+
+| Option | Effect | Cost |
+|---|---|---|
+| Micro-batch 4, accumulation 8 (**chosen**) | about a quarter of the activation memory | slightly lower throughput; 1,500 positions × 4 still keep the T4 busy |
+| Micro-batch 8, accumulation 4 | about half | might still not fit, with no measured headroom |
+| Gradient checkpointing at 16 | activations recomputed in the backward pass | about 30–40% more compute per step; with PEFT it needs input gradients enabled; more moving parts |
+| `auto_find_batch_size` | halves the batch on OOM | rejected: it does not adjust accumulation, so the effective batch would silently change |
+
+With accumulation the update is the same as with a batch of 32: the trainer normalises the
+loss by the number of label tokens across all 8 micro-batches. Only the random draws of
+dropout and SpecAugment differ. Gradient checkpointing stays the fallback if 4 does not fit.
+
+Safeguards: E1 and the smoke config must have identical model, LoRA, SpecAugment, batch and
+precision settings (a unit test enforces it), so the smoke test's measured peak memory is E1's;
+the smoke test fails above 14 GB; notebooks set `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`
+to avoid fragmentation between generation and training.
+
+The run also printed a warning about a missing `attention_mask`. The encoder ignores it for
+inputs of at most 30 s, which is why the step-0 WER matched, but Whisper's SpecAugment uses it
+to place time masks within the audio. Without it, with a mean utterance of about 12 s, most
+masks would fall on padding. The collator now passes it, as `polyglotspeech eval` already did.
 
 ### Starting hyperparameters (review point 1)
 

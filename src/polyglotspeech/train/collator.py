@@ -8,6 +8,11 @@ The model prepends ``<|startoftranscript|>`` itself when it shifts the labels ri
 the decoder input, so that token is removed from the labels here. Padding positions are set to
 -100, which the loss ignores. Nothing is truncated: audio over 30 s and labels over the
 decoder's length limit are rejected.
+
+The batch includes the feature ``attention_mask`` (1 for audio, 0 for the padding up to 30 s).
+The encoder does not use it, but Whisper's SpecAugment does: without it, time masks are spread
+over the padding as well, and with FLEURS's mean length of about 12 s most of them would mask
+silence. ``generate`` also expects it, as in ``polyglotspeech eval``.
 """
 
 from __future__ import annotations
@@ -25,7 +30,7 @@ MAX_LABEL_TOKENS = 448
 
 
 class WhisperCollator:
-    """Turns :class:`FleursSample` lists into ``input_features`` and ``labels`` tensors."""
+    """Turns :class:`FleursSample` lists into feature, attention-mask and label tensors."""
 
     def __init__(self, processor: Any, language: Language, decoder_start_token_id: int) -> None:
         self._feature_extractor = processor.feature_extractor
@@ -49,8 +54,9 @@ class WhisperCollator:
         features = self._feature_extractor(
             [sample.audio for sample in samples],
             sampling_rate=WHISPER_SAMPLE_RATE,
+            return_attention_mask=True,
             return_tensors="pt",
-        ).input_features
+        )
 
         label_ids: list[list[int]] = []
         for sample in samples:
@@ -68,4 +74,8 @@ class WhisperCollator:
         labels = torch.full((len(samples), width), IGNORE_INDEX, dtype=torch.long)
         for row, ids in enumerate(label_ids):
             labels[row, : len(ids)] = torch.tensor(ids, dtype=torch.long)
-        return {"input_features": features, "labels": labels}
+        return {
+            "input_features": features.input_features,
+            "attention_mask": features.attention_mask,
+            "labels": labels,
+        }

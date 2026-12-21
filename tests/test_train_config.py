@@ -43,6 +43,24 @@ def test_e1_values_are_parsed_with_types() -> None:
     assert data["lora"]["target_modules"][0] == "q_proj"
 
 
+def test_smoke_test_measures_the_memory_of_e1() -> None:
+    # Everything that determines GPU memory per step must match, or the smoke test proves
+    # nothing about E1 (run 1 of the smoke test ran out of memory with a micro-batch of 16).
+    e1 = load_config(CONFIGS / "e1_lora_pl.toml")
+    smoke = load_config(CONFIGS / "smoke_lora_pl.toml")
+
+    assert smoke.base_model == e1.base_model
+    assert smoke.lora == e1.lora
+    assert smoke.spec_augment == e1.spec_augment
+    for name in ("per_device_train_batch_size", "gradient_accumulation_steps", "fp16"):
+        assert getattr(smoke.optimization, name) == getattr(e1.optimization, name), name
+    assert smoke.evaluation.per_device_eval_batch_size == e1.evaluation.per_device_eval_batch_size
+    effective = (
+        e1.optimization.per_device_train_batch_size * e1.optimization.gradient_accumulation_steps
+    )
+    assert effective == 32
+
+
 def _with(section: str, key: str, value: Any) -> dict[str, Any]:
     data = copy.deepcopy(_e1())
     data[section][key] = value

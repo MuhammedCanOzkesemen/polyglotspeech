@@ -33,8 +33,11 @@ weight_decay = 0.01
 max_grad_norm = 1.0
 num_train_epochs = 1
 max_steps = 20
-per_device_train_batch_size = 16
-gradient_accumulation_steps = 2
+# Effective batch 32 = 4 x 8. A micro-batch of 16 ran out of memory on a T4 (15 GB): every input
+# is padded to 30 s, so activation memory is the same for every batch. Keep these equal in
+# smoke_lora_pl.toml and e1_lora_pl.toml so that the smoke test measures E1's memory.
+per_device_train_batch_size = 4
+gradient_accumulation_steps = 8
 fp16 = true
 
 [evaluation]

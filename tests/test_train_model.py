@@ -148,6 +148,9 @@ def test_collator_builds_whisper_labels() -> None:
         "predict_timestamps": False,
     }
     assert tuple(batch["input_features"].shape) == (2, 80, 3000)
+    # 0.5 s of audio = 50 of 3000 frames; the rest is padding.
+    assert batch["attention_mask"].sum(dim=1).tolist() == [50, 50]
+    assert tuple(batch["attention_mask"].shape) == (2, 3000)
     assert batch["labels"].tolist() == [
         [PL, TRANSCRIBE, NO_TIMESTAMPS, 10, 11, EOT, IGNORE_INDEX, IGNORE_INDEX],
         [PL, TRANSCRIBE, NO_TIMESTAMPS, 10, 11, 12, 13, EOT],
