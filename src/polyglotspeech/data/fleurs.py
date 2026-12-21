@@ -139,6 +139,14 @@ def decode_audio(audio_bytes: bytes) -> tuple[npt.NDArray[np.float32], int]:
     return mono, int(sample_rate)
 
 
+def _require_text(row: dict[str, Any], column: str) -> str:
+    """Return a non-empty string column value, rejecting nulls and blank strings."""
+    value = row[column]
+    if not isinstance(value, str) or not value.strip():
+        raise FleursFormatError(f"Sample {row['id']} has an empty {column}")
+    return value
+
+
 def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
     audio_field = row["audio"]
     if not isinstance(audio_field, dict) or not isinstance(audio_field.get("bytes"), bytes):
@@ -153,8 +161,8 @@ def _to_sample(row: dict[str, Any], language: Language) -> FleursSample:
         language=language,
         audio=audio,
         sample_rate=sample_rate,
-        transcription=str(row["transcription"]),
-        raw_transcription=str(row["raw_transcription"]),
+        transcription=_require_text(row, "transcription"),
+        raw_transcription=_require_text(row, "raw_transcription"),
     )
 
 

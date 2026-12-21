@@ -7,7 +7,7 @@ the same schema as the real FLEURS files, using synthetic sine-wave audio.
 from __future__ import annotations
 
 import io
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -56,8 +56,10 @@ def make_fleurs_parquet(tmp_path: Path) -> FleursParquetFactory:
         channels: int = 1,
         audio_bytes: Sequence[bytes | None] | None = None,
         drop_columns: Sequence[str] = (),
+        row_overrides: Mapping[int, Mapping[str, Any]] | None = None,
         name: str = "test.parquet",
     ) -> Path:
+        """Write the file. ``row_overrides`` maps a row index to column values to replace."""
         rows: list[dict[str, Any]] = []
         for index, seconds in enumerate(durations):
             encoded = (
@@ -76,6 +78,8 @@ def make_fleurs_parquet(tmp_path: Path) -> FleursParquetFactory:
                     "gender": index % 2,
                 }
             )
+        for index, values in (row_overrides or {}).items():
+            rows[index].update(values)
         table = pa.Table.from_pylist(rows, schema=FLEURS_SCHEMA)
         if drop_columns:
             table = table.drop_columns(list(drop_columns))

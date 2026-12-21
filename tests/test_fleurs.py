@@ -165,3 +165,14 @@ def test_compute_split_stats_rejects_empty_file(
     path = make_fleurs_parquet(durations=())
     with pytest.raises(FleursFormatError, match="no utterances"):
         compute_split_stats(path)
+
+
+@pytest.mark.parametrize("column", ["transcription", "raw_transcription"])
+@pytest.mark.parametrize("value", [None, "", "   "])
+def test_iter_samples_rejects_missing_transcripts(
+    make_fleurs_parquet: FleursParquetFactory, column: str, value: str | None
+) -> None:
+    # Regression: str(None) used to turn a null transcript into the word "None".
+    path = make_fleurs_parquet(durations=(1.0,), row_overrides={0: {column: value}})
+    with pytest.raises(FleursFormatError, match=f"empty {column}"):
+        list(iter_samples(path, Language.POLISH))
