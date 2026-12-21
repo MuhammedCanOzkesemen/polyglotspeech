@@ -99,8 +99,9 @@ steps, stops, resumes in a new process and checks the mechanics. Smoke run 3 pas
 gates (peak GPU memory 5.48 GB of 15 GB; step-0 WER equal to the baseline on the same rows):
 [results/smoke-lora-pl-56b0ed820704](results/smoke-lora-pl-56b0ed820704). The first two runs
 found an out-of-memory error and three bugs, all fixed and documented in the plan.
-[notebooks/train_e1.ipynb](notebooks/train_e1.ipynb) runs E1 with the validated code; its
-results are *pending*.
+[notebooks/train_e1.ipynb](notebooks/train_e1.ipynb) runs E1. An adapter is published only
+if its validation WER beats the untrained model's; otherwise the run record says that the base
+model stays best. E1 results are *pending*.
 
 ## Development
 

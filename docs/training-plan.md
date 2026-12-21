@@ -136,8 +136,26 @@ and an independent review of the raw log history agrees:
 | Throughput | about 4.5–5 s per optimiser step (32 utterances); 14 s per 32-utterance evaluation | |
 
 The WER at steps 10 and 20 (20.39%, 21.38%) is on 32 utterances, a difference of 6 words: noise,
-not a result. E1 runs **exactly the code the smoke test validated** (it pins `56b0ed8`; later
-commits change only documentation, results and notebooks).
+not a result.
+
+### Best checkpoint versus the untrained model (code review)
+
+The review asked what is published if no checkpoint beats the untrained model. In
+transformers 5.27.1 the step-0 evaluation (`eval_on_start`) does not take part in best-model
+selection (it calls `_evaluate` without `_determine_best_metric`), so the trainer's best
+checkpoint is the best *fine-tuned* one and always exists, even when it is worse than the base
+model; that checkpoint is loaded at the end. The first fix assumed the opposite and a new CI
+test caught it. Since `74129ae`, `finish_run` compares the best checkpoint's validation WER
+with step 0's from the log history and saves and uploads the adapter only if it is strictly
+lower. Otherwise the run record (`adapter/run_info.json`, with `step0_wer`, `best_metric_wer`,
+`best_checkpoint`, `adapter_saved`) states that the base model stays best: a valid result, not
+an error. A parametrised CPU test covers worse, tied and better checkpoints.
+
+E1 pins `74129ae`: the smoke-validated training code (`56b0ed8`) plus this end-of-run change.
+The smoke test is not repeated for it. The change runs after training, in Python and peft's
+`save_pretrained` (which the smoke run already exercised), and CI tests it with the real
+transformers and peft; a GPU rerun would only exercise the branch that smoke runs already
+take, the one that saves the adapter.
 
 ### Starting hyperparameters (review point 1)
 
@@ -263,7 +281,7 @@ would understate the uncertainty.
 
 ## 7b. Running E1
 
-[notebooks/train_e1.ipynb](../notebooks/train_e1.ipynb) installs `56b0ed8`, trains with
+[notebooks/train_e1.ipynb](../notebooks/train_e1.ipynb) installs `74129ae`, trains with
 `configs/e1_lora_pl.toml` on one T4 and writes `e1-report.zip`. It resumes from the Hub when
 the repository has checkpoints from an interrupted session, and stops if the run is already
 complete (`adapter/run_info.json` exists) instead of training again.
@@ -280,9 +298,10 @@ the version, which avoids losing the report as in smoke run 2.
 
 Reported checks (mechanics, as in the smoke test): peak memory recorded and below 14 GB, finite
 losses, first training loss within 2× the step-0 validation loss, step-0 WER on the full
-validation split within 1 point of the Day 2 baseline (17.27%), best checkpoint recorded. The
-best validation WER and its difference from the baseline are reported, not gated; whether the
-difference is significant is decided by the day-4 bootstrap.
+validation split within 1 point of the Day 2 baseline (17.27%, tolerance agreed in review),
+best checkpoint recorded. The outcome is reported, not gated: the step-0 and best validation
+WER, whether an adapter was saved, and the difference from the baseline. Whether the difference
+is significant is decided by the day-4 bootstrap.
 
 ## 8. Risks
 
