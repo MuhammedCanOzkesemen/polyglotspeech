@@ -151,8 +151,16 @@ lower. Otherwise the run record (`adapter/run_info.json`, with `step0_wer`, `bes
 `best_checkpoint`, `adapter_saved`) states that the base model stays best: a valid result, not
 an error. A parametrised CPU test covers worse, tied and better checkpoints.
 
-E1 pins `74129ae`: the smoke-validated training code (`56b0ed8`) plus this end-of-run change.
-The smoke test is not repeated for it. The change runs after training, in Python and peft's
+A second review found that `74129ae` still published the adapter when the step-0 WER was
+missing, claiming a benefit the run never measured. Since `be80699` a run has one of three
+outcomes (`outcome` in the run record): `improved` (adapter saved), `not_improved` and
+`not_compared` (step 0 or a best checkpoint missing; `improved_on_step_0` is null); only
+`improved` saves the adapter. The CLI evaluates step 0 on every fresh run and a resumed run
+restores it from its checkpoint, so `not_compared` is a safeguard, covered by a regression test
+that trains without a step-0 evaluation.
+
+E1 pins `be80699`: the smoke-validated training code (`56b0ed8`) plus these end-of-run changes.
+The smoke test is not repeated for them. The changes run after training, in Python and peft's
 `save_pretrained` (which the smoke run already exercised), and CI tests it with the real
 transformers and peft; a GPU rerun would only exercise the branch that smoke runs already
 take, the one that saves the adapter.
@@ -281,7 +289,7 @@ would understate the uncertainty.
 
 ## 7b. Running E1
 
-[notebooks/train_e1.ipynb](../notebooks/train_e1.ipynb) installs `74129ae`, trains with
+[notebooks/train_e1.ipynb](../notebooks/train_e1.ipynb) installs `be80699`, trains with
 `configs/e1_lora_pl.toml` on one T4 and writes `e1-report.zip`. It resumes from the Hub when
 the repository has checkpoints from an interrupted session, and stops if the run is already
 complete (`adapter/run_info.json` exists) instead of training again.
