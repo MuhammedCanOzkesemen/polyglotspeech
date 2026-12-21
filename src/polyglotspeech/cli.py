@@ -225,7 +225,8 @@ def _run_training(  # pragma: no cover
     device = str(trainer.args.device)
     environment = environment_info(device, _device_name(device))
     adapter_dir = runner.finish_run(trainer, config, output_dir, environment, api)
-    print(runner.describe_outcome(adapter_dir / runner.RUN_INFO_FILE, config.hub_repo))
+    outcome = runner.describe_outcome(adapter_dir / runner.RUN_INFO_FILE)
+    print(f"{outcome}; run record uploaded to {config.hub_repo}")
     return EXIT_OK
 
 
