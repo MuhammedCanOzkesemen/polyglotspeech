@@ -1,0 +1,93 @@
+# Which Whisper model? Plan for experiment B
+
+Status: **prepared, not run**. Measurements and rule were fixed on 22 December 2026, before any
+result. Nothing is trained, no test split is used, and no candidate has a head start.
+
+## 1. Question
+
+Which pretrained Whisper model should the project build on: medium, large-v3 or large-v3-turbo?
+Whisper-small is measured again as the reference, not as a candidate. The background is in
+[quality-roadmap.md](quality-roadmap.md).
+
+| Model | Parameters | Licence | Revision |
+|---|---|---|---|
+| `openai/whisper-medium` | 764 M | Apache 2.0 | `abdf7c39ab9d` |
+| `openai/whisper-large-v3` | 1,543 M | Apache 2.0 | `06f233fe06e7` |
+| `openai/whisper-large-v3-turbo` | 809 M | MIT | `41f01f3fe87f` |
+
+## 2. What is measured
+
+| | Measurement | Data |
+|---|---|---|
+| Accuracy | WER, paired bootstrap as on day 4 | FLEURS validation in Polish, English and Turkish; MLS dev in Polish |
+| Robustness | WER with six competing talkers at 5 dB | FLEURS Polish validation, mixed with its own utterances |
+| | clips for which text is invented | 57 generated clips of silence, white and pink noise and mains hum, in each language |
+| | loops, overlong, truncated and empty outputs | all five sets |
+| Cost | latency (median, 95th percentile) and peak memory, one utterance at a time | 50 Polish utterances, twice |
+| | time per hour of audio and peak memory in batches of 16 | 96 Polish utterances, twice |
+
+All models run in one session on one T4, in FP16, with greedy decoding. Babble and noise are
+generated from a fixed seed, so the models hear identical audio and no further dataset is needed.
+
+## 3. The rule
+
+`polyglotspeech.eval.selection` applies the same steps to every candidate. It sees measurements,
+not names; a test exchanges the names and checks that only the name in the result changes.
+
+1. **Accuracy, Polish first.** A model beats another one if it is demonstrably better on at least
+   one Polish set (FLEURS, MLS, babble) and demonstrably worse on none.
+   - **Losses in English and Turkish count:** it does not win if it is demonstrably worse there by
+     more points than it gains on clean Polish speech.
+   - Without a demonstrated difference in Polish, English and Turkish decide in the same way.
+   - A beaten model is out, however fast it is.
+2. **Cost, only between models that do not beat each other.** The cheaper one is proposed if the
+   95% intervals also rule out a relevant loss: 1.5 points on Polish FLEURS and MLS, 2 points in
+   English and Turkish, 3 points with babble. Cheaper means lower latency or memory, and neither
+   more than 10% higher.
+3. **Otherwise the choice stays open** and is made on the full table.
+
+"Demonstrably" means that the 95% interval of the paired difference excludes 0 and, on MLS, that this
+does not depend on the block length.
+
+## 4. Why this way
+
+- **No weighted score.** One number for accuracy, speed and memory needs weights that nobody can
+  justify, and it hides which model loses what.
+- **"Inconclusive" is not "equal".** A cheaper model must show that it does not lose much; a wide
+  interval is not enough. This can leave the choice open, which is better than a false certainty.
+- **The limits in step 2 are judgements.** They were chosen near the interval widths expected for
+  these sets, with Polish on clean speech as the strictest.
+
+## 5. What people review before deciding
+
+The rule proposes; it does not adopt a model. These results are deliberately not in it:
+
+| Result | Why it is reviewed, not automated |
+|---|---|
+| Text invented without speech | voice activity detection will run before the model (experiment D). It matters if the finalists differ clearly |
+| Loops and other decoding failures | they already raise the WER; the count shows which safeguards are needed |
+| Batch speed and memory | relevant for offline use and for the choice of hardware |
+| Targets | the proposed targets in the roadmap are confirmed or corrected once, with these results |
+
+## 6. Limits
+
+- Validation data chooses the model, so the winner's numbers are slightly optimistic. The test
+  splits are used once, at the end.
+- 338 utterances per language cannot show small differences. With 15 comparisons between
+  candidates, some differences can look demonstrated by chance; one isolated result is weak evidence.
+- MLS dev has 4 speakers. All sets are read speech.
+- Artificial babble and generated noise separate models, but do not replace real rooms and
+  microphones. That is experiment C.
+- Whisper may have seen the public texts during training. This cannot be checked.
+- Speed holds for a T4 with transformers. Another runtime can change the order.
+
+## 7. Running it
+
+[notebooks/model_comparison.ipynb](../notebooks/model_comparison.ipynb) on Kaggle: GPU T4 x2 (one is
+used), Internet on, no secret, *Save Version → Save & Run All*. Expected duration 1.5 to 2 hours
+(*estimate*; about 6 hours of audio per model). It is independent of the diagnosis of E1.
+
+The notebook stops unless the installed code is the pinned commit, and it fails at the end if a
+mechanical check fails: complete sets, pinned models, Whisper-small within 0.2 points of its
+published results, different transcripts per model, same environment. The report is
+`model-comparison-report.zip`.
