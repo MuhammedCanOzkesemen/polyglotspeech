@@ -54,11 +54,30 @@ The best WER was measured on the split that selected the checkpoint, so it is op
 `checks.json`, `baseline_wer` is the Day 2 evaluation run (17.27%), `step0_wer` the same model
 evaluated by the training pipeline.
 
+## Model comparisons
+
+Produced by [notebooks/day4_eval.ipynb](../notebooks/day4_eval.ipynb): the base model and the E1
+adapter on FLEURS Polish validation and MLS Polish dev, in one session.
+
+- `fleurs/` and `mls/`: one evaluation run per model (`base`, `e1`), files as above. In MLS,
+  `sample_id` numbers a block of 10 consecutive segments.
+- `compare-*.json`: bootstrap intervals and error analysis. The error categories are approximate.
+- `bench-*.json`: speed and peak GPU memory for batch sizes 1 and 16.
+- `checks.json`: mechanical checks, adapter commit and conclusions.
+
+| Run | FLEURS | MLS | Code commit |
+|---|---|---|---|
+| `day4-evaluation-d58fe082f5f4` | inconclusive (-1.11 points) | worse (+2.61 points) | `d58fe08` |
+
+The `repetition` lists in these files miss 4 looping E1 outputs on MLS (rows 63, 335, 351 and 408);
+see [docs/evaluation-results.md](../docs/evaluation-results.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
 [FLEURS](https://huggingface.co/datasets/google/fleurs) (Conneau et al., 2022), licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); normalised forms are modified by
-this project's normaliser. Hypotheses were produced by
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), or from
+[MLS](https://huggingface.co/datasets/facebook/multilingual_librispeech) (Pratap et al., 2020), also
+CC BY 4.0; normalised forms are modified by this project's normaliser. Hypotheses were produced by
 [openai/whisper-small](https://huggingface.co/openai/whisper-small) (Apache-2.0). No audio is
 included. Training adapters are stored in a private Hugging Face repository, not here.

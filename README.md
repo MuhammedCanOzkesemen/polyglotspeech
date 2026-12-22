@@ -50,10 +50,21 @@ WER inside the training pipeline, on the same 338 utterances:
 | Whisper-small before training (step 0) | 1,024 of 5,936 | 17.25% | 5.36% |
 | Best checkpoint (step 300) | 956 of 5,936 | 16.11% | 4.82% |
 
-This is 1.15 points (6.6% relative) lower, but **not yet a demonstrated improvement**: the
-validation split also chose the checkpoint, so its WER is optimistic, and the significance test
-is *pending*. Raw results:
+The validation split also chose the checkpoint, so its WER is optimistic. Raw results:
 [results/e1-lora-pl-be8069939ee0](results/e1-lora-pl-be8069939ee0).
+
+### Does E1 beat the base model? No
+
+Both models evaluated in one session, compared with a paired cluster bootstrap:
+
+| Data | Base WER | E1 WER | Difference (95% CI), points | Conclusion |
+|---|---|---|---|---|
+| FLEURS validation | 17.27% | 16.16% | -1.11 (-2.30 to +0.05) | inconclusive |
+| MLS audiobooks (out of domain, 4 speakers) | 14.65% | 17.25% | +2.61 (+1.77 to +3.52) | **worse** |
+
+The gain on FLEURS is not demonstrated, and the model got worse on other speech, most likely by
+overfitting to 1,446 training sentences. The base model stays in use. Analysis and next step:
+[docs/evaluation-results.md](docs/evaluation-results.md).
 
 ## Live demo
 
@@ -116,7 +127,8 @@ gates (peak GPU memory 5.48 GB of 15 GB; step-0 WER equal to the baseline on the
 found an out-of-memory error and three bugs, all fixed and documented in the plan.
 [notebooks/train_e1.ipynb](notebooks/train_e1.ipynb) runs E1. An adapter is published only
 if its validation WER beats the untrained model's; otherwise the run record says that the base
-model stays best. In E1 the best checkpoint did beat it (see
+model stays best. In E1 the best checkpoint did beat it on
+validation, but the later comparison did not confirm an improvement (see
 [Results](#fine-tuning-run-e1-polish-selection-result)).
 
 ## Development

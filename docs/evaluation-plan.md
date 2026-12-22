@@ -1,6 +1,6 @@
 # Day 4 plan: evaluating the fine-tuned model
 
-Status: **reviewed; the evaluation has not run yet**. The method and the decision rules were
+Status: **done**; results in [evaluation-results.md](evaluation-results.md). The method and the decision rules were
 written before E1's result was known, so they are not fitted to it. The block-length sensitivity
 and the stricter matching checks were added in review, after E1's validation WER was known (17.25%
 to 16.11%) but before any MLS result or significance test. The FLEURS and MLS test splits are not
@@ -68,9 +68,9 @@ on the actual file:
   5 and 20 (105 and 28 blocks). If the conclusion changes, MLS is reported as not robust. With 20
   segments only 6 to 8 blocks remain per speaker, which makes that interval about 7% too narrow,
   so it is a check for hidden dependence and not a more careful estimate.
-- **No digits in the references.** Numbers are spelled out, while Whisper often writes digits, so
-  the absolute WER is too high. If fine-tuning changes how numbers are written, this also affects
-  the difference; the `number` substitutions show whether it does.
+- **No digits in the references.** Numbers are spelled out, while Whisper may write digits, which
+  would raise the WER. The `number` substitutions show whether this matters. (It did not: 2 of the
+  base model's substitutions and 5 of E1's.)
 - **Literary, partly archaic text** without punctuation or casing, cut at pauses.
 
 MLS is a guard, not a second chance: a `worse` on MLS is reported next to a gain on FLEURS as
