@@ -42,17 +42,27 @@ def test_segments_are_read_in_file_order_with_their_block(make_mls: Factory) -> 
     assert [s.row_index for s in samples] == list(range(12))
     # Reading order is reversed: the last two rows open the chapter.
     assert [s.sample_id for s in samples] == [1, 1] + [0] * 10
+    assert [s.position for s in samples] == list(range(11, -1, -1))
     assert samples[0].speaker_id == "7"
     assert samples[0].raw_transcription == "zdanie 0"
     assert samples[0].duration_seconds == pytest.approx(0.5)
 
 
-def test_blocks_never_span_chapters() -> None:
+def test_blocks_never_span_speakers() -> None:
     rows = [
-        {"speaker_id": speaker, "chapter_id": "1", "begin_time": time}
-        for speaker, time in (("b", 0.0), ("a", 2.0), ("a", 0.0), ("a", 1.0), ("b", 1.0))
+        {"speaker_id": speaker, "chapter_id": "1", "begin_time": float(time)}
+        for speaker, count in (("b", 2), ("a", 11))
+        for time in range(count)
     ]
-    assert mls.block_ids(rows, block_segments=2) == [2, 1, 0, 0, 2]
+    order = mls.reading_order(rows)
+    assert order[:2] == [(2, 0), (2, 1)]
+    assert order[2:] == [(0, i) for i in range(10)] + [(1, 10)]
+
+
+def test_a_second_chapter_of_a_speaker_is_refused() -> None:
+    rows = [{"speaker_id": "a", "chapter_id": c, "begin_time": 0.0} for c in ("1", "2")]
+    with pytest.raises(FleursFormatError, match="more than one chapter"):
+        mls.reading_order(rows)
 
 
 def test_limit(make_mls: Factory) -> None:

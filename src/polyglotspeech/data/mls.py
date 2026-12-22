@@ -45,7 +45,8 @@ class MlsSample:
     """One MLS segment, with the fields evaluation needs.
 
     ``sample_id`` numbers the block of consecutive segments it belongs to (the group that the
-    bootstrap resamples); ``row_index`` identifies the segment within the pinned file.
+    bootstrap resamples); ``row_index`` identifies the segment within the pinned file;
+    ``position`` is its place in the reading order of its speaker, counted from 0.
     """
 
     sample_id: int
@@ -53,6 +54,7 @@ class MlsSample:
     speaker_id: str
     audio: npt.NDArray[np.float32]
     raw_transcription: str
+    position: int
 
     @property
     def duration_seconds(self) -> float:
@@ -69,22 +71,27 @@ def download_mls_dev() -> Path:
     )
 
 
-def block_ids(rows: Sequence[dict[str, Any]], block_segments: int = BLOCK_SEGMENTS) -> list[int]:
-    """Number the blocks of consecutive segments, in reading order within each chapter.
+def reading_order(rows: Sequence[dict[str, Any]]) -> list[tuple[int, int]]:
+    """Block number and position within the speaker's reading order of every row.
 
-    The file is not in reading order, so segments are ordered by their start time.
+    The file is not in reading order, so segments are ordered by their start time. Each speaker
+    reads a single chapter in this split. A second one would make positions ambiguous, so it is
+    refused.
     """
-    chapters: dict[tuple[str, str], list[int]] = defaultdict(list)
+    speakers: dict[str, list[int]] = defaultdict(list)
     for index, row in enumerate(rows):
-        chapters[(row["speaker_id"], row["chapter_id"])].append(index)
-    blocks = [0] * len(rows)
+        speakers[row["speaker_id"]].append(index)
+    result = [(0, 0)] * len(rows)
     next_block = 0
-    for key in sorted(chapters):
-        ordered = sorted(chapters[key], key=lambda i: float(rows[i]["begin_time"]))
+    for speaker in sorted(speakers):
+        members = speakers[speaker]
+        if len({rows[i]["chapter_id"] for i in members}) != 1:
+            raise FleursFormatError(f"MLS speaker {speaker} has more than one chapter")
+        ordered = sorted(members, key=lambda i: float(rows[i]["begin_time"]))
         for position, index in enumerate(ordered):
-            blocks[index] = next_block + position // block_segments
-        next_block += (len(ordered) - 1) // block_segments + 1
-    return blocks
+            result[index] = (next_block + position // BLOCK_SEGMENTS, position)
+        next_block += (len(ordered) - 1) // BLOCK_SEGMENTS + 1
+    return result
 
 
 def iter_mls_samples(
@@ -105,7 +112,7 @@ def iter_mls_samples(
             raise FleursFormatError(
                 f"{parquet_path.name} is missing columns: {', '.join(sorted(missing))}"
             )
-        blocks = block_ids(parquet_file.read(columns=list(_KEY_COLUMNS)).to_pylist())
+        order = reading_order(parquet_file.read(columns=list(_KEY_COLUMNS)).to_pylist())
     batches = parquet_file.iter_batches(batch_size=batch_size, columns=list(_REQUIRED_COLUMNS))
     row_index = 0
     while True:
@@ -116,11 +123,11 @@ def iter_mls_samples(
         for row in batch.to_pylist():
             if limit is not None and row_index >= limit:
                 return
-            yield _to_sample(row, row_index, blocks[row_index])
+            yield _to_sample(row, row_index, *order[row_index])
             row_index += 1
 
 
-def _to_sample(row: dict[str, Any], row_index: int, block: int) -> MlsSample:
+def _to_sample(row: dict[str, Any], row_index: int, block: int, position: int) -> MlsSample:
     transcript = row["transcript"]
     if not isinstance(transcript, str) or not transcript.strip():
         raise FleursFormatError(f"MLS row {row_index} has an empty transcript")
@@ -135,4 +142,5 @@ def _to_sample(row: dict[str, Any], row_index: int, block: int) -> MlsSample:
         speaker_id=row["speaker_id"],
         audio=audio,
         raw_transcription=transcript,
+        position=position,
     )

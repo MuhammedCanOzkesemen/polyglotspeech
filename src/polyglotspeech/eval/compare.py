@@ -29,6 +29,8 @@ from polyglotspeech.eval.run import SUMMARY_FILE, UTTERANCES_FILE
 REPLICATES = 10_000
 CONFIDENCE = 0.95
 SEED = 20_261_221
+# Block lengths (in segments) of the sensitivity analysis; the main analysis uses 10.
+SENSITIVITY_BLOCKS = (5, 20)
 # Percentile intervals from very few groups are unreliable, so they are refused.
 MIN_CLUSTERS = 20
 
@@ -37,6 +39,7 @@ WORSE = "worse"  # the whole interval is above 0
 INCONCLUSIVE = "inconclusive"  # the interval contains 0: no difference shown (not "equal")
 
 # Settings that change the numbers for reasons other than the model under test.
+# The base model is checked separately (see check_comparable).
 _MUST_MATCH = ("language", "split", "dataset", "normalizer_version", "decoding", "limit")
 
 IntArray = npt.NDArray[np.int64]
@@ -89,13 +92,22 @@ def load_run(directory: Path) -> Run:
 
 
 def check_comparable(baseline: Run, candidate: Run) -> None:
-    """Raise :class:`ComparisonError` unless the runs scored the same utterances the same way."""
+    """Raise :class:`ComparisonError` unless the runs scored the same utterances the same way.
+
+    An adapter is compared with exactly the base model it was merged into; otherwise the
+    difference would mix the effect of the adapter with that of another model.
+    """
     for key in _MUST_MATCH:
         ours, theirs = baseline.summary["config"].get(key), candidate.summary["config"].get(key)
         if ours != theirs:
             raise ComparisonError(f"The runs differ in {key}: {ours!r} and {theirs!r}")
-    for field in ("row_index", "sample_id", "reference_normalized"):
-        if [u[field] for u in baseline.utterances] != [u[field] for u in candidate.utterances]:
+    models = [run.summary["config"].get("model") for run in (baseline, candidate)]
+    if candidate.summary["config"].get("adapter") and models[0] != models[1]:
+        raise ComparisonError(f"The runs differ in the base model: {models[0]} and {models[1]}")
+    for field in ("row_index", "sample_id", "speaker_id", "position", "reference_normalized"):
+        # Runs stored before a field was added do not have it.
+        ours = [u.get(field) for u in baseline.utterances]
+        if ours != [u.get(field) for u in candidate.utterances]:
             raise ComparisonError(f"The runs do not contain the same utterances ({field} differs)")
 
 
@@ -111,6 +123,8 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
         packages = {f"package {k}": v for k, v in environment["packages"].items()}
         return {
             "python": environment["python"],
+            "platform": environment["platform"],
+            "device": environment["device"],
             "device_name": environment["device_name"],
             "installed_commit": environment.get("installed_commit"),
             "batch_size": run.summary["config"]["batch_size"],
@@ -213,6 +227,31 @@ def compare_error_rates(
         clusters=len(totals),
         strata=int(strata.max()) + 1,
     )
+
+
+def block_sensitivity(baseline: Run, candidate: Run) -> dict[int, ErrorRateComparison]:
+    """Repeat the WER comparison with other block lengths, if the runs have a reading order.
+
+    The point estimates are the same; only the intervals change. If the conclusion changes too,
+    it depends on an arbitrary choice and is not robust. Long blocks leave few of them per
+    speaker, which makes a stratified interval slightly too narrow (by about 7% for 7 blocks),
+    so they are no proof of precision.
+
+    Returns:
+        A comparison per block length; empty for data without a reading order (FLEURS).
+    """
+    check_comparable(baseline, candidate)
+    if any(u.get("position") is None for u in baseline.utterances):
+        return {}
+
+    def regroup(run: Run, size: int) -> Run:
+        utterances = [{**u, "sample_id": int(u["position"]) // size} for u in run.utterances]
+        return Run(run.summary, utterances)
+
+    return {
+        size: compare_error_rates(regroup(baseline, size), regroup(candidate, size))
+        for size in SENSITIVITY_BLOCKS
+    }
 
 
 def group_error_rates(

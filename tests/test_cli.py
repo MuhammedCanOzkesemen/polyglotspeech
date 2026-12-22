@@ -9,6 +9,7 @@ import pytest
 from polyglotspeech import cli
 from polyglotspeech.asr.whisper import ModelSpec
 from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
+from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
 from tests.conftest import FleursParquetFactory
@@ -215,7 +216,8 @@ def test_eval_on_mls(
     fake_transcriber: ScriptedTranscriber, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     samples = [
-        MlsSample(4, i, "7", np.zeros(16_000, dtype=np.float32), f"zdanie {i}") for i in range(3)
+        MlsSample(4, i, "7", np.zeros(16_000, dtype=np.float32), f"zdanie {i}", 40 + i)
+        for i in range(3)
     ]
     monkeypatch.setattr(cli, "download_mls_dev", lambda: Path("dev.parquet"))
     monkeypatch.setattr(cli, "iter_mls_samples", lambda path, limit: iter(samples))
@@ -227,6 +229,7 @@ def test_eval_on_mls(
     assert config["dataset"] == {"repo_id": MLS_REPO_ID, "revision": MLS_REVISION}
     lines = (tmp_path / "r" / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
     assert {(json.loads(x)["speaker_id"], json.loads(x)["sample_id"]) for x in lines} == {("7", 4)}
+    assert [json.loads(x)["position"] for x in lines] == [40, 41, 42]
 
 
 @pytest.mark.parametrize(
@@ -254,11 +257,61 @@ def test_compare_writes_a_report(tmp_path: Path, capsys: pytest.CaptureFixture[s
     report = json.loads(output.read_text(encoding="utf-8"))
     assert report["wer"]["conclusion"] == "inconclusive"
     assert report["wer"]["clusters"] == 143
-    assert set(report["errors"]) == {"baseline", "candidate", "groups", "changes"}
+    assert set(report["errors"]) == {"note", "baseline", "candidate", "groups", "changes"}
+    assert report["wer_by_block_segments"] == {}  # FLEURS has no reading order
+    assert report["conclusion_robust_to_block_length"] is None
     printed = capsys.readouterr().out
     assert "WER 17.27% -> 17.27%, difference +0.00 points" in printed
     assert "note" not in printed
     assert cli.main(argv) == cli.EXIT_USAGE_ERROR  # never overwritten
+
+
+def _copy_run(target: Path, position: bool = False, torch: str | None = None) -> str:
+    """Copy the stored Polish baseline, optionally with a reading order or another PyTorch."""
+    target.mkdir()
+    summary = json.loads((_STORED / "pl" / "summary.json").read_text(encoding="utf-8"))
+    if torch:
+        summary["environment"]["packages"]["torch"] = torch
+    (target / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+    lines = (_STORED / "pl" / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines]
+    if position:
+        rows = [{**row, "speaker_id": "7", "position": row["row_index"]} for row in rows]
+    text = "".join(json.dumps(row) + "\n" for row in rows)
+    (target / "utterances.jsonl").write_text(text, encoding="utf-8")
+    return str(target)
+
+
+def test_compare_reports_the_block_length_sensitivity(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # 338 segments make only 17 blocks of 20.
+    monkeypatch.setattr(compare, "MIN_CLUSTERS", 10)
+    run = _copy_run(tmp_path / "run", position=True)
+    output = tmp_path / "c.json"
+
+    argv = ["compare", "--baseline", run, "--candidate", run, "--output", str(output)]
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    clusters = {k: v["clusters"] for k, v in report["wer_by_block_segments"].items()}
+    assert clusters == {"5": 68, "20": 17}
+    assert report["conclusion_robust_to_block_length"] is True
+    assert "blocks of 20 segments" in capsys.readouterr().out
+
+
+def test_compare_can_require_the_same_environment(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    other = _copy_run(tmp_path / "run", torch="2.0")
+    argv = ["compare", "--baseline", str(_STORED / "pl"), "--candidate", other, "--output"]
+
+    assert cli.main([*argv, str(tmp_path / "a.json")]) == cli.EXIT_OK
+    assert "note: the environments differ in package torch" in capsys.readouterr().out
+    strict = [*argv, str(tmp_path / "b.json"), "--require-same-environment"]
+    assert cli.main(strict) == cli.EXIT_DATA_ERROR
+    assert "The environments differ" in capsys.readouterr().err
+    assert not (tmp_path / "b.json").exists()
 
 
 def test_compare_refuses_different_languages(

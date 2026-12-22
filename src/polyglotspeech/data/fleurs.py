@@ -84,6 +84,11 @@ class FleursSample:
         """Always None: FLEURS publishes no speaker ids."""
         return None
 
+    @property
+    def position(self) -> None:
+        """Always None: FLEURS sentences have no reading order."""
+        return None
+
 
 @dataclass(frozen=True, slots=True)
 class SplitStats:

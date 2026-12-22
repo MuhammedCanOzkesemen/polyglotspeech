@@ -142,6 +142,11 @@ def _build_parser() -> argparse.ArgumentParser:
     comparison.add_argument("--baseline", type=Path, required=True, metavar="DIR")
     comparison.add_argument("--candidate", type=Path, required=True, metavar="DIR")
     comparison.add_argument("--output", type=Path, required=True, metavar="FILE")
+    comparison.add_argument(
+        "--require-same-environment",
+        action="store_true",
+        help="fail, instead of printing a note, if GPU, package versions, code or batch differ",
+    )
 
     bench = commands.add_parser(
         "bench", help="measure transcription speed on FLEURS validation audio (needs [asr])"
@@ -380,10 +385,14 @@ def _compare(args: argparse.Namespace) -> int:
         baseline, candidate = compare.load_run(args.baseline), compare.load_run(args.candidate)
         wer = compare.compare_error_rates(baseline, candidate, "words")
         cer = compare.compare_error_rates(baseline, candidate, "chars")
+        blocks = compare.block_sensitivity(baseline, candidate)
+        differences = compare.environment_differences(baseline, candidate)
+        if differences and args.require_same_environment:
+            raise compare.ComparisonError(f"The environments differ: {differences}")
     except compare.ComparisonError as error:
         print(f"error: {error}", file=sys.stderr)
         return EXIT_DATA_ERROR
-    differences = compare.environment_differences(baseline, candidate)
+    robust = all(result.conclusion == wer.conclusion for result in blocks.values())
     report = {
         "baseline": baseline.summary["config"],
         "candidate": candidate.summary["config"],
@@ -395,6 +404,8 @@ def _compare(args: argparse.Namespace) -> int:
         },
         "wer": asdict(wer),
         "cer": asdict(cer),
+        "wer_by_block_segments": {str(size): asdict(result) for size, result in blocks.items()},
+        "conclusion_robust_to_block_length": robust if blocks else None,
         "errors": compare_errors(baseline, candidate),
     }
     _write_json(args.output, report)
@@ -406,6 +417,14 @@ def _compare(args: argparse.Namespace) -> int:
             f"(95% CI {change.low * 100:+.2f} to {change.high * 100:+.2f}): {result.conclusion}"
         )
     print(f"{wer.clusters} independent groups in {wer.strata} strata")
+    for size, result in blocks.items():
+        change = result.difference
+        print(
+            f"blocks of {size} segments: 95% CI {change.low * 100:+.2f} to "
+            f"{change.high * 100:+.2f}: {result.conclusion}"
+        )
+    if not robust:
+        print("note: the conclusion depends on the block length, so it is not robust")
     if differences:
         print(f"note: the environments differ in {', '.join(differences)}")
     return EXIT_OK

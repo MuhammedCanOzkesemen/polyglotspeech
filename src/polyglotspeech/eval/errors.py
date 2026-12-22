@@ -25,6 +25,10 @@ DIACRITICS = "diacritics"  # equal without diacritics, e.g. "zolw" with or witho
 ENDING = "ending"  # same beginning, different ending, e.g. "domu" / "domem"
 SIMILAR = "similar"  # at most a third of the letters differ, e.g. "argentyna" / "argentina"
 OTHER = "other"
+CATEGORIES_NOTE = (
+    "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare "
+    "systems and to find examples, not as exact numbers of inflection or spelling errors."
+)
 SUBSTITUTION_CATEGORIES = (NUMBER, DIACRITICS, ENDING, SIMILAR, OTHER)
 
 _MIN_COMMON_PREFIX = 3
@@ -222,6 +226,7 @@ def compare_errors(baseline: Run, candidate: Run, top: int = 10) -> dict[str, An
     if any(u.get("speaker_id") for u in utterances):
         groups["speaker"] = [str(u.get("speaker_id")) for u in utterances]
     return {
+        "note": CATEGORIES_NOTE,
         "baseline": analyze(baseline),
         "candidate": analyze(candidate),
         "groups": {

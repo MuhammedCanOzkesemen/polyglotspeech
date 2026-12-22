@@ -18,7 +18,13 @@ def make_run(
 ) -> Run:
     """A run with ``errors[i]`` substitutions in 10 reference words per utterance."""
     settings = dict.fromkeys(compare._MUST_MATCH) | {"batch_size": 16} | config
-    environment = {"python": "3.13", "device_name": "T4", "packages": {"torch": "2.11"}}
+    environment = {
+        "python": "3.13",
+        "platform": "Linux",
+        "device": "cuda",
+        "device_name": "T4",
+        "packages": {"torch": "2.11"},
+    }
     counts = [
         {
             "substitutions": e,
@@ -122,6 +128,49 @@ def test_runs_with_different_settings_are_not_compared(key: str) -> None:
 def test_runs_with_different_utterances_are_not_compared() -> None:
     with pytest.raises(ComparisonError, match="same utterances"):
         compare_error_rates(make_run([1] * 40, _singletons(40)), make_run([1] * 40, [0] * 40))
+
+
+def test_an_adapter_is_only_compared_with_its_own_base_model() -> None:
+    clusters = _singletons(40)
+    baseline = make_run([1] * 40, clusters, model={"repo_id": "m", "revision": "a"})
+    candidate = make_run([1] * 40, clusters, model={"repo_id": "m", "revision": "b"})
+    # Two different models without an adapter are a legitimate comparison.
+    assert compare_error_rates(baseline, candidate).conclusion == compare.INCONCLUSIVE
+    candidate.summary["config"]["adapter"] = {"repo_id": "x", "revision": "c"}
+    with pytest.raises(ComparisonError, match="differ in the base model"):
+        compare_error_rates(baseline, candidate)
+
+
+def test_runs_with_different_speakers_are_not_compared() -> None:
+    clusters = _singletons(40)
+    baseline = make_run([1] * 40, clusters, speakers=["a"] * 40)
+    candidate = make_run([1] * 40, clusters, speakers=["a"] * 39 + ["b"])
+    with pytest.raises(ComparisonError, match="speaker_id differs"):
+        compare_error_rates(baseline, candidate)
+
+
+def test_block_sensitivity_changes_the_intervals_only() -> None:
+    # Errors come in runs of 20 segments: short blocks miss that dependence.
+    pattern = ([1] * 20 + [5] * 20) * 10
+    baseline = make_run(pattern, [i // 10 for i in range(400)], speakers=["a"] * 400)
+    candidate = make_run([1] * 400, [i // 10 for i in range(400)], speakers=["a"] * 400)
+    for run in (baseline, candidate):
+        for utterance in run.utterances:
+            utterance["position"] = utterance["row_index"]
+
+    main = compare_error_rates(baseline, candidate)
+    result = compare.block_sensitivity(baseline, candidate)
+
+    assert {size: r.clusters for size, r in result.items()} == {5: 80, 20: 20}
+    assert all(r.difference.estimate == main.difference.estimate for r in result.values())
+    widths = [r.difference.high - r.difference.low for r in (result[5], main, result[20])]
+    assert widths == sorted(widths)
+    assert widths[2] > 1.5 * widths[0]
+
+
+def test_block_sensitivity_needs_a_reading_order() -> None:
+    run = make_run([1] * 40, _singletons(40))
+    assert compare.block_sensitivity(run, run) == {}
 
 
 def test_too_few_groups_and_an_error_free_baseline_are_refused() -> None:

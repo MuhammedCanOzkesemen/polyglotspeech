@@ -56,6 +56,9 @@ class Sample(Protocol):
     def speaker_id(self) -> str | None: ...
 
     @property
+    def position(self) -> int | None: ...
+
+    @property
     def audio(self) -> npt.NDArray[np.float32]: ...
 
     @property
@@ -85,6 +88,7 @@ class UtteranceResult:
     words: ErrorCounts
     chars: ErrorCounts
     speaker_id: str | None = None
+    position: int | None = None  # place in the speaker's reading order (MLS)
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,6 +137,7 @@ def evaluate(
                 words=word_errors(reference_normalized, hypothesis_normalized),
                 chars=char_errors(reference_normalized, hypothesis_normalized),
                 speaker_id=sample.speaker_id,
+                position=sample.position,
             )
 
 
