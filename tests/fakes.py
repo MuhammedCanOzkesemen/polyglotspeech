@@ -34,6 +34,10 @@ class ScriptedTranscriber:
     def device(self) -> str:
         return "cpu"
 
+    @property
+    def precision(self) -> str:
+        return "fp32"
+
     def transcribe(
         self, audios: Sequence[npt.NDArray[np.float32]], language: Language
     ) -> list[str]:
