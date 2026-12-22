@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Protocol
 
 import numpy as np
@@ -29,6 +30,9 @@ _SHORT_FORM_MAX_SAMPLES = round(SHORT_FORM_MAX_SECONDS * WHISPER_SAMPLE_RATE)
 # Decoder prompt (start, language, task and, in short-form, no-timestamps) plus new tokens
 # must stay within Whisper's 448 decoder positions. In long-form the limit is per window.
 MAX_NEW_TOKENS = 440
+# Where a training run stores its adapter in the model repository (see train.runner).
+ADAPTER_SUBFOLDER = "adapter"
+_ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors")
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,6 +101,39 @@ def validate_audio(audio: npt.NDArray[np.float32]) -> None:
         raise ValueError("Audio contains NaN or infinite values")
 
 
+def download_adapter(adapter: ModelSpec) -> Path:
+    """Download a LoRA adapter at a pinned commit and return its local directory.
+
+    Only the configuration and the safetensors weights are fetched, so PEFT cannot fall back
+    to a pickle file, which could run code when loaded.
+    """
+    from huggingface_hub import snapshot_download
+
+    root = snapshot_download(
+        adapter.repo_id,
+        revision=adapter.revision,
+        allow_patterns=[f"{ADAPTER_SUBFOLDER}/{name}" for name in _ADAPTER_FILES],
+    )
+    directory = Path(root) / ADAPTER_SUBFOLDER
+    missing = [name for name in _ADAPTER_FILES if not (directory / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"{adapter.label} has no {ADAPTER_SUBFOLDER}/{missing[0]}")
+    return directory
+
+
+def merge_adapter(model: Any, base: ModelSpec, adapter_dir: Path) -> Any:
+    """Merge LoRA weights into the base model they were trained on.
+
+    The merged model has the base model's architecture, so speed and memory are the same.
+    """
+    from peft import PeftConfig, PeftModel
+
+    trained_on = PeftConfig.from_pretrained(str(adapter_dir)).base_model_name_or_path
+    if trained_on != base.repo_id:
+        raise ValueError(f"The adapter was trained on {trained_on}, not on {base.repo_id}")
+    return PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
+
+
 class WhisperTranscriber:
     """Batch transcription with a Whisper model.
 
@@ -124,8 +161,13 @@ class WhisperTranscriber:
         spec: ModelSpec,
         device: str | None = None,
         decoding: DecodingConfig | None = None,
+        adapter: ModelSpec | None = None,
     ) -> WhisperTranscriber:
-        """Load a pinned model. FP16 on CUDA, FP32 on CPU. Never runs remote code or kernels."""
+        """Load a pinned model. FP16 on CUDA, FP32 on CPU. Never runs remote code or kernels.
+
+        A LoRA ``adapter`` is merged in FP32, the precision it was trained in, before the
+        conversion to FP16: the small weight updates are then rounded only once.
+        """
         import torch  # optional dependency, imported on use
         from transformers import (
             WhisperForConditionalGeneration,
@@ -140,7 +182,7 @@ class WhisperTranscriber:
         model = WhisperForConditionalGeneration.from_pretrained(
             spec.repo_id,
             revision=spec.revision,
-            dtype=dtype,
+            dtype=torch.float32 if adapter else dtype,
             use_safetensors=True,
             trust_remote_code=False,
             # transformers 5 otherwise downloads and runs compiled kernels from the Hub (e.g.
@@ -148,6 +190,8 @@ class WhisperTranscriber:
             # native code, and numerics that can change between runs.
             use_kernels=False,
         )
+        if adapter:
+            model = merge_adapter(model, spec, download_adapter(adapter)).to(dtype)
         model.to(device).eval()
         return cls(model, processor, spec, device, decoding)
 
