@@ -165,6 +165,9 @@ blocked, while `python -m <tool>` runs the same code.
 ## Project documents
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design, data flow, evaluation and security decisions
+- [docs/quality-roadmap.md](docs/quality-roadmap.md) — proposed targets, models and experiments
+- [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
+- [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository
 
 ## Data and licences
