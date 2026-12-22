@@ -3,10 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from polyglotspeech import cli
-from polyglotspeech.data import Split
+from polyglotspeech.asr.whisper import ModelSpec
+from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
 from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
 from tests.conftest import FleursParquetFactory
@@ -91,7 +93,7 @@ def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
 @pytest.fixture
 def fake_transcriber(monkeypatch: pytest.MonkeyPatch) -> ScriptedTranscriber:
     transcriber = ScriptedTranscriber(["sentence number 0", "sentence number one", "x"])
-    monkeypatch.setattr(cli, "_load_transcriber", lambda device: transcriber)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter: transcriber)
     return transcriber
 
 
@@ -163,7 +165,7 @@ def test_eval_refuses_to_overwrite_a_run_before_loading_the_model(
 ) -> None:
     (tmp_path / "summary.json").write_text("{}", encoding="utf-8")
 
-    def must_not_load(device: str | None) -> None:
+    def must_not_load(device: str | None, adapter: object) -> None:
         raise AssertionError("model loaded")
 
     monkeypatch.setattr(cli, "_load_transcriber", must_not_load)
@@ -182,6 +184,111 @@ _COMMIT = "6da00c2368d0ec9cb857b814bd3de261ebda7963"
 
 def _eval_argv(tmp_path: Path) -> list[str]:
     return ["eval", "--lang", "en", "--split", "validation", "--output-dir", str(tmp_path / "r")]
+
+
+def test_eval_records_the_adapter(
+    offline_split: list[tuple[Language, Split]], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    loaded: list[object] = []
+
+    def load(device: str | None, adapter: object) -> ScriptedTranscriber:
+        loaded.append(adapter)
+        return ScriptedTranscriber(["a", "b", "c"])
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
+
+    assert cli.main([*_eval_argv(tmp_path), "--adapter", f"owner/repo@{_COMMIT}"]) == cli.EXIT_OK
+
+    assert loaded == [ModelSpec("owner/repo", _COMMIT)]
+    config = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))["config"]
+    assert config["adapter"] == {"repo_id": "owner/repo", "revision": _COMMIT}
+
+
+@pytest.mark.parametrize("value", ["owner/repo", "owner/repo@main", f"repo@{_COMMIT}"])
+def test_the_adapter_must_be_pinned(tmp_path: Path, value: str) -> None:
+    with pytest.raises(SystemExit) as raised:
+        cli.main([*_eval_argv(tmp_path), "--adapter", value])
+    assert raised.value.code == 2
+
+
+def test_eval_on_mls(
+    fake_transcriber: ScriptedTranscriber, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    samples = [
+        MlsSample(4, i, "7", np.zeros(16_000, dtype=np.float32), f"zdanie {i}") for i in range(3)
+    ]
+    monkeypatch.setattr(cli, "download_mls_dev", lambda: Path("dev.parquet"))
+    monkeypatch.setattr(cli, "iter_mls_samples", lambda path, limit: iter(samples))
+    argv = ["eval", "--lang", "pl", "--split", "validation", "--dataset", "mls"]
+
+    assert cli.main([*argv, "--output-dir", str(tmp_path / "r")]) == cli.EXIT_OK
+
+    config = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))["config"]
+    assert config["dataset"] == {"repo_id": MLS_REPO_ID, "revision": MLS_REVISION}
+    lines = (tmp_path / "r" / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
+    assert {(json.loads(x)["speaker_id"], json.loads(x)["sample_id"]) for x in lines} == {("7", 4)}
+
+
+@pytest.mark.parametrize(
+    "options", [["--lang", "tr", "--split", "validation"], ["--lang", "pl", "--split", "test"]]
+)
+def test_mls_is_limited_to_polish_validation(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], options: list[str]
+) -> None:
+    # Even --final-test does not give access to an MLS test split.
+    argv = ["eval", *options, "--dataset", "mls", "--final-test", "--output-dir"]
+    assert cli.main([*argv, str(tmp_path / "r")]) == cli.EXIT_USAGE_ERROR
+    assert "supports only --lang pl --split validation" in capsys.readouterr().err
+
+
+_STORED = Path(__file__).resolve().parents[1] / "results" / "baseline-validation-36d303948781"
+
+
+def test_compare_writes_a_report(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    output = tmp_path / "new" / "comparison.json"
+    run = str(_STORED / "pl")
+    argv = ["compare", "--baseline", run, "--candidate", run, "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["wer"]["conclusion"] == "inconclusive"
+    assert report["wer"]["clusters"] == 143
+    assert set(report["errors"]) == {"baseline", "candidate", "groups", "changes"}
+    printed = capsys.readouterr().out
+    assert "WER 17.27% -> 17.27%, difference +0.00 points" in printed
+    assert "note" not in printed
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR  # never overwritten
+
+
+def test_compare_refuses_different_languages(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    argv = ["compare", "--baseline", str(_STORED / "pl"), "--candidate", str(_STORED / "tr")]
+    assert cli.main([*argv, "--output", str(tmp_path / "c.json")]) == cli.EXIT_DATA_ERROR
+    assert "The runs differ in language" in capsys.readouterr().err
+    assert not (tmp_path / "c.json").exists()
+
+
+def test_bench_uses_validation_audio(
+    offline_split: list[tuple[Language, Split]],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    transcriber = ScriptedTranscriber([""] * 10)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter: transcriber)
+    output = tmp_path / "bench.json"
+    argv = ["bench", "--lang", "pl", "--limit", "2", "--repeats", "1", "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    assert offline_split == [(Language.POLISH, Split.VALIDATION)]
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["speed"]["utterances"] == 2
+    assert report["peak_gpu_memory_gb"] is None
+    assert "Real-time factor" in capsys.readouterr().out
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
 
 
 def test_eval_runs_when_the_installed_commit_matches(
