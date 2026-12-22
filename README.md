@@ -40,6 +40,21 @@ decoded whole with Whisper's sequential long-form algorithm.
 The FLEURS test split is evaluated once, at the end. Methodology: see
 [ARCHITECTURE.md](ARCHITECTURE.md#6-evaluation-methodology).
 
+### Fine-tuning run E1 (Polish, selection result)
+
+LoRA on the FLEURS training split (2,841 utterances, 5 epochs, 63 minutes on one T4). Validation
+WER inside the training pipeline, on the same 338 utterances:
+
+| Model | Word errors | WER | CER |
+|---|---|---|---|
+| Whisper-small before training (step 0) | 1,024 of 5,936 | 17.25% | 5.36% |
+| Best checkpoint (step 300) | 956 of 5,936 | 16.11% | 4.82% |
+
+This is 1.15 points (6.6% relative) lower, but **not yet a demonstrated improvement**: the
+validation split also chose the checkpoint, so its WER is optimistic, and the significance test
+is *pending*. Raw results:
+[results/e1-lora-pl-be8069939ee0](results/e1-lora-pl-be8069939ee0).
+
 ## Live demo
 
 *Pending (day 8).*
@@ -101,7 +116,8 @@ gates (peak GPU memory 5.48 GB of 15 GB; step-0 WER equal to the baseline on the
 found an out-of-memory error and three bugs, all fixed and documented in the plan.
 [notebooks/train_e1.ipynb](notebooks/train_e1.ipynb) runs E1. An adapter is published only
 if its validation WER beats the untrained model's; otherwise the run record says that the base
-model stays best. E1 results are *pending*.
+model stays best. In E1 the best checkpoint did beat it (see
+[Results](#fine-tuning-run-e1-polish-selection-result)).
 
 ## Development
 
