@@ -98,8 +98,9 @@ are always scored identically.
 
 - Metrics: WER and CER, computed after the shared normaliser.
 - Error breakdown: substitutions, deletions, insertions.
-- Significance: 95% bootstrap confidence interval for the WER difference
-  (baseline vs fine-tuned), resampling utterances.
+- Significance: 95% paired cluster bootstrap confidence interval for the WER difference
+  (baseline vs fine-tuned), resampling FLEURS sentences with all their recordings; see
+  [docs/evaluation-plan.md](docs/evaluation-plan.md).
 - Noise robustness: additive noise at SNR 20, 10, 5 and 0 dB.
 - Reproducibility: fixed seeds, pinned dataset and model revisions, locked dependencies,
   YAML training configs, and every result saved as JSON with its configuration.
