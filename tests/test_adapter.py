@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -37,11 +39,16 @@ def test_download_is_pinned_and_limited_to_safetensors(
         download_adapter(ADAPTER)
 
     (tmp_path / "adapter" / "adapter_model.safetensors").write_bytes(b"")
+    (tmp_path / "adapter" / "run_info.json").write_text("{}", encoding="utf-8")
     assert download_adapter(ADAPTER) == tmp_path / "adapter"
     assert adapter_repo[-1] == {
         "repo_id": "owner/adapter",
         "revision": "a" * 40,
-        "allow_patterns": ["adapter/adapter_config.json", "adapter/adapter_model.safetensors"],
+        "allow_patterns": [
+            "adapter/adapter_config.json",
+            "adapter/adapter_model.safetensors",
+            "adapter/run_info.json",
+        ],
     }
 
 
@@ -91,6 +98,8 @@ def test_the_merged_model_computes_what_the_adapter_was_trained_to(
             torch.nn.init.normal_(parameter)  # zero until trained
     # PEFT would otherwise fetch the real whisper-small config to compare vocabulary sizes.
     trained.save_pretrained(str(tmp_path / "adapter"), save_embedding_layers=False)
+    record = {"config": {"base_model": asdict(BASELINE_MODEL)}}
+    (tmp_path / "adapter" / "run_info.json").write_text(json.dumps(record), encoding="utf-8")
 
     base = _tiny_whisper(transformers, torch)
     before = logits(base)
@@ -116,5 +125,6 @@ def test_the_merged_model_computes_what_the_adapter_was_trained_to(
     assert requested["dtype"] is torch.float32
     assert torch.allclose(logits(merged), logits(trained), atol=1e-5)
     assert not torch.allclose(logits(merged), before, atol=1e-3)
-    with pytest.raises(ValueError, match="trained on openai/whisper-small"):
-        whisper.merge_adapter(base, ModelSpec("other/model", "b" * 40), tmp_path / "adapter")
+    other_revision = ModelSpec(BASELINE_MODEL.repo_id, "b" * 40)
+    with pytest.raises(ValueError, match="trained on openai/whisper-small@973afd24965f, not on"):
+        whisper.merge_adapter(base, other_revision, tmp_path / "adapter")

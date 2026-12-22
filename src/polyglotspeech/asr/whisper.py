@@ -13,6 +13,7 @@ only when a model is loaded, so the rest of the package works without them.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,7 +33,7 @@ _SHORT_FORM_MAX_SAMPLES = round(SHORT_FORM_MAX_SECONDS * WHISPER_SAMPLE_RATE)
 MAX_NEW_TOKENS = 440
 # Where a training run stores its adapter in the model repository (see train.runner).
 ADAPTER_SUBFOLDER = "adapter"
-_ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors")
+_ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors", "run_info.json")
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,8 +105,8 @@ def validate_audio(audio: npt.NDArray[np.float32]) -> None:
 def download_adapter(adapter: ModelSpec) -> Path:
     """Download a LoRA adapter at a pinned commit and return its local directory.
 
-    Only the configuration and the safetensors weights are fetched, so PEFT cannot fall back
-    to a pickle file, which could run code when loaded.
+    Only the configuration, the safetensors weights and the run record are fetched, so PEFT
+    cannot fall back to a pickle file, which could run code when loaded.
     """
     from huggingface_hub import snapshot_download
 
@@ -124,13 +125,17 @@ def download_adapter(adapter: ModelSpec) -> Path:
 def merge_adapter(model: Any, base: ModelSpec, adapter_dir: Path) -> Any:
     """Merge LoRA weights into the base model they were trained on.
 
+    The run record names that model and its revision (PEFT records only the name). Any other
+    revision would silently be a different model.
+
     The merged model has the base model's architecture, so speed and memory are the same.
     """
-    from peft import PeftConfig, PeftModel
+    from peft import PeftModel
 
-    trained_on = PeftConfig.from_pretrained(str(adapter_dir)).base_model_name_or_path
-    if trained_on != base.repo_id:
-        raise ValueError(f"The adapter was trained on {trained_on}, not on {base.repo_id}")
+    record = json.loads((adapter_dir / "run_info.json").read_text(encoding="utf-8"))
+    trained_on = ModelSpec(**record["config"]["base_model"])
+    if trained_on != base:
+        raise ValueError(f"The adapter was trained on {trained_on.label}, not on {base.label}")
     return PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
 
 
