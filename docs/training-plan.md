@@ -1,8 +1,7 @@
 # Day 3 plan: Polish LoRA fine-tuning of Whisper-small
 
-Status: **approved, implementation in progress** (day 3). No training has been run yet; E1
-starts only after the GPU smoke test (section 6) passes. The test split is not used anywhere in
-this plan.
+Status: **E1 has run** (section 7c); its significance is not tested yet. The test split is not
+used anywhere in this plan.
 
 Decisions taken in review: checkpoints on a private Hugging Face Hub repo (option A); E1 on
 FLEURS only, E2 only if E1 needs it; MLS Polish first as an independent out-of-domain
@@ -310,6 +309,37 @@ validation split within 1 point of the Day 2 baseline (17.27%, tolerance agreed 
 best checkpoint recorded. The outcome is reported, not gated: the step-0 and best validation
 WER, whether an adapter was saved, and the difference from the baseline. Whether the difference
 is significant is decided by the day-4 bootstrap.
+
+## 7c. E1 result
+
+Run `results/e1-lora-pl-be8069939ee0` (commit `be80699`, one T4, 445 steps, 63.4 minutes including
+evaluations, peak memory 5.59 GB). All 6 mechanical checks passed. The error counts below are
+recomputed from the logged WER and the 5,936 reference words:
+
+| Step | Word errors | WER | CER | Insertion rate | Validation loss |
+|---|---|---|---|---|---|
+| 0 | 1,024 | 17.25% | 5.36% | 2.38% | 0.5933 |
+| 50 | 1,000 | 16.85% | 4.86% | 1.89% | 0.3098 |
+| 100 | 988 | 16.64% | 4.91% | 2.11% | 0.3015 |
+| 150 | 984 | 16.58% | 5.19% | 2.31% | 0.2988 |
+| 200 | 983 | 16.56% | 4.93% | 2.11% | 0.3076 |
+| 250 | 981 | 16.53% | 5.10% | 2.06% | 0.3016 |
+| **300** | **956** | **16.11%** | **4.82%** | **1.48%** | **0.3070** |
+| 350 | 968 | 16.31% | 4.96% | 1.70% | 0.3124 |
+| 400 | 976 | 16.44% | 4.85% | 1.74% | 0.3144 |
+| 445 | 966 | 16.27% | 4.82% | 1.72% | 0.3136 |
+
+What it shows, and what it does not:
+
+- Outcome `improved`: checkpoint 300 makes 68 fewer word errors than step 0 (-1.15 points, -6.6%
+  relative). Against the Day 2 baseline of 17.27% the difference is -1.16 points.
+- Every checkpoint is below step 0, and insertions fell, so there is no sign of hallucination.
+- Step 300 is probably a slightly lucky pick: checkpoints 350 to 445 average 16.34%. This is the
+  selection effect that makes the best validation WER optimistic.
+- The validation loss is lowest at step 150 and then rises a little, while the training loss keeps
+  falling to about 0.06: mild overfitting to 1,446 training sentences. More epochs of the same
+  data are unlikely to help; more varied data (E3) is the more promising direction.
+- Whether the gain is significant, and whether it holds outside FLEURS, is decided on day 4.
 
 ## 8. Risks
 
