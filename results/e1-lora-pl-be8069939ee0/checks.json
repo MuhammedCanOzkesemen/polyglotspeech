@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "losses and gradient norms finite": true,
+    "peak GPU memory recorded in every log entry": true,
+    "peak GPU memory below 14 GB (T4: 15 GB)": true,
+    "first training loss within 2x of the step-0 validation loss": true,
+    "step-0 WER within 1 point of the Day 2 baseline": true,
+    "best checkpoint recorded": true
+  },
+  "baseline_wer": 0.17267520215633422,
+  "step0_wer": 0.1725067385444744,
+  "best_wer": 0.1610512129380054,
+  "best_checkpoint": "checkpoint-300",
+  "outcome": "improved",
+  "adapter_saved": true,
+  "global_step": 445,
+  "peak_memory_gb": 5.59,
+  "first_train_loss": 0.6321903705596924,
+  "step0_eval_loss": 0.5933447480201721
+}
