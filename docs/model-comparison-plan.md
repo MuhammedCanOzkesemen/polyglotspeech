@@ -41,8 +41,8 @@ not names; a test exchanges the names and checks that only the name in the resul
    - Without a demonstrated difference in Polish, English and Turkish decide in the same way.
    - A beaten model is out, however fast it is.
 2. **Cost, only between models that do not beat each other.** The cheaper one is proposed if the
-   95% intervals also rule out a relevant loss: 1.5 points on Polish FLEURS and MLS, 2 points in
-   English and Turkish, 3 points with babble. Cheaper means lower latency or memory, and neither
+   95% intervals also rule out a relevant loss: more than 1 point on clean speech in any of the three
+   languages, or more than 2 points with babble. Cheaper means lower latency or memory, and neither
    more than 10% higher.
 3. **Otherwise the choice stays open** and is made on the full table.
 
@@ -55,8 +55,17 @@ does not depend on the block length.
   justify, and it hides which model loses what.
 - **"Inconclusive" is not "equal".** A cheaper model must show that it does not lose much; a wide
   interval is not enough. This can leave the choice open, which is better than a false certainty.
-- **The limits in step 2 are judgements.** They were chosen near the interval widths expected for
-  these sets, with Polish on clean speech as the strictest.
+- **The limits in step 2 are judgements about which loss is acceptable.** At the proposed Polish
+  target of 8% WER, 1 point is already 12% more errors.
+- **They were tightened before any result**, on 22 December 2026, from 1.5 points in Polish, 2 in
+  English and Turkish and 3 with babble. Those values followed the expected width of the intervals,
+  which is a reason about the data and not about the user.
+- **The price: step 2 will rarely decide.** The interval on 338 utterances is expected to be about
+  ±0.9 to ±1.1 points wide in Polish and ±1.1 to ±1.4 in Turkish. Two equally good models would pass all
+  five limits in roughly 5-15% of cases, instead of 55-85% before (*estimate* from the stored
+  Whisper-small runs, scaled to lower error rates and assuming independent sets). "Open" is therefore the
+  likely outcome if no model wins on accuracy. It means "not proven", not "equally good" and not
+  "worse".
 
 ## 5. What people review before deciding
 
