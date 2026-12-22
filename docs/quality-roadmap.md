@@ -1,7 +1,7 @@
 # Quality roadmap: from Whisper-small to a system people can rely on
 
-Status: experiments A and B are approved and prepared; **E3 is postponed**; the rest is a proposal.
-No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
+Status: experiment A is done, B is approved and prepared; **E2 and E3 are postponed**; the rest is a
+proposal. No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
 
 ## 1. Conclusion
 
@@ -90,7 +90,7 @@ GPU times are *estimates* for one Kaggle T4. All selection uses validation or de
 
 | | Experiment | Question | GPU time | Decision |
 |---|---|---|---|---|
-| **A** | E1 diagnosis (approved, prepared) | Do gain and loss come together? | 0.5 h | how carefully to fine-tune later |
+| **A** | E1 diagnosis ([done](e1-diagnosis-plan.md)) | Do gain and loss come together? No: at 25% adapter strength there is a gain and no demonstrated loss | 0.5 h | how carefully to fine-tune later |
 | **B** | medium, large-v3 and turbo: accuracy in PL, EN and TR, robustness, speed, memory (approved, prepared) | Which model? | 1.5-2 h | base model; targets fixed |
 | **C** | Robustness of the chosen model and small | Noise, silence, accents | 1-1.5 h | what the system must guard against |
 | **D** | VAD and decoding: at most 3 configurations | Fewer hallucinations without lost words? | 1-1.5 h | serving configuration |
@@ -100,8 +100,9 @@ GPU times are *estimates* for one Kaggle T4. All selection uses validation or de
 
 Total: 8.5 to 13.5 GPU hours including F. Kaggle shows the remaining weekly quota on the notebook page.
 
-**A before B?** They are independent and can run on the same day. If B selects another model, A's
-weights are not used further, but its answer about gain and forgetting still guides F.
+**What A means for F:** E1 moved too far from the base model. If B selects another model, E1's weights are
+not used further, but F should use a lower learning rate and treat adapter strength as an option that is
+fixed beforehand.
 
 ### B. Model comparison
 Same data, normaliser, greedy decoding and paired bootstrap as day 4, plus Polish with competing
@@ -150,7 +151,7 @@ Postponed by decision of 22 December 2026. The table records the options for lat
 
 | Option | Assessment |
 |---|---|
-| E2: lower learning rate, FLEURS only | not recommended: same narrow data |
+| E2: lower learning rate, FLEURS only | postponed: A shows that a milder change can work, but on Whisper-small it stays far from the target, and the data is narrow |
 | E3 on Whisper-small | not recommended if B confirms section 3: it improves a model we would not use |
 | **E3 on the chosen model: FLEURS + VoxPopuli, learning rate 1e-4 or lower, adapter strength chosen on validation** | recommended if Polish misses its target or C shows a specific weakness |
 | Noise augmentation (MUSAN, RIRS) during training | add to E3 only if C shows a large loss in noise |
