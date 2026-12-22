@@ -109,6 +109,11 @@ competing talkers, and `polyglotspeech nonspeech` counts text invented for silen
 [notebooks/model_comparison.ipynb](notebooks/model_comparison.ipynb) compares the candidates for
 the base model with these tools (prepared, not run).
 
+`--model cohere-transcribe-2` selects Cohere Transcribe 2, which supports Polish and English but not
+Turkish. [notebooks/cohere_comparison.ipynb](notebooks/cohere_comparison.ipynb) compares it with the
+Whisper finalists (prepared, not run; [plan](docs/cohere-comparison-plan.md)). `--precision fp32` checks
+whether FP16 changes a result.
+
 ## Training
 
 Polish LoRA fine-tuning needs the optional `train` extra (adds peft and accelerate) and runs
