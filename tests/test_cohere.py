@@ -52,12 +52,14 @@ def tiny() -> tuple[Any, Any]:
     """The real transformers classes with a random two-layer model and a small vocabulary."""
     torch = pytest.importorskip("torch")
     transformers = pytest.importorskip("transformers")
-    from tokenizers import Tokenizer, models, pre_tokenizers
+    from tokenizers import Tokenizer, decoders, models, pre_tokenizers
 
     def tokenizer(special: list[str], words: list[str]) -> Any:
         vocabulary = {token: i for i, token in enumerate([*special, *words])}
         backend = Tokenizer(models.WordLevel(vocabulary, unk_token=special[0]))
         backend.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
+        # Like the published tokenizer: the word-start marker becomes a space.
+        backend.decoder = decoders.Replace("\u2581", " ")
         return transformers.PreTrainedTokenizerFast(
             tokenizer_object=backend,
             unk_token=special[0],
