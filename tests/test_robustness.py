@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import fields, replace
 from typing import Any
 
 import numpy as np
@@ -47,7 +47,9 @@ def test_babble_has_the_requested_level_and_keeps_everything_else(snr_db: float)
         noise = noisy.audio.astype(np.float64) - clean.audio
         assert 10 * np.log10(_power(clean.audio) / _power(noise)) == pytest.approx(snr_db, abs=0.01)
         assert noisy.audio.dtype == np.float32
-        assert replace(noisy, audio=clean.audio) == clean
+        for field in fields(FleursSample):
+            if field.name != "audio":
+                assert getattr(noisy, field.name) == getattr(clean, field.name)
 
 
 def test_babble_is_reproducible() -> None:
