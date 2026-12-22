@@ -1,0 +1,171 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+
+from polyglotspeech.eval import compare
+from polyglotspeech.eval.compare import ComparisonError, Run, compare_error_rates
+
+WORDS = 10
+RESULTS = Path(__file__).resolve().parents[1] / "results" / "baseline-validation-36d303948781"
+
+
+def make_run(
+    errors: list[int], clusters: list[int], speakers: list[str] | None = None, **config: Any
+) -> Run:
+    """A run with ``errors[i]`` substitutions in 10 reference words per utterance."""
+    settings = dict.fromkeys(compare._MUST_MATCH) | {"batch_size": 16} | config
+    environment = {"python": "3.13", "device_name": "T4", "packages": {"torch": "2.11"}}
+    counts = [
+        {
+            "substitutions": e,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": WORDS,
+        }
+        for e in errors
+    ]
+    utterances = [
+        {
+            "row_index": i,
+            "sample_id": cluster,
+            "speaker_id": speakers[i] if speakers else None,
+            "reference_normalized": f"sentence {cluster}",
+            "words": count,
+            "chars": count,
+        }
+        for i, (cluster, count) in enumerate(zip(clusters, counts, strict=True))
+    ]
+    return Run({"config": settings, "environment": environment}, utterances)
+
+
+def _singletons(count: int) -> list[int]:
+    return list(range(count))
+
+
+def test_a_consistent_improvement_is_better_and_a_reversed_comparison_worse() -> None:
+    clusters = _singletons(40)
+    baseline = make_run([3, 4] * 20, clusters)
+    candidate = make_run([2, 3] * 20, clusters)
+
+    result = compare_error_rates(baseline, candidate)
+
+    assert result.conclusion == compare.BETTER
+    # Every utterance improves by one word: the paired difference has no variance at all.
+    assert result.difference.estimate == pytest.approx(-0.1)
+    assert (result.difference.low, result.difference.high) == pytest.approx((-0.1, -0.1))
+    assert result.baseline.estimate == pytest.approx(0.35)
+    assert result.relative_change.estimate == pytest.approx(25 / 35 - 1)
+    assert compare_error_rates(candidate, baseline).conclusion == compare.WORSE
+
+
+def test_identical_and_noisy_runs_are_inconclusive() -> None:
+    clusters = _singletons(40)
+    baseline = make_run([2, 3] * 20, clusters)
+    noisy = make_run([3, 2] * 20, clusters)
+
+    assert compare_error_rates(baseline, baseline).conclusion == compare.INCONCLUSIVE
+    result = compare_error_rates(baseline, noisy)
+    assert result.conclusion == compare.INCONCLUSIVE
+    assert result.difference.low < 0 < result.difference.high
+
+
+def test_intervals_match_the_cluster_robust_standard_error() -> None:
+    """The bootstrap agrees with the analytic (linearised) error of a ratio estimator."""
+    rng = np.random.default_rng(1)
+    clusters = [int(c) for c in np.repeat(np.arange(150), 3)]
+    hardness = np.repeat(rng.integers(0, 5, size=150), 3)
+    errors = [int(e) for e in hardness + rng.integers(0, 2, size=450)]
+    run = make_run(errors, clusters)
+
+    interval = compare_error_rates(run, run).baseline
+
+    totals = np.array(errors).reshape(150, 3).sum(axis=1)
+    standard_error = np.sqrt(((totals - totals.mean()) ** 2).sum()) / (450 * WORDS)
+    assert (interval.high - interval.low) / 2 == pytest.approx(1.96 * standard_error, rel=0.05)
+    # Treating the recordings as independent would claim far more precision.
+    utterances = make_run(errors, _singletons(450))
+    independent = compare_error_rates(utterances, utterances).baseline
+    assert (interval.high - interval.low) > 1.4 * (independent.high - independent.low)
+
+
+def test_groups_are_drawn_within_each_speaker() -> None:
+    # Speakers differ a lot but are perfectly consistent, so stratified draws never vary.
+    speakers = ["a"] * 20 + ["b"] * 20
+    run = make_run([1] * 20 + [9] * 20, _singletons(40), speakers)
+
+    result = compare_error_rates(run, run)
+
+    assert (result.clusters, result.strata) == (40, 2)
+    assert (result.baseline.low, result.baseline.high) == pytest.approx((0.5, 0.5))
+
+
+def test_the_result_is_reproducible() -> None:
+    baseline = make_run([2, 3, 5, 1] * 10, _singletons(40))
+    candidate = make_run([3, 2, 4, 1] * 10, _singletons(40))
+    assert compare_error_rates(baseline, candidate) == compare_error_rates(baseline, candidate)
+
+
+@pytest.mark.parametrize("key", compare._MUST_MATCH)
+def test_runs_with_different_settings_are_not_compared(key: str) -> None:
+    clusters = _singletons(40)
+    baseline = make_run([1] * 40, clusters)
+    candidate = make_run([1] * 40, clusters)
+    candidate.summary["config"][key] = "other"
+    with pytest.raises(ComparisonError, match=f"differ in {key}"):
+        compare_error_rates(baseline, candidate)
+
+
+def test_runs_with_different_utterances_are_not_compared() -> None:
+    with pytest.raises(ComparisonError, match="same utterances"):
+        compare_error_rates(make_run([1] * 40, _singletons(40)), make_run([1] * 40, [0] * 40))
+
+
+def test_too_few_groups_and_an_error_free_baseline_are_refused() -> None:
+    few = make_run([1] * 40, [i // 4 for i in range(40)])
+    with pytest.raises(ComparisonError, match="Only 10 independent groups"):
+        compare_error_rates(few, few)
+    perfect = make_run([0] * 40, _singletons(40))
+    with pytest.raises(ComparisonError, match="no errors"):
+        compare_error_rates(perfect, perfect)
+
+
+def test_environment_differences_are_listed() -> None:
+    baseline = make_run([1], [0])
+    candidate = make_run([1], [0], batch_size=8)
+    candidate.summary["environment"] = {
+        **candidate.summary["environment"],
+        "packages": {"torch": "2.12"},
+    }
+    assert compare.environment_differences(baseline, baseline) == {}
+    assert compare.environment_differences(baseline, candidate) == {
+        "batch_size": [16, 8],
+        "package torch": ["2.11", "2.12"],
+    }
+
+
+def test_group_error_rates_use_corpus_totals() -> None:
+    baseline, candidate = make_run([2, 4, 6], [0, 1, 2]), make_run([1, 1, 6], [0, 1, 2])
+    groups = compare.group_error_rates(baseline, candidate, ["x", "x", "y"])
+    assert groups["x"] == {
+        "utterances": 2,
+        "reference_words": 20,
+        "baseline_wer": pytest.approx(0.3),
+        "candidate_wer": pytest.approx(0.1),
+    }
+    assert groups["y"]["candidate_wer"] == pytest.approx(0.6)
+
+
+def test_stored_baseline_run_loads_and_reproduces_its_wer() -> None:
+    run = compare.load_run(RESULTS / "pl")
+    result = compare_error_rates(run, run)
+    assert result.baseline.estimate == pytest.approx(run.summary["metrics"]["wer"])
+    assert (result.clusters, result.strata) == (143, 1)
+
+
+def test_unreadable_runs_are_reported(tmp_path: Path) -> None:
+    with pytest.raises(ComparisonError, match="not a readable evaluation run"):
+        compare.load_run(tmp_path)
