@@ -1,0 +1,16 @@
+{
+  "code_commit": "d58fe082f5f479ddfff1015597a294405ac6a9ca",
+  "adapter": "muhammedozkesemen/PolyglotSpeech-Whisper-PL@ebc69b743afc6099072da7becee2696d0e7e5254",
+  "checks": {
+    "338 FLEURS and 512 MLS utterances per model": true,
+    "base WER within 1 point of Day 2": true,
+    "E1 WER within 1 point of its training run": true,
+    "the adapter changes the transcripts": true,
+    "same environment for both models": true
+  },
+  "conclusions": {
+    "fleurs": "inconclusive",
+    "mls": "worse",
+    "mls_robust_to_block_length": true
+  }
+}

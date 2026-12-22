@@ -1,0 +1,50 @@
+{
+  "model": {
+    "repo_id": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+  },
+  "adapter": {
+    "repo_id": "muhammedozkesemen/PolyglotSpeech-Whisper-PL",
+    "revision": "ebc69b743afc6099072da7becee2696d0e7e5254"
+  },
+  "language": "pl",
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "sequential"
+  },
+  "speed": {
+    "utterances": 100,
+    "audio_seconds": 941.22,
+    "batch_size": 16,
+    "repeats": 3,
+    "real_time_factor": 0.011548409710800824,
+    "real_time_factor_per_repeat": [
+      0.011386176208537909,
+      0.011548409710800824,
+      0.011657319101803952
+    ],
+    "batch_latency_seconds": {
+      "p50": 1.5759564539999928,
+      "p95": 2.046199076999983,
+      "max": 2.081101704000048
+    }
+  },
+  "peak_gpu_memory_gb": 1.545,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "d58fe082f5f479ddfff1015597a294405ac6a9ca"
+  }
+}
