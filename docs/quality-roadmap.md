@@ -1,7 +1,7 @@
 # Quality roadmap: from Whisper-small to a system people can rely on
 
-Status: **proposal, not decided.** Research and planning only: no training, no new model in use.
-Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
+Status: experiments A and B are approved and prepared; **E3 is postponed**; the rest is a proposal.
+No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
 
 ## 1. Conclusion
 
@@ -13,7 +13,8 @@ E3 on Whisper-small should wait for its result.
 - The requested targets are realistic **with a larger model** and not with Whisper-small.
 - WER on read speech does not show how the system behaves with a real microphone, noise or silence.
   That needs its own measurements and its own targets (section 5).
-- Leading candidate: `whisper-large-v3-turbo`, to be confirmed by measurement.
+- Three candidates (medium, large-v3, large-v3-turbo) are judged by the same rule; none is preferred
+  beforehand.
 
 ## 2. Where we are
 
@@ -69,9 +70,8 @@ Applying that ratio per column gives a rough expectation for our own measurement
 | T4, batch 16, time per hour of audio | 45 s (measured) | 2-3 min (*estimate*) | 4-6 min (*estimate*) | 1.5-3 min (*estimate*) |
 | Cost on Kaggle | free | free | free | free |
 
-Turbo keeps the large encoder and has a very small decoder. Recognition quality comes mostly from the
-encoder, and decoding time mostly from the decoder, hence the expectation of large-model quality at
-a moderate cost. Reports that large-v3 hallucinates more than large-v2 exist, but the source is a
+Turbo keeps the large encoder and has a very small decoder, which should make it fast. How much
+accuracy that costs in Polish and Turkish is not published and is measured in B. Reports that large-v3 hallucinates more than large-v2 exist, but the source is a
 competing vendor; experiment B measures it.
 
 Considered, and not first choice:
@@ -79,7 +79,7 @@ Considered, and not first choice:
 | Model | Reason |
 |---|---|
 | `nvidia/parakeet-tdt-0.6b-v3` (CC BY 4.0) | strong in Polish (7.31% FLEURS, 7.28% MLS in its model card), but no Turkish, and it needs another framework |
-| `Qwen/Qwen3-ASR-1.7B` (Apache 2.0) | supports all three languages; good reference point if turbo misses the targets |
+| `Qwen/Qwen3-ASR-1.7B` (Apache 2.0) | supports all three languages; good reference point if the chosen model misses the targets |
 | `NVIDIA-Nemotron-3.5-Transcribe-30B` | 34 billion parameters; does not fit the free hardware |
 
 Staying with Whisper keeps the whole pipeline (evaluation, LoRA, merging) usable.
@@ -91,22 +91,25 @@ GPU times are *estimates* for one Kaggle T4. All selection uses validation or de
 | | Experiment | Question | GPU time | Decision |
 |---|---|---|---|---|
 | **A** | E1 diagnosis (approved, prepared) | Do gain and loss come together? | 0.5 h | how carefully to fine-tune later |
-| **B** | medium, large-v3 and turbo in PL, EN, TR and MLS | Which model? | 1-1.5 h | base model; targets fixed |
+| **B** | medium, large-v3 and turbo: accuracy in PL, EN and TR, robustness, speed, memory (approved, prepared) | Which model? | 1.5-2 h | base model; targets fixed |
 | **C** | Robustness of the chosen model and small | Noise, silence, accents | 1-1.5 h | what the system must guard against |
 | **D** | VAD and decoding: at most 3 configurations | Fewer hallucinations without lost words? | 1-1.5 h | serving configuration |
 | **E** | INT8 on CPU | How much accuracy does it cost? | 0 h (CPU, 1-2 h) | offer a CPU version or not |
-| **F** | E3 on the chosen model | Does Polish still improve? | 4-7 h | only if B leaves a gap worth it |
+| **F** | E3 on the chosen model (**postponed**) | Does Polish still improve? | 4-7 h | reconsidered after B and C |
 | **G** | Final test, once | The published numbers | 0.5-1 h | none, report only |
 
-Total: 8 to 13 GPU hours including F. Kaggle shows the remaining weekly quota on the notebook page.
+Total: 8.5 to 13.5 GPU hours including F. Kaggle shows the remaining weekly quota on the notebook page.
 
 **A before B?** They are independent and can run on the same day. If B selects another model, A's
 weights are not used further, but its answer about gain and forgetting still guides F.
 
 ### B. Model comparison
-Same data, normaliser, greedy decoding and paired bootstrap as day 4; each model against small and
-turbo against large-v3. **Rule, fixed beforehand:** choose turbo unless large-v3 is `better` by more
-than 1 point in at least one language. Prefer medium only if turbo is `worse` than medium in Polish.
+Same data, normaliser, greedy decoding and paired bootstrap as day 4, plus Polish with competing
+talkers, audio without speech, latency and memory. One rule, fixed beforehand, applies to every
+candidate: Polish accuracy first, losses in English and Turkish count against it, and cost decides
+only between models without a demonstrated difference. An earlier draft of this section preferred
+turbo unless another model was clearly better; that head start was removed. Measurements, rule and
+limits: [model-comparison-plan.md](model-comparison-plan.md).
 
 ### C. Robustness
 | Condition | Data | Metric |
@@ -140,14 +143,16 @@ it often removes information that Whisper uses, and C shows whether there is a n
 faster-whisper / CTranslate2 (MIT), measured on Kaggle's CPU and never on the Windows machine,
 because its unsigned libraries would probably be blocked. Accept INT8 if the upper end of the 95%
 interval of the WER difference is below +0.5 points. Published reference: small in INT8 needs 1m42s for 13
-minutes of audio on a fast 8-thread desktop CPU. Turbo on 2 free cores is probably too slow for live use.
+minutes of audio on a fast 8-thread desktop CPU. Any of the larger models is probably too slow for live use on 2 free cores.
 
 ### F. Fine-tuning, only where it is needed
+Postponed by decision of 22 December 2026. The table records the options for later.
+
 | Option | Assessment |
 |---|---|
 | E2: lower learning rate, FLEURS only | not recommended: same narrow data |
 | E3 on Whisper-small | not recommended if B confirms section 3: it improves a model we would not use |
-| **E3 on turbo: FLEURS + VoxPopuli, learning rate 1e-4 or lower, adapter strength chosen on validation** | recommended if Polish misses its target or C shows a specific weakness |
+| **E3 on the chosen model: FLEURS + VoxPopuli, learning rate 1e-4 or lower, adapter strength chosen on validation** | recommended if Polish misses its target or C shows a specific weakness |
 | Noise augmentation (MUSAN, RIRS) during training | add to E3 only if C shows a large loss in noise |
 | Full fine-tuning | not on a T4: memory, and more forgetting |
 
@@ -163,7 +168,7 @@ Success criteria for F stay: FLEURS `better`, MLS dev not `worse`, no decoding l
 Browser (microphone or file, at most 60 s)
   -> checks: size, type, real decoding, duration
   -> 16 kHz mono -> Silero VAD --no speech--> "No speech detected"
-  -> Whisper large-v3-turbo on ZeroGPU (language chosen by the user, or detected)
+  -> Whisper model chosen in B, on ZeroGPU (language chosen by the user, or detected)
   -> checks: loop, words per second, empty output --suspicious--> visible warning
   -> text; audio and transcript are deleted
 ```
@@ -186,7 +191,7 @@ hosted, which avoids a paid service.
 | Risk | Response |
 |---|---|
 | Our numbers differ from the published ones | B measures them before anything depends on them |
-| Turbo hallucinates in silence | C and D come before the demo; VAD and visible warnings |
+| The chosen model hallucinates in silence | C and D come before the demo; VAD and visible warnings |
 | ZeroGPU rules or quotas change | Docker, notebook and video as fallback |
 | Too many choices on small validation sets | at most 3 configurations per question, rules fixed beforehand, test sets once |
 | Whisper may have seen public benchmark data in training | cannot be checked; stated as a limitation |

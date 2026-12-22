@@ -104,6 +104,11 @@ Each run writes `summary.json` (configuration, versions, GPU, corpus WER/CER) an
 `utterances.jsonl` (per-utterance texts and error counts). The test split is refused unless
 `--final-test` is given; model selection uses the validation split only.
 
+`--model medium`, `large-v3` or `large-v3-turbo` selects a larger model, `--babble-snr 5` adds
+competing talkers, and `polyglotspeech nonspeech` counts text invented for silence and noise.
+[notebooks/model_comparison.ipynb](notebooks/model_comparison.ipynb) compares the candidates for
+the base model with these tools (prepared, not run).
+
 ## Training
 
 Polish LoRA fine-tuning needs the optional `train` extra (adds peft and accelerate) and runs
@@ -166,6 +171,7 @@ blocked, while `python -m <tool>` runs the same code.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design, data flow, evaluation and security decisions
 - [docs/quality-roadmap.md](docs/quality-roadmap.md) — proposed targets, models and experiments
+- [docs/model-comparison-plan.md](docs/model-comparison-plan.md) — how the base model is chosen
 - [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
 - [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository
