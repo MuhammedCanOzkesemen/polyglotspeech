@@ -79,6 +79,11 @@ class FleursSample:
         """Duration of the audio in seconds."""
         return len(self.audio) / self.sample_rate
 
+    @property
+    def speaker_id(self) -> None:
+        """Always None: FLEURS publishes no speaker ids."""
+        return None
+
 
 @dataclass(frozen=True, slots=True)
 class SplitStats:
@@ -117,7 +122,7 @@ def download_split(language: Language, split: Split, cache_dir: Path | None = No
 
 
 @contextmanager
-def _parquet_errors(parquet_path: Path) -> Iterator[None]:
+def parquet_errors(parquet_path: Path) -> Iterator[None]:
     """Translate PyArrow data-corruption failures into :class:`FleursFormatError`.
 
     A damaged file can fail when it is opened (``ArrowInvalid``) or later, while a damaged
@@ -139,7 +144,7 @@ def _parquet_errors(parquet_path: Path) -> Iterator[None]:
 
 def _open_parquet(parquet_path: Path) -> Any:
     """Open a Parquet file and check that it has the columns this module needs."""
-    with _parquet_errors(parquet_path):
+    with parquet_errors(parquet_path):
         parquet_file = pq.ParquetFile(parquet_path)
     columns = set(parquet_file.schema_arrow.names)
     missing = [name for name in _REQUIRED_COLUMNS if name not in columns]
@@ -235,7 +240,7 @@ def iter_samples(
     yielded = 0
     while True:
         # Only the read is guarded: errors raised by the caller at ``yield`` must pass through.
-        with _parquet_errors(parquet_path):
+        with parquet_errors(parquet_path):
             batch = next(batches, None)
         if batch is None:
             return
@@ -254,7 +259,7 @@ def compute_split_stats(parquet_path: Path) -> SplitStats:
     checked by :func:`iter_samples`, which decodes it.
     """
     parquet_file = _open_parquet(parquet_path)
-    with _parquet_errors(parquet_path):
+    with parquet_errors(parquet_path):
         column = parquet_file.read(columns=["num_samples"]).column("num_samples")
     if column.null_count:
         raise FleursFormatError(f"{parquet_path.name} has {column.null_count} null num_samples")
@@ -286,7 +291,7 @@ class FleursSplit(Sequence[FleursSample]):
         if limit is not None and limit <= 0:
             raise ValueError("limit must be a positive integer or None")
         parquet_file = _open_parquet(parquet_path)
-        with _parquet_errors(parquet_path):
+        with parquet_errors(parquet_path):
             table = parquet_file.read(columns=list(_REQUIRED_COLUMNS))
         self._table = table if limit is None else table.slice(0, limit)
         self._language = language
