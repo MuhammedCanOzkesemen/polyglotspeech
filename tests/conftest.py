@@ -17,8 +17,11 @@ from typing import Any
 # tests upstream), set before jiwer imports rapidfuzz. Smart App Control blocks the native
 # modules of recent rapidfuzz releases on the development machine; their files match the
 # PyPI wheels byte for byte. Results are identical; Linux CI tests the native code.
+# Even then rapidfuzz tries to load one native helper, which Smart App Control may block with a
+# notification. Marking it as missing selects rapidfuzz's own fallback without touching the file.
 if sys.platform == "win32":  # pragma: no cover - platform specific
     os.environ.setdefault("RAPIDFUZZ_IMPLEMENTATION", "python")
+    sys.modules["rapidfuzz._feature_detector_cpp"] = None  # type: ignore[assignment]
 
 import numpy as np
 import pyarrow as pa
