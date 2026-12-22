@@ -68,7 +68,7 @@ come from the pinned version and still show no repetition; WER, CER and interval
 The rule fixed in advance for an inconclusive FLEURS result was to consider E2. The size of the MLS
 loss is new information, and E2 alone cannot add the variety that is missing.
 
-**Step 1: a diagnosis without training.** Evaluate what E1 already produced: the checkpoints of
+**Step 1 (done: [result](e1-diagnosis-plan.md#6-result)): a diagnosis without training.** Evaluate what E1 already produced: the checkpoints of
 steps 50, 100 and 200, and the final adapter at 25%, 50% and 75% strength. This shows how gain and
 loss are related along E1's path. It is **not equivalent** to retraining with a lower learning rate
 and can only indicate whether E2 is worth a run. Plan and reading rules:
