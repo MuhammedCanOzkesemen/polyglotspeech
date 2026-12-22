@@ -89,7 +89,8 @@ def test_the_merged_model_computes_what_the_adapter_was_trained_to(
     for name, parameter in trained.named_parameters():
         if "lora_B" in name:
             torch.nn.init.normal_(parameter)  # zero until trained
-    trained.save_pretrained(str(tmp_path / "adapter"))
+    # PEFT would otherwise fetch the real whisper-small config to compare vocabulary sizes.
+    trained.save_pretrained(str(tmp_path / "adapter"), save_embedding_layers=False)
 
     base = _tiny_whisper(transformers, torch)
     before = logits(base)
