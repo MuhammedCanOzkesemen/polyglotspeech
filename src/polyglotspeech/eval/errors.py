@@ -92,6 +92,11 @@ def _repeats_phrase(words: Sequence[str]) -> bool:
     return False
 
 
+def repeats_itself(hypothesis: str, raw_hypothesis: str) -> bool:
+    """Whether an output loops, from its normalised text and the raw output."""
+    return _SYMBOL_LOOP.search(raw_hypothesis) is not None or _repeats_phrase(hypothesis.split())
+
+
 def decoding_failures(reference: str, hypothesis: str, raw_hypothesis: str = "") -> list[str]:
     """Signs of a decoding failure in one utterance, from normalised texts and the raw output."""
     symbol_loop = _SYMBOL_LOOP.search(raw_hypothesis) is not None

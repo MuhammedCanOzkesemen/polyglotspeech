@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from polyglotspeech import cli
-from polyglotspeech.asr.whisper import AdapterSpec
+from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec
 from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
 from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
@@ -94,7 +94,7 @@ def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
 @pytest.fixture
 def fake_transcriber(monkeypatch: pytest.MonkeyPatch) -> ScriptedTranscriber:
     transcriber = ScriptedTranscriber(["sentence number 0", "sentence number one", "x"])
-    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter: transcriber)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter, model: transcriber)
     return transcriber
 
 
@@ -166,7 +166,7 @@ def test_eval_refuses_to_overwrite_a_run_before_loading_the_model(
 ) -> None:
     (tmp_path / "summary.json").write_text("{}", encoding="utf-8")
 
-    def must_not_load(device: str | None, adapter: object) -> None:
+    def must_not_load(device: str | None, adapter: object, model: object) -> None:
         raise AssertionError("model loaded")
 
     monkeypatch.setattr(cli, "_load_transcriber", must_not_load)
@@ -192,7 +192,7 @@ def test_eval_records_the_adapter(
 ) -> None:
     loaded: list[object] = []
 
-    def load(device: str | None, adapter: object) -> ScriptedTranscriber:
+    def load(device: str | None, adapter: object, model: object) -> ScriptedTranscriber:
         loaded.append(adapter)
         return ScriptedTranscriber(["a", "b", "c"])
 
@@ -215,7 +215,7 @@ def test_eval_of_a_scaled_checkpoint(
 ) -> None:
     loaded: list[object] = []
 
-    def load(device: str | None, adapter: object) -> ScriptedTranscriber:
+    def load(device: str | None, adapter: object, model: object) -> ScriptedTranscriber:
         loaded.append(adapter)
         return ScriptedTranscriber(["a", "b", "c"])
 
@@ -267,6 +267,57 @@ def test_eval_on_mls(
     lines = (tmp_path / "r" / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
     assert {(json.loads(x)["speaker_id"], json.loads(x)["sample_id"]) for x in lines} == {("7", 4)}
     assert [json.loads(x)["position"] for x in lines] == [40, 41, 42]
+
+
+def test_eval_with_babble_on_another_model(
+    monkeypatch: pytest.MonkeyPatch, make_fleurs_parquet: FleursParquetFactory, tmp_path: Path
+) -> None:
+    split = make_fleurs_parquet(durations=(1.0,) * 8)
+    monkeypatch.setattr(cli, "download_split", lambda language, split_name: split)
+    loaded: list[object] = []
+
+    def load(device: str | None, adapter: object, model: object) -> ScriptedTranscriber:
+        loaded.append(model)
+        return ScriptedTranscriber(["a", "b"])
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
+    options = ["--model", "medium", "--babble-snr", "5", "--limit", "2"]
+
+    assert cli.main([*_eval_argv(tmp_path), *options]) == cli.EXIT_OK
+
+    assert loaded == [WHISPER_MODELS["medium"]]
+    summary = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))
+    assert summary["config"]["babble_snr_db"] == 5
+    assert summary["metrics"]["num_utterances"] == 2
+
+
+@pytest.mark.parametrize(
+    "options", [["--split", "test"], ["--split", "validation", "--dataset", "mls"]]
+)
+def test_babble_is_limited_to_fleurs_validation(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], options: list[str]
+) -> None:
+    argv = ["eval", "--lang", "pl", *options, "--final-test", "--babble-snr", "5"]
+    assert cli.main([*argv, "--output-dir", str(tmp_path / "r")]) == cli.EXIT_USAGE_ERROR
+    assert "supports only FLEURS validation" in capsys.readouterr().err
+
+
+def test_nonspeech_writes_a_report_for_every_language(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    transcriber = ScriptedTranscriber(["Thank you."] + [""] * 200)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter, model: transcriber)
+    output = tmp_path / "nonspeech.json"
+    argv = ["nonspeech", "--model", "large-v3", "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    counts = {k: v["clips_with_text"] for k, v in report["languages"].items()}
+    assert sum(counts.values()) == 1
+    assert set(counts) == {"pl", "en", "tr"}
+    assert "text for 1 of 57 clips" in capsys.readouterr().out
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR  # never overwritten
 
 
 @pytest.mark.parametrize(
@@ -367,7 +418,7 @@ def test_bench_uses_validation_audio(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     transcriber = ScriptedTranscriber([""] * 10)
-    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter: transcriber)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter, model: transcriber)
     output = tmp_path / "bench.json"
     argv = ["bench", "--lang", "pl", "--limit", "2", "--repeats", "1", "--output", str(output)]
 

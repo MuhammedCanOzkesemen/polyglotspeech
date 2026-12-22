@@ -8,6 +8,7 @@ Usage examples::
     polyglotspeech eval --lang pl --split validation --dataset mls --output-dir results/mls/pl
     polyglotspeech compare --baseline results/a/pl --candidate results/b/pl --output cmp.json
     polyglotspeech bench --lang pl --batch-size 1 --output bench.json
+    polyglotspeech nonspeech --model medium --output nonspeech.json
     polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
 
@@ -21,11 +22,18 @@ import sys
 import time
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
 from polyglotspeech import __version__
-from polyglotspeech.asr.whisper import ADAPTER_SUBFOLDER, BASELINE_MODEL, AdapterSpec, Transcriber
+from polyglotspeech.asr.whisper import (
+    ADAPTER_SUBFOLDER,
+    WHISPER_MODELS,
+    AdapterSpec,
+    ModelSpec,
+    Transcriber,
+)
 from polyglotspeech.data import (
     FLEURS_REPO_ID,
     FLEURS_REVISION,
@@ -93,13 +101,19 @@ def _adapter(args: argparse.Namespace) -> AdapterSpec | None:
     )
 
 
-def _add_adapter_and_device(parser: argparse.ArgumentParser) -> None:
+def _add_model_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--model",
+        choices=tuple(WHISPER_MODELS),
+        default="small",
+        help="Whisper model, pinned to a commit (default: small)",
+    )
     parser.add_argument(
         "--adapter",
         type=_pinned_adapter,
         default=None,
         metavar="OWNER/REPO@COMMIT",
-        help="merge the LoRA adapter of a training run into the baseline model (needs [train])",
+        help="merge the LoRA adapter of a training run into its base model (needs [train])",
     )
     parser.add_argument(
         "--adapter-path",
@@ -157,7 +171,15 @@ def _build_parser() -> argparse.ArgumentParser:
         default="fleurs",
         help="mls: Polish audiobooks, validation only (out-of-domain check)",
     )
-    _add_adapter_and_device(evaluation)
+    evaluation.add_argument(
+        "--babble-snr",
+        type=float,
+        choices=(20.0, 10.0, 5.0, 0.0),
+        default=None,
+        metavar="DB",
+        help="add competing talkers at 20, 10, 5 or 0 dB (FLEURS validation only)",
+    )
+    _add_model_options(evaluation)
     evaluation.add_argument("--output-dir", type=Path, required=True)
     evaluation.add_argument("--batch-size", type=_positive_int, default=16)
     evaluation.add_argument("--limit", type=_positive_int, default=None, metavar="N")
@@ -194,7 +216,13 @@ def _build_parser() -> argparse.ArgumentParser:
     bench.add_argument("--batch-size", type=_positive_int, default=1)
     bench.add_argument("--repeats", type=_positive_int, default=3)
     bench.add_argument("--output", type=Path, required=True, metavar="FILE")
-    _add_adapter_and_device(bench)
+    _add_model_options(bench)
+
+    nonspeech = commands.add_parser(
+        "nonspeech", help="count text invented for silence and noise, per language (needs [asr])"
+    )
+    nonspeech.add_argument("--output", type=Path, required=True, metavar="FILE")
+    _add_model_options(nonspeech)
 
     training = commands.add_parser(
         "train",
@@ -239,11 +267,13 @@ def _data_info(language: Language, split: Split, decode: int | None) -> int:
     return EXIT_OK
 
 
-def _load_transcriber(device: str | None, adapter: AdapterSpec | None) -> Transcriber:
-    """Load the baseline model, with an adapter if given. Tests replace this function."""
+def _load_transcriber(
+    device: str | None, adapter: AdapterSpec | None, model: ModelSpec
+) -> Transcriber:
+    """Load a model, with an adapter if given. Tests replace this function."""
     from polyglotspeech.asr.whisper import WhisperTranscriber  # imports torch on use
 
-    return WhisperTranscriber.from_pretrained(BASELINE_MODEL, device=device, adapter=adapter)
+    return WhisperTranscriber.from_pretrained(model, device=device, adapter=adapter)
 
 
 def _device_name(device: str) -> str | None:
@@ -347,6 +377,7 @@ def _train(args: argparse.Namespace) -> int:
 
 
 def _evaluate(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.robustness import add_babble
     from polyglotspeech.eval.run import (
         RunConfig,
         Sample,
@@ -367,13 +398,16 @@ def _evaluate(args: argparse.Namespace) -> int:
     if use_mls and (args.lang is not Language.POLISH or args.split is not Split.VALIDATION):
         print("error: --dataset mls supports only --lang pl --split validation", file=sys.stderr)
         return EXIT_USAGE_ERROR
+    if args.babble_snr is not None and (use_mls or args.split is not Split.VALIDATION):
+        print("error: --babble-snr supports only FLEURS validation", file=sys.stderr)
+        return EXIT_USAGE_ERROR
     if not _installed_commit_matches(args.expect_commit):
         return EXIT_USAGE_ERROR
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
         return EXIT_USAGE_ERROR
 
-    transcriber = _load_transcriber(args.device, args.adapter)
+    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
     config = RunConfig(
         language=args.lang,
         split=args.split,
@@ -385,12 +419,17 @@ def _evaluate(args: argparse.Namespace) -> int:
         normalizer_version=NORMALIZER_VERSION,
         dataset_repo_id=MLS_REPO_ID if use_mls else FLEURS_REPO_ID,
         adapter=args.adapter,
+        babble_snr_db=args.babble_snr,
     )
-    samples: Iterable[Sample] = (
-        iter_mls_samples(download_mls_dev(), limit=args.limit)
-        if use_mls
-        else iter_samples(download_split(args.lang, args.split), args.lang, limit=args.limit)
-    )
+    samples: Iterable[Sample]
+    if use_mls:
+        samples = iter_mls_samples(download_mls_dev(), limit=args.limit)
+    elif args.babble_snr is not None:
+        # The noise comes from the whole split, also when only some utterances are evaluated.
+        clean = list(iter_samples(download_split(args.lang, args.split), args.lang))
+        samples = islice(add_babble(clean, args.babble_snr), args.limit)
+    else:
+        samples = iter_samples(download_split(args.lang, args.split), args.lang, limit=args.limit)
 
     started = time.perf_counter()
     results = list(evaluate(transcriber, samples, args.lang, args.batch_size))
@@ -475,7 +514,7 @@ def _bench(args: argparse.Namespace) -> int:
     if args.output.exists():
         print(f"error: {args.output} already exists", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter)
+    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
     path = download_split(args.lang, Split.VALIDATION)
     audios = [sample.audio for sample in iter_samples(path, args.lang, limit=args.limit)]
     speed = measure_speed(transcriber, audios, args.lang, args.batch_size, args.repeats)
@@ -495,6 +534,33 @@ def _bench(args: argparse.Namespace) -> int:
         f"Real-time factor {speed['real_time_factor']:.4f}, batch latency "
         f"p50 {latency['p50']:.3f} s, p95 {latency['p95']:.3f} s (batch size {args.batch_size})"
     )
+    return EXIT_OK
+
+
+def _nonspeech(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.robustness import non_speech_clips, transcribe_non_speech
+    from polyglotspeech.eval.run import environment_info
+
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
+    clips = non_speech_clips()
+    languages = {lang.value: transcribe_non_speech(transcriber, clips, lang) for lang in Language}
+    device = transcriber.device
+    report = {
+        "model": asdict(transcriber.model),
+        "adapter": asdict(args.adapter) if args.adapter else None,
+        "decoding": asdict(transcriber.decoding),
+        "languages": languages,
+        "environment": environment_info(device, _device_name(device)),
+    }
+    _write_json(args.output, report)
+    for language, result in languages.items():
+        print(
+            f"{language}: text for {result['clips_with_text']} of {result['clips']} clips "
+            f"without speech, {result['invented_words']} words"
+        )
     return EXIT_OK
 
 
@@ -518,6 +584,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _compare(args)
         if args.command == "bench":
             return _bench(args)
+        if args.command == "nonspeech":
+            return _nonspeech(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)
