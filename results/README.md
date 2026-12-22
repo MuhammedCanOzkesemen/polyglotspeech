@@ -40,6 +40,20 @@ Two earlier smoke runs are described in
 [docs/training-plan.md](../docs/training-plan.md#gpu-memory-smoke-test-run-1): the first ran
 out of memory, the second exposed three bugs that `56b0ed8` fixes.
 
+## Training runs
+
+Produced by [notebooks/train_e1.ipynb](../notebooks/train_e1.ipynb) with `polyglotspeech train`;
+same files as the smoke tests. Checkpoints and the adapter are in a private Hugging Face
+repository.
+
+| Run | Config | Outcome | Step-0 WER | Best WER (selection) | Peak GPU memory | Code commit |
+|---|---|---|---|---|---|---|
+| `e1-lora-pl-be8069939ee0` | `configs/e1_lora_pl.toml` | `improved` | 17.25% | 16.11% (step 300) | 5.59 GB | `be80699` |
+
+The best WER was measured on the split that selected the checkpoint, so it is optimistic. In
+`checks.json`, `baseline_wer` is the Day 2 evaluation run (17.27%), `step0_wer` the same model
+evaluated by the training pipeline.
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
