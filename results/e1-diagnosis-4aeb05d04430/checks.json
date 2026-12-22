@@ -1,0 +1,48 @@
+{
+  "code_commit": "4aeb05d044303db3de2ced92dd6daa0c4bf20859",
+  "adapter": "muhammedozkesemen/PolyglotSpeech-Whisper-PL@ebc69b743afc6099072da7becee2696d0e7e5254",
+  "checks": {
+    "338 FLEURS and 512 MLS utterances per model": true,
+    "base and E1 within 0.2 points of day 4": true,
+    "checkpoints within 1 point of their training WER": true,
+    "all models write different MLS transcripts": true,
+    "same environment for all models": true
+  },
+  "criteria": {
+    "e1": {
+      "FLEURS better": false,
+      "MLS not worse": false,
+      "no decoding loops": false
+    },
+    "step-50": {
+      "FLEURS better": false,
+      "MLS not worse": false,
+      "no decoding loops": false
+    },
+    "step-100": {
+      "FLEURS better": false,
+      "MLS not worse": false,
+      "no decoding loops": false
+    },
+    "step-200": {
+      "FLEURS better": false,
+      "MLS not worse": false,
+      "no decoding loops": false
+    },
+    "scale-25": {
+      "FLEURS better": true,
+      "MLS not worse": true,
+      "no decoding loops": true
+    },
+    "scale-50": {
+      "FLEURS better": true,
+      "MLS not worse": false,
+      "no decoding loops": false
+    },
+    "scale-75": {
+      "FLEURS better": true,
+      "MLS not worse": false,
+      "no decoding loops": false
+    }
+  }
+}
