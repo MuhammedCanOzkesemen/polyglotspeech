@@ -31,9 +31,11 @@ _SHORT_FORM_MAX_SAMPLES = round(SHORT_FORM_MAX_SECONDS * WHISPER_SAMPLE_RATE)
 # Decoder prompt (start, language, task and, in short-form, no-timestamps) plus new tokens
 # must stay within Whisper's 448 decoder positions. In long-form the limit is per window.
 MAX_NEW_TOKENS = 440
-# Where a training run stores its adapter in the model repository (see train.runner).
+# Where a training run stores its final adapter in the model repository (see train.runner).
 ADAPTER_SUBFOLDER = "adapter"
-_ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors", "run_info.json")
+_ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors")
+# The run record names the exact base model. It applies to the run's checkpoints too.
+_RUN_RECORD = f"{ADAPTER_SUBFOLDER}/run_info.json"
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +49,30 @@ class ModelSpec:
     def label(self) -> str:
         """Short identifier for logs and result directories."""
         return f"{self.repo_id}@{self.revision[:12]}"
+
+
+@dataclass(frozen=True, slots=True)
+class AdapterSpec:
+    """A LoRA adapter of a training run, pinned to a commit of its model repository.
+
+    ``path`` is the directory within the repository: the final adapter, or a checkpoint such as
+    ``checkpoints/checkpoint-50``. ``scale`` multiplies the learned weight change: 0 would be the
+    base model, 1 is the adapter as trained.
+    """
+
+    repo_id: str
+    revision: str
+    path: str = ADAPTER_SUBFOLDER
+    scale: float = 1.0
+
+    def __post_init__(self) -> None:
+        if not 0 < self.scale <= 1:
+            raise ValueError("The adapter scale must be above 0 and at most 1")
+
+    @property
+    def label(self) -> str:
+        """Short identifier for messages."""
+        return f"{self.repo_id}@{self.revision[:12]}/{self.path}"
 
 
 BASELINE_MODEL = ModelSpec("openai/whisper-small", "973afd24965f72e36ca33b3055d56a652f456b4d")
@@ -102,41 +128,43 @@ def validate_audio(audio: npt.NDArray[np.float32]) -> None:
         raise ValueError("Audio contains NaN or infinite values")
 
 
-def download_adapter(adapter: ModelSpec) -> Path:
-    """Download a LoRA adapter at a pinned commit and return its local directory.
+def download_adapter(adapter: AdapterSpec) -> tuple[Path, ModelSpec]:
+    """Download a LoRA adapter at a pinned commit.
 
     Only the configuration, the safetensors weights and the run record are fetched, so PEFT
     cannot fall back to a pickle file, which could run code when loaded.
+
+    Returns:
+        The adapter's local directory and the base model it was trained on.
     """
     from huggingface_hub import snapshot_download
 
-    root = snapshot_download(
-        adapter.repo_id,
-        revision=adapter.revision,
-        allow_patterns=[f"{ADAPTER_SUBFOLDER}/{name}" for name in _ADAPTER_FILES],
-    )
-    directory = Path(root) / ADAPTER_SUBFOLDER
-    missing = [name for name in _ADAPTER_FILES if not (directory / name).is_file()]
-    if missing:
-        raise FileNotFoundError(f"{adapter.label} has no {ADAPTER_SUBFOLDER}/{missing[0]}")
-    return directory
+    files = [*(f"{adapter.path}/{name}" for name in _ADAPTER_FILES), _RUN_RECORD]
+    root = Path(snapshot_download(adapter.repo_id, revision=adapter.revision, allow_patterns=files))
+    for name in files:
+        if not (root / name).is_file():
+            raise FileNotFoundError(f"{adapter.repo_id}@{adapter.revision[:12]} has no {name}")
+    record = json.loads((root / _RUN_RECORD).read_text(encoding="utf-8"))
+    return root / adapter.path, ModelSpec(**record["config"]["base_model"])
 
 
-def merge_adapter(model: Any, base: ModelSpec, adapter_dir: Path) -> Any:
-    """Merge LoRA weights into the base model they were trained on.
+def merge_adapter(model: Any, adapter_dir: Path, scale: float = 1.0) -> Any:
+    """Merge LoRA weights into the model, optionally at reduced strength.
 
-    The run record names that model and its revision (PEFT records only the name). Any other
-    revision would silently be a different model.
-
-    The merged model has the base model's architecture, so speed and memory are the same.
+    LoRA adds ``lora_B @ lora_A`` (times a constant) to each weight matrix, so scaling
+    ``lora_B`` scales the whole change. The merged model has the base model's architecture, so
+    speed and memory are the same.
     """
+    import torch
     from peft import PeftModel
 
-    record = json.loads((adapter_dir / "run_info.json").read_text(encoding="utf-8"))
-    trained_on = ModelSpec(**record["config"]["base_model"])
-    if trained_on != base:
-        raise ValueError(f"The adapter was trained on {trained_on.label}, not on {base.label}")
-    return PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
+    adapted = PeftModel.from_pretrained(model, str(adapter_dir))
+    if scale != 1:
+        with torch.no_grad():
+            for name, parameter in adapted.named_parameters():
+                if "lora_B" in name:
+                    parameter.mul_(scale)
+    return adapted.merge_and_unload()
 
 
 class WhisperTranscriber:
@@ -166,12 +194,13 @@ class WhisperTranscriber:
         spec: ModelSpec,
         device: str | None = None,
         decoding: DecodingConfig | None = None,
-        adapter: ModelSpec | None = None,
+        adapter: AdapterSpec | None = None,
     ) -> WhisperTranscriber:
         """Load a pinned model. FP16 on CUDA, FP32 on CPU. Never runs remote code or kernels.
 
         A LoRA ``adapter`` is merged in FP32, the precision it was trained in, before the
-        conversion to FP16: the small weight updates are then rounded only once.
+        conversion to FP16: the small weight updates are then rounded only once. It is refused
+        for any other base model or revision than the one it was trained on.
         """
         import torch  # optional dependency, imported on use
         from transformers import (
@@ -179,6 +208,13 @@ class WhisperTranscriber:
             WhisperProcessor,
         )
 
+        adapter_dir = None
+        if adapter:
+            adapter_dir, trained_on = download_adapter(adapter)
+            if trained_on != spec:
+                raise ValueError(
+                    f"{adapter.label} was trained on {trained_on.label}, not on {spec.label}"
+                )
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         dtype = torch.float16 if device.startswith("cuda") else torch.float32
         processor = WhisperProcessor.from_pretrained(
@@ -195,8 +231,8 @@ class WhisperTranscriber:
             # native code, and numerics that can change between runs.
             use_kernels=False,
         )
-        if adapter:
-            model = merge_adapter(model, spec, download_adapter(adapter)).to(dtype)
+        if adapter and adapter_dir:
+            model = merge_adapter(model, adapter_dir, adapter.scale).to(dtype)
         model.to(device).eval()
         return cls(model, processor, spec, device, decoding)
 

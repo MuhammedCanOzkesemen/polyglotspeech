@@ -11,9 +11,10 @@ import huggingface_hub
 import pytest
 
 from polyglotspeech.asr import whisper
-from polyglotspeech.asr.whisper import BASELINE_MODEL, ModelSpec, download_adapter
+from polyglotspeech.asr.whisper import BASELINE_MODEL, AdapterSpec, ModelSpec, download_adapter
 
-ADAPTER = ModelSpec("owner/adapter", "a" * 40)
+ADAPTER = AdapterSpec("owner/adapter", "a" * 40)
+RECORD = json.dumps({"config": {"base_model": asdict(BASELINE_MODEL)}})
 
 
 @pytest.fixture
@@ -39,8 +40,8 @@ def test_download_is_pinned_and_limited_to_safetensors(
         download_adapter(ADAPTER)
 
     (tmp_path / "adapter" / "adapter_model.safetensors").write_bytes(b"")
-    (tmp_path / "adapter" / "run_info.json").write_text("{}", encoding="utf-8")
-    assert download_adapter(ADAPTER) == tmp_path / "adapter"
+    (tmp_path / "adapter" / "run_info.json").write_text(RECORD, encoding="utf-8")
+    assert download_adapter(ADAPTER) == (tmp_path / "adapter", BASELINE_MODEL)
     assert adapter_repo[-1] == {
         "repo_id": "owner/adapter",
         "revision": "a" * 40,
@@ -50,6 +51,32 @@ def test_download_is_pinned_and_limited_to_safetensors(
             "adapter/run_info.json",
         ],
     }
+
+
+def test_a_checkpoint_uses_the_run_record_of_its_run(
+    adapter_repo: list[dict[str, Any]], tmp_path: Path
+) -> None:
+    checkpoint = tmp_path / "checkpoints" / "checkpoint-50"
+    checkpoint.mkdir(parents=True)
+    (checkpoint / "adapter_config.json").write_text("{}", encoding="utf-8")
+    (checkpoint / "adapter_model.safetensors").write_bytes(b"")
+    (tmp_path / "adapter").mkdir()
+    (tmp_path / "adapter" / "run_info.json").write_text(RECORD, encoding="utf-8")
+
+    spec = AdapterSpec("owner/adapter", "a" * 40, path="checkpoints/checkpoint-50")
+
+    assert download_adapter(spec) == (checkpoint, BASELINE_MODEL)
+    assert adapter_repo[-1]["allow_patterns"] == [
+        "checkpoints/checkpoint-50/adapter_config.json",
+        "checkpoints/checkpoint-50/adapter_model.safetensors",
+        "adapter/run_info.json",
+    ]
+
+
+@pytest.mark.parametrize("scale", [0, -0.5, 1.01, float("nan")])
+def test_the_scale_must_be_a_fraction(scale: float) -> None:
+    with pytest.raises(ValueError, match="scale"):
+        AdapterSpec("owner/adapter", "a" * 40, scale=scale)
 
 
 def _tiny_whisper(transformers: Any, torch: Any) -> Any:
@@ -98,8 +125,7 @@ def test_the_merged_model_computes_what_the_adapter_was_trained_to(
             torch.nn.init.normal_(parameter)  # zero until trained
     # PEFT would otherwise fetch the real whisper-small config to compare vocabulary sizes.
     trained.save_pretrained(str(tmp_path / "adapter"), save_embedding_layers=False)
-    record = {"config": {"base_model": asdict(BASELINE_MODEL)}}
-    (tmp_path / "adapter" / "run_info.json").write_text(json.dumps(record), encoding="utf-8")
+    (tmp_path / "adapter" / "run_info.json").write_text(RECORD, encoding="utf-8")
 
     base = _tiny_whisper(transformers, torch)
     before = logits(base)
@@ -127,4 +153,15 @@ def test_the_merged_model_computes_what_the_adapter_was_trained_to(
     assert not torch.allclose(logits(merged), before, atol=1e-3)
     other_revision = ModelSpec(BASELINE_MODEL.repo_id, "b" * 40)
     with pytest.raises(ValueError, match="trained on openai/whisper-small@973afd24965f, not on"):
-        whisper.merge_adapter(base, other_revision, tmp_path / "adapter")
+        whisper.WhisperTranscriber.from_pretrained(other_revision, device="cpu", adapter=ADAPTER)
+
+    # A scaled adapter moves every weight exactly that fraction of the way.
+    start, full = _tiny_whisper(transformers, torch).state_dict(), merged.state_dict()
+    quarter = whisper.merge_adapter(
+        _tiny_whisper(transformers, torch), tmp_path / "adapter", scale=0.25
+    ).state_dict()
+    changed = [name for name in start if not torch.equal(start[name], full[name])]
+    assert changed
+    for name in start:
+        expected = start[name] + 0.25 * (full[name] - start[name])
+        assert torch.allclose(quarter[name], expected, atol=1e-6)

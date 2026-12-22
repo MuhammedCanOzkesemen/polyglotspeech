@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from polyglotspeech import __version__
-from polyglotspeech.asr.whisper import BASELINE_MODEL, ModelSpec, Transcriber
+from polyglotspeech.asr.whisper import ADAPTER_SUBFOLDER, BASELINE_MODEL, AdapterSpec, Transcriber
 from polyglotspeech.data import (
     FLEURS_REPO_ID,
     FLEURS_REVISION,
@@ -62,20 +62,58 @@ def _commit_hash(value: str) -> str:
     return value
 
 
-def _pinned_model(value: str) -> ModelSpec:
+def _pinned_adapter(value: str) -> AdapterSpec:
     repo_id, _, revision = value.partition("@")
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo_id):
         raise argparse.ArgumentTypeError("must be OWNER/REPO@COMMIT")
-    return ModelSpec(repo_id, _commit_hash(revision))
+    return AdapterSpec(repo_id, _commit_hash(revision))
+
+
+def _adapter_path(value: str) -> str:
+    if not re.fullmatch(r"adapter|checkpoints/checkpoint-\d+", value):
+        raise argparse.ArgumentTypeError("must be 'adapter' or 'checkpoints/checkpoint-STEP'")
+    return value
+
+
+def _adapter_scale(value: str) -> float:
+    number = float(value)
+    if not 0 < number <= 1:
+        raise argparse.ArgumentTypeError("must be above 0 and at most 1")
+    return number
+
+
+def _adapter(args: argparse.Namespace) -> AdapterSpec | None:
+    """The adapter options combined. Options that would be ignored are an error."""
+    if args.adapter is None:
+        if args.adapter_path != ADAPTER_SUBFOLDER or args.adapter_scale != 1:
+            raise argparse.ArgumentTypeError("--adapter-path and --adapter-scale need --adapter")
+        return None
+    return AdapterSpec(
+        args.adapter.repo_id, args.adapter.revision, args.adapter_path, args.adapter_scale
+    )
 
 
 def _add_adapter_and_device(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--adapter",
-        type=_pinned_model,
+        type=_pinned_adapter,
         default=None,
         metavar="OWNER/REPO@COMMIT",
         help="merge the LoRA adapter of a training run into the baseline model (needs [train])",
+    )
+    parser.add_argument(
+        "--adapter-path",
+        type=_adapter_path,
+        default=ADAPTER_SUBFOLDER,
+        metavar="PATH",
+        help="directory in the adapter repository, e.g. checkpoints/checkpoint-50",
+    )
+    parser.add_argument(
+        "--adapter-scale",
+        type=_adapter_scale,
+        default=1.0,
+        metavar="S",
+        help="strength of the adapter, above 0 and at most 1 (diagnosis only)",
     )
     parser.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
 
@@ -201,7 +239,7 @@ def _data_info(language: Language, split: Split, decode: int | None) -> int:
     return EXIT_OK
 
 
-def _load_transcriber(device: str | None, adapter: ModelSpec | None) -> Transcriber:
+def _load_transcriber(device: str | None, adapter: AdapterSpec | None) -> Transcriber:
     """Load the baseline model, with an adapter if given. Tests replace this function."""
     from polyglotspeech.asr.whisper import WhisperTranscriber  # imports torch on use
 
@@ -462,7 +500,13 @@ def _bench(args: argparse.Namespace) -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command-line interface and return a process exit code."""
-    args = _build_parser().parse_args(argv)
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if "adapter" in args:
+        try:
+            args.adapter = _adapter(args)
+        except argparse.ArgumentTypeError as error:
+            parser.error(str(error))
     logging.basicConfig(
         level=logging.INFO if args.verbose else logging.WARNING,
         format="%(levelname)s %(name)s: %(message)s",
