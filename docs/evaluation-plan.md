@@ -1,7 +1,10 @@
 # Day 4 plan: evaluating the fine-tuned model
 
-Status: **proposal, for review**. Written while E1 was training and before its result was known,
-so the rules below cannot be fitted to the outcome. The FLEURS and MLS test splits are not used.
+Status: **reviewed; the evaluation has not run yet**. The method and the decision rules were
+written before E1's result was known, so they are not fitted to it. The block-length sensitivity
+and the stricter matching checks were added in review, after E1's validation WER was known (17.25%
+to 16.11%) but before any MLS result or significance test. The FLEURS and MLS test splits are not
+used.
 
 ## 1. What is compared
 
@@ -19,6 +22,14 @@ come from the training pipeline (mixed precision, unmerged adapter).
 
 The adapter is downloaded at a pinned commit, safetensors only, and merged into the base model in
 FP32 before the conversion to FP16.
+
+`compare` checks that the two runs match and refuses them otherwise: the same utterances,
+references, sentences, speakers and reading positions; the same dataset revision, normaliser and
+decoding; and, for an adapter, the same base model revision. The adapter itself is only merged
+into the exact base revision named in its run record. FLEURS publishes no speaker ids, so speakers
+can be matched for MLS only. The notebook also passes `--require-same-environment`, which turns a
+different GPU, package version, code commit or batch size into an error. That is an option and not
+the default, because later comparisons (such as CPU INT8 against GPU) differ on purpose.
 
 ## 2. Statistics
 
@@ -53,6 +64,10 @@ on the actual file:
   generalise to new speakers. Resampling 4 speakers would not give a usable interval. Instead,
   blocks of 10 consecutive segments (54 blocks, about 2.5 minutes each) are resampled within each
   speaker, and the WER is also reported per speaker.
+- **Block length.** 10 segments is the main analysis and decides. The comparison is repeated with
+  5 and 20 (105 and 28 blocks). If the conclusion changes, MLS is reported as not robust. With 20
+  segments only 6 to 8 blocks remain per speaker, which makes that interval about 7% too narrow,
+  so it is a check for hidden dependence and not a more careful estimate.
 - **No digits in the references.** Numbers are spelled out, while Whisper often writes digits, so
   the absolute WER is too high. If fine-tuning changes how numbers are written, this also affects
   the difference; the `number` substitutions show whether it does.
@@ -74,7 +89,8 @@ for evaluation would rule them out as E3 training data.
 - WER by duration, by presence of digits and, for MLS, by speaker;
 - the utterances that improved or got worse the most, to read by hand.
 
-These are simple string rules, not a morphological analysis. On the Polish baseline, 306 of 813
+The categories are **approximate**: simple string rules, not a morphological analysis. The report
+says so, and they are used to compare systems and find examples, not as exact error counts. On the Polish baseline, 306 of 813
 substitutions are `similar` and 135 `ending`: over half are near misses, not unrelated words.
 There is one overlong output and no empty, truncated or repeating one, so an increase after
 fine-tuning would stand out.
@@ -106,7 +122,7 @@ serving decision: it needs a new dependency and a separate check that quantisati
 | FLEURS | MLS | Conclusion |
 |---|---|---|
 | better | better or inconclusive | adapter becomes the candidate for the final test |
-| better | worse | domain adaptation; report both, consider E3 before the final test |
+| better | worse | domain adaptation; report both results together, consider E3 before the final test |
 | inconclusive | any | no improvement claimed; consider E2 |
 | worse | any | keep the base model |
 
@@ -119,8 +135,9 @@ polyglotspeech compare --baseline base/fleurs --candidate e1/fleurs --output fle
 polyglotspeech bench --lang pl --batch-size 1 --output speed.json
 ```
 
-Add `--dataset mls` to the `eval` commands for the out-of-domain check. A Kaggle notebook that runs
-all of it, pinned to a merged commit and to the adapter's commit, follows once E1 has finished.
+Add `--dataset mls` to the `eval` commands for the out-of-domain check.
+[notebooks/day4_eval.ipynb](../notebooks/day4_eval.ipynb) runs all of it on Kaggle, pinned to a
+code commit, and accepts only the adapter whose run record is the published E1 record.
 
 ## References
 
