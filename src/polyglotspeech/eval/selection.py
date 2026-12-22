@@ -76,6 +76,13 @@ class Cost:
     latency_seconds: float
     memory_gb: float
 
+    def alongside(self, other: Cost) -> Cost:
+        """Cost of this model while another one stays loaded for the remaining languages.
+
+        Adding the two peaks slightly overstates the memory: only one model computes at a time.
+        """
+        return Cost(self.latency_seconds, self.memory_gb + other.memory_gb)
+
 
 @dataclass(frozen=True, slots=True)
 class Proposal:
@@ -84,6 +91,9 @@ class Proposal:
     remaining: tuple[str, ...]
     reason: str
 
+
+# Two systems that use the same model for a language do not differ in it.
+SAME_MODEL = Gain(0.0, 0.0, 0.0, demonstrated=False)
 
 Gains = Mapping[str, Gain]  # by measurement, for one ordered pair of models
 

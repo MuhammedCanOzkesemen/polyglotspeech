@@ -10,6 +10,7 @@ from polyglotspeech.eval.selection import (
     COST,
     MAX_POSSIBLE_LOSS,
     OPEN,
+    SAME_MODEL,
     Cost,
     Gain,
     Proposal,
@@ -152,3 +153,18 @@ def test_a_gain_is_read_from_a_comparison_report() -> None:
     assert gain.reversed() == Gain(-0.02, -0.03, -0.01, demonstrated=True)
     assert not Gain.from_report(_report("better", False)).demonstrated
     assert not Gain.from_report(_report("inconclusive", True)).demonstrated
+
+
+def test_an_added_model_for_some_languages_can_only_win_on_accuracy() -> None:
+    whisper, added = Cost(1.0, 4.0), Cost(0.1, 4.5)
+    routed = added.alongside(whisper)
+    assert routed == Cost(0.1, 8.5)
+
+    def decide(**changes: Gain) -> Proposal:
+        gains = {**_gains(**changes), "tr-fleurs": SAME_MODEL}
+        return propose({("routed", "whisper"): gains}, {"routed": routed, "whisper": whisper})
+
+    assert decide(pl_fleurs=_shown(1)) == Proposal(("routed",), ACCURACY)
+    assert decide(pl_fleurs=_shown(-1)) == Proposal(("whisper",), ACCURACY)
+    # It always needs more memory, so equal accuracy is not enough, however fast it is.
+    assert decide().reason == OPEN
