@@ -8,6 +8,7 @@ morphological analysis; ``ending`` in particular only suggests an inflection err
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections import Counter
 from collections.abc import Sequence
@@ -42,9 +43,11 @@ _UNDECOMPOSABLE = str.maketrans({"\u0142": "l", "\u0131": "i"})
 EMPTY = "empty"  # no output
 TRUNCATED = "truncated"  # fewer than half of the reference words
 OVERLONG = "overlong"  # over 1.5 times the reference words and at least 5 more
-REPETITION = "repetition"  # a phrase said 3 times in a row that the reference does not repeat
+REPETITION = "repetition"  # a phrase 3 times in a row, unlike the reference, or a symbol loop
 _MAX_PHRASE_WORDS = 5
 _REPETITIONS = 3
+# The same symbol 5 times in a row. Normalisation removes symbols, so only the raw output shows it.
+_SYMBOL_LOOP = re.compile(r"([^\w\s])\1{4,}")
 
 
 def strip_diacritics(word: str) -> str:
@@ -89,17 +92,18 @@ def _repeats_phrase(words: Sequence[str]) -> bool:
     return False
 
 
-def decoding_failures(reference: str, hypothesis: str) -> list[str]:
-    """Signs of a decoding failure in one utterance."""
+def decoding_failures(reference: str, hypothesis: str, raw_hypothesis: str = "") -> list[str]:
+    """Signs of a decoding failure in one utterance, from normalised texts and the raw output."""
+    symbol_loop = _SYMBOL_LOOP.search(raw_hypothesis) is not None
     ref, hyp = reference.split(), hypothesis.split()
     if not hyp:
-        return [EMPTY]
+        return [EMPTY, REPETITION] if symbol_loop else [EMPTY]
     failures = []
     if len(hyp) < 0.5 * len(ref):
         failures.append(TRUNCATED)
     if len(hyp) > 1.5 * len(ref) and len(hyp) >= len(ref) + 5:
         failures.append(OVERLONG)
-    if _repeats_phrase(hyp) and not _repeats_phrase(ref):
+    if symbol_loop or (_repeats_phrase(hyp) and not _repeats_phrase(ref)):
         failures.append(REPETITION)
     return failures
 
@@ -153,7 +157,7 @@ def analyze(run: Run, top: int = 25) -> dict[str, Any]:
             categories[substitution_category(*pair)] += 1
             pairs[pair] += 1
         boundary_errors += word_boundary_errors(reference, hypothesis)
-        for failure in decoding_failures(reference, hypothesis):
+        for failure in decoding_failures(reference, hypothesis, utterance["hypothesis"]):
             failures[failure].append(utterance["row_index"])
 
     words = run.summary["metrics"]["words"]

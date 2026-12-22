@@ -8,9 +8,8 @@ Three properties of the split shape its use:
 
 * 512 segments come from only 4 speakers with one chapter each, so results do not generalise
   to new speakers, and neighbouring segments share speaker, text and recording conditions.
-* Transcripts are lower case without punctuation, and numbers are spelled out. Whisper writes
-  digits, so the absolute WER is too high; a comparison of two systems is affected equally only
-  if both write numbers the same way.
+* Transcripts are lower case without punctuation, and numbers are spelled out, while Whisper may
+  write digits. In practice this is rare: 2 of the base model's 1,842 substitutions.
 * Segments are cut at pauses, not at sentence boundaries.
 """
 

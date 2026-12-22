@@ -44,6 +44,19 @@ def test_decoding_failures(reference: str, hypothesis: str, expected: list[str])
     assert errors.decoding_failures(reference, hypothesis) == expected
 
 
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        # Regression: E1 closed a quotation over and over on MLS until the token limit.
+        ("\u201ea b c" + "\u201d" * 40, [errors.REPETITION]),
+        ("A b c...", []),
+    ],
+)
+def test_symbol_loops_are_found_in_the_raw_output(raw: str, expected: list[str]) -> None:
+    assert errors.decoding_failures("a b c", "a b c", raw) == expected
+    assert errors.decoding_failures("a b c", "", raw) == [errors.EMPTY, *expected]
+
+
 def test_word_boundary_errors_count_merged_and_split_words() -> None:
     assert errors.word_boundary_errors("na pewno tak", "napewno tak") == 1
     assert errors.word_boundary_errors("naprawdę tak", "na prawdę tak") == 1
