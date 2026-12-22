@@ -94,6 +94,24 @@ def test_cost_decides_only_if_a_relevant_loss_is_ruled_out() -> None:
     assert _propose(same, same, same, Cost(0.5, 4.0), MIDDLE, MIDDLE).reason == OPEN
 
 
+@pytest.mark.parametrize(
+    ("name", "possible_loss", "reason"),
+    [
+        ("pl_fleurs", 0.009, COST),
+        ("pl_fleurs", 0.011, OPEN),
+        ("en_fleurs", 0.011, OPEN),
+        ("tr_fleurs", 0.011, OPEN),
+        ("pl_babble", 0.019, COST),
+        ("pl_babble", 0.021, OPEN),
+    ],
+)
+def test_the_limit_is_1_point_on_clean_speech_and_2_with_babble(
+    name: str, possible_loss: float, reason: str
+) -> None:
+    gains = _gains(**{name: Gain(0.0, -possible_loss, possible_loss, demonstrated=False)})
+    assert _propose(gains, gains, _gains(), FAST, MIDDLE, SLOW).reason == reason
+
+
 def test_a_beaten_model_cannot_win_on_cost() -> None:
     worse = _gains(pl_mls=_shown(-1))
     assert _propose(worse, _gains(), _gains(), FAST, MIDDLE, SLOW) == Proposal(("b",), COST)

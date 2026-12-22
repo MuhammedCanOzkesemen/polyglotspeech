@@ -22,14 +22,15 @@ from polyglotspeech.eval.compare import INCONCLUSIVE
 CLEAN_POLISH = ("pl-fleurs", "pl-mls")
 POLISH = (*CLEAN_POLISH, "pl-babble")
 OTHER_LANGUAGES = ("en-fleurs", "tr-fleurs")
-# Step 2: the largest WER loss that the interval may still contain. Polish is the strictest;
-# speech with babble has a higher error rate and therefore wider intervals.
+# Step 2: the largest WER loss that the interval may still contain: 1 point on clean speech and
+# 2 points with babble. This judges which loss is acceptable, not how precise the data are, so
+# near-equal models will often stay open.
 MAX_POSSIBLE_LOSS = {
-    "pl-fleurs": 0.015,
-    "pl-mls": 0.015,
-    "pl-babble": 0.03,
-    "en-fleurs": 0.02,
-    "tr-fleurs": 0.02,
+    "pl-fleurs": 0.01,
+    "pl-mls": 0.01,
+    "pl-babble": 0.02,
+    "en-fleurs": 0.01,
+    "tr-fleurs": 0.01,
 }
 # Latency and memory within 10% count as the same.
 COST_MARGIN = 0.1
