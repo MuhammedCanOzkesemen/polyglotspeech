@@ -94,7 +94,7 @@ def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
 @pytest.fixture
 def fake_transcriber(monkeypatch: pytest.MonkeyPatch) -> ScriptedTranscriber:
     transcriber = ScriptedTranscriber(["sentence number 0", "sentence number one", "x"])
-    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter, model: transcriber)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *options: transcriber)
     return transcriber
 
 
@@ -166,7 +166,7 @@ def test_eval_refuses_to_overwrite_a_run_before_loading_the_model(
 ) -> None:
     (tmp_path / "summary.json").write_text("{}", encoding="utf-8")
 
-    def must_not_load(device: str | None, adapter: object, model: object) -> None:
+    def must_not_load(*options: object) -> None:
         raise AssertionError("model loaded")
 
     monkeypatch.setattr(cli, "_load_transcriber", must_not_load)
@@ -192,7 +192,9 @@ def test_eval_records_the_adapter(
 ) -> None:
     loaded: list[object] = []
 
-    def load(device: str | None, adapter: object, model: object) -> ScriptedTranscriber:
+    def load(
+        device: object, adapter: object, model: object, precision: object
+    ) -> ScriptedTranscriber:
         loaded.append(adapter)
         return ScriptedTranscriber(["a", "b", "c"])
 
@@ -215,7 +217,9 @@ def test_eval_of_a_scaled_checkpoint(
 ) -> None:
     loaded: list[object] = []
 
-    def load(device: str | None, adapter: object, model: object) -> ScriptedTranscriber:
+    def load(
+        device: object, adapter: object, model: object, precision: object
+    ) -> ScriptedTranscriber:
         loaded.append(adapter)
         return ScriptedTranscriber(["a", "b", "c"])
 
@@ -276,7 +280,9 @@ def test_eval_with_babble_on_another_model(
     monkeypatch.setattr(cli, "download_split", lambda language, split_name: split)
     loaded: list[object] = []
 
-    def load(device: str | None, adapter: object, model: object) -> ScriptedTranscriber:
+    def load(
+        device: object, adapter: object, model: object, precision: object
+    ) -> ScriptedTranscriber:
         loaded.append(model)
         return ScriptedTranscriber(["a", "b"])
 
@@ -306,7 +312,7 @@ def test_nonspeech_writes_a_report_for_every_language(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     transcriber = ScriptedTranscriber(["Thank you."] + [""] * 200)
-    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter, model: transcriber)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *options: transcriber)
     output = tmp_path / "nonspeech.json"
     argv = ["nonspeech", "--model", "large-v3", "--output", str(output)]
 
@@ -418,7 +424,7 @@ def test_bench_uses_validation_audio(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     transcriber = ScriptedTranscriber([""] * 10)
-    monkeypatch.setattr(cli, "_load_transcriber", lambda device, adapter, model: transcriber)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *options: transcriber)
     output = tmp_path / "bench.json"
     argv = ["bench", "--lang", "pl", "--limit", "2", "--repeats", "1", "--output", str(output)]
 
@@ -531,3 +537,76 @@ def test_train_refuses_a_different_installed_commit(
 
     assert exit_code == cli.EXIT_USAGE_ERROR
     assert recorded_training == []
+
+
+def _must_not_load(*options: object) -> ScriptedTranscriber:
+    raise AssertionError("the model must not be loaded")
+
+
+@pytest.mark.parametrize("command", ["eval", "bench"])
+def test_a_language_the_model_does_not_know_is_refused_before_loading(
+    command: str,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    output = str(tmp_path / "r")
+    options = {
+        "eval": ["--split", "validation", "--output-dir", output],
+        "bench": ["--output", output],
+    }[command]
+
+    argv = [command, "--model", "cohere-transcribe-2", "--lang", "tr", *options]
+
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+    assert "cohere-transcribe-2 does not support Turkish" in capsys.readouterr().err
+
+
+def test_nonspeech_skips_languages_the_model_does_not_know(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    transcriber = ScriptedTranscriber([""] * 200)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *options: transcriber)
+    output = tmp_path / "nonspeech.json"
+
+    argv = ["nonspeech", "--model", "cohere-transcribe-2", "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert set(report["languages"]) == {"pl", "en"}
+    assert report["precision"] == "fp32"
+
+
+def test_a_whisper_adapter_is_refused_for_another_model_family(tmp_path: Path) -> None:
+    options = ["--model", "cohere-transcribe-2", "--adapter", f"owner/repo@{_COMMIT}"]
+    with pytest.raises(SystemExit) as raised:
+        cli.main([*_eval_argv(tmp_path), *options])
+    assert raised.value.code == 2
+
+
+@pytest.mark.parametrize(
+    ("model", "family"),
+    [("large-v3", "WhisperTranscriber"), ("cohere-transcribe-2", "CohereTranscriber")],
+)
+def test_each_model_is_loaded_by_its_family_with_the_chosen_precision(
+    model: str,
+    family: str,
+    offline_split: list[tuple[Language, Split]],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    loaded: list[tuple[object, object]] = []
+
+    def load(spec: object, **options: object) -> ScriptedTranscriber:
+        loaded.append((spec, options["precision"]))
+        return ScriptedTranscriber(["a", "b", "c"])
+
+    monkeypatch.setattr(getattr(cli, family), "from_pretrained", load)
+
+    argv = [*_eval_argv(tmp_path), "--model", model, "--precision", "fp32"]
+
+    assert cli.main(argv) == cli.EXIT_OK
+    assert loaded == [(cli.MODELS[model], "fp32")]
+    config = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))["config"]
+    assert config["precision"] == "fp32"

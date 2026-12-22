@@ -9,6 +9,7 @@ Usage examples::
     polyglotspeech compare --baseline results/a/pl --candidate results/b/pl --output cmp.json
     polyglotspeech bench --lang pl --batch-size 1 --output bench.json
     polyglotspeech nonspeech --model medium --output nonspeech.json
+    polyglotspeech eval --model cohere-transcribe-2 --lang en --split validation --output-dir r/en
     polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
 
@@ -27,12 +28,16 @@ from pathlib import Path
 from typing import Any
 
 from polyglotspeech import __version__
+from polyglotspeech.asr.cohere import COHERE_LANGUAGES, COHERE_MODELS, CohereTranscriber
 from polyglotspeech.asr.whisper import (
     ADAPTER_SUBFOLDER,
+    FP16,
+    FP32,
     WHISPER_MODELS,
     AdapterSpec,
     ModelSpec,
     Transcriber,
+    WhisperTranscriber,
 )
 from polyglotspeech.data import (
     FLEURS_REPO_ID,
@@ -53,6 +58,8 @@ from polyglotspeech.text import NORMALIZER_VERSION
 EXIT_OK = 0
 EXIT_USAGE_ERROR = 2
 EXIT_DATA_ERROR = 3
+
+MODELS = {**WHISPER_MODELS, **COHERE_MODELS}
 
 logger = logging.getLogger(__name__)
 
@@ -96,6 +103,8 @@ def _adapter(args: argparse.Namespace) -> AdapterSpec | None:
         if args.adapter_path != ADAPTER_SUBFOLDER or args.adapter_scale != 1:
             raise argparse.ArgumentTypeError("--adapter-path and --adapter-scale need --adapter")
         return None
+    if args.model not in WHISPER_MODELS:
+        raise argparse.ArgumentTypeError("--adapter needs a Whisper model")
     return AdapterSpec(
         args.adapter.repo_id, args.adapter.revision, args.adapter_path, args.adapter_scale
     )
@@ -104,9 +113,9 @@ def _adapter(args: argparse.Namespace) -> AdapterSpec | None:
 def _add_model_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--model",
-        choices=tuple(WHISPER_MODELS),
+        choices=tuple(MODELS),
         default="small",
-        help="Whisper model, pinned to a commit (default: small)",
+        help="Whisper or Cohere model, pinned to a commit (default: small)",
     )
     parser.add_argument(
         "--adapter",
@@ -130,6 +139,12 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
         help="strength of the adapter, above 0 and at most 1 (diagnosis only)",
     )
     parser.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+    parser.add_argument(
+        "--precision",
+        choices=(FP16, FP32),
+        default=None,
+        help="default: fp16 on a GPU, fp32 on a CPU",
+    )
 
 
 def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
@@ -268,12 +283,26 @@ def _data_info(language: Language, split: Split, decode: int | None) -> int:
 
 
 def _load_transcriber(
-    device: str | None, adapter: AdapterSpec | None, model: ModelSpec
+    device: str | None, adapter: AdapterSpec | None, model: ModelSpec, precision: str | None
 ) -> Transcriber:
     """Load a model, with an adapter if given. Tests replace this function."""
-    from polyglotspeech.asr.whisper import WhisperTranscriber  # imports torch on use
+    if model in COHERE_MODELS.values():
+        return CohereTranscriber.from_pretrained(model, device=device, precision=precision)
+    return WhisperTranscriber.from_pretrained(
+        model, device=device, adapter=adapter, precision=precision
+    )
 
-    return WhisperTranscriber.from_pretrained(model, device=device, adapter=adapter)
+
+def _supported_languages(model: str) -> tuple[Language, ...]:
+    return COHERE_LANGUAGES if model in COHERE_MODELS else tuple(Language)
+
+
+def _supports_language(model: str, language: Language) -> bool:
+    """Whether a model knows a language; prints an error if not."""
+    if language in _supported_languages(model):
+        return True
+    print(f"error: {model} does not support {get_spec(language).display_name}", file=sys.stderr)
+    return False
 
 
 def _device_name(device: str) -> str | None:
@@ -401,13 +430,15 @@ def _evaluate(args: argparse.Namespace) -> int:
     if args.babble_snr is not None and (use_mls or args.split is not Split.VALIDATION):
         print("error: --babble-snr supports only FLEURS validation", file=sys.stderr)
         return EXIT_USAGE_ERROR
+    if not _supports_language(args.model, args.lang):
+        return EXIT_USAGE_ERROR
     if not _installed_commit_matches(args.expect_commit):
         return EXIT_USAGE_ERROR
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
         return EXIT_USAGE_ERROR
 
-    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
+    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
     config = RunConfig(
         language=args.lang,
         split=args.split,
@@ -420,6 +451,7 @@ def _evaluate(args: argparse.Namespace) -> int:
         dataset_repo_id=MLS_REPO_ID if use_mls else FLEURS_REPO_ID,
         adapter=args.adapter,
         babble_snr_db=args.babble_snr,
+        precision=transcriber.precision,
     )
     samples: Iterable[Sample]
     if use_mls:
@@ -511,10 +543,12 @@ def _bench(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.bench import measure_speed
     from polyglotspeech.eval.run import environment_info
 
+    if not _supports_language(args.model, args.lang):
+        return EXIT_USAGE_ERROR
     if args.output.exists():
         print(f"error: {args.output} already exists", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
+    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
     path = download_split(args.lang, Split.VALIDATION)
     audios = [sample.audio for sample in iter_samples(path, args.lang, limit=args.limit)]
     speed = measure_speed(transcriber, audios, args.lang, args.batch_size, args.repeats)
@@ -524,6 +558,7 @@ def _bench(args: argparse.Namespace) -> int:
         "adapter": asdict(args.adapter) if args.adapter else None,
         "language": args.lang.value,
         "decoding": asdict(transcriber.decoding),
+        "precision": transcriber.precision,
         "speed": speed,
         "peak_gpu_memory_gb": _peak_gpu_memory_gb(device),
         "environment": environment_info(device, _device_name(device)),
@@ -544,14 +579,18 @@ def _nonspeech(args: argparse.Namespace) -> int:
     if args.output.exists():
         print(f"error: {args.output} already exists", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
+    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
     clips = non_speech_clips()
-    languages = {lang.value: transcribe_non_speech(transcriber, clips, lang) for lang in Language}
+    languages = {
+        lang.value: transcribe_non_speech(transcriber, clips, lang)
+        for lang in _supported_languages(args.model)
+    }
     device = transcriber.device
     report = {
         "model": asdict(transcriber.model),
         "adapter": asdict(args.adapter) if args.adapter else None,
         "decoding": asdict(transcriber.decoding),
+        "precision": transcriber.precision,
         "languages": languages,
         "environment": environment_info(device, _device_name(device)),
     }

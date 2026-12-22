@@ -953,7 +953,7 @@ requires-dist = [
     { name = "rapidfuzz", specifier = ">=3.9.7,<4" },
     { name = "soundfile", specifier = ">=0.14.0" },
     { name = "torch", marker = "extra == 'asr'", specifier = ">=2.8", index = "https://download.pytorch.org/whl/cpu" },
-    { name = "transformers", marker = "extra == 'asr'", specifier = ">=5" },
+    { name = "transformers", marker = "extra == 'asr'", specifier = ">=5.27" },
 ]
 provides-extras = ["asr", "train"]
 
