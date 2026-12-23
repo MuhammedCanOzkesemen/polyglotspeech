@@ -150,6 +150,30 @@ class _FakeProcessor:
         return [f"  call {call} row {row} " for call, row in token_ids.tolist()]
 
 
+class _ScoringModel(_FakeModel):
+    """Also shows the scores of one step to the logits processors, like the real generate()."""
+
+    generation_config = SimpleNamespace(eos_token_id=1)
+
+    def generate(self, features: Any, **kwargs: Any) -> Any:
+        for processor in kwargs.get("logits_processor", ()):
+            processor(None, self._torch.tensor([[0.25, 0.75]] * features.shape[0]).log())
+        return super().generate(features, **kwargs)
+
+
+def test_recognize_adds_a_confidence_to_short_audio_only() -> None:
+    torch = pytest.importorskip("torch")
+    transcriber = WhisperTranscriber(
+        _ScoringModel(torch), _FakeProcessor(torch), BASELINE_MODEL, "cpu"
+    )
+
+    short, long = transcriber.recognize([_seconds(2.0), _seconds(31.0)], Language.POLISH)
+
+    assert (short.text, long.text) == ("call 0 row 0", "call 1 row 0")
+    assert short.confidence == pytest.approx(0.75)
+    assert long.confidence is None
+
+
 def _transcriber(torch: Any) -> tuple[WhisperTranscriber, _FakeModel, _FakeProcessor]:
     model, processor = _FakeModel(torch), _FakeProcessor(torch)
     return WhisperTranscriber(model, processor, BASELINE_MODEL, "cpu"), model, processor

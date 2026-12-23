@@ -8,6 +8,9 @@ on:
     paths:
       - "src/polyglotspeech/pipeline/**"
       - "src/polyglotspeech/asr/**"
+      - "src/polyglotspeech/data/mediaspeech.py"
+      - "requirements/engines.txt"
+      - "scripts/smoke_engines.py"
       - "scripts/smoke_pipeline.py"
       - ".github/workflows/pipeline-smoke.yml"
       - "uv.lock"
@@ -38,3 +41,28 @@ jobs:
 
       - name: Transcribe real speech between silence
         run: uv run --no-sync python scripts/smoke_pipeline.py
+
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      # Not in the lockfile while the comparison is open.
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Transcribe the same speech with every engine
+        run: uv run --no-sync python scripts/smoke_engines.py

@@ -213,3 +213,15 @@ def test_from_pretrained_pins_revision_and_disables_remote_code_and_kernels(
         pinned,
         {**pinned, "dtype": torch.float32, "use_safetensors": True, "use_kernels": False},
     ]
+
+
+def test_recognize_returns_the_same_text_with_a_confidence(tiny: tuple[Any, Any]) -> None:
+    model, processor = tiny
+    decoding = DecodingConfig(max_new_tokens=5)
+    transcriber = CohereTranscriber(model, processor, _SPEC, "cpu", decoding)
+    audios = [_noise(1), _noise(2.5)]
+
+    hypotheses = transcriber.recognize(audios, Language.POLISH)
+
+    assert [h.text for h in hypotheses] == transcriber.transcribe(audios, Language.POLISH)
+    assert all(h.confidence is not None and 0 < h.confidence <= 1 for h in hypotheses)

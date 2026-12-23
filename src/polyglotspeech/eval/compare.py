@@ -145,6 +145,7 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
             # Runs stored before the precision was recorded used the default of their device.
             "precision": run.summary["config"].get("precision")
             or default_precision(environment["device"]),
+            "engine": run.summary["config"].get("engine") or "transformers",
             **packages,
         }
 

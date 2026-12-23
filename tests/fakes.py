@@ -11,12 +11,15 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from polyglotspeech.asr.confidence import Hypothesis
 from polyglotspeech.asr.whisper import BASELINE_MODEL, DecodingConfig, ModelSpec
 from polyglotspeech.languages import Language
 
 
 class ScriptedTranscriber:
     """Returns prepared hypotheses in order and records every batch it receives."""
+
+    confidence: float | None = None
 
     def __init__(self, hypotheses: Iterable[str]) -> None:
         self._hypotheses = list(hypotheses)
@@ -44,6 +47,11 @@ class ScriptedTranscriber:
         self.batches.append((len(audios), language))
         batch, self._hypotheses = self._hypotheses[: len(audios)], self._hypotheses[len(audios) :]
         return batch
+
+    def recognize(
+        self, audios: Sequence[npt.NDArray[np.float32]], language: Language
+    ) -> list[Hypothesis]:
+        return [Hypothesis(text, self.confidence) for text in self.transcribe(audios, language)]
 
 
 REPO = "owner/repo"

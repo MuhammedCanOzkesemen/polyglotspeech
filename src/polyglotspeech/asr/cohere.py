@@ -22,9 +22,11 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from polyglotspeech.asr.confidence import ConfidenceRecorder, Hypothesis
 from polyglotspeech.asr.whisper import (
     DecodingConfig,
     ModelSpec,
+    default_device,
     precision_of,
     resolve_dtype,
     validate_audio,
@@ -39,7 +41,7 @@ COHERE_MODELS = {
 }
 COHERE_LANGUAGES = (Language.POLISH, Language.ENGLISH)
 # The model's default: fillers and repeated words are written down, not cleaned up.
-_TRANSCRIPT_MODE = "verbatim"
+TRANSCRIPT_MODE = "verbatim"
 
 
 class CohereTranscriber:
@@ -72,10 +74,9 @@ class CohereTranscriber:
         The published weights are BF16, which a T4 cannot compute natively. Never runs remote
         code or kernels.
         """
-        import torch  # optional dependency, imported on use
         from transformers import CohereAsrV2ForConditionalGeneration, CohereAsrV2Processor
 
-        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        device = device or default_device()
         processor = CohereAsrV2Processor.from_pretrained(
             spec.repo_id, revision=spec.revision, trust_remote_code=False
         )
@@ -114,6 +115,22 @@ class CohereTranscriber:
         Raises:
             ValueError: If the model does not support the language, or an audio is not usable.
         """
+        return [h.text for h in self._run(audios, language, None)]
+
+    def recognize(
+        self, audios: Sequence[npt.NDArray[np.float32]], language: Language
+    ) -> list[Hypothesis]:
+        """Like :meth:`transcribe`, with a confidence for every text."""
+        return self._run(
+            audios, language, ConfidenceRecorder(self._model.generation_config.eos_token_id)
+        )
+
+    def _run(
+        self,
+        audios: Sequence[npt.NDArray[np.float32]],
+        language: Language,
+        recorder: ConfidenceRecorder | None,
+    ) -> list[Hypothesis]:
         if language not in COHERE_LANGUAGES:
             raise ValueError(
                 f"{self._spec.label} does not support {get_spec(language).display_name}"
@@ -126,7 +143,7 @@ class CohereTranscriber:
         import torch  # optional dependency, imported on use
 
         inputs = self._processor.apply_transcription_request(
-            list(audios), language=language.value, transcript_mode=_TRANSCRIPT_MODE
+            list(audios), language=language.value, transcript_mode=TRANSCRIPT_MODE
         ).to(self._device, dtype=self._model.dtype)
         with torch.inference_mode():
             token_ids = self._model.generate(
@@ -134,9 +151,14 @@ class CohereTranscriber:
                 do_sample=False,
                 num_beams=self._decoding.num_beams,
                 max_new_tokens=self._decoding.max_new_tokens,
+                **({"logits_processor": [recorder]} if recorder else {}),
             )
         # One row per chunk; the index says which rows belong to the same audio.
         texts = self._processor.decode(
             token_ids, skip_special_tokens=True, audio_chunk_index=inputs["audio_chunk_index"]
         )
-        return [str(text).strip() for text in texts]
+        cleaned = [str(text).strip() for text in texts]
+        # Audio over 35 s has several rows, so its confidence is left out.
+        if recorder is None or len(token_ids) != len(cleaned):
+            return [Hypothesis(text) for text in cleaned]
+        return [Hypothesis(*pair) for pair in zip(cleaned, recorder.confidences(), strict=True)]

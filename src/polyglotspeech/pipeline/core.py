@@ -7,7 +7,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
-from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Transcriber
+from polyglotspeech.asr.confidence import Hypothesis
+from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Recognizer
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.audio import DEFAULT_LIMITS, AudioLimits, read_recording
 from polyglotspeech.pipeline.checks import OutputWarning, check_output
@@ -25,6 +26,7 @@ class Transcription:
     pieces: int
     warnings: tuple[OutputWarning, ...]
     stage_seconds: dict[str, float]
+    confidence: float | None = None  # of the least certain piece; no threshold is set yet
 
     @property
     def speech_found(self) -> bool:
@@ -44,11 +46,11 @@ class SpeechPipeline:
 
     def __init__(
         self,
-        transcriber: Transcriber,
+        recognizer: Recognizer,
         detector: SpeechDetector,
         limits: AudioLimits = DEFAULT_LIMITS,
     ) -> None:
-        self._transcriber = transcriber
+        self._recognizer = recognizer
         self._detector = detector
         self._limits = limits
 
@@ -70,23 +72,25 @@ class SpeechPipeline:
             audio = read_recording(recording, self._limits)
         with stage("detect_speech"):
             pieces = join_segments(self._detector.detect(audio), self._detector.settings)
-        texts: list[str] = []
+        hypotheses: list[Hypothesis] = []
         with stage("transcribe"):
             if pieces:
                 clips = [audio[piece.start : piece.end] for piece in pieces]
-                texts = self._transcriber.transcribe(clips, language)
+                hypotheses = self._recognizer.recognize(clips, language)
         with stage("check"):
             found = {
                 warning
-                for piece, text in zip(pieces, texts, strict=True)
-                for warning in check_output(text, piece.speech_seconds, language)
+                for piece, hypothesis in zip(pieces, hypotheses, strict=True)
+                for warning in check_output(hypothesis.text, piece.speech_seconds, language)
             }
+        confidences = [h.confidence for h in hypotheses if h.confidence is not None]
         return Transcription(
-            text=" ".join(text for text in texts if text),
+            text=" ".join(h.text for h in hypotheses if h.text),
             language=language,
             audio_seconds=audio.size / WHISPER_SAMPLE_RATE,
             speech_seconds=sum(piece.speech_seconds for piece in pieces),
             pieces=len(pieces),
             warnings=tuple(warning for warning in OutputWarning if warning in found),
             stage_seconds=stages,
+            confidence=min(confidences, default=None),
         )
