@@ -157,3 +157,5 @@ All other numbers describe and explain; they do not decide. The rule proposes, p
 | Cohere Transcribe 2 in C | follows B2 |
 | Live text while speaking | not in the first version |
 | Access to AZON through BIGOS | check the terms first; the owner accepts them personally |
+| Interval for "worse" in section 5 | 99% for claiming an advantage, but 95% for noticing a loss. A 99% interval is wider, so it would overlook real losses more easily |
+| `whisper.cpp` as a fourth engine in C3 | add it, so that the later [C++ engine](contributions-plan.md#5-c-speech-engine) does not need a second set of accuracy tests |

@@ -160,6 +160,10 @@ re-hosting, no re-identification). English needs no training.
 
 Success criteria for F stay: FLEURS `better`, MLS dev not `worse`, no decoding loops.
 
+### H. Own contributions
+A layer that marks uncertain words, correction of names checked against the audio, and a C++ engine, in this order. Draft with targets,
+sample sizes, cost and stop rules: [contributions-plan.md](contributions-plan.md).
+
 ## 6. Architecture of the demo
 
 ```text
