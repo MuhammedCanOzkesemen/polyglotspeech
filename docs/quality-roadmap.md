@@ -125,17 +125,11 @@ measured with all its models loaded. Measurements, rule and limits:
 [cohere-comparison-plan.md](cohere-comparison-plan.md).
 
 ### C. Robustness
-| Condition | Data | Metric |
-|---|---|---|
-| Noise at 20, 10, 5 and 0 dB | FLEURS validation + MUSAN noise (CC BY 4.0) | WER per level |
-| Reverberation | the same + RIRS_NOISES (Apache 2.0) | WER |
-| Silence and noise without speech | generated silence, MUSAN noise | share of clips with any output (target: below 2%) |
-| Many real microphones | Common Voice (CC0) dev, PL, EN and TR | WER |
-| Accented English | VoxPopuli `en_accented` (CC0); only a test split exists, so used once, in G | WER |
-| Spontaneous speech | Common Voice Spontaneous, Turkish (CC0) | WER |
+Three parts: engine and end-to-end latency (at most 1.5 s median and 3 s at the 95th percentile), an automatic
+test under difficult conditions, and a pilot with our own microphones. Data, rule, privacy, cost and limits are in
+[robustness-plan.md](robustness-plan.md), which replaces the short entry in the table above.
 
-**A gap that remains:** no spontaneous Polish set with a suitable licence was found. PELCRA for BIGOS
-is CC BY-NC-ND. It may be possible to use it for evaluation only, which needs a licence check first.
+**A gap that remains:** no large spontaneous Polish set with a suitable licence was found.
 On the Polish ASR leaderboard the median WER was 14% for read and 31% for conversational speech, so
 conversation will be clearly worse than the targets in section 3, and the README must say so.
 
@@ -176,7 +170,12 @@ Postponed by decision of 22 December 2026. The table records the options for lat
 Common Voice Turkish is the first candidate (CC0, 135 h, 1,816 speakers in release 25.0; no
 re-hosting, no re-identification). English needs no training.
 
-Success criteria for F stay: FLEURS `better`, MLS dev not `worse`, no decoding loops.
+Success criteria for F: FLEURS `better`; a loss of 1 point or more ruled out on MLS dev and on the other two languages; no
+decoding loops. "Not worse" alone is no proof ([limits](robustness-plan.md#5-the-rule)).
+
+### H. Own contributions
+A layer that marks uncertain words, correction of names checked against the audio, and a C++ engine, in this order. Targets, sample sizes,
+cost and stop rules: [contributions-plan.md](contributions-plan.md).
 
 ## 6. Architecture of the demo
 

@@ -63,7 +63,8 @@ audio -> 1. speech detection --none--> "No speech detected"
 | **3. Output checks** | catches loops and missing text | cannot notice a plausible wrong sentence |
 
 **Settings, fixed before the run:** threshold 0.5 (the default), speech of at least 250 ms, 300 ms of
-padding on both sides, so that beginnings and endings survive.
+padding on both sides, so that beginnings and endings survive. Speech separated by a pause of more than 2 s goes
+to the model in separate pieces, because long silence inside a window invites invented text.
 
 **Output checks:**
 
@@ -93,12 +94,15 @@ Validation and development data only.
 
 | Question | Data | Accepted if |
 |---|---|---|
-| Is invented text gone? | the 57 clips, plus at least 150 recorded clips without speech (MUSAN noise, CC BY 4.0) | text for at most 2%, per language |
-| Is real speech kept? | the four clean sets | no utterance rejected as "no speech"; WER not `worse`, and the upper end of the interval below +0.5 points |
-| Does it help in noise? | babble at 5 dB | WER not `worse`, loops gone |
+| Is invented text gone? **Generated** silence and noise | the 57 clips of B | text for at most 2%, per language |
+| Is invented text gone? **Recorded** noise | at least 150 recorded clips without speech (MUSAN noise, CC BY 4.0) | text for at most 2%, per language |
+| Is real speech kept? | the four clean sets | no utterance rejected as "no speech"; a loss of 0.5 points or more is ruled out ([rule](robustness-plan.md#5-the-rule)) |
+| Does it help in noise? | babble at 5 dB | a loss of 2 points or more is ruled out, loops gone |
 | Short and quiet speech? | one-word answers and speech lowered by 20 dB, from experiment C's recordings | reported per word, including real "Evet", "Dziękuję" and "Thank you" |
 | What does it cost? | latency on a T4 | reported; target below 0.1 s per utterance |
 
+- **Generated and recorded audio are reported separately** (decided on 23 December 2026) and never added up: many
+  easy generated clips would hide failures on real recordings. Each group has its own count and interval.
 - **57 clips cannot prove 2%.** Even without a single failure the 95% interval reaches 6%. That is
   why recorded clips are added: about 150 without a failure are needed for a (one-sided) limit of 2%.
 - **Generated noise is easy** for a detector. Published tests with Silero 5 on everyday sounds found an
@@ -111,7 +115,7 @@ once, on other recordings than those used for the final numbers.
 
 ## 5. Order
 
-D follows B2 and C, because C decides which model is protected and supplies the recordings. Cohere
+D follows B2 and C. Its settings above are already used by the minimal pipeline of C3; D measures them. C decides which model is protected and supplies the recordings. Cohere
 Transcribe 2 gets the same layers if it reaches C; its claim to stay silent without speech is checked in
 B2. Until D is finished, no demo is shown.
 
