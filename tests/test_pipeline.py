@@ -9,6 +9,7 @@ import numpy.typing as npt
 import pytest
 
 from polyglotspeech import cli
+from polyglotspeech.asr.cohere import COHERE_MODELS
 from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec, ModelSpec
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
@@ -122,7 +123,7 @@ def loaded_models(monkeypatch: pytest.MonkeyPatch) -> list[ModelSpec]:
     requested: list[ModelSpec] = []
 
     def load(
-        device: str | None, adapter: AdapterSpec | None, model: ModelSpec
+        device: str | None, adapter: AdapterSpec | None, model: ModelSpec, precision: str | None
     ) -> ScriptedTranscriber:
         requested.append(model)
         return ScriptedTranscriber(["Ne, ne, ne, ne?"])
@@ -190,3 +191,18 @@ def test_transcribe_command_refuses_a_bad_file_before_loading_a_model(
     assert cli.main(["transcribe", str(path), "--lang", "pl"]) == cli.EXIT_DATA_ERROR
     assert "error:" in capsys.readouterr().err
     assert loaded_models == []
+
+
+def test_transcribe_command_uses_cohere_only_for_its_languages(
+    tmp_path: Path, loaded_models: list[ModelSpec], capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "recording.wav"
+    path.write_bytes(encode_wav(2.0))
+    argv = ["transcribe", str(path), "--model", "cohere-transcribe-2", "--lang"]
+
+    assert cli.main([*argv, "tr"]) == cli.EXIT_USAGE_ERROR
+    assert "cohere-transcribe-2 does not support Turkish" in capsys.readouterr().err
+    assert loaded_models == []
+
+    assert cli.main([*argv, "pl"]) == cli.EXIT_OK
+    assert loaded_models == [COHERE_MODELS["cohere-transcribe-2"]]

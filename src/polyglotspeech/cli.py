@@ -743,6 +743,8 @@ def _transcribe(args: argparse.Namespace) -> int:
         read_recording,
     )
 
+    if not _supports_language(args.model, args.lang):
+        return EXIT_USAGE_ERROR
     try:
         # One byte more than allowed is enough to refuse a file without reading all of it.
         with args.file.open("rb") as file:
@@ -751,7 +753,7 @@ def _transcribe(args: argparse.Namespace) -> int:
     except (OSError, AudioError) as error:
         print(f"error: {error}", file=sys.stderr)
         return EXIT_DATA_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter, WHISPER_MODELS[args.model])
+    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
     result = SpeechPipeline(transcriber, SileroDetector.load()).transcribe(recording, args.lang)
     if args.json:
         report = asdict(result) | {
