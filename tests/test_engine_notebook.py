@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WHISPER_RESULTS = ROOT / "results" / "model-comparison-8662d1cd95b0"
 COHERE_RESULTS = ROOT / "results" / "cohere-comparison-4bc1009d719e"
 COHERE = "cohere-transcribe-2"
-ENVIRONMENT = {
+ENVIRONMENT: dict[str, Any] = {
     "python": "3.13",
     "platform": "Linux",
     "device": "cuda",
