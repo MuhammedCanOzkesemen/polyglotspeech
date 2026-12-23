@@ -1,6 +1,6 @@
 # Quality roadmap: from Whisper-small to a system people can rely on
 
-Status: experiments A and B are done, B2 is approved and prepared; **E2 and E3 are postponed**; the rest
+Status: experiments A, B and B2 are done; **E2 and E3 are postponed**; the rest
 is a proposal. No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
 
 ## 1. Conclusion
@@ -79,8 +79,8 @@ Considered, and not first choice:
 | Model | Reason |
 |---|---|
 | `nvidia/parakeet-tdt-0.6b-v3` (CC BY 4.0) | strong in Polish (7.31% FLEURS, 7.28% MLS in its model card), but no Turkish, and it needs another framework |
-| `Qwen/Qwen3-ASR-1.7B` (Apache 2.0) | supports all three languages; good reference point if the chosen model misses the targets |
-| `CohereLabs/cohere-transcribe-2.0` (Apache 2.0) | published on 4 December 2026 with a lower Polish error rate than large-v3; no Turkish, so it can only be added to Whisper: experiment B2 |
+| `Qwen/Qwen3-ASR-1.7B` (Apache 2.0) | supports all three languages, but 12.04% in Polish FLEURS against 4.49% for large-v3 in the table of Cohere's model card |
+| `CohereLabs/cohere-transcribe-2.0` (Apache 2.0) | published on 4 December 2026 with a lower Polish error rate than large-v3; no Turkish, so it can only be added to Whisper: [measured in B2](cohere-comparison-plan.md#8-result) |
 | `NVIDIA-Nemotron-3.5-Transcribe-30B` | 34 billion parameters; does not fit the free hardware |
 
 Staying with Whisper keeps the whole pipeline (evaluation, LoRA, merging) usable.
@@ -93,7 +93,7 @@ GPU times are *estimates* for one Kaggle T4. All selection uses validation or de
 |---|---|---|---|---|
 | **A** | E1 diagnosis ([done](e1-diagnosis-plan.md)) | Do gain and loss come together? No: at 25% adapter strength there is a gain and no demonstrated loss | 0.5 h | how carefully to fine-tune later |
 | **B** | medium, large-v3 and turbo: accuracy in PL, EN and TR, robustness, speed, memory ([done](model-comparison-plan.md#8-result)) | Which model? large-v3 by accuracy; turbo stays as the efficient finalist | 1.5-2 h | base model; targets fixed |
-| **B2** | Cohere Transcribe 2 against the finalists of B, in PL and EN ([plan](cohere-comparison-plan.md); approved, prepared) | Is a second model for Polish and English worth it, in accuracy and in memory? | 1.5-2.5 h | whether Cohere joins C |
+| **B2** | Cohere Transcribe 2 against the finalists of B, in PL and EN ([done](cohere-comparison-plan.md#8-result)) | Is a second model for Polish and English worth it, in accuracy and in memory? Yes by the rule: 2.4 points better in Polish, two thirds fewer errors with babble, 2.2 times the memory | 1.5-2.5 h | whether Cohere joins C |
 | **C** | Robustness of the most accurate **and** the most efficient model of B, and of Cohere if B2 proposes it | Noise, silence, accents | 1-1.5 h per model | final model; what the system must guard against |
 | **D** | VAD and decoding: at most 3 configurations | Fewer hallucinations without lost words? | 1-1.5 h | serving configuration |
 | **E** | INT8 on CPU | How much accuracy does it cost? | 0 h (CPU, 1-2 h) | offer a CPU version or not |

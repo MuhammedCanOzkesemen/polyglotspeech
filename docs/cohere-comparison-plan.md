@@ -1,6 +1,7 @@
 # Cohere Transcribe 2 for Polish and English? Plan for experiment B2
 
-Status: **prepared, not run**. Measurements and rule were fixed on 22 December 2026, before any
+Status: **run on 23 December 2026, result in [section 8](#8-result)**. Sections 1 to 7 are the plan as it stood before the
+run. Measurements and rule were fixed on 22 December 2026, before any
 result of B or B2. On 23 December, after B, its two finalists were filled in and the memory of a complete
 system became a measurement instead of a sum ([section 4](#4-memory-of-the-complete-system)); the rule is
 unchanged. Nothing is trained and no test split is used.
@@ -127,6 +128,107 @@ Kaggle: GPU T4 x2 (one is used), Internet on, no secret, *Save Version → Save 
 duration 1.5 to 2.5 hours (*estimate*; Cohere has not been timed on a T4). Cohere runs first on 16
 utterances, so a loading, memory or precision problem shows within minutes. The report is
 `cohere-comparison-report.zip`.
+
+## 8. Result
+
+Run on 23 December 2026 with code commit `4bc1009`, on one T4. All mechanical checks passed. Raw data:
+[results/cohere-comparison-4bc1009d719e](../results/cohere-comparison-4bc1009d719e).
+
+| WER in % | Polish FLEURS | Polish MLS | Polish, babble 5 dB | English |
+|---|---|---|---|---|
+| **Cohere Transcribe 2** | **2.76** | **3.39** | **9.82** | **4.08** |
+| large-v3 | 5.12 | 5.08 | 30.02 | 4.79 |
+| large-v3-turbo | 5.51 | 5.67 | 30.42 | 5.30 |
+
+| Cohere minus | Polish FLEURS | Polish MLS | Polish, babble | English |
+|---|---|---|---|---|
+| large-v3 | -2.36 (-3.12 to -1.65) | -1.69 (-2.04 to -1.37) | -20.20 (-28.96 to -15.00) | -0.70 (-1.24 to -0.19) |
+| large-v3-turbo | -2.75 (-3.49 to -2.06) | -2.28 (-3.14 to -1.66) | -20.60 (-22.73 to -18.48) | -1.22 (-1.77 to -0.69) |
+
+| One utterance at a time, model alone | median | 95th percentile |
+|---|---|---|
+| Cohere Transcribe 2 | 1.02 s | 1.73 s |
+| large-v3 | 1.32 s | 2.34 s |
+| large-v3-turbo | 0.41 s | 0.58 s |
+
+| Complete system, all models loaded | Whole GPU in use | Main memory, peak |
+|---|---|---|
+| only large-v3-turbo | 2.04 GB | 2.8 GB |
+| only large-v3 | 3.86 GB | 4.8 GB |
+| Cohere and large-v3-turbo | 6.79 GB | 9.8 GB |
+| Cohere and large-v3 | 8.40 GB | 9.8 GB |
+
+| Clips without speech, any output | Polish | English |
+|---|---|---|
+| Cohere Transcribe 2 | **1 of 57** | **0 of 57** |
+| large-v3, large-v3-turbo | 57 of 57 | 57 of 57 |
+
+**The rule proposes Cohere for Polish and English next to either finalist, by accuracy.**
+
+### How firm is it?
+
+The WER, the differences and their intervals were calculated a second time with a separately written normaliser, edit distance and
+bootstrap. Every utterance has the same error count, and the intervals agree within the random error of the method.
+The main statements are recomputed in CI by `tests/test_cohere_comparison_result.py`. Checks made **after** seeing the result:
+
+- **The Polish gain is solid.** It holds in all three sets, for each of the four MLS speakers, and without the utterance that
+  differs most. Whisper wrote exactly the same text as in B.
+- **"20 points better with babble" overstates it slightly.** One loop of large-v3 inflates the number. With capped WER the gain is
+  16.4 points over large-v3 and 20.3 over turbo. It remains very large.
+- **The English gain is real but small**, 0.2 to 1.2 points over large-v3. It would not justify a second model alone. It costs nothing
+  extra once Cohere is loaded for Polish.
+- **FP16 is safe:** 2.76% against 2.73% in FP32.
+- **Digits do not explain the difference:** 27 and 28 errors involve digits in Polish FLEURS, 45 and 47 in English.
+
+### What it does not show
+
+- **Whether Cohere knew the texts.** FLEURS and MLS are public, and the makers do not list their training data. Where both Whisper models
+  agree on something other than the reference, Cohere writes the same as Whisper for 174 of 230 words in English, but only for 54 of
+  119 in Polish FLEURS. This is no sign of reciting, and no proof of the opposite either. The own recordings of C2 are the only clean check.
+- **Other noise.** Babble at 5 dB is one condition, mixed artificially, in Polish only. Nothing was measured in noise in English or Turkish.
+- **Real microphones, spontaneous speech, accents.** All data is read speech.
+- **Turkish.** Cohere does not support it.
+
+## 9. What does it mean for the architecture?
+
+Status: **assessment and proposal, not decided**. Written on 23 December 2026.
+
+| System | Polish | English | Turkish | GPU | For | Against |
+|---|---|---|---|---|---|---|
+| Only turbo | 5.51 | 5.30 | 7.64 | 2.0 GB | simplest and fastest | weakest in Polish, 30% WER with babble |
+| Only large-v3 | 5.12 | 4.79 | 7.30 | 3.9 GB | one model, every tool supports it | no answer to babble; too slow hands-free |
+| **Cohere and turbo** | **2.76** | **4.08** | 7.64 | 6.8 GB | Turkish answers in 0.4 s | second model |
+| **Cohere and large-v3** | **2.76** | **4.08** | 7.30 | 8.4 GB | best measured WER everywhere | second model, slowest Turkish |
+
+(WER on FLEURS validation.)
+
+**Proposal: Cohere for Polish and English goes to experiment C. The Turkish model stays open.**
+
+1. **Cohere earns the second model.** A third (MLS) to almost half (FLEURS) of the Polish errors disappear, two thirds with babble, and invented text without speech
+   almost vanishes. It is also faster than large-v3.
+2. **Large-v3 for Turkish is not shown yet.** Its lead over turbo is 0.35 points (-0.23 to +0.94): *inconclusive*. For that it is three times
+   as slow and needs 1.6 GB more. In noise, nothing was measured in Turkish.
+3. **A third candidate for Turkish costs no additional maintenance.** [Bitig Large 1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0)
+   (Apache 2.0) is large-v3 trained further on Turkish, so our Whisper code can load it. Its author reports 5.94% against 7.48% on the same
+   FLEURS validation split and 19.3% against 25.8% for a simulated distant microphone, but no gain on parliament speech. Not checked by us; it
+   was trained on the FLEURS and Common Voice training parts, and it is the work of one person. It would *replace* large-v3, not join it.
+4. **No single model does everything as well.** Cohere has no Turkish. Its small version (450 M) reaches 5.44% in Polish by the
+   makers' numbers, worse than large-v3 (4.49%). Qwen3-ASR covers all three languages but has 12.04% in Polish in the same table.
+
+### The price of two model families
+
+| Cost | Consequence |
+|---|---|
+| GPU memory 2.2 times that of large-v3 alone | fits a T4; a card with 8 GB is not enough |
+| Two code paths and two sets of failures | both sit behind one `Transcriber` interface, but every engine, update and robustness test is needed twice |
+| Cohere takes **no prompt and no word list** (model card) | the simple baseline "names as a prompt" exists only for Turkish; name correction must work on the finished text |
+| Two different scales of confidence | the reliability layer needs its own calibration per model |
+| faster-whisper does not support Cohere | see the [C3 proposal](robustness-plan.md#9-proposed-changes-after-b2): one engine that runs both |
+| A wrong language setting | Cohere cannot write Turkish at all; whether our output checks notice it is unknown and measured in C3 |
+| The LoRA code is written for Whisper | acceptable: Polish needed training most, and Cohere removes that need for now |
+
+**Way back:** the language decides the model in one table. If Cohere fails in C, Polish and English return to the Whisper model that is
+already loaded for Turkish, without another change. (This does not hold with Bitig, which is trained for Turkish only.)
 
 ## References
 
