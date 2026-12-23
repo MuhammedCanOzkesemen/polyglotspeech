@@ -6,6 +6,7 @@ installed (the Windows development machine); CI installs it and runs them.
 
 from __future__ import annotations
 
+import re
 from types import SimpleNamespace
 from typing import Any
 
@@ -15,6 +16,7 @@ import pytest
 from polyglotspeech.asr.whisper import (
     BASELINE_MODEL,
     SHORT_FORM_MAX_SECONDS,
+    WHISPER_MODELS,
     WHISPER_SAMPLE_RATE,
     DecodingConfig,
     ModelSpec,
@@ -33,6 +35,13 @@ def test_baseline_model_is_pinned_to_a_full_commit_hash() -> None:
     assert BASELINE_MODEL.repo_id == "openai/whisper-small"
     assert len(BASELINE_MODEL.revision) == 40
     assert BASELINE_MODEL.label == "openai/whisper-small@973afd24965f"
+
+
+def test_every_selectable_model_is_pinned() -> None:
+    assert WHISPER_MODELS["small"] == BASELINE_MODEL
+    for name, spec in WHISPER_MODELS.items():
+        assert spec.repo_id == f"openai/whisper-{name}"
+        assert re.fullmatch(r"[0-9a-f]{40}", spec.revision)
 
 
 def test_default_decoding_is_greedy() -> None:

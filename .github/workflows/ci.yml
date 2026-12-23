@@ -25,7 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0  # the secret scan reads every commit of the pull request
           persist-credentials: false
+
+      - name: Secret scan
+        run: bash scripts/check-secrets.sh origin/main
 
       - uses: astral-sh/setup-uv@v7
         with:
@@ -46,7 +50,7 @@ jobs:
         run: uv run ruff check .
 
       - name: Format
-        run: uv run ruff format --check .
+        run: uv run ruff format --check --diff .
 
       - name: Type check
         run: uv run mypy

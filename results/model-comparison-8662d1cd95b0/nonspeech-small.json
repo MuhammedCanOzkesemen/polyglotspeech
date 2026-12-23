@@ -1,0 +1,1080 @@
+{
+  "model": {
+    "repo_id": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+  },
+  "adapter": null,
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "sequential"
+  },
+  "languages": {
+    "pl": {
+      "clips": 57,
+      "clips_with_text": 57,
+      "clips_with_loops": 29,
+      "invented_words": 8490,
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "text": "W tym momencie, że jest to jedna z tych, które jest w tym roku, to jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest"
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "text": "W tym momencie, że jest to jedna z tych, które jest w tym roku, to jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest"
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "text": "W tym momencie, że jest to jedna z tych, które jest w tym roku, to jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "W tym momencie, że nie ma wioski, to nie ma wioski."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "W tym momencie, że nie ma wioski, to nie ma wioski."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "W tym momencie, że nie ma wioski, to nie ma wioski."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, że nie ma wiercenia, to jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, że nie ma wiercenia, to jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, że nie ma wiercenia, to jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wtedy jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wtedy jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wtedy jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest to, że jest"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w momencie, w tym momencie, w"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w momencie, w tym momencie, w"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w tym momencie, w momencie, w tym momencie, w"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma wiercenia, to nie ma wiercenia."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma wiercenia, to nie ma wiercenia."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "W tym odcinku znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu z"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "W tym odcinku zniknęło się, że nie ma wioski."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "W tym odcinku zniknęło się, że nie ma wioski, ale jest w tym odcinku."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "W tym odcinku znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu z"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "W tym odcinku znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu z"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "W tym odcinku znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu z"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wielki ruch"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wielki ruch"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wielki ruch"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, filmie, filmie w tym filmie, filmie, filmie w tym filmie, filmie, filmie w tym filmie, filmie, filmie film"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, filmie, filmie w tym filmie, filmie, filmie w tym filmie, film"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "W tym momencie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, w tym filmie, filmie, filmie w tym filmie, filmie, filmie w tym filmie, film"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku, w tym roku,"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma wioski, to nie ma wioski."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma wioski, to nie ma wioski."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma zimno, to nie ma zimno."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma zimno, to nie ma zimno."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma zimno, to nie ma zimno."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "W tym odcinku znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu z"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "W tym odcinku znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu znowu z"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Zobacz, jak się podoba."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak to się dzieje."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak to się dzieje."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak to się dzieje."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma zimno, to nie ma zimno."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma zimno, to nie ma zimno."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "W tym momencie, że nie ma zimno, to nie ma zimno."
+        }
+      ]
+    },
+    "en": {
+      "clips": 57,
+      "clips_with_text": 51,
+      "clips_with_loops": 0,
+      "invented_words": 51,
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        }
+      ]
+    },
+    "tr": {
+      "clips": 57,
+      "clips_with_text": 40,
+      "clips_with_loops": 3,
+      "invented_words": 452,
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "text": "Yine bir şey yapıyorum."
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "text": "Yine bir şey yapıyorum."
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "text": "Yine bir şey yapıyorum."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yine"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Sıcak"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Sıcak"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Sıcak"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yine"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yine"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yine"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Yine bir şey yapıyorum."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Yine bir şey yapıyorum."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Bu dizinin heyecanı ve hizmetiyle bir şey yapar."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Bu dizinin heyecanı ve hizmetiyle bir şey yapar."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Bu dizinin heyecanı ve hizmetiyle bir şey yapıyoruz."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Bu dizinin sonuna basan bir videoyu izlediğiniz için teşekkürler."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yine"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yeni bir gün önce, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzeyden sonra, bu yüzey sonra, bu yüzey sonra, bu yüze"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Yine"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Abone olmayı unutmayın."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Abone olmayı unutmayın."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Havalı bir şey."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Abone olmayı unutmayın."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Abone olmayı unutmayın."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Abone olmayı unutmayın."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Bu dizinin betimlemesi, Yeni Gizem ve Yeni Gizem tarafından bahsediye edilmiştir."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Bu dizinin betimlemesi, Yeni Gizem ve Yeni Gizem tarafından bahsediye edilmiştir."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Bu dizinin betimlemesi, Yeni Gizem ve Yeni Gizem tarafından bahsediye edilmiştir."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Bu dizinin betimlemesi, İZİN'İ ZEVİRİĞİZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İZİZİN'İZİZİN'İZİZİN'İZ"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Bu dizinin betimlemesi, İZLİKİYOR."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Bu dizinin betimlemesi, İZİN'İ ZEVİRİĞİZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İ İZİN'İZİZİN'İZİZİN'İZİZİN'İZ"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "8662d1cd95b0e7a63f992494d3c3df3074f65b20"
+  }
+}

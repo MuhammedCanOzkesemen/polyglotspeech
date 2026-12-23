@@ -1,0 +1,610 @@
+{
+  "baseline": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-medium",
+      "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.05808725240004861,
+      "low": 0.04692722725244262,
+      "high": 0.06960142973268113
+    },
+    "candidate": {
+      "estimate": 0.04787945072305262,
+      "low": 0.03836986124313905,
+      "high": 0.05792283856523395
+    },
+    "difference": {
+      "estimate": -0.01020780167699599,
+      "low": -0.016940317136268746,
+      "high": -0.004385876393786913
+    },
+    "relative_change": {
+      "estimate": -0.17573221757322177,
+      "low": -0.2738495645256015,
+      "high": -0.08221980676328515
+    },
+    "conclusion": "better",
+    "clusters": 150,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.027847367440319674,
+      "low": 0.021514406199049315,
+      "high": 0.03525768073866586
+    },
+    "candidate": {
+      "estimate": 0.021967328516118347,
+      "low": 0.016943672891282062,
+      "high": 0.027660943812370893
+    },
+    "difference": {
+      "estimate": -0.005880038924201329,
+      "low": -0.010997096575388327,
+      "high": -0.0020614488152765446
+    },
+    "relative_change": {
+      "estimate": -0.21115241635687731,
+      "low": -0.34880150719397435,
+      "high": -0.08380866542098976
+    },
+    "conclusion": "better",
+    "clusters": 150,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.05808725240004861,
+      "cer": 0.027847367440319674,
+      "substitution_rate": 0.041560335399197956,
+      "deletion_rate": 0.011423016162352655,
+      "insertion_rate": 0.005103900838497995,
+      "substitution_categories": {
+        "number": 44,
+        "diacritics": 1,
+        "ending": 63,
+        "similar": 72,
+        "other": 162
+      },
+      "word_boundary_errors": 18,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          63
+        ],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 7
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "structure",
+          "hypothesis": "structures",
+          "count": 3
+        },
+        {
+          "reference": "suggests",
+          "hypothesis": "suggest",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "that",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "wi",
+          "count": 3
+        },
+        {
+          "reference": "and",
+          "hypothesis": "in",
+          "count": 2
+        },
+        {
+          "reference": "arly",
+          "hypothesis": "arlie",
+          "count": 2
+        },
+        {
+          "reference": "bhajans",
+          "hypothesis": "bahajans",
+          "count": 2
+        },
+        {
+          "reference": "desired",
+          "hypothesis": "decided",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.04787945072305262,
+      "cer": 0.021967328516118347,
+      "substitution_rate": 0.035362741523878964,
+      "deletion_rate": 0.008628022846032325,
+      "insertion_rate": 0.0038886863531413293,
+      "substitution_categories": {
+        "number": 45,
+        "diacritics": 1,
+        "ending": 47,
+        "similar": 75,
+        "other": 123
+      },
+      "word_boundary_errors": 16,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 6
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 4
+        },
+        {
+          "reference": "2",
+          "hypothesis": "two",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "mayotte",
+          "hypothesis": "mayat",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "two",
+          "hypothesis": "2",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "wi",
+          "count": 3
+        },
+        {
+          "reference": "arly",
+          "hypothesis": "arlie",
+          "count": 2
+        },
+        {
+          "reference": "bhog",
+          "hypothesis": "bhag",
+          "count": 2
+        },
+        {
+          "reference": "eighteen",
+          "hypothesis": "18",
+          "count": 2
+        },
+        {
+          "reference": "feathers",
+          "hypothesis": "feather",
+          "count": 2
+        },
+        {
+          "reference": "fifteenth",
+          "hypothesis": "15th",
+          "count": 2
+        },
+        {
+          "reference": "five",
+          "hypothesis": "5",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 141,
+          "reference_words": 2198,
+          "baseline_wer": 0.05505004549590537,
+          "candidate_wer": 0.036396724294813464
+        },
+        "8-15 s": {
+          "utterances": 229,
+          "reference_words": 5236,
+          "baseline_wer": 0.054048892284186405,
+          "candidate_wer": 0.044690603514132926
+        },
+        "over 15 s": {
+          "utterances": 24,
+          "reference_words": 795,
+          "baseline_wer": 0.0930817610062893,
+          "candidate_wer": 0.10062893081761007
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 51,
+          "reference_words": 1266,
+          "baseline_wer": 0.08293838862559241,
+          "candidate_wer": 0.07819905213270142
+        },
+        "without digits": {
+          "utterances": 343,
+          "reference_words": 6963,
+          "baseline_wer": 0.05356886399540428,
+          "candidate_wer": 0.04236679592129829
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 67,
+      "utterances_worse": 31,
+      "utterances_unchanged": 296,
+      "largest_improvements": [
+        {
+          "row_index": 63,
+          "baseline_errors": 20,
+          "candidate_errors": 0,
+          "reference": "when asked for comment miller said mike talks a lot during the hearing i was getting ready so i wasnt really hearing what he was saying",
+          "baseline": "when asked for comment miller said",
+          "candidate": "when asked for comment miller said mike talks a lot during the hearing i was getting ready so i wasnt really hearing what he was saying"
+        },
+        {
+          "row_index": 345,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "local authorities are warning residents in the vicinity of the plant to stay indoors turn off air conditioners and not to drink tap water",
+          "baseline": "liquid authorities are warning residents of the monsoonity of the plants as they endorse turn off air conditioners and not to drink tap water",
+          "candidate": "local authorities are warning residents of the vicinity of the plant to stay indoors turn off air conditioners and not to drink tap water"
+        },
+        {
+          "row_index": 3,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "baseline": "then laka sings the lead and singing the paschams",
+          "candidate": "then laka singh took the lead in singing the bhajans"
+        },
+        {
+          "row_index": 160,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt",
+          "baseline": "the olympic gold medalist was due to swim in the 100 meter and 200 meter freestyle and in three relays at the commonwealth games but due to his complaints his fitness had been in doubt",
+          "candidate": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness had been in doubt"
+        },
+        {
+          "row_index": 333,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt",
+          "baseline": "the olympic gold medalist was due to swim in the 100 meter and 200 meter freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt",
+          "candidate": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt"
+        },
+        {
+          "row_index": 61,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "three more bombs exploded near government buildings in a period of two hours",
+          "baseline": "free more bombs exploded in your government buildings in a period of two hours",
+          "candidate": "three more bombs exploded near government buildings in a period of two hours"
+        },
+        {
+          "row_index": 218,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "robin uthappa made the innings highest score 70 runs in just 41 balls by hitting 11 fours and 2 sixes",
+          "baseline": "robin uhapa made the innings highest score 70 runs in just 4 1 balls by hitting 11 4s and 2 6s",
+          "candidate": "robin ujapa made the innings highest score 70 runs in just 41 balls by hitting 11 fours and two sixes"
+        },
+        {
+          "row_index": 35,
+          "baseline_errors": 3,
+          "candidate_errors": 1,
+          "reference": "the war expenditures of u s imperialism in the conquest of the philippines were paid for by the filipino people themselves",
+          "baseline": "the war expenditures of us imperialism and the conquest of the philippines were paid for by the filipino people themselves",
+          "candidate": "the war expenditures of u s imperialism and the conquest of the philippines were paid for by the filipino people themselves"
+        },
+        {
+          "row_index": 42,
+          "baseline_errors": 5,
+          "candidate_errors": 3,
+          "reference": "out of 1400 people polled prior to the 2010 federal election those who oppose australia becoming a republic grew by 8 per cent since 2008",
+          "baseline": "out of 1400 people polled prior to the 2010 federal election those who opposed australia become a republic group by 8 since 2008",
+          "candidate": "out of 1400 people polled prior to the 2010 federal election those who oppose australia become a republic grew by 8 since 2008"
+        },
+        {
+          "row_index": 47,
+          "baseline_errors": 4,
+          "candidate_errors": 2,
+          "reference": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggested that even though this is the tail of a young dinosaur the sample shows adult plumage and not a chicks down",
+          "baseline": "the feathers structures suggest that they were not used in flight but rather for temperature regulation or display the researchers suggest that even though this is the tail of a young dinosaur the sample shows an adult plumage and not a chicks down",
+          "candidate": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggest that even though this is the tail of a young dinosaur the sample shows an adult plumage and not a chicks down"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 344,
+          "baseline_errors": 3,
+          "candidate_errors": 7,
+          "reference": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing us china relations thought the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979",
+          "baseline": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing u s china relations through the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979",
+          "candidate": "as an essay he assisted carter in diplomatically handling world affairs such as the camp david accords normalizing us china relations through the late 1970s the iranian revolution which led to the iran hostage crisis in the soviet invasion in afghanistan"
+        },
+        {
+          "row_index": 377,
+          "baseline_errors": 3,
+          "candidate_errors": 6,
+          "reference": "108 plates of chhappan bhog in hinduism 56 different edible items like sweets fruits nuts dishes etc which are offered to deity were served to baba shyam",
+          "baseline": "100 plates of chapam bahag in hinduism 56 different edible items like sweets fruits nuts dishes etc which are offered to deity were served to baba shyam",
+          "candidate": "100 plates of cha pan bhag in hinduism 56 different edible items like sweets fruits nuts dishes etc which are offered to deity were served to baba shah ham"
+        },
+        {
+          "row_index": 75,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "water is spilling over the levee in a section 100 feet wide",
+          "baseline": "water is spilling over the levee in a section 100 feet wide",
+          "candidate": "water is spilling over the levee and is section 100 feet wide"
+        },
+        {
+          "row_index": 78,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "baseline": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "candidate": "examples of on site activities include hunting fishing photography birdwatching and visiting parks and studying information about the ecosystem"
+        },
+        {
+          "row_index": 91,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "former house speaker newt gingrich texas governor rick perry and congresswoman michele bachmann finished in fourth fifth and sixth place respectively",
+          "baseline": "former house speaker newt gingrich texas governor rick perry and congresswoman michelle backman finished in fourth fifth and sixth place respectively",
+          "candidate": "former house speaker newt gingrich texas governor rick perry and congresswoman michelle bachmann finished in 4th 5th and 6th place respectively"
+        },
+        {
+          "row_index": 98,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "the portuguese destroyed it and rebuilt it under the name casa branca only to abandon it after an earthquake in 1755",
+          "baseline": "the portuguese destroyed it and rebuilt it under the name casa branca only to abandon it after an earthquake in 1755",
+          "candidate": "the portuguese destroyed it and rebuilt it under the name casablanca only to abandon it after an earthquake in 1755"
+        },
+        {
+          "row_index": 253,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "the war expenditures of u s imperialism in the conquest of the philippines were paid for by the filipino people themselves",
+          "baseline": "the war expenditures of u s imperialism in the conquest of the philippines were paid by the filipino people themselves",
+          "candidate": "the war expenditures of us imperialism in the conquest of the philippines were paid by the filipino people themselves"
+        },
+        {
+          "row_index": 256,
+          "baseline_errors": 5,
+          "candidate_errors": 7,
+          "reference": "previously rings ceo jamie siminoff remarked the company started when his doorbell wasnt audible from his shop in his garage",
+          "baseline": "previously rings ceo jamie simonov remarked the companys stardom when his doorbell was inaudible from his shop in his garage",
+          "candidate": "previously ring ceo jamie siminoff remarked the companys stardom when his tour boat was inaudible from his shop in his garage"
+        },
+        {
+          "row_index": 267,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "police said that the body appeared to have been there for about a day",
+          "baseline": "police said that the body appeared to have been there for about a day",
+          "candidate": "police says that the body appears to have been there for about a day"
+        },
+        {
+          "row_index": 296,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "in the churchyard there are interesting marble sculptures of doves over some tombs",
+          "baseline": "in the churchyard there are interesting marble sculptures of doves over some tombs",
+          "candidate": "in the churchyard there are interesting marble sculptures of some of doves over some tombs"
+        }
+      ]
+    }
+  }
+}

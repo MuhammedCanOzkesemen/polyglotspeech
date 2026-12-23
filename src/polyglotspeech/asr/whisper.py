@@ -76,6 +76,15 @@ class AdapterSpec:
 
 
 BASELINE_MODEL = ModelSpec("openai/whisper-small", "973afd24965f72e36ca33b3055d56a652f456b4d")
+# Multilingual Whisper models by short name. Licences: Apache 2.0, large-v3-turbo MIT.
+WHISPER_MODELS = {
+    "small": BASELINE_MODEL,
+    "medium": ModelSpec("openai/whisper-medium", "abdf7c39ab9d0397620ccaea8974cc764cd0953e"),
+    "large-v3": ModelSpec("openai/whisper-large-v3", "06f233fe06e710322aca913c1bc4249a0d71fce1"),
+    "large-v3-turbo": ModelSpec(
+        "openai/whisper-large-v3-turbo", "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    ),
+}
 
 
 @dataclass(frozen=True, slots=True)

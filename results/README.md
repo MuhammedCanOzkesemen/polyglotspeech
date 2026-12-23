@@ -85,6 +85,21 @@ the success criteria per variant.
 
 Reading and limits: [docs/e1-diagnosis-plan.md](../docs/e1-diagnosis-plan.md#6-result).
 
+## Model comparison (experiment B)
+
+Produced by [notebooks/model_comparison.ipynb](../notebooks/model_comparison.ipynb): Whisper small, medium,
+large-v3 and large-v3-turbo on five sets, in one session. Files as in the model comparisons, plus:
+
+- `nonspeech-*.json`: every output for 57 generated clips without speech, per language. `clips_with_text` counts
+  clips with at least one word after normalisation, so an output of "." is not counted.
+- `proposal.json`: mechanical checks and what the selection rule proposes.
+
+| Run | Proposal of the rule | Finalists | Code commit |
+|---|---|---|---|
+| `model-comparison-8662d1cd95b0` | large-v3 (accuracy) | large-v3 and large-v3-turbo | `8662d1c` |
+
+Reading and limits: [docs/model-comparison-plan.md](../docs/model-comparison-plan.md#8-result).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
@@ -92,5 +107,7 @@ Reference transcriptions (`reference`, `reference_normalized`) come from
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), or from
 [MLS](https://huggingface.co/datasets/facebook/multilingual_librispeech) (Pratap et al., 2020), also
 CC BY 4.0; normalised forms are modified by this project's normaliser. Hypotheses were produced by
-[openai/whisper-small](https://huggingface.co/openai/whisper-small) (Apache-2.0). No audio is
-included. Training adapters are stored in a private Hugging Face repository, not here.
+OpenAI's [whisper-small](https://huggingface.co/openai/whisper-small),
+[medium](https://huggingface.co/openai/whisper-medium) and
+[large-v3](https://huggingface.co/openai/whisper-large-v3) (Apache-2.0) and
+[large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) (MIT). No audio is included. Training adapters are stored in a private Hugging Face repository, not here.

@@ -12,16 +12,5 @@ repos:
         entry: uv run ruff format
         language: system
         types: [python]
-      - id: mypy
-        name: mypy (strict)
-        # "python -m mypy" instead of the mypy.exe launcher, which Windows Smart App Control blocks.
-        entry: uv run python -m mypy
-        language: system
-        types: [python]
-        pass_filenames: false
-      - id: pytest
-        name: pytest
-        entry: uv run pytest -q
-        language: system
-        types: [python]
-        pass_filenames: false
+      # No mypy or pytest hook: Windows Smart App Control blocks unsigned native libraries that they
+      # load. Both run in CI on every pull request (see AGENTS.md).

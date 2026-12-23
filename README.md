@@ -6,7 +6,7 @@ PolyglotSpeech transcribes speech with Whisper, then extracts named entities, pa
 tags and keywords from the transcript. Polish ASR is improved with LoRA fine-tuning, and every
 result is measured on held-out data.
 
-> **Status:** work in progress (day 3 of 10). Sections marked *pending* are filled in only
+> **Status:** work in progress (day 5). Sections marked *pending* are filled in only
 > when the corresponding result has actually been measured.
 
 ## Results
@@ -27,6 +27,23 @@ WER and CER are corpus-level (total errors / total reference length) after the p
 normaliser (version 2); digits and number words are not unified, so "4" and "four" count
 as different words. One English and one Turkish recording are longer than 30 s and were
 decoded whole with Whisper's sequential long-form algorithm.
+
+### Which model? (experiment B)
+
+Pretrained Whisper models on validation and development data, one session on one T4. WER in %:
+
+| Model | Polish FLEURS | Polish MLS | Polish + babble | English | Turkish | Latency | Memory |
+|---|---|---|---|---|---|---|---|
+| **large-v3** | **5.12** | **5.08** | 30.02 | **4.79** | **7.30** | 1.32 s | 3.37 GB |
+| **large-v3-turbo** | 5.51 | 5.67 | 30.42 | 5.30 | 7.64 | 0.40 s | 1.69 GB |
+| medium | 8.66 | 9.04 | 37.26 | 5.81 | 10.40 | 0.95 s | 1.71 GB |
+| small | 17.27 | 14.65 | 80.24 | 7.00 | 16.06 | 0.51 s | 0.58 GB |
+
+Latency is the median for one utterance; babble is six competing talkers at 5 dB. Both models in bold go on;
+large-v3 leads by a small margin, turbo is about three times as fast. **Without speech, both invent text**, so
+neither is used without protection yet. Intervals and limits:
+[docs/model-comparison-plan.md](docs/model-comparison-plan.md#8-result), plan against invented text:
+[docs/hallucination-plan.md](docs/hallucination-plan.md).
 
 ### Test (final evaluation only)
 
@@ -109,6 +126,11 @@ Each run writes `summary.json` (configuration, versions, GPU, corpus WER/CER) an
 `utterances.jsonl` (per-utterance texts and error counts). The test split is refused unless
 `--final-test` is given; model selection uses the validation split only.
 
+`--model medium`, `large-v3` or `large-v3-turbo` selects a larger model, `--babble-snr 5` adds
+competing talkers, and `polyglotspeech nonspeech` counts text invented for silence and noise.
+[notebooks/model_comparison.ipynb](notebooks/model_comparison.ipynb) compares the candidates for
+the base model with these tools ([result](#which-model-experiment-b)).
+
 ## Training
 
 Polish LoRA fine-tuning needs the optional `train` extra (adds peft and accelerate) and runs
@@ -143,9 +165,9 @@ uv sync                          # install locked dependencies (add --extra asr 
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
 uv run python -m mypy            # type check (strict)
-uv run pytest                    # tests (CI also enforces >= 80% coverage)
+uv run pytest                    # tests (>= 80% coverage)
 uv run pip-audit                 # dependency vulnerability scan
-uv run python -m pre_commit install   # run all checks before every commit
+uv run python -m pre_commit install   # run ruff before every commit
 ```
 
 `requirements/notebook-constraints.txt` is generated from `uv.lock` for the GPU notebooks;
@@ -159,9 +181,14 @@ bash scripts/export-notebook-constraints.sh
 The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
 with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
 
-On Windows the tests use rapidfuzz's pure-Python implementation (set in
-`tests/conftest.py`), because Smart App Control can block its newly released native modules;
-CI on Linux tests the native implementation.
+**On the maintainer's Windows machine none of these commands is run.** Smart App Control blocks unsigned
+native libraries that mypy, pytest and pip-audit load, so all checks run in GitHub Actions on every
+pull request, and the pre-commit hook is switched off there. See the rule in [AGENTS.md](AGENTS.md). Only
+the secret scan runs locally before a push; it needs git and grep, no Python:
+
+```bash
+bash scripts/check-secrets.sh
+```
 
 Tools are started with `python -m` where possible. On Windows machines with Smart App
 Control, freshly generated `.exe` launchers in `.venv\Scripts` (such as `mypy.exe`) can be
@@ -171,6 +198,7 @@ blocked, while `python -m <tool>` runs the same code.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design, data flow, evaluation and security decisions
 - [docs/quality-roadmap.md](docs/quality-roadmap.md) — proposed targets, models and experiments
+- [docs/model-comparison-plan.md](docs/model-comparison-plan.md) — how the base model is chosen
 - [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
 - [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository

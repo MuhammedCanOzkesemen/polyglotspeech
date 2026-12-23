@@ -40,7 +40,15 @@ INCONCLUSIVE = "inconclusive"  # the interval contains 0: no difference shown (n
 
 # Settings that change the numbers for reasons other than the model under test.
 # The base model is checked separately (see check_comparable).
-_MUST_MATCH = ("language", "split", "dataset", "normalizer_version", "decoding", "limit")
+_MUST_MATCH = (
+    "language",
+    "split",
+    "dataset",
+    "normalizer_version",
+    "decoding",
+    "limit",
+    "babble_snr_db",
+)
 
 IntArray = npt.NDArray[np.int64]
 FloatArray = npt.NDArray[np.float64]

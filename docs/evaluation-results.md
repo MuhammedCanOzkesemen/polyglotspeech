@@ -74,7 +74,8 @@ loss are related along E1's path. It is **not equivalent** to retraining with a 
 and can only indicate whether E2 is worth a run. Plan and reading rules:
 [e1-diagnosis-plan.md](e1-diagnosis-plan.md).
 
-**Step 2: E3 with VoxPopuli, not with MLS.** The original plan was to train on MLS Polish. Two
+**Step 2 (postponed on 22 December 2026 until the base model is chosen, see
+[model-comparison-plan.md](model-comparison-plan.md)): E3 with VoxPopuli, not with MLS.** The original plan was to train on MLS Polish. Two
 findings speak against it:
 
 - MLS dev would no longer be out of domain, and the check that exposed this problem would be lost.

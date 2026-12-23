@@ -1,0 +1,63 @@
+{
+  "config": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "8662d1cd95b0e7a63f992494d3c3df3074f65b20"
+  },
+  "elapsed_seconds": 77.22740558400005,
+  "metrics": {
+    "num_utterances": 338,
+    "audio_hours": 0.8448000000000001,
+    "wer": 0.05508760107816712,
+    "cer": 0.018835616438356163,
+    "words": {
+      "hits": 5633,
+      "substitutions": 274,
+      "deletions": 29,
+      "insertions": 24,
+      "reference_length": 5936
+    },
+    "chars": {
+      "hits": 40842,
+      "substitutions": 268,
+      "deletions": 354,
+      "insertions": 159,
+      "reference_length": 41464
+    },
+    "empty_hypotheses": 0,
+    "long_form_utterances": 0
+  }
+}

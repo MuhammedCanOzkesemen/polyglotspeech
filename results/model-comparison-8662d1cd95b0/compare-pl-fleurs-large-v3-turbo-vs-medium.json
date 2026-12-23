@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-medium",
+      "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.08659029649595687,
+      "low": 0.0737873212587267,
+      "high": 0.09998305443643497
+    },
+    "candidate": {
+      "estimate": 0.05508760107816712,
+      "low": 0.04591148619012027,
+      "high": 0.06490180413602957
+    },
+    "difference": {
+      "estimate": -0.03150269541778976,
+      "low": -0.040349941294339435,
+      "high": -0.02302393317455268
+    },
+    "relative_change": {
+      "estimate": -0.3638132295719845,
+      "low": -0.43686135374687457,
+      "high": -0.2862679602112245
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.029037237121358285,
+      "low": 0.023487409183144514,
+      "high": 0.03512199780981942
+    },
+    "candidate": {
+      "estimate": 0.018835616438356163,
+      "low": 0.014254157262401033,
+      "high": 0.02411530531936712
+    },
+    "difference": {
+      "estimate": -0.010201620683002122,
+      "low": -0.013440814508870422,
+      "high": -0.007263697985146544
+    },
+    "relative_change": {
+      "estimate": -0.3513289036544851,
+      "low": -0.44346445113496563,
+      "high": -0.26279848680841505
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.08659029649595687,
+      "cer": 0.029037237121358285,
+      "substitution_rate": 0.07378706199460916,
+      "deletion_rate": 0.0052223719676549865,
+      "insertion_rate": 0.007580862533692723,
+      "substitution_categories": {
+        "number": 37,
+        "diacritics": 16,
+        "ending": 72,
+        "similar": 189,
+        "other": 124
+      },
+      "word_boundary_errors": 12,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "buddy",
+          "hypothesis": "buddhy",
+          "count": 3
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "jednym",
+          "hypothesis": "1",
+          "count": 3
+        },
+        {
+          "reference": "joga",
+          "hypothesis": "yoga",
+          "count": 3
+        },
+        {
+          "reference": "jogi",
+          "hypothesis": "yogi",
+          "count": 3
+        },
+        {
+          "reference": "militarnej",
+          "hypothesis": "militarniej",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 3
+        },
+        {
+          "reference": "za",
+          "hypothesis": "zamolestowanie",
+          "count": 3
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "blogger",
+          "hypothesis": "bloger",
+          "count": 2
+        },
+        {
+          "reference": "budowle",
+          "hypothesis": "budowlę",
+          "count": 2
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 2
+        },
+        {
+          "reference": "cztery",
+          "hypothesis": "4",
+          "count": 2
+        },
+        {
+          "reference": "czwórek",
+          "hypothesis": "4",
+          "count": 2
+        },
+        {
+          "reference": "działania",
+          "hypothesis": "działanie",
+          "count": 2
+        },
+        {
+          "reference": "dziedzińcu",
+          "hypothesis": "dziedzincu",
+          "count": 2
+        },
+        {
+          "reference": "iż",
+          "hypothesis": "że",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.05508760107816712,
+      "cer": 0.018835616438356163,
+      "substitution_rate": 0.04615902964959569,
+      "deletion_rate": 0.00488544474393531,
+      "insertion_rate": 0.004043126684636119,
+      "substitution_categories": {
+        "number": 28,
+        "diacritics": 10,
+        "ending": 46,
+        "similar": 127,
+        "other": 63
+      },
+      "word_boundary_errors": 2,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "tybetański",
+          "hypothesis": "tibetański",
+          "count": 4
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "passę",
+          "hypothesis": "pasę",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "turystami",
+          "hypothesis": "torystami",
+          "count": 3
+        },
+        {
+          "reference": "tysiące",
+          "hypothesis": "tysiącem",
+          "count": 3
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "auckland",
+          "hypothesis": "oakland",
+          "count": 2
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 2
+        },
+        {
+          "reference": "dwa",
+          "hypothesis": "2",
+          "count": 2
+        },
+        {
+          "reference": "jest",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "mahajany",
+          "hypothesis": "machajny",
+          "count": 2
+        },
+        {
+          "reference": "manili",
+          "hypothesis": "manilii",
+          "count": 2
+        },
+        {
+          "reference": "na",
+          "hypothesis": "nad",
+          "count": 2
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 2
+        },
+        {
+          "reference": "przybywający",
+          "hypothesis": "przebywający",
+          "count": 2
+        },
+        {
+          "reference": "singh",
+          "hypothesis": "sing",
+          "count": 2
+        },
+        {
+          "reference": "strzeleckiego",
+          "hypothesis": "strzeckiego",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.09056399132321041,
+          "candidate_wer": 0.055856832971800434
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.0856760374832664,
+          "candidate_wer": 0.05542168674698795
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.07563025210084033,
+          "candidate_wer": 0.047619047619047616
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 0.09752925877763328,
+          "candidate_wer": 0.06631989596879063
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.08496226049932262,
+          "candidate_wer": 0.05341590865105477
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 135,
+      "utterances_worse": 45,
+      "utterances_unchanged": 158,
+      "largest_improvements": [
+        {
+          "row_index": 56,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że puśliska odpadają od siodła jeśli pociągnie je spadający do tyłu jeździec",
+          "baseline": "następnie niektóre siodła w szczególności angielskie wyposażone są zabezpieczenia które powodują że pół śliska odpadają od siodła jeśli pociąg nie jest padający do tyłu jeździec",
+          "candidate": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że płuślizg odpadają od siodła jeśli pociągnie je spadający do tyłu jeździec"
+        },
+        {
+          "row_index": 17,
+          "baseline_errors": 6,
+          "candidate_errors": 1,
+          "reference": "złoty medalista olimpijski miał wystartować na 100 m i 200 m stylem dowolnym oraz w trzech sztafetach podczas igrzysk wspólnoty narodów ale ponieważ narzekał na swoją formę pojawiły się wątpliwości co do jego spodziewanych wyników",
+          "baseline": "złoty medalista olimpijski miał wystartować na 100 metrów i 200 metrów z trybem dowolnym oraz w trzech sztafetach podczas ingrzysk wspólnoty narodów ale ponieważ narzekał na swoją formę pojawiły się wołudliwości co do jego spodziewanych wyników",
+          "candidate": "złoty medalista olimpijski miał wystartować na 100 m i 200 m w stylem dowolnym oraz w trzech sztafetach podczas igrzysk wspólnoty narodów ale ponieważ narzekał na swoją formę pojawiły się wątpliwości co do jego spodziewanych wyników"
+        },
+        {
+          "row_index": 22,
+          "baseline_errors": 7,
+          "candidate_errors": 2,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji iż w jakiekolwiek podjęte w tym momencie działanie iraku położą kres wojny nad lery ligijnym rosnącej przemocy bądź zagrożeniem chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działanie iraku położą kres wojny na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem"
+        },
+        {
+          "row_index": 182,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "gdy tylko uda ci się wydostać z nurtu dopłynięcie z powrotem nie powinno być trudniejsze niż normalnie",
+          "baseline": "gdy tylko udać się wydostać nurtu do płyniecie z powrotem nie powinno być trudniejsze niż normalnie",
+          "candidate": "gdy tylko uda ci się wydostać z nurtu dopłynięcie z powrotem nie powinno być trudniejsze niż normalnie"
+        },
+        {
+          "row_index": 196,
+          "baseline_errors": 7,
+          "candidate_errors": 2,
+          "reference": "odległość od kontynentu była tak duża że ssaki nie były w stanie się tam przedostać przez co żółw olbrzymi stał się podstawowym gatunkiem żyjącym na galapagos",
+          "baseline": "odległości od kontynentu była tak duża że ssaki nie były w stanie się o to przedostać przez co żułol w brzmi stały się podstawowym gatunkiem żyjącym na galapagos",
+          "candidate": "odległość od kontynentu była tak duża że ssaki nie były w stanie się tam przedostać przez co żółw olf brzymi stał się podstawowym gatunkiem żyjącym na galapagos"
+        },
+        {
+          "row_index": 325,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają za molestowanie często mogą być śledzone chwytane za ręce itp",
+          "baseline": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają zamolestowanie często mogą być śledzone chwytane za ręce i tym podobne",
+          "candidate": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają za molestowanie często mogą być śledzone chwytane za ręce itp"
+        },
+        {
+          "row_index": 42,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się medalowym podium",
+          "baseline": "mając tylko 18 mydali dziennie wiele krajów nie zdołało uprasować się w mydlowym podium",
+          "candidate": "mając tylko 18 medali dziennie wiele krajów nie zdołało uplasować się medalowym podium"
+        },
+        {
+          "row_index": 100,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "na pokrytych lodem i śniegiem drogach występuje niewielkie tarcie więc nie da się jechać tak jak po czystym asfalcie",
+          "baseline": "na pokrytych lodem i śniegiem drogach występuje niewielkie tarcie więc nie da się jechać w takich poczystym asfalcie",
+          "candidate": "na pokrytych lodem i śniegiem drogach występuje niewielkie tarcie więc nie da się jechać tak jak po czystym asfalcie"
+        },
+        {
+          "row_index": 105,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają za molestowanie często mogą być śledzone chwytane za ręce itp",
+          "baseline": "kobiety powinny wiedzieć że różnice kulturowe mogą spożywać zachowania które uznają zamolestowanie często mogą być śledzone chwytane z ręce itp",
+          "candidate": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają za molestowanie często mogą być śledzone chwytane za ręce itp"
+        },
+        {
+          "row_index": 130,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "ostatecznie wygrali jednym punktem 21 do 20 i tym samym przerwali passę 15 zwycięstw all blacks pod rząd",
+          "baseline": "ostatecznie wygrali 1 punktem 21 do 20 i tym samym przeżywali pasę 15 zwycięzł w all blacks pod rząd",
+          "candidate": "ostatecznie wygrali jednym punktem 21 do 20 i tym samym przerwali pasę 15 zwycięstw all blacks pod rząd"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 161,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "nhk doniosło też iż elektrownia atomowa kashiwazaki kariwa w prefekturze niigata działa tak jak zwykle",
+          "baseline": "nhk doniosło też iż elektrownia atomowa kashiwazaki kariwa w prefekturze niigata działa tak jak zwykle",
+          "candidate": "nhk doniosło też iż elektrownia atomowa kashiva zaki kariwa w prefekturze nigata działa tak jak zwykle"
+        },
+        {
+          "row_index": 0,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "szerokie bulwary przeszklone fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem z xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską europę niż tradycyjną turcję",
+          "baseline": "szerokie bulwary przeszklone fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem z xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską europę niż tradycyjną turcję",
+          "candidate": "szerokie bulwary przeszklone fronty budynków i nowoczesne galerie handlowe współucnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską europę niż tradycyjną turcję"
+        },
+        {
+          "row_index": 57,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "koniec końców koła drewniane zostały zastąpione żelaznymi w roku 1767 wprowadzono szyny wyprodukowane w całości z żelaza",
+          "baseline": "koniec końców koła drewniane zostały zastąpione żelaznymi w roku 1767 wprowadzono szyny wyprodukowane w całości z żelaza",
+          "candidate": "koniec końcówka drewniane zostały zastąpione żelaznymi w roku 1767 wprowadzono szyny wyprodukowane w całości z żelaza"
+        },
+        {
+          "row_index": 124,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "w grudniu na boiskach do gry w polo w las cañitas odbywa się największy turniej w roku",
+          "baseline": "w grudniu na boiskach do gry w polu w las canitas odbywa się największy turniej w roku",
+          "candidate": "w grudniu na pojskach do gry w polu w las canitas odbywa się największy trudniej w roku"
+        },
+        {
+          "row_index": 203,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "jego moc była tak wszechogarniająca że oddziaływała na wszystkich poczynając od króla a na wieśniaku kończąc",
+          "baseline": "jego moc była tak wszechogarniająca że oddziaływała na wszystkich poczynając od króla a na wieśniaku kończąc",
+          "candidate": "jego moc była tak wszechogarniająca że oddziaływała na wszystkich poczynając od króla a nawieśniaku kończąc"
+        },
+        {
+          "row_index": 240,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "technologia daje możliwość wirtualnych wycieczek terenowych studenci mogą zobaczyć zbiory muzealne odwiedzić akwarium albo podziwiać dzieła sztuki siedząc w swojej sali",
+          "baseline": "technologia daje możliwości wirtualnych wycieczek terenowych studenci mogą zobaczyć zbiory muzealne odwiedzić akwarium lub podziwiać się sztuki siedząc w swojej sali",
+          "candidate": "technologia daje możliwości wirtualnych wycieczek terenowych studenci mogą zobaczyć zbiory muzealne odwiedzić ekwarium lub podziewać się dzieła sztuki siedząc w swojej sali"
+        },
+        {
+          "row_index": 247,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "kuchnia jawajska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione dodatki jawajczyków to orzeszki ziemne papryczki chilli i różne aromatyczne przyprawy",
+          "baseline": "kuchnia jawajska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione dodatki jawajczyków to orzeszki ziemne papryczki chili i różne aromatyczne przyprawy",
+          "candidate": "kuchnia jawajska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione dodatki jawajczyków to orzeczki ziemne popryszki chili i różne aromatyczne przyprawy"
+        },
+        {
+          "row_index": 253,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "gdy dzwonisz do osoby która jest tysiące mil od ciebie używasz satelity",
+          "baseline": "gdy dzwonisz do osoby która jest tysiące mil od ciebie używasz satelity",
+          "candidate": "gdy dzwonisz do osoby która jest tysiącem ile od ciebie używasz satelity"
+        },
+        {
+          "row_index": 18,
+          "baseline_errors": 2,
+          "candidate_errors": 3,
+          "reference": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je po trzęsieniu ziemi z 1755 r",
+          "baseline": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale pożyczyli je po trzęsieniu ziemi z 1755 roku",
+          "candidate": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casabranca ale porzucili je po trzęsieniu ziemi z 1755 roku"
+        },
+        {
+          "row_index": 24,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "wśród osób które planują roczną przerwę opcje podróży i nauki cieszą się coraz większą popularnością",
+          "baseline": "wśród osób które planują roszną przerwę opcje podróży i nauki cieszą się coraz większą popularnością",
+          "candidate": "wśród osób które planują wręczną czerwę opcje podróży i nauki cieszą się coraz większą popularnością"
+        }
+      ]
+    }
+  }
+}

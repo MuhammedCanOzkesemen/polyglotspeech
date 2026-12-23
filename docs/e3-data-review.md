@@ -1,6 +1,7 @@
 # Data review for E3: VoxPopuli Polish
 
-Status: **review only; no training has been started.** `facebook/voxpopuli`, revision `42f0187`.
+Status: **E3 is postponed; review only, no training has been started.** `facebook/voxpopuli`,
+revision `42f0187`.
 Text and speaker columns of the train and validation files were read in full, audio of a
 240-utterance sample was analysed automatically. **The test file was not opened.**
 

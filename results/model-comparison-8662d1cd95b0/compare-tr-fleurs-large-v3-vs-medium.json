@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-medium",
+      "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.10400588019110621,
+      "low": 0.08642191291068421,
+      "high": 0.12287915925607314
+    },
+    "candidate": {
+      "estimate": 0.07295112091142962,
+      "low": 0.05833329463124652,
+      "high": 0.0888062120779776
+    },
+    "difference": {
+      "estimate": -0.03105475927967659,
+      "low": -0.04049038216882848,
+      "high": -0.02174673943381002
+    },
+    "relative_change": {
+      "estimate": -0.29858657243816256,
+      "low": -0.3755296853168727,
+      "high": -0.22132333177232133
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.027827537974528232,
+      "low": 0.021586767177389825,
+      "high": 0.035118389303130736
+    },
+    "candidate": {
+      "estimate": 0.02336138990454222,
+      "low": 0.016815244944193623,
+      "high": 0.030741841493739566
+    },
+    "difference": {
+      "estimate": -0.004466148069986012,
+      "low": -0.008059395444091134,
+      "high": 0.000336075278232526
+    },
+    "relative_change": {
+      "estimate": -0.16049382716049387,
+      "low": -0.28811883503598246,
+      "high": 0.012222974797675566
+    },
+    "conclusion": "inconclusive",
+    "clusters": 145,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.10400588019110621,
+      "cer": 0.027827537974528232,
+      "substitution_rate": 0.08158765159867695,
+      "deletion_rate": 0.009922822491730982,
+      "insertion_rate": 0.012495406100698273,
+      "substitution_categories": {
+        "number": 69,
+        "diacritics": 11,
+        "ending": 62,
+        "similar": 177,
+        "other": 125
+      },
+      "word_boundary_errors": 36,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 13
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "genişliğiyle",
+          "hypothesis": "ile",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "koşulun",
+          "hypothesis": "koşunun",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "olimpiyat",
+          "hypothesis": "olympiad",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurt",
+          "hypothesis": "yurtdışında",
+          "count": 3
+        },
+        {
+          "reference": "yüzde",
+          "hypothesis": "80lik",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.07295112091142962,
+      "cer": 0.02336138990454222,
+      "substitution_rate": 0.05586181550900404,
+      "deletion_rate": 0.009371554575523704,
+      "insertion_rate": 0.007717750826901874,
+      "substitution_categories": {
+        "number": 61,
+        "diacritics": 9,
+        "ending": 35,
+        "similar": 105,
+        "other": 94
+      },
+      "word_boundary_errors": 34,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 11
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdnin",
+          "count": 3
+        },
+        {
+          "reference": "artırabilir",
+          "hypothesis": "arttırabilir",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "fit",
+          "hypothesis": "feet",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "mayotteta",
+          "hypothesis": "mayotta",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogorzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurtdışına",
+          "hypothesis": "dışına",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.13908872901678657,
+          "candidate_wer": 0.09112709832134293
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.09560342283859545,
+          "candidate_wer": 0.0637356152257303
+        },
+        "over 15 s": {
+          "utterances": 71,
+          "reference_words": 1636,
+          "baseline_wer": 0.11246943765281174,
+          "candidate_wer": 0.08740831295843521
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 45,
+          "reference_words": 899,
+          "baseline_wer": 0.12791991101223582,
+          "candidate_wer": 0.09454949944382647
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.09927360774818401,
+          "candidate_wer": 0.06867708562623817
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 127,
+      "utterances_worse": 27,
+      "utterances_unchanged": 184,
+      "largest_improvements": [
+        {
+          "row_index": 250,
+          "baseline_errors": 14,
+          "candidate_errors": 8,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engellik ayakçısı masiej krezel ve rehber anna ogarzinska süperciği 13 olarak bitirdi güney koreli jong seor park süperciği erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogorzinska super gyi 13 olarak bitirdi güney koreli jong seo park super g erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 277,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "tuzlu su timsahları okyanusta sürekli yaşamazlar birincil yaşam alanları rockhamptonın kuzeyindeki ırmak haliçleridir",
+          "baseline": "tuzlu su kimsahları okyanusda sürekli yaşamazlar birinci liyahşam alanları rockhamptonun kuzeyindeki ırmak hal içleridir",
+          "candidate": "tuzlu su timsahları okyanusta sürekli yaşamazlar birincil yaşam alanları rockhamptonun kuzeyindeki ırmak haliçleridir"
+        },
+        {
+          "row_index": 208,
+          "baseline_errors": 9,
+          "candidate_errors": 4,
+          "reference": "eski meclis sözcüsü newt gingrich teksas valisi rick perry ve kongre üyesi michele bachmann sırasıyla dördüncü beşinci ve altıncı oldular",
+          "baseline": "eski meclis sözcüsü neve gingrich texas valisi rick perry ve kongreviyesi michelle bachman sırasıyla 4 5 ve 6 oldular",
+          "candidate": "eski meclis sözcüsü newt gingrich teksas valisi rick perry ve kongre üyesi michelle bachmann sırasıyla 4 5 ve 6 oldular"
+        },
+        {
+          "row_index": 68,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "bm ayriyeten küresel ısınmadan etkilenen ülkelerin küresel ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor",
+          "baseline": "dm ayrı yeten kürese ısınmadan etkilenen ülkelerin kürese ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor",
+          "candidate": "bm ayrıca küresel ısınmadan etkilenen ülkelerin küresel ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor"
+        },
+        {
+          "row_index": 77,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "baseline": "araba çarptığımda evde 3 kişi vardı ancak hiç biri zarar görmedi",
+          "candidate": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi"
+        },
+        {
+          "row_index": 113,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "amazon altı mile varan genişliğiyle aynı zamanda dünya üzerindeki en geniş nehirdir",
+          "baseline": "amazon 6 mila varan genişliği ile aynı zamanda dünya üzerindeki en geniş nihirdir",
+          "candidate": "amazon altı milyar varan genişliğiyle aynı zamanda dünya üzerindeki en geniş nehirdir"
+        },
+        {
+          "row_index": 149,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "kış aylarında kuzey kutbu veya antarktika bölgelerini ziyaret ederseniz kutup gecesini yaşarsınız bu da güneşin ufkun üzerinde yükselmemesi demektir",
+          "baseline": "kış aylarında kuzey kutlu veya antarktika bölgelerini ziyaret edersiniz kutup gecesini yaşarsınız bu da gün ışın ufkun üzerinde yükselmemesi demektir",
+          "candidate": "kış aylarında kuzey kutbu veya antarktika bölgelerini ziyaret ederseniz kutup gecesini yaşarsınız bu da güneşin ufkun üzerinde yükselmemesi demektir"
+        },
+        {
+          "row_index": 204,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "moldovadaki temel inanç ortodoks hristiyanlığıdır",
+          "baseline": "moldovadaki temel inanç ortolog suresi de anlıyordur",
+          "candidate": "moldovadaki temel inanç ortodoks hristiyanlığıdır"
+        },
+        {
+          "row_index": 6,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "başlıca yerel birası number onedır çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır diğer yerel birasının adı da manta dır",
+          "baseline": "başlıca yerel virası number onedır çok karmaşık bir vira olmasa da hoş ve ferahlatıcıdır diğer yerel virasının adı da mantadır",
+          "candidate": "başlıca yerel birası number onedır çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır diğer yerel birasının adı da mantadır"
+        },
+        {
+          "row_index": 21,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor",
+          "baseline": "japonlar en büyüğü 10 şu olan 7 bin civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor",
+          "candidate": "japonlar en büyük honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 335,
+          "baseline_errors": 0,
+          "candidate_errors": 5,
+          "reference": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "baseline": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "candidate": "kruger ulusal parkı k p güney afrikanın kuzeydoğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur"
+        },
+        {
+          "row_index": 221,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "baseline": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "candidate": "ilk başta yurt dışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler"
+        },
+        {
+          "row_index": 271,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "baseline": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "candidate": "kruger ulusal parkı k p güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur"
+        },
+        {
+          "row_index": 285,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "baseline": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "candidate": "ilk başta yurt dışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler"
+        },
+        {
+          "row_index": 300,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun için de açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez",
+          "baseline": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun için de açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez",
+          "candidate": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun içinde açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez"
+        },
+        {
+          "row_index": 310,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "rapor amerika birleşik devletlerinde ortadoğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "baseline": "rapor amerika birleşik devletlerinde orta duyuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "candidate": "rapor abdnin de orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor"
+        },
+        {
+          "row_index": 326,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "rapor amerika birleşik devletlerinde ortadoğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "baseline": "rapor amerika birleşik devletlerinde orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "candidate": "rapor abdnin orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor"
+        },
+        {
+          "row_index": 332,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "rapor amerika birleşik devletlerinde ortadoğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "baseline": "rapor amerika birleşik devletlerinde orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "candidate": "rapor abdnin orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor"
+        },
+        {
+          "row_index": 0,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "teknoloji çözümü sanal bir tur sunarak getirir öğrenciler müzedeki yapıları inceleyebilir bir akvaryumu ziyaret edebilir veya sınıfta otururken güzel sanat eserlerinin büyüsüne kapılabilir",
+          "baseline": "teknoloji çözümü sanal bir tur sunarak getirir öğrenciler müzedeki yapıları inceleyebilir bir akvaryumu ziyaret edebilir veya sınıfta otururken güzel sanat eserlerinin büyüsüne kapılabilir",
+          "candidate": "teknoloji çözümü sanal bir tur sunarak getirir öğrenciler müzedeki yapıları inceleyebilir bir akvaryum ziyaret edebilir veya sınıfta otururken güzel sanat eserlerinin büyüsüne kapılabilir"
+        },
+        {
+          "row_index": 32,
+          "baseline_errors": 3,
+          "candidate_errors": 4,
+          "reference": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "baseline": "kurugel ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimba ve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "candidate": "kurgel ulusal parkı güney atakanının kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur"
+        }
+      ]
+    }
+  }
+}

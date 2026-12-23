@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-medium",
+      "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.16060271958838662,
+      "low": 0.14068249314051168,
+      "high": 0.18204079614656865
+    },
+    "candidate": {
+      "estimate": 0.10400588019110621,
+      "low": 0.08642191291068421,
+      "high": 0.12287915925607314
+    },
+    "difference": {
+      "estimate": -0.05659683939728041,
+      "low": -0.06764363267167756,
+      "high": -0.04552260675449443
+    },
+    "relative_change": {
+      "estimate": -0.3524027459954233,
+      "low": -0.41432244982511496,
+      "high": -0.29084218114204097
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.04311550636794189,
+      "low": 0.035739710180076135,
+      "high": 0.051478975524572625
+    },
+    "candidate": {
+      "estimate": 0.027827537974528232,
+      "low": 0.021586767177389825,
+      "high": 0.035118389303130736
+    },
+    "difference": {
+      "estimate": -0.015287968393413658,
+      "low": -0.0186999168359419,
+      "high": -0.012091800763462886
+    },
+    "relative_change": {
+      "estimate": -0.3545816733067729,
+      "low": -0.42657920567804286,
+      "high": -0.2883932575602443
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.16060271958838662,
+      "cer": 0.04311550636794189,
+      "substitution_rate": 0.12991547225284822,
+      "deletion_rate": 0.013781697905181918,
+      "insertion_rate": 0.016905549430356485,
+      "substitution_categories": {
+        "number": 89,
+        "diacritics": 11,
+        "ending": 119,
+        "similar": 275,
+        "other": 213
+      },
+      "word_boundary_errors": 37,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 14
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 7
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "binlerce",
+          "hypothesis": "1000lerce",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "g",
+          "hypothesis": "13",
+          "count": 3
+        },
+        {
+          "reference": "genişliğiyle",
+          "hypothesis": "ile",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "madalya",
+          "hypothesis": "madalyaya",
+          "count": 3
+        },
+        {
+          "reference": "mayotteta",
+          "hypothesis": "mayotta",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarsinska",
+          "count": 3
+        },
+        {
+          "reference": "olimpiyat",
+          "hypothesis": "olympiat",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "seork",
+          "hypothesis": "seoul",
+          "count": 3
+        },
+        {
+          "reference": "sivil",
+          "hypothesis": "civil",
+          "count": 3
+        },
+        {
+          "reference": "tüyünü",
+          "hypothesis": "tüyün",
+          "count": 3
+        },
+        {
+          "reference": "yansıtır",
+          "hypothesis": "yanstır",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.10400588019110621,
+      "cer": 0.027827537974528232,
+      "substitution_rate": 0.08158765159867695,
+      "deletion_rate": 0.009922822491730982,
+      "insertion_rate": 0.012495406100698273,
+      "substitution_categories": {
+        "number": 69,
+        "diacritics": 11,
+        "ending": 62,
+        "similar": 177,
+        "other": 125
+      },
+      "word_boundary_errors": 36,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 13
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "genişliğiyle",
+          "hypothesis": "ile",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "koşulun",
+          "hypothesis": "koşunun",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "olimpiyat",
+          "hypothesis": "olympiad",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurt",
+          "hypothesis": "yurtdışında",
+          "count": 3
+        },
+        {
+          "reference": "yüzde",
+          "hypothesis": "80lik",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.19904076738609114,
+          "candidate_wer": 0.13908872901678657
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.15107701386839775,
+          "candidate_wer": 0.09560342283859545
+        },
+        "over 15 s": {
+          "utterances": 71,
+          "reference_words": 1636,
+          "baseline_wer": 0.17053789731051344,
+          "candidate_wer": 0.11246943765281174
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 45,
+          "reference_words": 899,
+          "baseline_wer": 0.17686318131256953,
+          "candidate_wer": 0.12791991101223582
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.15738498789346247,
+          "candidate_wer": 0.09927360774818401
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 185,
+      "utterances_worse": 34,
+      "utterances_unchanged": 119,
+      "largest_improvements": [
+        {
+          "row_index": 100,
+          "baseline_errors": 13,
+          "candidate_errors": 5,
+          "reference": "dehşete düşen kral on altıncı louis iki küçük çocuğu 11 yaşındaki marie therese ve dört yaşındaki louis charles kraliçe marie antoinette ve kralın kız kardeşi madam elizabeth kalabalık bir kadın grubu tarafından 6 ekim 1789 tarihinde zorla versaydan parise sürüldü",
+          "baseline": "dehşete düşen kral 16 luy 2 küçük çocuğu 11 yaşındaki maria teres ve 4 yaşındaki louis charles kraliçe maria antoinette ve kralın kız kardeşim adam elizabeth kalabalık bir kadın grubu tarafından 6 2789 tarihinde zorla versaidan parise sürüldü",
+          "candidate": "dehşete düşen kral 16 louis iki küçük çocuğu 11 yaşındaki marie therese ve 4 yaşındaki louis charles kraliçe marie antoinette ve kralın kız kardeşi madame elizabeth kalabalık bir kadın grubu tarafından 6 ekim 1789 tarihinde zorla versaillesden parise sürüldü"
+        },
+        {
+          "row_index": 149,
+          "baseline_errors": 10,
+          "candidate_errors": 4,
+          "reference": "kış aylarında kuzey kutbu veya antarktika bölgelerini ziyaret ederseniz kutup gecesini yaşarsınız bu da güneşin ufkun üzerinde yükselmemesi demektir",
+          "baseline": "kışaydırında kuzey kutlu veya antartika bölgeleriniz yerdedersiniz kutup gecesini yaşarsınız bu da gönüşün ufkun üzerinde yükselme mesli demektir",
+          "candidate": "kış aylarında kuzey kutlu veya antarktika bölgelerini ziyaret edersiniz kutup gecesini yaşarsınız bu da gün ışın ufkun üzerinde yükselmemesi demektir"
+        },
+        {
+          "row_index": 226,
+          "baseline_errors": 6,
+          "candidate_errors": 0,
+          "reference": "aucklandın iki limanın ortasında olması nedeniyle birçok plaj var en popüler olanları üç bölgededir",
+          "baseline": "alklandın ikilibanın ortasında olması nereden ile birçok plaj var en popüler olanları 3 bölgededir",
+          "candidate": "aucklandın iki limanın ortasında olması nedeniyle birçok plaj var en popüler olanları üç bölgededir"
+        },
+        {
+          "row_index": 129,
+          "baseline_errors": 8,
+          "candidate_errors": 3,
+          "reference": "bushun sözcüsü gordon johndroe kuzey korenin bu vaadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi",
+          "baseline": "bu şun sözcüsü gordon john rowe kuzey korenin bu vadini kore yarım adasında kanıtlanabilir nükleer silahsızlandırmayı sağlamay yolunda büyük bir adım olarak niteledi",
+          "candidate": "bushun sözcüsü gordon john drew kuzey korenin bu vadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi"
+        },
+        {
+          "row_index": 144,
+          "baseline_errors": 8,
+          "candidate_errors": 3,
+          "reference": "doğum kontrol hapının tıbbi bir gereklilik olarak görülmesi için hem kadın hem de erkekler tarafından kendisine iletilen çok sayıda olumlu yorum ve destek nedeniyle bu çıkarıma ulaştı",
+          "baseline": "doğun kontrol yapının tıbbi bir gerektirik olarak görünmesi için hem kadın hem de erkekler tarafından kendisine iletilen çok sayıda olunluyuorum ve destek nedeniyle bu çakarıma ulaştır",
+          "candidate": "doğum kontrol yapının tıbbi bir gerektirik olarak görülmesi için hem kadın hem de erkekler tarafından kendisine iletilen çok sayıda olumlu yorum ve destek nedeniyle bu çıkarıma ulaştır"
+        },
+        {
+          "row_index": 195,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "birçok yaygın biçim örneğin aps biçim ailesi bu en boy oranına eşittir veya çok yakındır",
+          "baseline": "bir çok yaygın biçim örneğin aps biçim ailesi bu embo yaranına eşittir veya çok yakındır",
+          "candidate": "birçok yaygın biçim örneğin aps biçim ailesi bu en boy oranına eşittir veya çok yakındır"
+        },
+        {
+          "row_index": 219,
+          "baseline_errors": 17,
+          "candidate_errors": 12,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engellik ayakçısı masiec kresel ve rapper anna ogarsinska süperciyi 13 olarak bitirdi günek koreli jong seoul park süperciyi erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engellik ayakçısı masiej krezel ve repber anna ogarzinska super gyi 13 olarak bitirdi güney koreli jong sor park super g erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 298,
+          "baseline_errors": 6,
+          "candidate_errors": 1,
+          "reference": "metrik sistemin kullanılması mutlakiyetçilikten cumhuriyetçiliğe geçiş milliyetçilik ve ülkenin tek bir hükümdara değil halka ait olduğu inancı gibi pek çok sosyal ve politik etki var",
+          "baseline": "metrik sistemin kullanılması budaki yetkildikten cubune yetkileği geçiş milli yetkilik ve ülkenin tek bir hükümdara değil halka ait olduğu inancı gibi pek çok sosyal ve politik etki var",
+          "candidate": "metrik sistemin kullanılması mutlakiyetçilikten cumhuriyetçiliğe geçiş milliyetçilik ve ülkenin tek bir hükümdarı değil halka ait olduğu inancı gibi pek çok sosyal ve politik etki var"
+        },
+        {
+          "row_index": 22,
+          "baseline_errors": 7,
+          "candidate_errors": 3,
+          "reference": "bushun sözcüsü gordon johndroe kuzey korenin bu vaadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi",
+          "baseline": "bu şun sözcüsü gordon jondro kuzey korenin bu vadini kore yarım adasında kanıtlanabilir nükleer silahsızlandırmayı sağlamay yolunda büyük bir adım olarak niteledi",
+          "candidate": "bushun sözcüsü gordon john drew kuzey korenin bu vadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi"
+        },
+        {
+          "row_index": 56,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "18 yüzyıl pazarı tarihi camiler ve kiliseler ile şehir geleneksel türkiyeden daha çok akdeniz avrupası havasına sahip olmasına rağmen geniş bulvarlar cam binalar ve modern alışveriş merkezleri geleneksel kırmızı kiremitli çatılarla çevrilidir",
+          "baseline": "18 yüzyıl pazarı tarihi camiler ve kiliseleriyle şehir geleneksel türkiyeden daha çok akdeniz avrupa havasına sahip olmasına rağmen geniş bulbarlar cam binalar ve modern alışveriş merkezleri geleneksel kırmızı kremitli çatılarla çevrilidir",
+          "candidate": "18 yüzyıl pazarı tarihi camiler ve kiliseler ile şehir geleneksel türkiyeden daha çok akdeniz avrupası havasına sahip olmasına rağmen geniş bulbarlar cam binalar ve modern alışveriş merkezleri geleneksel kırmızı kiremitli çatılarla çevrilidir"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 77,
+          "baseline_errors": 1,
+          "candidate_errors": 4,
+          "reference": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "baseline": "araba çarptığımda evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "candidate": "araba çarptığımda evde 3 kişi vardı ancak hiç biri zarar görmedi"
+        },
+        {
+          "row_index": 34,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "baseline": "araba çarptığında evde 3 kişi vardı ancak hiçbiri zarar görmedi",
+          "candidate": "araba çarptığında evde 3 kişi vardı ancak hiçbir zarar görmediniz"
+        },
+        {
+          "row_index": 41,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "wifi ile çalışan bir kapı zili yaptığını söyledi",
+          "baseline": "wifi ile çalışan bir kapı zili yaptığını söyledi",
+          "candidate": "wi fi ile çalışan bir kapı zili yaptığını söyledi"
+        },
+        {
+          "row_index": 68,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "bm ayriyeten küresel ısınmadan etkilenen ülkelerin küresel ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor",
+          "baseline": "bmw ayrı yeten küresel ısınmadan etkilenen ülkelerin küresel ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor",
+          "candidate": "dm ayrı yeten kürese ısınmadan etkilenen ülkelerin kürese ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor"
+        },
+        {
+          "row_index": 94,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "daha önce ringin ceosu jamie siminoff şirketin garajındaki dükkanından kapı zilinin duyulmadığı zamanlarda başladığını belirtmişti",
+          "baseline": "daha önce ringin ceosu jamie siminoff şirketin garajındaki dükkanından kapı zilinin duyulmadığı zamanlarda başladığını belirtmişti",
+          "candidate": "daha önce ringin ceosu james minoff şirketin garajındaki dükkanından kapı zilinin duyulmadığı zamanlarda başladığını belirtmişti"
+        },
+        {
+          "row_index": 101,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "portekizliler onu yıktılar ve casa branca adıyla yeniden inşa ettiler ancak 1755teki bir depremden sonra onu terk ettiler",
+          "baseline": "portekizliler onu yıktılar ve casa branca adıyla yeniden inşa ettiler ancak 1755teki bir depremden sonra onu terk ettiler",
+          "candidate": "portekizliler onu yıktılar ve casabranca adıyla yeniden inşa ettiler ancak 1755teki bir depremden sonra onu terk ettiler"
+        },
+        {
+          "row_index": 117,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "baseline": "araba çarptığında evde 3 kişi vardı ancak hiçbiri zarar görmedi",
+          "candidate": "araba çarptığında evde 3 kişi vardı ancak hiç biri zarar görmedi"
+        },
+        {
+          "row_index": 141,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktır bu yöntem aslında çoğu bilimsel araştırmaya yön gösterir",
+          "baseline": "bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktadır bu yöntem aslında çoğu bilimsel araştırmaya yön gösterir",
+          "candidate": "bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktadır bu yöntem aslında çok bilimsel alaylaştırmaya yön gösterir"
+        },
+        {
+          "row_index": 201,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "yerinde etkinlik örnekleri avcılık balıkçılık fotoğrafçılık kuş seyri ile parkları ziyaret ve ekosistem hakkında bilgileri incelemekten oluşur",
+          "baseline": "yerinde etkinlik örnekleri avcılık balıkçılık fotoğrafçılık kuş seyri ile parkları ziyaret ve ekosistem hakkında bilgileri incelemekten oluşur",
+          "candidate": "yerinde etkinlik örnekleri avcılık balıkçılık fotoğrafçılık kuş seyriyle parkları ziyaret ve ekosistem hakkında bilgileri incelemekten oluşur"
+        },
+        {
+          "row_index": 220,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "el sanatı ürünleri seri üretilen benzer ürünlerden daha yeni olmalarına rağmen antika olarak sınıflandırılabilir",
+          "baseline": "el sanatı ürünleri seri üretilen benzer ürünlerden daha yeni olmalarına rağmen antika olarak sınıflandırılabilir",
+          "candidate": "el sanatı ürünleri seri üretilen benzer ürünlerden daha yeni olmalarına dağmen antik olarak sınıflandırılabilir"
+        }
+      ]
+    }
+  }
+}
