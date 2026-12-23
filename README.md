@@ -6,7 +6,7 @@ PolyglotSpeech transcribes speech with Whisper, then extracts named entities, pa
 tags and keywords from the transcript. Polish ASR is improved with LoRA fine-tuning, and every
 result is measured on held-out data.
 
-> **Status:** work in progress (day 3 of 10). Sections marked *pending* are filled in only
+> **Status:** work in progress (day 5). Sections marked *pending* are filled in only
 > when the corresponding result has actually been measured.
 
 ## Results
@@ -27,6 +27,23 @@ WER and CER are corpus-level (total errors / total reference length) after the p
 normaliser (version 2); digits and number words are not unified, so "4" and "four" count
 as different words. One English and one Turkish recording are longer than 30 s and were
 decoded whole with Whisper's sequential long-form algorithm.
+
+### Which model? (experiment B)
+
+Pretrained Whisper models on validation and development data, one session on one T4. WER in %:
+
+| Model | Polish FLEURS | Polish MLS | Polish + babble | English | Turkish | Latency | Memory |
+|---|---|---|---|---|---|---|---|
+| **large-v3** | **5.12** | **5.08** | 30.02 | **4.79** | **7.30** | 1.32 s | 3.37 GB |
+| **large-v3-turbo** | 5.51 | 5.67 | 30.42 | 5.30 | 7.64 | 0.40 s | 1.69 GB |
+| medium | 8.66 | 9.04 | 37.26 | 5.81 | 10.40 | 0.95 s | 1.71 GB |
+| small | 17.27 | 14.65 | 80.24 | 7.00 | 16.06 | 0.51 s | 0.58 GB |
+
+Latency is the median for one utterance; babble is six competing talkers at 5 dB. Both models in bold go on;
+large-v3 leads by a small margin, turbo is about three times as fast. **Without speech, both invent text**, so
+neither is used without protection yet. Intervals and limits:
+[docs/model-comparison-plan.md](docs/model-comparison-plan.md#8-result), plan against invented text:
+[docs/hallucination-plan.md](docs/hallucination-plan.md).
 
 ### Test (final evaluation only)
 
@@ -112,7 +129,7 @@ Each run writes `summary.json` (configuration, versions, GPU, corpus WER/CER) an
 `--model medium`, `large-v3` or `large-v3-turbo` selects a larger model, `--babble-snr 5` adds
 competing talkers, and `polyglotspeech nonspeech` counts text invented for silence and noise.
 [notebooks/model_comparison.ipynb](notebooks/model_comparison.ipynb) compares the candidates for
-the base model with these tools (prepared, not run).
+the base model with these tools ([result](#which-model-experiment-b)).
 
 ## Training
 
@@ -147,10 +164,10 @@ validation, but the later comparison did not confirm an improvement (see
 uv sync                          # install locked dependencies (add --extra asr for models)
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
-uv run python -m mypy            # type check (strict)
-uv run pytest                    # tests (CI also enforces >= 80% coverage)
+uv run python -m mypy            # type check (strict); runs in CI
+uv run pytest                    # tests (>= 80% coverage); run in CI
 uv run pip-audit                 # dependency vulnerability scan
-uv run python -m pre_commit install   # run all checks before every commit
+uv run python -m pre_commit install   # run ruff before every commit
 ```
 
 `requirements/notebook-constraints.txt` is generated from `uv.lock` for the GPU notebooks;
@@ -164,9 +181,9 @@ bash scripts/export-notebook-constraints.sh
 The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
 with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
 
-On Windows the tests use rapidfuzz's pure-Python implementation (set in
-`tests/conftest.py`), because Smart App Control can block its newly released native modules;
-CI on Linux tests the native implementation.
+On the Windows development machine, Smart App Control blocks unsigned native libraries that mypy, pytest
+and pip-audit load. They therefore run in GitHub Actions on every pull request, and the pre-commit
+hooks only run ruff. See the rule in [AGENTS.md](AGENTS.md).
 
 Tools are started with `python -m` where possible. On Windows machines with Smart App
 Control, freshly generated `.exe` launchers in `.venv\Scripts` (such as `mypy.exe`) can be
