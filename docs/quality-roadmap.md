@@ -113,17 +113,11 @@ turbo unless another model was clearly better; that head start was removed. Meas
 limits: [model-comparison-plan.md](model-comparison-plan.md).
 
 ### C. Robustness
-| Condition | Data | Metric |
-|---|---|---|
-| Noise at 20, 10, 5 and 0 dB | FLEURS validation + MUSAN noise (CC BY 4.0) | WER per level |
-| Reverberation | the same + RIRS_NOISES (Apache 2.0) | WER |
-| Silence and noise without speech | generated silence, MUSAN noise | share of clips with any output (target: below 2%) |
-| Many real microphones | Common Voice (CC0) dev, PL, EN and TR | WER |
-| Accented English | VoxPopuli `en_accented` (CC0); only a test split exists, so used once, in G | WER |
-| Spontaneous speech | Common Voice Spontaneous, Turkish (CC0) | WER |
+Three parts: engine and end-to-end latency (at most 1.5 s median and 3 s at the 95th percentile), an automatic
+test under difficult conditions, and a pilot with our own microphones. Data, rule, privacy, cost and limits are in
+the draft [robustness-plan.md](robustness-plan.md), which replaces the short entry in the table above.
 
-**A gap that remains:** no spontaneous Polish set with a suitable licence was found. PELCRA for BIGOS
-is CC BY-NC-ND. It may be possible to use it for evaluation only, which needs a licence check first.
+**A gap that remains:** no large spontaneous Polish set with a suitable licence was found.
 On the Polish ASR leaderboard the median WER was 14% for read and 31% for conversational speech, so
 conversation will be clearly worse than the targets in section 3, and the README must say so.
 
