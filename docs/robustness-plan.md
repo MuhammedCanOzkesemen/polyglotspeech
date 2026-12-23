@@ -1,8 +1,8 @@
 # How do the finalists behave outside clean recordings? Plan for experiment C
 
 Status: **rule and limits decided on 23 December 2026, nothing is implemented or measured**. They are fixed
-before the first measurement. The list of models waits for experiment
-B2 (Cohere Transcribe 2, prepared in its own pull request). No training, no test split.
+before the first measurement. B2 has answered which
+models take part; the resulting changes are proposed in [section 9](#9-proposed-changes-after-b2). No training, no test split.
 
 ## 1. Question
 
@@ -190,6 +190,68 @@ All other numbers describe and explain; they do not decide. The rule proposes, p
 
 | Topic | Proposal |
 |---|---|
-| Cohere Transcribe 2 in C | follows B2 |
+| Cohere Transcribe 2 in C | yes, for Polish and English ([section 9](#9-proposed-changes-after-b2)) |
 | Live text while speaking | not in the first version |
 | Access to AZON through BIGOS | check the terms first; the owner accepts them personally |
+
+## 9. Proposed changes after B2
+
+Status: **proposal of 23 December 2026, not decided**. Sections 1 to 8 stay valid until it is accepted. Reason:
+[B2](cohere-comparison-plan.md#8-result) proposes Cohere Transcribe 2 for Polish and English, and faster-whisper cannot run it.
+
+### Who takes part
+
+| Language | Default | Challenger |
+|---|---|---|
+| Polish, English | Cohere Transcribe 2 | large-v3, which takes over if Cohere fails a limit |
+| Turkish | large-v3 | large-v3-turbo; Bitig Large 1.0 in C1 only, if approved (same architecture as large-v3, so C3's result about engines applies) |
+
+The rule of section 5 is applied **per language** instead of once for all three. Degraded FLEURS in Turkish decides about Turkish;
+degraded FLEURS in Polish and English, AMI and EdAcc decide about Polish and English.
+
+### C3: engines
+
+| Engine | Cohere | Whisper | Role |
+|---|---|---|---|
+| transformers, FP16 | yes | yes | reference; one engine for both |
+| [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) (MIT, C++), FP16 | yes | yes | one engine for both; **replaces whisper.cpp**, which has no Cohere |
+| faster-whisper, FP16 | no | yes | only for Turkish, next to Cohere in transformers |
+| 8 bit version of an engine | | | only if its FP16 version passes |
+
+transcribe.cpp also becomes the base of the C++ comparison, so the engine is still tested only once. It is younger than whisper.cpp.
+Its published accuracy was measured on English LibriSpeech only, so Polish and Turkish have to be shown here.
+
+**Preference: one engine for both models.** Two engines are chosen only if they lower the median latency by at least 15% or the memory
+by at least 30%, the same threshold as for the [C++ engine](contributions-plan.md#5-c-speech-engine).
+
+### C3: steps
+
+| Step | Question | Data (validation only) | Stops if |
+|---|---|---|---|
+| 0. Preparation, no GPU | Can the pipeline choose the model by language, and does it return token probabilities? | tests in CI | |
+| 1. Trial, about 20 minutes | Does transcribe.cpp build on Kaggle with CUDA? Do both models load? Does it return probabilities? | 16 utterances per language | an engine that does not run is dropped and reported |
+| 2. Accuracy | Loss ruled out at 0.5 points, no more loops? | Cohere: Polish FLEURS, MLS, English FLEURS. Whisper: Turkish FLEURS | the engine fails |
+| 3. Speed of the whole system | Median at most 1.5 s, 95th percentile at most 3 s, with both models loaded? | 50 utterances per language, by length; languages alternate; 1, 2 and 4 requests | the limit is missed with every engine |
+| 4. Wrong language selected | Do the output checks notice it? | 50 Turkish utterances sent as Polish, 50 Polish sent as Turkish | report only |
+
+**Expected**, *calculated* from B2 for the model alone plus 0.5 s for detecting the end of speech (hands-free):
+
+| transformers, FP16 | Median | 95th percentile |
+|---|---|---|
+| Cohere | 1.52 s | 2.23 s |
+| large-v3 | 1.82 s | 2.84 s |
+| turbo | 0.91 s | 1.08 s |
+
+So even Cohere narrowly misses the median limit hands-free, before audio decoding and voice detection are added. With a record
+button it has 0.48 s to spare. C3 therefore reports **both** ways of operation. If only the button passes, the first version uses the
+button.
+
+**Cost:** about 2 to 2.5 hours on one T4 (*estimate*), free on Kaggle. No training, no test split, no recordings of people we know.
+
+### What has to happen first
+
+1. The branches of B2 (Cohere) and of the pipeline are merged; C3 needs both.
+2. Step 0 is built in its own branch: a table from language to model, one adapter per engine, token probabilities.
+3. The notebook is rehearsed in CI and pinned to a commit, as for B2. Then it runs on Kaggle.
+
+C1 and C2 follow as planned. **The architecture is final only after C1**; C2 looks for failures with real microphones.
