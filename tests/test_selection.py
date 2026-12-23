@@ -16,7 +16,9 @@ from polyglotspeech.eval.selection import (
     Proposal,
     beats,
     is_cheaper,
+    loses_nothing_relevant,
     propose,
+    replaces_turkish_default,
 )
 
 SAME = Gain(0.0, -0.005, 0.005, demonstrated=False)
@@ -166,3 +168,25 @@ def test_an_added_model_for_some_languages_can_only_win_on_accuracy() -> None:
     assert decide(pl_fleurs=_shown(-1)) == Proposal(("whisper",), ACCURACY)
     # It always needs more memory, so equal accuracy is not enough, however fast it is.
     assert decide().reason == OPEN
+
+
+@pytest.mark.parametrize(
+    ("fleurs", "mediaspeech", "expected"),
+    [
+        (Gain(0.02, 0.01, 0.03, True), Gain(0.001, -0.01, 0.01, False), False),
+        (Gain(0.001, -0.01, 0.01, False), Gain(0.01, 0.005, 0.02, True), True),
+        (Gain(-0.02, -0.03, -0.01, True), Gain(0.01, 0.005, 0.02, True), False),
+        (Gain(0.0, -0.01, 0.01, False), Gain(-0.01, -0.02, -0.005, True), False),
+    ],
+    ids=["better only on FLEURS", "better on MediaSpeech", "worse on FLEURS", "worse"],
+)
+def test_mediaspeech_decides_who_takes_turkish(
+    fleurs: Gain, mediaspeech: Gain, expected: bool
+) -> None:
+    assert replaces_turkish_default(fleurs, mediaspeech) is expected
+
+
+def test_a_cheaper_model_needs_a_relevant_loss_ruled_out_everywhere() -> None:
+    close, open_ = Gain(-0.003, -0.009, 0.003, False), Gain(-0.003, -0.011, 0.003, False)
+    assert loses_nothing_relevant(close, close)
+    assert not loses_nothing_relevant(close, open_)

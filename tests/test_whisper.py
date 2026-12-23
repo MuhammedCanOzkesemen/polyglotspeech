@@ -15,6 +15,7 @@ import pytest
 
 from polyglotspeech.asr.whisper import (
     BASELINE_MODEL,
+    MODEL_LANGUAGES,
     SHORT_FORM_MAX_SECONDS,
     WHISPER_MODELS,
     WHISPER_SAMPLE_RATE,
@@ -40,7 +41,8 @@ def test_baseline_model_is_pinned_to_a_full_commit_hash() -> None:
 def test_every_selectable_model_is_pinned() -> None:
     assert WHISPER_MODELS["small"] == BASELINE_MODEL
     for name, spec in WHISPER_MODELS.items():
-        assert spec.repo_id == f"openai/whisper-{name}"
+        if name not in MODEL_LANGUAGES:
+            assert spec.repo_id == f"openai/whisper-{name}"
         assert re.fullmatch(r"[0-9a-f]{40}", spec.revision)
 
 
