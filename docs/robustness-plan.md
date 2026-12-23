@@ -143,7 +143,8 @@ the acceptable loss is fixed here, before the data exist:
 
 **Loops are counted separately.** In B, one loop of 220 errors widened the 95% interval in babble from ±1.7 to ±6.6 points. No limit could be
 tested with that. In the difficult conditions an utterance therefore contributes at most as many errors as it has reference words, and loops
-have a limit of their own. WER without this cap is reported next to it.
+have a limit of their own. **Standard WER and capped WER are always reported together**; the limits apply to the capped one in the
+difficult conditions and to the standard one on clean speech.
 
 **Can the limits be tested?** If two models are truly equal, a limit of 2 points is met with a probability of 98% when the interval is ±1.0
 points wide, 74% at ±1.5 and 50% at ±2.0 (*calculated*). About ±1 to ±1.5 is expected here, estimated from B. If C1's trial run shows wider

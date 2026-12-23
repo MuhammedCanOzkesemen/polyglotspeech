@@ -63,7 +63,8 @@ audio -> 1. speech detection --none--> "No speech detected"
 | **3. Output checks** | catches loops and missing text | cannot notice a plausible wrong sentence |
 
 **Settings, fixed before the run:** threshold 0.5 (the default), speech of at least 250 ms, 300 ms of
-padding on both sides, so that beginnings and endings survive.
+padding on both sides, so that beginnings and endings survive. Speech separated by a pause of more than 2 s goes
+to the model in separate pieces, because long silence inside a window invites invented text.
 
 **Output checks:**
 

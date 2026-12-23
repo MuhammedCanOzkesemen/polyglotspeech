@@ -1,7 +1,7 @@
 # What do we build beyond a ready-made model? Plan for three contributions
 
-Status: **order, targets and limits decided on 23 December 2026, nothing is implemented**. Decisions and open proposals are in
-[section 8](#8-decisions-and-open-proposals). Work starts after experiments B2 and
+Status: **order, targets and limits decided on 23 December 2026, nothing is implemented**. The decisions are listed in
+[section 8](#8-decisions). Work starts after experiments B2 and
 [C](robustness-plan.md). Training stays conditional and needs separate approval.
 
 ## 1. Goal
@@ -181,7 +181,7 @@ and work on building, deploying and improving speech models and tools. C, C++ or
 | **LoRA** | medium; code exists | 4 to 7 h | none | other languages get worse | **high if needed**; E1 already shows the method |
 | **Draft model** | medium | 3 to 6 h, about 20 to 70 GB of temporary files | none | disk space; speed gain disappears in other engines | medium |
 
-## 8. Decisions and open proposals
+## 8. Decisions
 
 **Decided on 23 December 2026:**
 
@@ -193,17 +193,12 @@ and work on building, deploying and improving speech models and tools. C, C++ or
 | Losses | limits fixed beforehand; "not decided" counts as not passed ([rule](robustness-plan.md#5-the-rule)) |
 | `whisper.cpp` | fourth engine in C3 |
 | C++ | the comparison is always made and published |
+| Language detection | measured on C1's recordings, by length. Until then the user chooses the language |
+| Readability | a second WER that counts punctuation and capitals is reported next to the usual one. In B, large-v3 goes from 5.1% to 9.0% in Polish, 7.3% to 14.5% in Turkish and 4.8% to 10.9% in English |
+| Several users at once | C3 measures 1, 2 and 4 parallel requests; beyond the limit the user sees a clear waiting message |
+| If large-v3 is too slow | "turbo first, large-v3 for uncertain sentences" is calculated from C1's stored results before a draft model is trained |
+| General language analysis (entities, word classes, keywords) | **postponed, not dropped**: it follows the first complete version. [ARCHITECTURE.md](../ARCHITECTURE.md) is rewritten after B2 |
+| INT8 on a CPU (experiment E) | one row in the C++ comparison, no version of its own |
 
 **Order:** B2, minimal pipeline, C3, C1 (records probabilities), voice detection (D), reliability layer, **first complete version**, name
-correction, C++ engine and comparison. Each step ends with a decision.
-
-**Proposed, not decided:**
-
-| Topic | Finding | Proposal |
-|---|---|---|
-| Language detection | the roadmap lets the system detect the language, but every measurement so far was given the right one | measure it on C1's recordings, by length; until then the user chooses |
-| Readability | our WER ignores punctuation and capitals. With both, large-v3 goes from 5.1% to 9.0% in Polish, 7.3% to 14.5% in Turkish and 4.8% to 10.9% in English (B, no new run) | report it as a second number; it needs no GPU |
-| Several users at once | latency is measured one request at a time | measure 1, 2 and 4 parallel requests in C3; beyond the limit, a clear waiting message |
-| Turbo first, large-v3 for uncertain sentences | could give short waiting times without training | calculate it from C1's stored results, only if large-v3 is too slow. Compare it with the draft model before training anything |
-| General language analysis | [ARCHITECTURE.md](../ARCHITECTURE.md) still plans three separate tool chains for entities, word classes and keywords, and Whisper-small as the model | drop it in favour of name correction, and rewrite the document after B2 |
-| Extra CPU version in INT8 (experiment E) | large models are probably too slow on two free cores | keep only as a row in the C++ comparison |
+correction, C++ engine and comparison, general language analysis. Each step ends with a decision.
