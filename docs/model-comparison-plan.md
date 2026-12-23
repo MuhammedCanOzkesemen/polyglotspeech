@@ -1,7 +1,7 @@
 # Which Whisper model? Plan for experiment B
 
-Status: **prepared, not run**. Measurements and rule were fixed on 22 December 2026, before any
-result. Nothing is trained, no test split is used, and no candidate has a head start.
+Status: **done**, see [section 8](#8-result). Measurements and rule were fixed on 22 December 2026, before
+any result. Nothing is trained, no test split is used, and no candidate has a head start.
 
 ## 1. Question
 
@@ -100,3 +100,61 @@ The notebook stops unless the installed code is the pinned commit, and it fails 
 mechanical check fails: complete sets, pinned models, Whisper-small within 0.2 points of its
 published results, different transcripts per model, same environment. The report is
 `model-comparison-report.zip`.
+
+## 8. Result
+
+Run on 23 December 2026 with code commit `8662d1c`, on one T4. All mechanical checks passed, and all 1,582
+stored transcripts of Whisper-small came out identical to the earlier runs. Raw data:
+[results/model-comparison-8662d1cd95b0](../results/model-comparison-8662d1cd95b0).
+
+| WER in % | Polish FLEURS | Polish MLS | Polish, babble 5 dB | English | Turkish |
+|---|---|---|---|---|---|
+| **large-v3** | **5.12** | **5.08** | 30.02 | **4.79** | **7.30** |
+| **large-v3-turbo** | 5.51 | 5.67 | 30.42 | 5.30 | 7.64 |
+| medium | 8.66 | 9.04 | 37.26 | 5.81 | 10.40 |
+| small (reference) | 17.27 | 14.65 | 80.24 | 7.00 | 16.06 |
+| *proposed target* | *8* | *8* | | *5.5* | *10* |
+
+| One utterance at a time | median | 95th percentile | GPU memory |
+|---|---|---|---|
+| large-v3 | 1.32 s | 2.34 s | 3.37 GB |
+| large-v3-turbo | 0.40 s | 0.58 s | 1.69 GB |
+| medium | 0.95 s | 1.78 s | 1.71 GB |
+
+Turbo minus large-v3, in points (positive: turbo is worse):
+
+| Set | Difference (95% CI) | Conclusion |
+|---|---|---|
+| Polish FLEURS | +0.39 (-0.19 to +0.93) | inconclusive |
+| Polish MLS | +0.59 (+0.02 to +1.42) | worse |
+| Polish, babble | +0.40 (-8.22 to +5.29) | inconclusive |
+| English | +0.51 (+0.07 to +1.00) | worse |
+| Turkish | +0.35 (-0.23 to +0.94) | inconclusive |
+
+**The rule proposes large-v3, by accuracy.** Both finalists meet every proposed target; medium is beaten by
+both and is out.
+
+**Decision of 23 December 2026:** large-v3 (most accurate) and large-v3-turbo (most efficient) both go to B2 and
+C. The final choice follows noise, real microphones and latency.
+
+### How firm is it?
+
+These checks were made **after** seeing the result. They explain it and do not change the rule's outcome.
+Most are recomputed in CI by `tests/test_model_comparison_result.py`.
+
+- **The lead of large-v3 on clean speech is real but small.** It is ahead on all five sets; the mean
+  over the four clean ones is 0.46 points (0.17 to 0.77). Neither of the two demonstrated differences would survive
+  a correction for five comparisons.
+- **On MLS, one utterance makes much of the difference.** Turbo replaced 41 words of clean speech by "DZIĘKI ZA
+  OBSERWACIE" (row 91). Without it the difference is +0.34 (0.00 to +0.71). The error is genuine and
+  not a reason to exclude the row. The rule's proposal does not depend on MLS: English alone gives the same one.
+- **With babble, large-v3 is probably clearly better, and one loop hides it.** Its output for row 59 ("Nie, nie,
+  nie, ...") has 220 errors for 8 words. Without this row turbo is 3.98 points worse (+2.18 to +5.69), and
+  3.87 (+2.14 to +5.55) if no utterance may count for more than 100%. Experiment C has to confirm this with
+  other noise.
+- **Babble at 5 dB is hard for both:** about every fourth to third word is wrong.
+
+### Text without speech
+
+Both finalists wrote something for all 57 clips in all three languages, not only in Turkish. Cause and plan:
+[hallucination-plan.md](hallucination-plan.md).

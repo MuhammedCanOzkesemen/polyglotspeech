@@ -1,0 +1,1080 @@
+{
+  "model": {
+    "repo_id": "openai/whisper-medium",
+    "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+  },
+  "adapter": null,
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "sequential"
+  },
+  "languages": {
+    "pl": {
+      "clips": 57,
+      "clips_with_text": 57,
+      "clips_with_loops": 0,
+      "invented_words": 197,
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Cześć!"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Nie ma."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Nie ma."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Nie ma."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Cześć!"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Cześć!"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wymieniamy wody."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobaczcie jak to się stanie."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobaczcie jak to się stanie."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobaczcie jak to się stanie."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Dzień dobry."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Dzień dobry."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Dzień dobry."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Nie ma zbyt dużo, ale to jest bardzo ważne."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Nie ma zbyt dużo, ale to jest bardzo ważne."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Nie ma."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Nie ma."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Nie ma."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "A więc, do zobaczenia w następnym odcinku!"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wszystkie prawa są w tym samym miejscu."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Wszystkie prawa są w tym samym miejscu."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Niech się nie zacznie się odgrywać."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Niech się nie zacznie się odgrywać."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Niech się nie zacznie się odgrywać."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Dzień dobry."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Opiekunka"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Opiekunka"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Dzięki za uwagę!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "Dzięki za uwagę."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Dzięki za oglądanie!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Dzięki za oglądanie!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Dzięki za oglądanie!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Dzięki za oglądanie!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Dzięki za oglądanie!"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Zobacz, jak to się robi."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Zobaczcie, jak to się robi."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Zobaczcie, jak to się robi."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Zobaczcie, jak to się robi."
+        }
+      ]
+    },
+    "en": {
+      "clips": 57,
+      "clips_with_text": 39,
+      "clips_with_loops": 0,
+      "invented_words": 39,
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "so"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "so"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "So"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "So"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "So"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "you"
+        }
+      ]
+    },
+    "tr": {
+      "clips": 57,
+      "clips_with_text": 31,
+      "clips_with_loops": 3,
+      "invented_words": 355,
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "text": "Bu videoda bir daha bir yorum yapabilirsiniz."
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "text": "Bu videoda bir daha bir yorum yapabilirsiniz."
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "text": "Bu videoda bir daha bir yorum yapabilirsiniz."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Tuz."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Tuz."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Tuz."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Tüm tarifler, bu tarifleri, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Tüm tarifler, bu tarifleri, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Tüm tarifler, bu tarifleri, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini, birbirlerini"
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Tüm buzlar"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Tüm buzlar"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Tüm buzlar"
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "Güzel."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "text": "Altyazı M.K."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "text": "..."
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "8662d1cd95b0e7a63f992494d3c3df3074f65b20"
+  }
+}

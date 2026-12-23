@@ -1,6 +1,6 @@
 # Quality roadmap: from Whisper-small to a system people can rely on
 
-Status: experiment A is done, B and B2 are approved and prepared; **E2 and E3 are postponed**; the rest
+Status: experiments A and B are done, B2 is approved and prepared; **E2 and E3 are postponed**; the rest
 is a proposal. No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
 
 ## 1. Conclusion
@@ -57,7 +57,7 @@ Applying that ratio per column gives a rough expectation for our own measurement
 - **Precision:** the 95% interval of one Polish WER on 338 utterances is about ±1.8 points. A target
   counts as met when the point estimate is below it; the interval is always reported.
 - The proposed targets are confirmed or corrected once, after the model comparison and before any
-  further training.
+  further training. **Measured in B:** both finalists meet all four (large-v3: 5.1%, 5.1%, 4.8% and 7.3%).
 
 ## 4. Models
 

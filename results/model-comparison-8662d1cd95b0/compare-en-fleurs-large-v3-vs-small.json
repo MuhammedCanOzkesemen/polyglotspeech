@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.06999635435654393,
+      "low": 0.05788414707804499,
+      "high": 0.0830698286840901
+    },
+    "candidate": {
+      "estimate": 0.04787945072305262,
+      "low": 0.03836986124313905,
+      "high": 0.05792283856523395
+    },
+    "difference": {
+      "estimate": -0.022116903633491312,
+      "low": -0.028217646617639834,
+      "high": -0.016179944744570185
+    },
+    "relative_change": {
+      "estimate": -0.3159722222222222,
+      "low": -0.38023063018138753,
+      "high": -0.25
+    },
+    "conclusion": "better",
+    "clusters": 150,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.031015134888921096,
+      "low": 0.024920457537207567,
+      "high": 0.03776944318581106
+    },
+    "candidate": {
+      "estimate": 0.021967328516118347,
+      "low": 0.016943672891282062,
+      "high": 0.027660943812370893
+    },
+    "difference": {
+      "estimate": -0.009047806372802749,
+      "low": -0.012030420773122009,
+      "high": -0.006134078940334395
+    },
+    "relative_change": {
+      "estimate": -0.29172229639519354,
+      "low": -0.3714674043417109,
+      "high": -0.2119709517764321
+    },
+    "conclusion": "better",
+    "clusters": 150,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.06999635435654393,
+      "cer": 0.031015134888921096,
+      "substitution_rate": 0.052740308664479284,
+      "deletion_rate": 0.009478672985781991,
+      "insertion_rate": 0.0077773727062826585,
+      "substitution_categories": {
+        "number": 50,
+        "diacritics": 2,
+        "ending": 76,
+        "similar": 91,
+        "other": 215
+      },
+      "word_boundary_errors": 17,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 6
+        },
+        {
+          "reference": "the",
+          "hypothesis": "that",
+          "count": 5
+        },
+        {
+          "reference": "tail",
+          "hypothesis": "tale",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "a",
+          "hypothesis": "the",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "confirm",
+          "hypothesis": "confirmed",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "feathers",
+          "hypothesis": "feather",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "structure",
+          "hypothesis": "structures",
+          "count": 3
+        },
+        {
+          "reference": "suggests",
+          "hypothesis": "suggest",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "this",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        },
+        {
+          "reference": "vinson",
+          "hypothesis": "vincent",
+          "count": 3
+        },
+        {
+          "reference": "2",
+          "hypothesis": "two",
+          "count": 2
+        },
+        {
+          "reference": "arly",
+          "hypothesis": "arlie",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.04787945072305262,
+      "cer": 0.021967328516118347,
+      "substitution_rate": 0.035362741523878964,
+      "deletion_rate": 0.008628022846032325,
+      "insertion_rate": 0.0038886863531413293,
+      "substitution_categories": {
+        "number": 45,
+        "diacritics": 1,
+        "ending": 47,
+        "similar": 75,
+        "other": 123
+      },
+      "word_boundary_errors": 16,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 6
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 4
+        },
+        {
+          "reference": "2",
+          "hypothesis": "two",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "mayotte",
+          "hypothesis": "mayat",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "two",
+          "hypothesis": "2",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "wi",
+          "count": 3
+        },
+        {
+          "reference": "arly",
+          "hypothesis": "arlie",
+          "count": 2
+        },
+        {
+          "reference": "bhog",
+          "hypothesis": "bhag",
+          "count": 2
+        },
+        {
+          "reference": "eighteen",
+          "hypothesis": "18",
+          "count": 2
+        },
+        {
+          "reference": "feathers",
+          "hypothesis": "feather",
+          "count": 2
+        },
+        {
+          "reference": "fifteenth",
+          "hypothesis": "15th",
+          "count": 2
+        },
+        {
+          "reference": "five",
+          "hypothesis": "5",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 141,
+          "reference_words": 2198,
+          "baseline_wer": 0.05777979981801638,
+          "candidate_wer": 0.036396724294813464
+        },
+        "8-15 s": {
+          "utterances": 229,
+          "reference_words": 5236,
+          "baseline_wer": 0.06703590527119939,
+          "candidate_wer": 0.044690603514132926
+        },
+        "over 15 s": {
+          "utterances": 24,
+          "reference_words": 795,
+          "baseline_wer": 0.12327044025157233,
+          "candidate_wer": 0.10062893081761007
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 51,
+          "reference_words": 1266,
+          "baseline_wer": 0.11532385466034756,
+          "candidate_wer": 0.07819905213270142
+        },
+        "without digits": {
+          "utterances": 343,
+          "reference_words": 6963,
+          "baseline_wer": 0.06175499066494327,
+          "candidate_wer": 0.04236679592129829
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 118,
+      "utterances_worse": 24,
+      "utterances_unchanged": 252,
+      "largest_improvements": [
+        {
+          "row_index": 160,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt",
+          "baseline": "the olympic gold medalist was due to swim in the 100 meter and 200 meter freestyle and in three relays at the commonwealth games but due to his complaints his fitness had been endowed",
+          "candidate": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness had been in doubt"
+        },
+        {
+          "row_index": 345,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "local authorities are warning residents in the vicinity of the plant to stay indoors turn off air conditioners and not to drink tap water",
+          "baseline": "look out authorities are warning residents of the vicinity of the plants as they endorse turn off air conditioners and not to drink tap water",
+          "candidate": "local authorities are warning residents of the vicinity of the plant to stay indoors turn off air conditioners and not to drink tap water"
+        },
+        {
+          "row_index": 47,
+          "baseline_errors": 6,
+          "candidate_errors": 2,
+          "reference": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggested that even though this is the tail of a young dinosaur the sample shows adult plumage and not a chicks down",
+          "baseline": "the feather structures suggest that they were not used in flight but rather for temperature regulation or display the researchers suggest that even though this is the tail of a young dinosaur the sample shows an adult plummage and not a chicks down",
+          "candidate": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggest that even though this is the tail of a young dinosaur the sample shows an adult plumage and not a chicks down"
+        },
+        {
+          "row_index": 94,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "we can start living more friendly to the environment we can join to the environmental movement and we can even be activists in order to reduce the future suffering in some degree",
+          "baseline": "when you start living more friendly to the environment we can join to the environmental movement but we can even be activists in order to reduce the future suffering and some degree",
+          "candidate": "we can start living more friendly to the environment we can join to the environmental movement and we can even be activists in order to reduce the future suffering in some degree"
+        },
+        {
+          "row_index": 155,
+          "baseline_errors": 6,
+          "candidate_errors": 2,
+          "reference": "the northern part or sentinel range has antarcticas highest mountains the vinson massif peaking at 4892 m mount vinson",
+          "baseline": "the northeast part of sentinel range has zyronhorticas highest mountains the vincent maseef peaking at 4892 m mount vincent",
+          "candidate": "the northeast part of sentinel range has antarcticas highest mountains the vinson massif peaking at 4892 m mount vinson"
+        },
+        {
+          "row_index": 186,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "nhk also reported that the kashiwazaki kariwa nuclear power plant in niigata prefecture was operating normally",
+          "baseline": "nhk also reported that the kashiwazaki karua nuclear power plant and the gara prefecture was operating normally",
+          "candidate": "nhk also reported that the kashiwazaki kariwa nuclear power plant in niigata prefecture was operating normally"
+        },
+        {
+          "row_index": 220,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "scientists say this animals plumage was chestnut brown on top with a pale or carotenoid colored underside",
+          "baseline": "scientists say this animals plumage was just not brown on top with a pale or carotenoid colored orange side",
+          "candidate": "scientists say this animals plumage was chestnut brown on top with a pale or carotenoid colored underside"
+        },
+        {
+          "row_index": 333,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt",
+          "baseline": "the olympic gold medalist was due to swim in the 100 meter and 200 meter freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt",
+          "candidate": "the olympic gold medalist was due to swim in the 100m and 200m freestyle and in three relays at the commonwealth games but due to his complaints his fitness has been in doubt"
+        },
+        {
+          "row_index": 353,
+          "baseline_errors": 11,
+          "candidate_errors": 7,
+          "reference": "the terrified king louis xvi queen marie antoinette their two young children 11 year old marie therese and four year old louis charles and the kings sister madam elizabeth on the 6th october 1789 were forced back to paris from versailles by a mob of market women",
+          "baseline": "the terrified queen louis the 16th queen marie antoinette their two young children 11 year old marie ferrice and 4 year old louis charles and the kings sister madame elizabeth on june 6 1789 we are forced back to paris from versailles by a mob of market women",
+          "candidate": "the terrified queen louis xvi queen marie antoinette their two young children 11 year old marie ferise and 4 year old louis charles and the kings sister madame elizabeth on the 6th of october 1789 were forced back to paris from versailles by a mob of market women thank you"
+        },
+        {
+          "row_index": 3,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "baseline": "then lakas sing to the lead in singing the paschams",
+          "candidate": "then laka singh took the lead in singing the bhajans"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 344,
+          "baseline_errors": 4,
+          "candidate_errors": 7,
+          "reference": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing us china relations thought the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979",
+          "baseline": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing u s china relations through the late 1970s the iranian revolution which led to the iran hostage crisis 1979 in the soviet invasion in afghanistan 1979",
+          "candidate": "as an essay he assisted carter in diplomatically handling world affairs such as the camp david accords normalizing us china relations through the late 1970s the iranian revolution which led to the iran hostage crisis in the soviet invasion in afghanistan"
+        },
+        {
+          "row_index": 78,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "baseline": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "candidate": "examples of on site activities include hunting fishing photography birdwatching and visiting parks and studying information about the ecosystem"
+        },
+        {
+          "row_index": 91,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "former house speaker newt gingrich texas governor rick perry and congresswoman michele bachmann finished in fourth fifth and sixth place respectively",
+          "baseline": "former house speaker newt gingrich texas governor rick perry and congresswoman michelle bachman finished in fourth fifth and sixth place respectively",
+          "candidate": "former house speaker newt gingrich texas governor rick perry and congresswoman michelle bachmann finished in 4th 5th and 6th place respectively"
+        },
+        {
+          "row_index": 98,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "the portuguese destroyed it and rebuilt it under the name casa branca only to abandon it after an earthquake in 1755",
+          "baseline": "the portuguese destroyed it and rebuilt it under the name casa branca only to abandon it after an earthquake in 1755",
+          "candidate": "the portuguese destroyed it and rebuilt it under the name casablanca only to abandon it after an earthquake in 1755"
+        },
+        {
+          "row_index": 285,
+          "baseline_errors": 4,
+          "candidate_errors": 6,
+          "reference": "new kingdom ancient egyptians marvelled at their predecessors monuments which were then well over a thousand year old",
+          "baseline": "new kingdom ancient egyptians marveled at their predecessors moments which they were well over a thousand year old",
+          "candidate": "new kingdom ancient egyptians marveled at their predecessors moments when they were well over a thousand years old"
+        },
+        {
+          "row_index": 19,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "naturalists and philosophers focused on classical texts and in particular on the bible in latin",
+          "baseline": "naturalists and philosophers focused on classical texts and in particular on the bible in latin",
+          "candidate": "naturalists and philosophers focused on classical texts and in particular on the bible and latin"
+        },
+        {
+          "row_index": 46,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "it uses satellite based technology as opposed to older ground radar based technology to allow air traffic controllers to pinpoint aircraft with greater precision and give pilots more accurate information",
+          "baseline": "it uses satellite based technology as opposed to older ground radar based technology to allow air traffic controllers to pinpoint aircraft with greater precision and give pilots more accurate information",
+          "candidate": "it uses satellite based technology as opposed to ultra ground radar based technology to allow air traffic controllers to pinpoint aircraft with greater precision and give pilots more accurate information"
+        },
+        {
+          "row_index": 59,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "israel demands an ongoing military presence in the valley for ten years once an agreement is signed while the pa agrees to leave such presence only for five years",
+          "baseline": "israel demands an ongoing military presence in the valley for 10 years once an agreement is signed while the pa agrees to leave such presence only for five years",
+          "candidate": "israel demands an ongoing military presence in the valley for 10 years once an agreement is signed while the pa agrees to leave such presence only for 5 years"
+        },
+        {
+          "row_index": 67,
+          "baseline_errors": 3,
+          "candidate_errors": 4,
+          "reference": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "baseline": "examples on all site activities including hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "candidate": "examples on all sife activities including hunting fishing photography bird watching and visiting parks and studying information about the ecosystem"
+        },
+        {
+          "row_index": 75,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "water is spilling over the levee in a section 100 feet wide",
+          "baseline": "water is spilling over the levi in a section 100 feet wide",
+          "candidate": "water is spilling over the levee and is section 100 feet wide"
+        }
+      ]
+    }
+  }
+}

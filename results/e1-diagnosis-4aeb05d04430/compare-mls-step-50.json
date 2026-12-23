@@ -1,0 +1,711 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609"
+    },
+    "normalizer_version": "2"
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": {
+      "repo_id": "muhammedozkesemen/PolyglotSpeech-Whisper-PL",
+      "revision": "ebc69b743afc6099072da7becee2696d0e7e5254",
+      "path": "checkpoints/checkpoint-50",
+      "scale": 1.0
+    },
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609"
+    },
+    "normalizer_version": "2"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.14647522800098595,
+      "low": 0.13867073716597084,
+      "high": 0.1550445639593094
+    },
+    "candidate": {
+      "estimate": 0.17931969435543504,
+      "low": 0.1691565622970898,
+      "high": 0.19037246310129102
+    },
+    "difference": {
+      "estimate": 0.0328444663544491,
+      "low": 0.022237081108980736,
+      "high": 0.043990780818418715
+    },
+    "relative_change": {
+      "estimate": 0.22423222549432054,
+      "low": 0.14755983850450075,
+      "high": 0.3076640530668779
+    },
+    "conclusion": "worse",
+    "clusters": 54,
+    "strata": 4
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.03465979503117808,
+      "low": 0.031586254079627944,
+      "high": 0.03862060925082301
+    },
+    "candidate": {
+      "estimate": 0.059474398567972146,
+      "low": 0.050321324656553465,
+      "high": 0.06947490693580977
+    },
+    "difference": {
+      "estimate": 0.02481460353679407,
+      "low": 0.014755728670784563,
+      "high": 0.03520480672428317
+    },
+    "relative_change": {
+      "estimate": 0.7159477866061295,
+      "low": 0.40750052958430744,
+      "high": 1.06126134611611
+    },
+    "conclusion": "worse",
+    "clusters": 54,
+    "strata": 4
+  },
+  "wer_by_block_segments": {
+    "5": {
+      "baseline": {
+        "estimate": 0.14647522800098595,
+        "low": 0.1391531498101551,
+        "high": 0.15401194986919134
+      },
+      "candidate": {
+        "estimate": 0.17931969435543504,
+        "low": 0.16830919202993155,
+        "high": 0.1911131032456932
+      },
+      "difference": {
+        "estimate": 0.0328444663544491,
+        "low": 0.022497847771490827,
+        "high": 0.044206951129306
+      },
+      "relative_change": {
+        "estimate": 0.22423222549432054,
+        "low": 0.15152388453377533,
+        "high": 0.3052694235390591
+      },
+      "conclusion": "worse",
+      "clusters": 105,
+      "strata": 4
+    },
+    "20": {
+      "baseline": {
+        "estimate": 0.14647522800098595,
+        "low": 0.1391047749132751,
+        "high": 0.15415323897162606
+      },
+      "candidate": {
+        "estimate": 0.17931969435543504,
+        "low": 0.16957018420429004,
+        "high": 0.18904116047528574
+      },
+      "difference": {
+        "estimate": 0.0328444663544491,
+        "low": 0.023065061031991456,
+        "high": 0.04310530211192394
+      },
+      "relative_change": {
+        "estimate": 0.22423222549432054,
+        "low": 0.15356679900072934,
+        "high": 0.3018326010652101
+      },
+      "conclusion": "worse",
+      "clusters": 28,
+      "strata": 4
+    }
+  },
+  "conclusion_robust_to_block_length": true,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.14647522800098595,
+      "cer": 0.03465979503117808,
+      "substitution_rate": 0.11350751787034755,
+      "deletion_rate": 0.013495193492728617,
+      "insertion_rate": 0.019472516637909786,
+      "substitution_categories": {
+        "number": 2,
+        "diacritics": 50,
+        "ending": 373,
+        "similar": 771,
+        "other": 646
+      },
+      "word_boundary_errors": 178,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          293
+        ],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "sir",
+          "hypothesis": "ser",
+          "count": 32
+        },
+        {
+          "reference": "tem",
+          "hypothesis": "tym",
+          "count": 14
+        },
+        {
+          "reference": "doktor",
+          "hypothesis": "dr",
+          "count": 7
+        },
+        {
+          "reference": "bieży",
+          "hypothesis": "bierze",
+          "count": 5
+        },
+        {
+          "reference": "miss",
+          "hypothesis": "z",
+          "count": 5
+        },
+        {
+          "reference": "bartelet",
+          "hypothesis": "bartlett",
+          "count": 4
+        },
+        {
+          "reference": "karola",
+          "hypothesis": "carola",
+          "count": 4
+        },
+        {
+          "reference": "niema",
+          "hypothesis": "ma",
+          "count": 4
+        },
+        {
+          "reference": "odparł",
+          "hypothesis": "paru",
+          "count": 4
+        },
+        {
+          "reference": "te",
+          "hypothesis": "tę",
+          "count": 4
+        },
+        {
+          "reference": "czem",
+          "hypothesis": "czym",
+          "count": 3
+        },
+        {
+          "reference": "devonshire",
+          "hypothesis": "devonsher",
+          "count": 3
+        },
+        {
+          "reference": "dziatki",
+          "hypothesis": "dziadki",
+          "count": 3
+        },
+        {
+          "reference": "jakiemś",
+          "hypothesis": "jakimś",
+          "count": 3
+        },
+        {
+          "reference": "mego",
+          "hypothesis": "mojego",
+          "count": 3
+        },
+        {
+          "reference": "miss",
+          "hypothesis": "tej",
+          "count": 3
+        },
+        {
+          "reference": "mogę",
+          "hypothesis": "mogą",
+          "count": 3
+        },
+        {
+          "reference": "mrs",
+          "hypothesis": "ms",
+          "count": 3
+        },
+        {
+          "reference": "stapleton",
+          "hypothesis": "ton",
+          "count": 3
+        },
+        {
+          "reference": "ulice",
+          "hypothesis": "ulicy",
+          "count": 3
+        },
+        {
+          "reference": "wokoło",
+          "hypothesis": "około",
+          "count": 3
+        },
+        {
+          "reference": "wtenczas",
+          "hypothesis": "czas",
+          "count": 3
+        },
+        {
+          "reference": "z",
+          "hypothesis": "spod",
+          "count": 3
+        },
+        {
+          "reference": "za",
+          "hypothesis": "ze",
+          "count": 3
+        },
+        {
+          "reference": "ani",
+          "hypothesis": "nie",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.17931969435543504,
+      "cer": 0.059474398567972146,
+      "substitution_rate": 0.11985457234409662,
+      "deletion_rate": 0.040054227261523294,
+      "insertion_rate": 0.019410894749815135,
+      "substitution_categories": {
+        "number": 3,
+        "diacritics": 49,
+        "ending": 365,
+        "similar": 810,
+        "other": 718
+      },
+      "word_boundary_errors": 204,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          4,
+          63,
+          87,
+          106,
+          114,
+          126,
+          272,
+          400,
+          434,
+          438,
+          454,
+          475,
+          483,
+          496,
+          511
+        ],
+        "overlong": [],
+        "repetition": [
+          4,
+          22,
+          63,
+          87,
+          106,
+          126,
+          272,
+          329,
+          347,
+          434,
+          454,
+          475,
+          477,
+          483,
+          485,
+          511
+        ]
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "sir",
+          "hypothesis": "ser",
+          "count": 31
+        },
+        {
+          "reference": "tem",
+          "hypothesis": "tym",
+          "count": 12
+        },
+        {
+          "reference": "doktor",
+          "hypothesis": "dr",
+          "count": 7
+        },
+        {
+          "reference": "miss",
+          "hypothesis": "z",
+          "count": 6
+        },
+        {
+          "reference": "karola",
+          "hypothesis": "carola",
+          "count": 5
+        },
+        {
+          "reference": "oto",
+          "hypothesis": "to",
+          "count": 5
+        },
+        {
+          "reference": "te",
+          "hypothesis": "tę",
+          "count": 5
+        },
+        {
+          "reference": "bartelet",
+          "hypothesis": "bartlett",
+          "count": 4
+        },
+        {
+          "reference": "bieży",
+          "hypothesis": "bierze",
+          "count": 4
+        },
+        {
+          "reference": "czuł",
+          "hypothesis": "czł",
+          "count": 4
+        },
+        {
+          "reference": "już",
+          "hypothesis": "jóż",
+          "count": 4
+        },
+        {
+          "reference": "mogę",
+          "hypothesis": "mogą",
+          "count": 4
+        },
+        {
+          "reference": "niema",
+          "hypothesis": "ma",
+          "count": 4
+        },
+        {
+          "reference": "za",
+          "hypothesis": "ze",
+          "count": 4
+        },
+        {
+          "reference": "biegą",
+          "hypothesis": "biegał",
+          "count": 3
+        },
+        {
+          "reference": "czem",
+          "hypothesis": "czym",
+          "count": 3
+        },
+        {
+          "reference": "mr",
+          "hypothesis": "mister",
+          "count": 3
+        },
+        {
+          "reference": "mr",
+          "hypothesis": "ms",
+          "count": 3
+        },
+        {
+          "reference": "niczem",
+          "hypothesis": "niczym",
+          "count": 3
+        },
+        {
+          "reference": "odparł",
+          "hypothesis": "paru",
+          "count": 3
+        },
+        {
+          "reference": "ulice",
+          "hypothesis": "ulicy",
+          "count": 3
+        },
+        {
+          "reference": "wokoło",
+          "hypothesis": "około",
+          "count": 3
+        },
+        {
+          "reference": "wtenczas",
+          "hypothesis": "czas",
+          "count": 3
+        },
+        {
+          "reference": "zgoła",
+          "hypothesis": "goła",
+          "count": 3
+        },
+        {
+          "reference": "barrymore",
+          "hypothesis": "berrymour",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "8-15 s": {
+          "utterances": 276,
+          "reference_words": 7266,
+          "baseline_wer": 0.15083952656206992,
+          "candidate_wer": 0.1822185521607487
+        },
+        "over 15 s": {
+          "utterances": 236,
+          "reference_words": 8962,
+          "baseline_wer": 0.14293684445436286,
+          "candidate_wer": 0.1769694264673064
+        }
+      },
+      "numbers": {
+        "without digits": {
+          "utterances": 512,
+          "reference_words": 16228,
+          "baseline_wer": 0.14647522800098595,
+          "candidate_wer": 0.17931969435543504
+        }
+      },
+      "speaker": {
+        "11295": {
+          "utterances": 142,
+          "reference_words": 3851,
+          "baseline_wer": 0.1469748117372111,
+          "candidate_wer": 0.19683199169047
+        },
+        "5090": {
+          "utterances": 111,
+          "reference_words": 2948,
+          "baseline_wer": 0.10617367706919946,
+          "candidate_wer": 0.10651289009497965
+        },
+        "7775": {
+          "utterances": 118,
+          "reference_words": 4164,
+          "baseline_wer": 0.16402497598463017,
+          "candidate_wer": 0.18611911623439
+        },
+        "8502": {
+          "utterances": 141,
+          "reference_words": 5265,
+          "baseline_wer": 0.15479582146248813,
+          "candidate_wer": 0.20189933523266856
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 113,
+      "utterances_worse": 214,
+      "utterances_unchanged": 185,
+      "largest_improvements": [
+        {
+          "row_index": 293,
+          "baseline_errors": 20,
+          "candidate_errors": 6,
+          "reference": "mortimera pocztmistrz utrzymywał jednocześnie sklepik korzenny naturalnie odparł na moje pytanie depesza została wręczona panu barrymore stosownie do życzenia kto ją wręczył mój chłopak",
+          "baseline": "poczty mistrz utrzymywał jednocześnie sklepik korzenny",
+          "candidate": "poczt mistrz utrzymywał jednocześnie sklepik korzenny naturalnie odparł na moje pytanie dy besza została wyręczona panu berrymur stosownie do życzenia kto ją wręczył mój chłopak"
+        },
+        {
+          "row_index": 310,
+          "baseline_errors": 18,
+          "candidate_errors": 12,
+          "reference": "byłem tem bardziej zdumiony że miss stapleton stanowiła zupełny kontrast ze swoim bratem o ile on był blady szczupły o tyle ona wspaniale rozwinięta o ile on niepozorny o tyle ona wytworną",
+          "baseline": "byłem tym bardziej zdumiony że miejsc tej płyton stanowiła zupełny kontrakt ze swoim bratem ojleon był blady szczupły otylona wspanial rozwinięta ojleon niepozorny otylona wytworną",
+          "candidate": "byłem tym bardziej zdumiony że miastaipy ton stanowiła zupełny kontrakt ze swoim bratem ojle on był blady szczupły otyle ona wspaniale rozwinięta ojle on niepozorny otyle ona wytworną"
+        },
+        {
+          "row_index": 402,
+          "baseline_errors": 9,
+          "candidate_errors": 3,
+          "reference": "żartujesz a corocznie twoi wielbiciele zamawiają żałobne nabożeństwo za twoją duszę aż tak to pewnie moi wydawcy w obawie abym nie ożył i nie upomniał się o swoje prawa chcą mi zapewnić niebo nie umiał pan dawniej żartować ze wszystkiego człowiek się wciąż uczy czegoś nowego wciąż",
+          "baseline": "żartujesz a corocznie twoi wielbiciele zamawiają że obnę na bożeństwo za twoją duszę aż tak to pewnie moi wydawcy w obawie aby mnie on żył i nie upomniał się o swoje prawa chcą mi zapewnić niebo nie umiał pan dawniej żartować ze wszystkiego człowiek się wciąż uszy czegoś nowego wciąż",
+          "candidate": "żartujesz a corocznie twoi wielbiciele zamawiają że łopne nabożeństwo za twoją duszę aż tak to pewnie moi wydawcy w obawie abym nie ożył i nie upomniał się o swoje prawa chcą mi zapewnić niebo nie umiał pan dawniej żartować ze wszystkiego człowiek się wciąż uszy czegoś nowego wciąż"
+        },
+        {
+          "row_index": 20,
+          "baseline_errors": 9,
+          "candidate_errors": 4,
+          "reference": "zagrzmią tarany padły bram ostatki zewsząd pocisków grad leci biegną na dworzec starce nędzne matki dziewice i drobne dzieci",
+          "baseline": "zagrzmiąta rany padły bram ostatki ze wsząd pocisków gratleci biegnął nadwożyć starce nędzne matki dziewice i drobne dzieci",
+          "candidate": "zagrzmiąta rany padły bram ostatki ze wsząd pocisków grad leci biegną na dworzec starce nędzne matki dziewice i drobne dzieci"
+        },
+        {
+          "row_index": 60,
+          "baseline_errors": 7,
+          "candidate_errors": 2,
+          "reference": "zrzekę się mego zbioru i pójdę do klasztoru i pójdę w ciemny las nie nie wskrzeszaj mój ojcze nie czas już ach nie czas to żelazo zabójcze na wieki dzieli nas",
+          "baseline": "zrzekaj się mego zbioru i pójdę do kalisztoru i pójdę w ciemny las nie nie wskrzeszaj mój ojcze nie czas już ach nie czas to że las o zabójcze nawieki dzieli nas",
+          "candidate": "zrzeka się mego zbioru i pójdę do kalisztoru i pójdę w ciemny las nie nie wskrzeszaj mój ojcze nie czas już ach nie czas to żelazo zabójcze na wieki dzieli nas"
+        },
+        {
+          "row_index": 102,
+          "baseline_errors": 6,
+          "candidate_errors": 1,
+          "reference": "niepewny czy szklana z pod twej stopy pod niebo idzie równina czyli też niebo swoje szklane stropy aż do nóg twoich ugina",
+          "baseline": "niepewny czy szklana spod twojej stopy podniebo idzie równina czyli też niebo swoje szklane stropy aż do nóg twoich uginę",
+          "candidate": "niepewny czy szklana z pod twojej stopy pod niebo idzie równina czyli też niebo swoje szklane stropy aż do nóg twoich ugina"
+        },
+        {
+          "row_index": 32,
+          "baseline_errors": 7,
+          "candidate_errors": 3,
+          "reference": "bo jakie szatan wyprawia tam harce jakie się larwy szamocą drżę cały kiedy bają o tem starce i strach wspominać przed nocą",
+          "baseline": "bo jakie szatan wyprawia tam harce jakie się larwysza mocą drżącały kiedy bają o tym starce i strach wspominać przednocą",
+          "candidate": "bo jakie szatan wyprawia tam harce jakie się larwy szamocą drżącały kiedy bają o tym starce i strach wspominać przed nocą"
+        },
+        {
+          "row_index": 127,
+          "baseline_errors": 10,
+          "candidate_errors": 6,
+          "reference": "wtem oko ściemniało a w ustach panny najświętszej imię wpół wymówione zostało silił się jeszcze i w samym skonie na próżno co się wyrzec żądał wskazał ku sercu i ku tej stronie na którą żyjąc spoglądał",
+          "baseline": "w tym okoście mniało a w ustach pannej świętszej imię w pół wymówione zostało silił się jeszcze i w samym skonie na próżno co się wyrzec rządzał wskazał ku sercu i ku tej stronie na którą żyjąc poglądał",
+          "candidate": "wtem okoście mniało a w ustach panny najświętszej imię w pół wymówione zostało silił się jeszcze i w samym skonie na próżno co się wyrzec rządęł wskazał ku sercu i ku tej stronie na którą żyjąc poglądał"
+        },
+        {
+          "row_index": 205,
+          "baseline_errors": 9,
+          "candidate_errors": 5,
+          "reference": "w tym czasie ojciec mój zaczął zapadać na zdrowiu bywało już w pierwszych tygodniach tej wczesnej zimy że spędzał dnie całe w łóżku otoczony flaszkami pigułkami i księgami handlowymi które mu przynoszono z kontuaru",
+          "baseline": "w tym czasie ojciec mój zaczął zapaleć na zdrowio bywało już w pierwszych tygodniach tej wczesnej zimy że spędzał dnie całe w łóżku otoczony flashkami pigłukami i książkami handlowymi któremu przynoszono skontuaru",
+          "candidate": "w tym czasie ojciec mój zaczął zapaleć na zdrowio bywało już w pierwszych tygodniach tej wczesnej zimy że spędzał dnie całe w łóżku otoczony flashkami pigułkami i księgami handlowymi któremu przynoszono z kontuaru"
+        },
+        {
+          "row_index": 315,
+          "baseline_errors": 10,
+          "candidate_errors": 6,
+          "reference": "powiedz mi pani co znaczyły jej słowa a w zamian obiecuję że je powtórzę sir henrykowi na twarzy miss stapleton odbiło się wahanie ale trwało krótko przywiązujesz pan zbyt wielką wagę do moich słów odrzekła",
+          "baseline": "powiedz mi pani co znaczyło jej słowa a w zamian obiecują że jej powtórzę w ser henrykowi na twarzy mi z tej pelton odbiło się wahanie ale trwało krótko przywiązujesz pan zbyt wielką wagę do moich słów odrzakła",
+          "candidate": "powiedz mi pani co znaczyły jej słowa a w zamian obiecują że jej powtórzę w ser henrykowi na twarzy mi stapleton odbiło się wahanie ale trwało krótko przywiązujesz pan zbyt wielką wagę do moich słów odrzakła"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 475,
+          "baseline_errors": 5,
+          "candidate_errors": 38,
+          "reference": "może dzisiaj jeszcze może jutro nie wiem ale kiedy nadejdzie ta chwila zjawię się przed tobą i ty a ja pójdę za tobą o daisy o daisy ja śnię rzeczy nieopowiedziane będziemy śnili o sobie prześnimy nasze dawne istnienia i awatary",
+          "baseline": "może dzisiaj jeszcze może jutro nie wiem ale kiedy nadejdzie ta chwile zjawię się przed tobą i ty a ja pójdę za tobą o deizji o deizji ja śnią rzeczy nieopowiedziane będziemy śnili o sobie prześnijmy nasze dawne istnienia i awatary",
+          "candidate": "może dzisiaj jeszcze"
+        },
+        {
+          "row_index": 434,
+          "baseline_errors": 12,
+          "candidate_errors": 36,
+          "reference": "bo powinien pan na jakiś czas wyjechać radziła jak siostra wyjadę wypocznę i powrócę z nowemi siłami odpowiadał potakująco uśmiechnęła się bladym uśmiechem żałości żegnającej go na zawsze krótki spazm targnął jej sercem a w mózgu zahuczało złowrogie nigdy nigdy cię już nie zobaczę",
+          "baseline": "popowinien pan no jakiś czas wyjechać radziła jak siostra wyjadę wypocznę i powrócę z nowymi siłami odpowiadał potakująco uśmiechnęła się bladem uśmiechem żołości żegnającej go na zawsze krótki z pazm targnął jej sercem a w mózgu zachuczało zło wrogie nigdy nigdy cię już nie zobaczą",
+          "candidate": "po powinien pan no jakiś czas wyjechać radziła jak siostra"
+        },
+        {
+          "row_index": 438,
+          "baseline_errors": 5,
+          "candidate_errors": 29,
+          "reference": "a nie zawołał myśląc że to pokojówka nie było odpowiedzi szelesty ucichły ale natomiast jakby z ostatniego pokoju rozległ się przyciszony daleki śpiew rzucił się tam gorączkowo również nie było nikogo lecz śpiew spotężniał i brzmiał donośnie w ciszy mieszkania że poznał głos daisy i tę dziwną tajemniczą piosenkę",
+          "baseline": "a nie zawołała myśląc że to pokojówka nie było odpowiedzi szalesty ucichły ale natomiast jakby z ostatniego pokoju rozległ się przyciszony daleki śpiew wrzucił się tam gorączkowo również nie było nikogo lecz śpiew spotężniał i brzmiał do nośni w ciszy mieszkania że poznał głos daisy i tę dziwną tajemniczą piosenkę",
+          "candidate": "a nie zawołał myśląc że to pokojówka nie było odpowiedzi śalesty ucichły ale natomiast jak bez ostatniego pokoju rozległ się przyciszony daleki śpiew"
+        },
+        {
+          "row_index": 511,
+          "baseline_errors": 6,
+          "candidate_errors": 29,
+          "reference": "sixteen o odpowiedział żartobliwie to jest mój kalendarz na którym obliczam pozostałe do niedzieli dni bo ja nimi tylko żyję ozwała się jeszcze ciszej i bliżej już o parę stopni od niego",
+          "baseline": "to jest mój kalendarz na którym obliczam pozostałe do niedzieli dni bo ja nimi tylko żyję ozwała się jeszcze ciszej i bliżej już opaną stopni od niego",
+          "candidate": "syxtin o odpowiedział żartobliwie"
+        },
+        {
+          "row_index": 4,
+          "baseline_errors": 3,
+          "candidate_errors": 25,
+          "reference": "przyjaciółka tutaj bywało z ranku nad wodą sobie stoim ja o twoim kochanku ty mnie mówisz o moim już więcej z sobą nie będziem mówili",
+          "baseline": "przejaciółka tutaj bywało z razu nad wodą sobie stoim ja o twoim kochanku ty mnie mówisz o moim już więcej z sobą nie będzie mówili",
+          "candidate": "przejaciółka"
+        },
+        {
+          "row_index": 63,
+          "baseline_errors": 6,
+          "candidate_errors": 27,
+          "reference": "pani ze strachu zbladła zemdlała i upadła oczy przewraca w słup z trwogą dokoła rzuca gdzie on gdzie mąż gdzie trup powoli się ocuca mdlała niby z radości i pytała u gości gdzie mąż gdzie me kochanie kiedy przede mną stanie",
+          "baseline": "pani ze strachu zbladła zemdlała i upadła oczy przewraca w słup strwogą do koła rzuca gdzie on gdzie mąż gdzie trób powoli się odsuca mdlała niby z radości i pytała u gości gdzie mąż gdzie my kochanie kiedy przede mną stanie",
+          "candidate": "pani ze strachu zbladła zemdlała i upadła oczy przewraca w słup strwogą do koła rzuca gdzie on"
+        },
+        {
+          "row_index": 400,
+          "baseline_errors": 3,
+          "candidate_errors": 24,
+          "reference": "zerwał się gwałtownie głos brzmiał już w pewnej odległości ścichał gdzie jesteś gdzie wołał przeszukując całe mieszkanie a musiała gdzieś być poczuł bowiem zapach jej perfum słyszał jej kroki szelest sukien roznosił się wyraźnie",
+          "baseline": "zerwał się gwałtownie głos brzmiał już w pewnej odległości ścichał gdzie jesteś gdzie wołał przeszukując całe mieszkanie a musiała gdzieś być poczł bowiem zapach jej perfum słyszał jej kroki szalec cukien roznosił się wyraźnie",
+          "candidate": "zerwał się gwałtownie głos brzmiał już w pewnej odległości ścichał"
+        },
+        {
+          "row_index": 106,
+          "baseline_errors": 4,
+          "candidate_errors": 24,
+          "reference": "ręce nad czoło zakłada skoczył raptem i w zapędzie machnął ręką niech tak będzie znowu umilkł znowu siada znowu myśli znowu wstaje znowu chodzi znowu siada niech go za to nikt nie łaie bo z diabłami rzecz nie lada",
+          "baseline": "ręce nad czoło zakłada skoczą raptem i w zapędzie machną ręką niech tak będzie znowu umilgu znowu siada znowu myśli znowu wstaje znowu chodzi znowu siada niech go za to nikt nie łaje bo z diabłami rzecz nie lada",
+          "candidate": "ręce nad czoło zakłada skoczył raptem i w zapędzie machnął ręką niech tak będzie znowu umilgł"
+        },
+        {
+          "row_index": 126,
+          "baseline_errors": 3,
+          "candidate_errors": 23,
+          "reference": "lecz czy dochowa przysięgi dochowaj strzelcze to moja rada bo kto przysięgę naruszy ach biada jemu za życia biada i biada jego złej duszy",
+          "baseline": "lecz czy dochowa przysięgi dochowaj strzelcze to moja rada bo kto przysięgł na ruszy ach biada jemu za życia biada i biada jego złej duszy",
+          "candidate": "lecz"
+        },
+        {
+          "row_index": 272,
+          "baseline_errors": 3,
+          "candidate_errors": 23,
+          "reference": "więc chcecie mnie opuścić powtórzył sir henryk wszak twoja rodzina służyła mojej przez kilka pokoleń przykroby mi było rozpoczynać nowe życie od zrywania tak dawnego stosunku",
+          "baseline": "więc chcecie mnie opuścić powtórzył ser henryk wszak twoja rodzina służyła mojej przez kilka pokoleń przykro by mi było rozpoczynać nowe życie od zrywania tak dawnego stosunku",
+          "candidate": "więc chcę cię nie opuścić powtórzył ser henryk"
+        }
+      ]
+    }
+  }
+}
