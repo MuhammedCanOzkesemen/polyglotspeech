@@ -19,25 +19,62 @@ from dataclasses import asdict, dataclass
 from importlib import metadata
 from itertools import batched
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
+
+import numpy as np
+import numpy.typing as npt
 
 from polyglotspeech.asr.whisper import DecodingConfig, ModelSpec, Transcriber, is_long_form
-from polyglotspeech.data.fleurs import FleursSample, Split
+from polyglotspeech.data.fleurs import FLEURS_REPO_ID, Split
 from polyglotspeech.eval.metrics import ErrorCounts, char_errors, total, word_errors
 from polyglotspeech.languages import Language
 from polyglotspeech.text import normalize
 
 SUMMARY_FILE = "summary.json"
 UTTERANCES_FILE = "utterances.jsonl"
-_REPORTED_PACKAGES = ("polyglotspeech", "torch", "transformers", "jiwer", "numpy", "pyarrow")
+_REPORTED_PACKAGES = (
+    "polyglotspeech",
+    "torch",
+    "transformers",
+    "peft",
+    "jiwer",
+    "numpy",
+    "pyarrow",
+)
+
+
+class Sample(Protocol):
+    """An utterance to evaluate (a FLEURS or an MLS sample)."""
+
+    @property
+    def row_index(self) -> int: ...
+
+    @property
+    def sample_id(self) -> int: ...
+
+    @property
+    def speaker_id(self) -> str | None: ...
+
+    @property
+    def position(self) -> int | None: ...
+
+    @property
+    def audio(self) -> npt.NDArray[np.float32]: ...
+
+    @property
+    def duration_seconds(self) -> float: ...
+
+    @property
+    def raw_transcription(self) -> str: ...
 
 
 @dataclass(frozen=True, slots=True)
 class UtteranceResult:
-    """Scoring of one utterance. ``reference`` is FLEURS' raw transcription.
+    """Scoring of one utterance. ``reference`` is the dataset's raw transcription.
 
-    ``row_index`` identifies the utterance; ``sample_id`` is shared by every recording
-    of the same sentence and must not be used to pair utterances across runs.
+    ``row_index`` identifies the utterance. ``sample_id`` identifies a group of dependent
+    utterances (every recording of one FLEURS sentence, a block of consecutive MLS segments)
+    and must not be used to pair utterances across runs.
     """
 
     row_index: int
@@ -50,6 +87,8 @@ class UtteranceResult:
     hypothesis_normalized: str
     words: ErrorCounts
     chars: ErrorCounts
+    speaker_id: str | None = None
+    position: int | None = None  # place in the speaker's reading order (MLS)
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,11 +103,13 @@ class RunConfig:
     limit: int | None
     dataset_revision: str
     normalizer_version: str
+    dataset_repo_id: str = FLEURS_REPO_ID
+    adapter: ModelSpec | None = None  # LoRA adapter merged into the model, if any
 
 
 def evaluate(
     transcriber: Transcriber,
-    samples: Iterable[FleursSample],
+    samples: Iterable[Sample],
     language: Language,
     batch_size: int,
 ) -> Iterator[UtteranceResult]:
@@ -95,6 +136,8 @@ def evaluate(
                 hypothesis_normalized=hypothesis_normalized,
                 words=word_errors(reference_normalized, hypothesis_normalized),
                 chars=char_errors(reference_normalized, hypothesis_normalized),
+                speaker_id=sample.speaker_id,
+                position=sample.position,
             )
 
 
@@ -162,10 +205,11 @@ def _config_dict(config: RunConfig) -> dict[str, Any]:
         "language": config.language.value,
         "split": config.split.value,
         "model": {"repo_id": config.model.repo_id, "revision": config.model.revision},
+        "adapter": asdict(config.adapter) if config.adapter else None,
         "decoding": asdict(config.decoding),
         "batch_size": config.batch_size,
         "limit": config.limit,
-        "dataset": {"repo_id": "google/fleurs", "revision": config.dataset_revision},
+        "dataset": {"repo_id": config.dataset_repo_id, "revision": config.dataset_revision},
         "normalizer_version": config.normalizer_version,
     }
 

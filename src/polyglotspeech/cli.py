@@ -5,28 +5,38 @@ Usage examples::
     polyglotspeech data info --lang pl --split validation
     polyglotspeech eval --lang pl --split validation --output-dir results/validation/pl
     polyglotspeech eval --lang pl --split test --final-test --output-dir results/test/pl
+    polyglotspeech eval --lang pl --split validation --dataset mls --output-dir results/mls/pl
+    polyglotspeech compare --baseline results/a/pl --candidate results/b/pl --output cmp.json
+    polyglotspeech bench --lang pl --batch-size 1 --output bench.json
     polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import re
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 from polyglotspeech import __version__
-from polyglotspeech.asr.whisper import BASELINE_MODEL, Transcriber
+from polyglotspeech.asr.whisper import BASELINE_MODEL, ModelSpec, Transcriber
 from polyglotspeech.data import (
+    FLEURS_REPO_ID,
     FLEURS_REVISION,
+    MLS_REPO_ID,
+    MLS_REVISION,
     FleursFormatError,
     Split,
     compute_split_stats,
+    download_mls_dev,
     download_split,
+    iter_mls_samples,
     iter_samples,
 )
 from polyglotspeech.languages import Language, get_spec, parse_language
@@ -50,6 +60,24 @@ def _commit_hash(value: str) -> str:
     if not re.fullmatch(r"[0-9a-f]{40}", value):
         raise argparse.ArgumentTypeError("must be a full 40-character lower-case commit hash")
     return value
+
+
+def _pinned_model(value: str) -> ModelSpec:
+    repo_id, _, revision = value.partition("@")
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo_id):
+        raise argparse.ArgumentTypeError("must be OWNER/REPO@COMMIT")
+    return ModelSpec(repo_id, _commit_hash(revision))
+
+
+def _add_adapter_and_device(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--adapter",
+        type=_pinned_model,
+        default=None,
+        metavar="OWNER/REPO@COMMIT",
+        help="merge the LoRA adapter of a training run into the baseline model (needs [train])",
+    )
+    parser.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
 
 
 def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
@@ -82,13 +110,19 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     evaluation = commands.add_parser(
-        "eval", help="transcribe a split with the baseline model and score it (needs [asr])"
+        "eval", help="transcribe a split and score the transcripts (needs [asr])"
     )
     _add_language_and_split(evaluation)
+    evaluation.add_argument(
+        "--dataset",
+        choices=("fleurs", "mls"),
+        default="fleurs",
+        help="mls: Polish audiobooks, validation only (out-of-domain check)",
+    )
+    _add_adapter_and_device(evaluation)
     evaluation.add_argument("--output-dir", type=Path, required=True)
     evaluation.add_argument("--batch-size", type=_positive_int, default=16)
     evaluation.add_argument("--limit", type=_positive_int, default=None, metavar="N")
-    evaluation.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
     evaluation.add_argument(
         "--expect-commit",
         type=_commit_hash,
@@ -101,6 +135,28 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="required for --split test: the test split is for final evaluation only",
     )
+
+    comparison = commands.add_parser(
+        "compare", help="compare two evaluation runs: bootstrap intervals and error analysis"
+    )
+    comparison.add_argument("--baseline", type=Path, required=True, metavar="DIR")
+    comparison.add_argument("--candidate", type=Path, required=True, metavar="DIR")
+    comparison.add_argument("--output", type=Path, required=True, metavar="FILE")
+    comparison.add_argument(
+        "--require-same-environment",
+        action="store_true",
+        help="fail, instead of printing a note, if GPU, package versions, code or batch differ",
+    )
+
+    bench = commands.add_parser(
+        "bench", help="measure transcription speed on FLEURS validation audio (needs [asr])"
+    )
+    bench.add_argument("--lang", type=parse_language, required=True, metavar="LANG")
+    bench.add_argument("--limit", type=_positive_int, default=100, metavar="N")
+    bench.add_argument("--batch-size", type=_positive_int, default=1)
+    bench.add_argument("--repeats", type=_positive_int, default=3)
+    bench.add_argument("--output", type=Path, required=True, metavar="FILE")
+    _add_adapter_and_device(bench)
 
     training = commands.add_parser(
         "train",
@@ -145,11 +201,11 @@ def _data_info(language: Language, split: Split, decode: int | None) -> int:
     return EXIT_OK
 
 
-def _load_transcriber(device: str | None) -> Transcriber:
-    """Load the baseline model. Separate function so that tests can replace it."""
+def _load_transcriber(device: str | None, adapter: ModelSpec | None) -> Transcriber:
+    """Load the baseline model, with an adapter if given. Tests replace this function."""
     from polyglotspeech.asr.whisper import WhisperTranscriber  # imports torch on use
 
-    return WhisperTranscriber.from_pretrained(BASELINE_MODEL, device=device)
+    return WhisperTranscriber.from_pretrained(BASELINE_MODEL, device=device, adapter=adapter)
 
 
 def _device_name(device: str) -> str | None:
@@ -158,6 +214,15 @@ def _device_name(device: str) -> str | None:
     import torch  # optional dependency, only reached when CUDA is in use
 
     return str(torch.cuda.get_device_name(device))
+
+
+def _peak_gpu_memory_gb(device: str) -> float | None:
+    """Peak GPU memory allocated by tensors, model included; None on a CPU."""
+    if not device.startswith("cuda"):
+        return None
+    import torch  # optional dependency, only reached when CUDA is in use
+
+    return float(round(torch.cuda.max_memory_allocated(device) / 1e9, 3))
 
 
 def _installed_commit_matches(expected: str | None) -> bool:
@@ -246,6 +311,7 @@ def _train(args: argparse.Namespace) -> int:
 def _evaluate(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.run import (
         RunConfig,
+        Sample,
         environment_info,
         evaluate,
         summarize,
@@ -259,13 +325,17 @@ def _evaluate(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return EXIT_USAGE_ERROR
+    use_mls = args.dataset == "mls"
+    if use_mls and (args.lang is not Language.POLISH or args.split is not Split.VALIDATION):
+        print("error: --dataset mls supports only --lang pl --split validation", file=sys.stderr)
+        return EXIT_USAGE_ERROR
     if not _installed_commit_matches(args.expect_commit):
         return EXIT_USAGE_ERROR
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
         return EXIT_USAGE_ERROR
 
-    transcriber = _load_transcriber(args.device)
+    transcriber = _load_transcriber(args.device, args.adapter)
     config = RunConfig(
         language=args.lang,
         split=args.split,
@@ -273,11 +343,16 @@ def _evaluate(args: argparse.Namespace) -> int:
         decoding=transcriber.decoding,
         batch_size=args.batch_size,
         limit=args.limit,
-        dataset_revision=FLEURS_REVISION,
+        dataset_revision=MLS_REVISION if use_mls else FLEURS_REVISION,
         normalizer_version=NORMALIZER_VERSION,
+        dataset_repo_id=MLS_REPO_ID if use_mls else FLEURS_REPO_ID,
+        adapter=args.adapter,
     )
-    path = download_split(args.lang, args.split)
-    samples = iter_samples(path, args.lang, limit=args.limit)
+    samples: Iterable[Sample] = (
+        iter_mls_samples(download_mls_dev(), limit=args.limit)
+        if use_mls
+        else iter_samples(download_split(args.lang, args.split), args.lang, limit=args.limit)
+    )
 
     started = time.perf_counter()
     results = list(evaluate(transcriber, samples, args.lang, args.batch_size))
@@ -293,6 +368,98 @@ def _evaluate(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _write_json(path: Path, content: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _compare(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval import compare
+    from polyglotspeech.eval.errors import compare_errors
+
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    try:
+        baseline, candidate = compare.load_run(args.baseline), compare.load_run(args.candidate)
+        wer = compare.compare_error_rates(baseline, candidate, "words")
+        cer = compare.compare_error_rates(baseline, candidate, "chars")
+        blocks = compare.block_sensitivity(baseline, candidate)
+        differences = compare.environment_differences(baseline, candidate)
+        if differences and args.require_same_environment:
+            raise compare.ComparisonError(f"The environments differ: {differences}")
+    except compare.ComparisonError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    robust = all(result.conclusion == wer.conclusion for result in blocks.values())
+    report = {
+        "baseline": baseline.summary["config"],
+        "candidate": candidate.summary["config"],
+        "environment_differences": differences,
+        "bootstrap": {
+            "replicates": compare.REPLICATES,
+            "confidence": compare.CONFIDENCE,
+            "seed": compare.SEED,
+        },
+        "wer": asdict(wer),
+        "cer": asdict(cer),
+        "wer_by_block_segments": {str(size): asdict(result) for size, result in blocks.items()},
+        "conclusion_robust_to_block_length": robust if blocks else None,
+        "errors": compare_errors(baseline, candidate),
+    }
+    _write_json(args.output, report)
+    for name, result in (("WER", wer), ("CER", cer)):
+        change = result.difference
+        print(
+            f"{name} {result.baseline.estimate:.2%} -> {result.candidate.estimate:.2%}, "
+            f"difference {change.estimate * 100:+.2f} points "
+            f"(95% CI {change.low * 100:+.2f} to {change.high * 100:+.2f}): {result.conclusion}"
+        )
+    print(f"{wer.clusters} independent groups in {wer.strata} strata")
+    for size, result in blocks.items():
+        change = result.difference
+        print(
+            f"blocks of {size} segments: 95% CI {change.low * 100:+.2f} to "
+            f"{change.high * 100:+.2f}: {result.conclusion}"
+        )
+    if not robust:
+        print("note: the conclusion depends on the block length, so it is not robust")
+    if differences:
+        print(f"note: the environments differ in {', '.join(differences)}")
+    return EXIT_OK
+
+
+def _bench(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.bench import measure_speed
+    from polyglotspeech.eval.run import environment_info
+
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    transcriber = _load_transcriber(args.device, args.adapter)
+    path = download_split(args.lang, Split.VALIDATION)
+    audios = [sample.audio for sample in iter_samples(path, args.lang, limit=args.limit)]
+    speed = measure_speed(transcriber, audios, args.lang, args.batch_size, args.repeats)
+    device = transcriber.device
+    report = {
+        "model": asdict(transcriber.model),
+        "adapter": asdict(args.adapter) if args.adapter else None,
+        "language": args.lang.value,
+        "decoding": asdict(transcriber.decoding),
+        "speed": speed,
+        "peak_gpu_memory_gb": _peak_gpu_memory_gb(device),
+        "environment": environment_info(device, _device_name(device)),
+    }
+    _write_json(args.output, report)
+    latency = speed["batch_latency_seconds"]
+    print(
+        f"Real-time factor {speed['real_time_factor']:.4f}, batch latency "
+        f"p50 {latency['p50']:.3f} s, p95 {latency['p95']:.3f} s (batch size {args.batch_size})"
+    )
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command-line interface and return a process exit code."""
     args = _build_parser().parse_args(argv)
@@ -303,6 +470,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "eval":
             return _evaluate(args)
+        if args.command == "compare":
+            return _compare(args)
+        if args.command == "bench":
+            return _bench(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)

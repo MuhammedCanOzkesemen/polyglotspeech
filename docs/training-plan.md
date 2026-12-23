@@ -1,7 +1,8 @@
 # Day 3 plan: Polish LoRA fine-tuning of Whisper-small
 
-Status: **E1 has run** (section 7c); its significance is not tested yet. The test split is not
-used anywhere in this plan.
+Status: **E1 has run** (section 7c) and was compared with the base model: no demonstrated gain on
+FLEURS, worse on MLS ([evaluation-results.md](evaluation-results.md)). That document proposes to
+change E3 to VoxPopuli data. The test split is not used anywhere in this plan.
 
 Decisions taken in review: checkpoints on a private Hugging Face Hub repo (option A); E1 on
 FLEURS only, E2 only if E1 needs it; MLS Polish first as an independent out-of-domain
@@ -339,7 +340,8 @@ What it shows, and what it does not:
 - The validation loss is lowest at step 150 and then rises a little, while the training loss keeps
   falling to about 0.06: mild overfitting to 1,446 training sentences. More epochs of the same
   data are unlikely to help; more varied data (E3) is the more promising direction.
-- Whether the gain is significant, and whether it holds outside FLEURS, is decided on day 4.
+- Whether the gain is significant, and whether it holds outside FLEURS, was tested on day 4: it is
+  not demonstrated, and MLS got worse ([evaluation-results.md](evaluation-results.md)).
 
 ## 8. Risks
 
