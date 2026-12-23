@@ -23,7 +23,7 @@ class SpeechSettings:
     threshold: float = 0.5
     min_speech_seconds: float = 0.25
     padding_seconds: float = 0.3  # on both sides, so beginnings and endings survive
-    max_pause_seconds: float = 2.0  # a longer pause starts a new piece
+    max_pause_seconds: float = 2.0  # a longer pause starts a new piece; not measured yet
     max_piece_seconds: float = 30.0  # one Whisper window
 
 
