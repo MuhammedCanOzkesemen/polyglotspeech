@@ -1,0 +1,67 @@
+{
+  "config": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": {
+      "repo_id": "muhammedozkesemen/PolyglotSpeech-Whisper-PL",
+      "revision": "ebc69b743afc6099072da7becee2696d0e7e5254",
+      "path": "adapter",
+      "scale": 0.75
+    },
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "4aeb05d044303db3de2ced92dd6daa0c4bf20859"
+  },
+  "elapsed_seconds": 37.01884396699995,
+  "metrics": {
+    "num_utterances": 338,
+    "audio_hours": 0.8448000000000001,
+    "wer": 0.15599730458221026,
+    "cer": 0.046594636311016784,
+    "words": {
+      "hits": 5102,
+      "substitutions": 763,
+      "deletions": 71,
+      "insertions": 92,
+      "reference_length": 5936
+    },
+    "chars": {
+      "hits": 40035,
+      "substitutions": 860,
+      "deletions": 569,
+      "insertions": 503,
+      "reference_length": 41464
+    },
+    "empty_hypotheses": 0,
+    "long_form_utterances": 0
+  }
+}

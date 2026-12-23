@@ -1,0 +1,615 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2"
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": {
+      "repo_id": "muhammedozkesemen/PolyglotSpeech-Whisper-PL",
+      "revision": "ebc69b743afc6099072da7becee2696d0e7e5254",
+      "path": "adapter",
+      "scale": 0.25
+    },
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.17267520215633422,
+      "low": 0.15481593137662375,
+      "high": 0.1909450231381469
+    },
+    "candidate": {
+      "estimate": 0.16054582210242588,
+      "low": 0.1433271373202314,
+      "high": 0.17802904561640284
+    },
+    "difference": {
+      "estimate": -0.012129380053908356,
+      "low": -0.017910996267309,
+      "high": -0.006582142436536255
+    },
+    "relative_change": {
+      "estimate": -0.07024390243902434,
+      "low": -0.10291468848047733,
+      "high": -0.03904740454740461
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.053564537912405945,
+      "low": 0.045957987838502336,
+      "high": 0.06205076479686226
+    },
+    "candidate": {
+      "estimate": 0.04840343430445688,
+      "low": 0.04170117162268937,
+      "high": 0.055783677006655104
+    },
+    "difference": {
+      "estimate": -0.005161103607949065,
+      "low": -0.00837449894242626,
+      "high": -0.0026146157924707325
+    },
+    "relative_change": {
+      "estimate": -0.09635299414678078,
+      "low": -0.14838220904191515,
+      "high": -0.05128148475475038
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.17267520215633422,
+      "cer": 0.053564537912405945,
+      "substitution_rate": 0.13696091644204852,
+      "deletion_rate": 0.01179245283018868,
+      "insertion_rate": 0.023921832884097036,
+      "substitution_categories": {
+        "number": 37,
+        "diacritics": 19,
+        "ending": 135,
+        "similar": 306,
+        "other": 316
+      },
+      "word_boundary_errors": 35,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [
+          44
+        ],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "argentyna",
+          "hypothesis": "argentina",
+          "count": 3
+        },
+        {
+          "reference": "branca",
+          "hypothesis": "branka",
+          "count": 3
+        },
+        {
+          "reference": "casa",
+          "hypothesis": "kasa",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "co",
+          "hypothesis": "to",
+          "count": 3
+        },
+        {
+          "reference": "coraz",
+          "hypothesis": "raz",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "jawajska",
+          "hypothesis": "jawańska",
+          "count": 3
+        },
+        {
+          "reference": "kundalini",
+          "hypothesis": "kundalinii",
+          "count": 3
+        },
+        {
+          "reference": "na",
+          "hypothesis": "nad",
+          "count": 3
+        },
+        {
+          "reference": "nabrzeżne",
+          "hypothesis": "brzeżne",
+          "count": 3
+        },
+        {
+          "reference": "nad",
+          "hypothesis": "na",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 3
+        },
+        {
+          "reference": "trafiać",
+          "hypothesis": "trafić",
+          "count": 3
+        },
+        {
+          "reference": "wojnie",
+          "hypothesis": "wojny",
+          "count": 3
+        },
+        {
+          "reference": "za",
+          "hypothesis": "zamolestowanie",
+          "count": 3
+        },
+        {
+          "reference": "19500",
+          "hypothesis": "kilometrów",
+          "count": 2
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "armand",
+          "hypothesis": "arman",
+          "count": 2
+        },
+        {
+          "reference": "auckland",
+          "hypothesis": "okręt",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.16054582210242588,
+      "cer": 0.04840343430445688,
+      "substitution_rate": 0.12836927223719677,
+      "deletion_rate": 0.01162398921832884,
+      "insertion_rate": 0.02055256064690027,
+      "substitution_categories": {
+        "number": 31,
+        "diacritics": 18,
+        "ending": 134,
+        "similar": 299,
+        "other": 280
+      },
+      "word_boundary_errors": 32,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [
+          44
+        ],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "blogger",
+          "hypothesis": "bloger",
+          "count": 3
+        },
+        {
+          "reference": "branca",
+          "hypothesis": "branka",
+          "count": 3
+        },
+        {
+          "reference": "casa",
+          "hypothesis": "kasa",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "na",
+          "hypothesis": "nad",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 3
+        },
+        {
+          "reference": "stawkom",
+          "hypothesis": "stawką",
+          "count": 3
+        },
+        {
+          "reference": "trafiać",
+          "hypothesis": "trafić",
+          "count": 3
+        },
+        {
+          "reference": "argentyna",
+          "hypothesis": "argentina",
+          "count": 2
+        },
+        {
+          "reference": "armand",
+          "hypothesis": "arman",
+          "count": 2
+        },
+        {
+          "reference": "auckland",
+          "hypothesis": "okręt",
+          "count": 2
+        },
+        {
+          "reference": "buddyzm",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "budowle",
+          "hypothesis": "budowlę",
+          "count": 2
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 2
+        },
+        {
+          "reference": "cel",
+          "hypothesis": "celów",
+          "count": 2
+        },
+        {
+          "reference": "cep",
+          "hypothesis": "ceb",
+          "count": 2
+        },
+        {
+          "reference": "co",
+          "hypothesis": "to",
+          "count": 2
+        },
+        {
+          "reference": "dwa",
+          "hypothesis": "2",
+          "count": 2
+        },
+        {
+          "reference": "dziedzińcu",
+          "hypothesis": "dziedzincu",
+          "count": 2
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 2
+        },
+        {
+          "reference": "honsiu",
+          "hypothesis": "hongsu",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.1963123644251627,
+          "candidate_wer": 0.17733188720173534
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.16278447121820616,
+          "candidate_wer": 0.1531459170013387
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.15406162464985995,
+          "candidate_wer": 0.15126050420168066
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 0.18205461638491546,
+          "candidate_wer": 0.16124837451235371
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.17127927230501258,
+          "candidate_wer": 0.16044126185407392
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 86,
+      "utterances_worse": 42,
+      "utterances_unchanged": 210,
+      "largest_improvements": [
+        {
+          "row_index": 147,
+          "baseline_errors": 7,
+          "candidate_errors": 2,
+          "reference": "powierzchnia parku obejmuje 19500 km2 i dzieli się na 14 różnych ekostref charakteryzujących się odmienną florą i fauną",
+          "baseline": "powierzchnia parku obejmuje 19 tysięcy kilometrów kwadratowych i dzieli się na 14 różnych ekostrer w charakterzujących się odmienną florą i fauną",
+          "candidate": "powierzchnia parku obejmuje 19500 km2 i dzieli się na 14 różnych ekostrer w charakteryzujących się odmienną florą i fauną"
+        },
+        {
+          "row_index": 40,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "według mnie to nie miało sensu i na pewno nie było sprawiedliwe",
+          "baseline": "wydaje mi się że to nie miało sensu i na pewno nie było sprawiedliwe",
+          "candidate": "według mnie to nie miało sensu i na pewno nie było sprawiedliwe"
+        },
+        {
+          "row_index": 16,
+          "baseline_errors": 17,
+          "candidate_errors": 14,
+          "reference": "arly velasquez z meksyku zajął piętnaste miejsce w supergigancie w kategorii siedzącej mężczyzn adam hall z nowej zelandii zajął dziewiąte miejsce w supergigancie w kategorii stojącej mężczyzn",
+          "baseline": "ale i wylaskę z nekseku zajęło 15 miejsce w super kingacie w kategorii siedzącej mężczyzn adam holtz nowej z landii zajęł 9 miejsce w super kingacie w kategorii siedzącej mężczyzn",
+          "candidate": "ali velazquez w nekseku zajęł 15 miejsce w super kingacie w kategorii siedzącej mężczyzn adam holt z nowej zelandii zajęł 9 miejsce w super kingacie w kategorii siedzącej mężczyzn"
+        },
+        {
+          "row_index": 63,
+          "baseline_errors": 8,
+          "candidate_errors": 5,
+          "reference": "technologia daje możliwość wirtualnych wycieczek terenowych studenci mogą zobaczyć zbiory muzealne odwiedzić akwarium albo podziwiać dzieła sztuki siedząc w swojej sali",
+          "baseline": "technologia daje możliwość widualnych wycieczek trenowych studenci mogą zobaczyć spiory muzealne odwiedzić akwarium albo podziwiać gdzie wasz kukieś się z swojej sali",
+          "candidate": "technologia daje możliwość widualnych wycieczek trenowych studenci mogą zobaczyć spiory muzealne odwiedzić akwarium albo podziwiać gdzie wasztuki siedząc w swojej sali"
+        },
+        {
+          "row_index": 69,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "z czasem gdy nowa populacja dostosowuje się do nowego środowiska coraz mniej przypominają inne populacje",
+          "baseline": "z czasem gdy nowa populacja dostosowuje się do nowego środowiska to raz nie przypominają inne populacje",
+          "candidate": "z czasem gdy nowa populacja dostosowuje się do nowego środowiska coraz mniej przypominają inne populacje"
+        },
+        {
+          "row_index": 122,
+          "baseline_errors": 7,
+          "candidate_errors": 4,
+          "reference": "odległość od kontynentu była tak duża że ssaki nie były w stanie się tam przedostać przez co żółw olbrzymi stał się podstawowym gatunkiem żyjącym na galapagos",
+          "baseline": "odległość od kontynentu była tak duża że zakinię były w stanie się tam przydostać przez to żółów o wyprzemystał się podstawowym gatunkiem żyjącym na galapagos",
+          "candidate": "odległość od kontynentu była tak duża że szakiny były w stanie się tam przydostać przez co żółów olbrzymi stał się podstawowym gatunkiem żyjącym na galapagos"
+        },
+        {
+          "row_index": 131,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "włoska wymowa jest relatywnie prosta większość słów wymawia się tak jak są zapisane",
+          "baseline": "włoska wymowa jest relativnie prosta większość słów ma w jasie tak jak są zapisane",
+          "candidate": "włoska wymowa jest relativnie prosta większość słów wymawia się tak jak są zapisane"
+        },
+        {
+          "row_index": 152,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "jeśli wybierzesz się na arktykę lub antarktydę zimą przeżyjesz noc polarną podczas której słońce nie wschodzi nad horyzontem",
+          "baseline": "jeśli wybierzesz się na arktykę lub anteraktydę zimą przeżyje z nos polarną podczas której słońce nie wschodzi nad horyzontem",
+          "candidate": "jeśli wybierzesz się na arktykę lub antergtydę zimą przeżyjesz noc polarną podczas której słońce nie wschodzi nad horyzontem"
+        },
+        {
+          "row_index": 21,
+          "baseline_errors": 10,
+          "candidate_errors": 8,
+          "reference": "autobus z turystami z hongkongu został porwany w manili stolicy filipin przez byłego filipińskiego policjanta który wziął pasażerów jako zakładników",
+          "baseline": "autobus który stami się w hongkongu został oporowany w manilii w stolicy filipin przez byłekę filipijskiego policjanta który wziął pasaczerów jako zakładników",
+          "candidate": "autobus który stami się hongkongu został oporowany w manilii stolicy filipin przez byłykę filipijskiego policjanta który wziął pasaczerów jako zakładników"
+        },
+        {
+          "row_index": 22,
+          "baseline_errors": 11,
+          "candidate_errors": 9,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekodbie podjęte w tym momencie działanie iraku powożą kres wojny nad learylikiem roznącej przemocy bo jest zagrożeniem chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekodbiek podjęte w tym momencie działanie iraku powożą kres wojny nad leryliki innym rosnącej przemocy bo jest zagrożeniu chaosem"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 129,
+          "baseline_errors": 3,
+          "candidate_errors": 6,
+          "reference": "starożytni egipcjanie z okresu nowego państwa patrzyli z podziwem na budowle swoich przodków które liczyły sobie wtedy ponad tysiąc lat",
+          "baseline": "starożytni egipcjalnie z okresu nowego państwa patrzyli z podziwem na budowę swoich przodków które liczyły sobie wtedy ponad 1000 lat",
+          "candidate": "starożytni egipcja niezokresjonowego państwa patrzyli z podziwem na budowę swoich przodków które liczyły sobie wtedy ponad 1000 lat"
+        },
+        {
+          "row_index": 179,
+          "baseline_errors": 6,
+          "candidate_errors": 9,
+          "reference": "kuchnia jawajska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione dodatki jawajczyków to orzeszki ziemne papryczki chilli i różne aromatyczne przyprawy",
+          "baseline": "kuchnia jawańska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione do rarki jawańczyków to oszyszki ziemne papryczki chili i różne aromatyczne przyprawy",
+          "candidate": "kuchnia jawańska która jest łatwo dostępna na całej marahi pelagu obejmuje prosto przyprawione dania a ulubione dodatki jawańczyków to oszyszki ziemne papryczki chili i różne aromatyczne przyprawy"
+        },
+        {
+          "row_index": 141,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na 100 stóp",
+          "baseline": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na 100 stopni",
+          "candidate": "woda przelała się przezwał przeciwpowodziowy na odcinku szerokim na 100 stop"
+        },
+        {
+          "row_index": 151,
+          "baseline_errors": 5,
+          "candidate_errors": 7,
+          "reference": "robin uthappa wykonał rekordowy wynik w inningach trafił 11 czwórek i 2 szóstki osiągając 70 runów w 41 rozegranych piłkach",
+          "baseline": "robin utapa wykonał rekordowy wynik w inningach trafił 11,4 i 2 szóstki osiągając 70 rano w 41 zagranych piłkach",
+          "candidate": "robin utapa wykonał rekordowy wynik w inningach trafił 11,4 i 2,6 osiągając 70 rano w 41 zegranych piłkach"
+        },
+        {
+          "row_index": 284,
+          "baseline_errors": 4,
+          "candidate_errors": 6,
+          "reference": "jeśli ktoś jest członkiem subkultury pokazuje to poprzez wyrazisty i symboliczny styl który obejmuje modę manieryzmy i slang",
+          "baseline": "jeśli ktoś jest członkiem z kultury pokazuje to poprzez wyrazisty i symboliczny styl który obejmuje motę maniaryzm i slang",
+          "candidate": "jeśli ktoś jest członkiem z kultury pokazuje to poprzez wyrazisty i symboliczny styl który obejmuje motę maniery z me i slang"
+        },
+        {
+          "row_index": 287,
+          "baseline_errors": 6,
+          "candidate_errors": 8,
+          "reference": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się medalowym podium",
+          "baseline": "mając tylko 18 medali dziennie wiele krajów nie stuwało upracować ją na medalowym podjom",
+          "candidate": "mając tylko 18 medali dzień niewiele krajów nie stuwało upracować ją na medalowym podjom"
+        },
+        {
+          "row_index": 316,
+          "baseline_errors": 6,
+          "candidate_errors": 8,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek podjęte w tym momencie działania iraku położą kres wojny z religijnym rosnącej przymocy bądź zagrożeniu chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek podjęte w tym momencie działania iraku położą kres w wojnie telelegijnym rosnącej przy mocy bądź zagrożeniu chaosem"
+        },
+        {
+          "row_index": 326,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "badacze zasugerowali że mimo iż jest to ogon młodego dinozaura upierzenie próbki wskazuje na dorosłego osobnika a nie na pisklę",
+          "baseline": "badacze zasugerowali że mimo iż jest to ogon młodego dinozaura upierzenie próbki wskazuje na dorosłego osobnika a nie napiskłem",
+          "candidate": "badacze zasugerowali że mimo iż jest to ogon młodego dinozaura upierzenie próbki wskazuje na dorosłego osobnika ani napiskłem"
+        },
+        {
+          "row_index": 334,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "w ramach partnerstwa npws i australijskiego sportowego związku strzeleckiego nsw rekrutowano wykwalifikowanych wolontariuszy w ramach programu łowieckiego sportowego związku strzeleckiego",
+          "baseline": "w ramach partnerstwa npws i australijskiego sportowego związku strzeleckiego nsw rekrutowano wykwalifikowanych wolontariuszy w ramach programu uwojskiego sportowego związku strzeleckiego",
+          "candidate": "w ramach partnerstwa npws i australijskiego sportowego związku strzelickiego nsw rekrutowano wykwalifikowanych wolontariuszy w ramach programu uwojskiego sportowego związku strzelickiego"
+        },
+        {
+          "row_index": 0,
+          "baseline_errors": 4,
+          "candidate_errors": 5,
+          "reference": "szerokie bulwary przeszklone fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem z xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską europę niż tradycyjną turcję",
+          "baseline": "szerokie bulwary przeszklone fronty budynków i nowoczesne galerie handlowe współznieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem z xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej zrównym ziemnomorską europę niż tradycyjną turcją",
+          "candidate": "szerokie bólwary przeszklone fronty budynków i nowoczesne galerie handlowe współznieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem z xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej zrzut niedzielnomorską europę niż tradycyjną turcją"
+        }
+      ]
+    }
+  }
+}

@@ -72,6 +72,19 @@ adapter on FLEURS Polish validation and MLS Polish dev, in one session.
 The `repetition` lists in these files miss 4 looping E1 outputs on MLS (rows 63, 335, 351 and 408);
 see [docs/evaluation-results.md](../docs/evaluation-results.md).
 
+## Diagnosis of E1
+
+Produced by [notebooks/e1_diagnosis.ipynb](../notebooks/e1_diagnosis.ipynb): the base model, E1, its
+checkpoints (`step-*`) and its adapter at reduced strength (`scale-*`, in percent) on FLEURS Polish
+validation and MLS Polish dev, in one session. Files as in the model comparisons; `checks.json` also has
+the success criteria per variant.
+
+| Run | Meets the success criteria | Code commit |
+|---|---|---|
+| `e1-diagnosis-4aeb05d04430` | `scale-25` only | `4aeb05d` |
+
+Reading and limits: [docs/e1-diagnosis-plan.md](../docs/e1-diagnosis-plan.md#6-result).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from

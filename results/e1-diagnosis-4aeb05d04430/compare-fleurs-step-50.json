@@ -1,0 +1,613 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2"
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": {
+      "repo_id": "muhammedozkesemen/PolyglotSpeech-Whisper-PL",
+      "revision": "ebc69b743afc6099072da7becee2696d0e7e5254",
+      "path": "checkpoints/checkpoint-50",
+      "scale": 1.0
+    },
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.17267520215633422,
+      "low": 0.15481593137662375,
+      "high": 0.1909450231381469
+    },
+    "candidate": {
+      "estimate": 0.16846361185983827,
+      "low": 0.1511730352320017,
+      "high": 0.18578496377622208
+    },
+    "difference": {
+      "estimate": -0.0042115902964959566,
+      "low": -0.015129701791755407,
+      "high": 0.006078075311566973
+    },
+    "relative_change": {
+      "estimate": -0.024390243902439046,
+      "low": -0.08489125089277502,
+      "high": 0.03647489408418966
+    },
+    "conclusion": "inconclusive",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.053564537912405945,
+      "low": 0.045957987838502336,
+      "high": 0.06205076479686226
+    },
+    "candidate": {
+      "estimate": 0.048644607370248893,
+      "low": 0.0422376722956673,
+      "high": 0.055659018054808045
+    },
+    "difference": {
+      "estimate": -0.004919930542157052,
+      "low": -0.01074318796005741,
+      "high": -0.00028056035643307247
+    },
+    "relative_change": {
+      "estimate": -0.0918505177847816,
+      "low": -0.18356636651623529,
+      "high": -0.0055290181766136015
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.17267520215633422,
+      "cer": 0.053564537912405945,
+      "substitution_rate": 0.13696091644204852,
+      "deletion_rate": 0.01179245283018868,
+      "insertion_rate": 0.023921832884097036,
+      "substitution_categories": {
+        "number": 37,
+        "diacritics": 19,
+        "ending": 135,
+        "similar": 306,
+        "other": 316
+      },
+      "word_boundary_errors": 35,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [
+          44
+        ],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "argentyna",
+          "hypothesis": "argentina",
+          "count": 3
+        },
+        {
+          "reference": "branca",
+          "hypothesis": "branka",
+          "count": 3
+        },
+        {
+          "reference": "casa",
+          "hypothesis": "kasa",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "co",
+          "hypothesis": "to",
+          "count": 3
+        },
+        {
+          "reference": "coraz",
+          "hypothesis": "raz",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "jawajska",
+          "hypothesis": "jawańska",
+          "count": 3
+        },
+        {
+          "reference": "kundalini",
+          "hypothesis": "kundalinii",
+          "count": 3
+        },
+        {
+          "reference": "na",
+          "hypothesis": "nad",
+          "count": 3
+        },
+        {
+          "reference": "nabrzeżne",
+          "hypothesis": "brzeżne",
+          "count": 3
+        },
+        {
+          "reference": "nad",
+          "hypothesis": "na",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 3
+        },
+        {
+          "reference": "trafiać",
+          "hypothesis": "trafić",
+          "count": 3
+        },
+        {
+          "reference": "wojnie",
+          "hypothesis": "wojny",
+          "count": 3
+        },
+        {
+          "reference": "za",
+          "hypothesis": "zamolestowanie",
+          "count": 3
+        },
+        {
+          "reference": "19500",
+          "hypothesis": "kilometrów",
+          "count": 2
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "armand",
+          "hypothesis": "arman",
+          "count": 2
+        },
+        {
+          "reference": "auckland",
+          "hypothesis": "okręt",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.16846361185983827,
+      "cer": 0.048644607370248893,
+      "substitution_rate": 0.13527628032345013,
+      "deletion_rate": 0.014150943396226415,
+      "insertion_rate": 0.019036388140161724,
+      "substitution_categories": {
+        "number": 29,
+        "diacritics": 16,
+        "ending": 148,
+        "similar": 326,
+        "other": 284
+      },
+      "word_boundary_errors": 28,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "na",
+          "hypothesis": "nad",
+          "count": 4
+        },
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "co",
+          "hypothesis": "to",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "kanaanu",
+          "hypothesis": "kananu",
+          "count": 3
+        },
+        {
+          "reference": "kundalini",
+          "hypothesis": "kundalinii",
+          "count": 3
+        },
+        {
+          "reference": "nad",
+          "hypothesis": "na",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "polo",
+          "hypothesis": "polu",
+          "count": 3
+        },
+        {
+          "reference": "wskazuje",
+          "hypothesis": "skazuje",
+          "count": 3
+        },
+        {
+          "reference": "400",
+          "hypothesis": "400000",
+          "count": 2
+        },
+        {
+          "reference": "buddyzm",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 2
+        },
+        {
+          "reference": "cel",
+          "hypothesis": "celów",
+          "count": 2
+        },
+        {
+          "reference": "cep",
+          "hypothesis": "ceb",
+          "count": 2
+        },
+        {
+          "reference": "duża",
+          "hypothesis": "to",
+          "count": 2
+        },
+        {
+          "reference": "dziedzińcu",
+          "hypothesis": "dziedzincu",
+          "count": 2
+        },
+        {
+          "reference": "iż",
+          "hypothesis": "że",
+          "count": 2
+        },
+        {
+          "reference": "jak",
+          "hypothesis": "poczysty",
+          "count": 2
+        },
+        {
+          "reference": "jakość",
+          "hypothesis": "jakoś",
+          "count": 2
+        },
+        {
+          "reference": "jawajska",
+          "hypothesis": "jawańska",
+          "count": 2
+        },
+        {
+          "reference": "je",
+          "hypothesis": "jest",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.1963123644251627,
+          "candidate_wer": 0.1762472885032538
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.16278447121820616,
+          "candidate_wer": 0.16519410977242302
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.15406162464985995,
+          "candidate_wer": 0.16246498599439776
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 0.18205461638491546,
+          "candidate_wer": 0.1716514954486346
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.17127927230501258,
+          "candidate_wer": 0.16798916198954905
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 106,
+      "utterances_worse": 93,
+      "utterances_unchanged": 139,
+      "largest_improvements": [
+        {
+          "row_index": 44,
+          "baseline_errors": 16,
+          "candidate_errors": 3,
+          "reference": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często ferują najsurowsze oceny",
+          "baseline": "bloger zaczyna podejmować wysiłki by poprawić jakoś swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najs blogger zaczyna podejmować wysiłki by poprawić wioski poprawić tekst i uniknąć krytyki",
+          "candidate": "blogger zaczyna podejmować wysiłki by poprawić jakoś swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsorosze oceny"
+        },
+        {
+          "row_index": 63,
+          "baseline_errors": 8,
+          "candidate_errors": 3,
+          "reference": "technologia daje możliwość wirtualnych wycieczek terenowych studenci mogą zobaczyć zbiory muzealne odwiedzić akwarium albo podziwiać dzieła sztuki siedząc w swojej sali",
+          "baseline": "technologia daje możliwość widualnych wycieczek trenowych studenci mogą zobaczyć spiory muzealne odwiedzić akwarium albo podziwiać gdzie wasz kukieś się z swojej sali",
+          "candidate": "technologia daje możliwość widualnych wycieczek trenowych studenci mogą zobaczyć zbiory muzealne odwiedzić akwarium albo podziwiać dziewa sztuki siedząc w swojej sali"
+        },
+        {
+          "row_index": 65,
+          "baseline_errors": 9,
+          "candidate_errors": 4,
+          "reference": "jednak lasy to nie tylko namorzynowe trzęsawiska to także ostatnie pozostałości po ogromnych dżunglach które kiedyś pokrywały nizinę hindustańską",
+          "baseline": "jedna glasy to nie tylko na morzynowe trzęsa wiska to także ostatnie pozostałości po ogromnych dżungliach które kiedyś pogrywały nizinę hindustanską",
+          "candidate": "jedna glasy to nie tylko namorzynowe trzęsawiska to także ostatnie pozostałości po ogromnych dżungliach które kiedyś pogrywały nizinę hindustańską"
+        },
+        {
+          "row_index": 25,
+          "baseline_errors": 11,
+          "candidate_errors": 7,
+          "reference": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli trzynaste miejsce w supergigancie jong seork park z korei południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących",
+          "baseline": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli 13 miejsce w super gigantzie junk se ork park z korei pójdniowej zajął 24 miejsce w super gigantzie w kategorii zawodników siedzących",
+          "candidate": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli 13 miejsce w supergigancie junk seorck park z korei późniowej zajęł 24 miejsce w supergigancie w kategorii zawodników siedzących"
+        },
+        {
+          "row_index": 40,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "według mnie to nie miało sensu i na pewno nie było sprawiedliwe",
+          "baseline": "wydaje mi się że to nie miało sensu i na pewno nie było sprawiedliwe",
+          "candidate": "według mnie to nie miało sensu i na pewno nie było sprawiedliwe"
+        },
+        {
+          "row_index": 18,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je po trzęsieniu ziemi z 1755 r",
+          "baseline": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą kasa branka ale porzucili je pod szęsieniu ziemi z 1755 roku",
+          "candidate": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je pod trzęsieniu ziemi z 1755 roku"
+        },
+        {
+          "row_index": 54,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "większość dystryktów jest obsługiwana przez małe japońskie autobusy nabrzeżne wygodne i wytrzymałe",
+          "baseline": "większość dystryktów jest obsługiwana przez małe japoński autobusy na brzeżne wygodne i wytrzymałe",
+          "candidate": "większość dystryktów jest obsługiwana przez małe japońskie autobusy nabrzeżne wygodne i wytrzymałe"
+        },
+        {
+          "row_index": 69,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "z czasem gdy nowa populacja dostosowuje się do nowego środowiska coraz mniej przypominają inne populacje",
+          "baseline": "z czasem gdy nowa populacja dostosowuje się do nowego środowiska to raz nie przypominają inne populacje",
+          "candidate": "z czasem gdy nowa populacja dostosowuje się do nowego środowiska coraz mniej przypominają inne populacje"
+        },
+        {
+          "row_index": 90,
+          "baseline_errors": 6,
+          "candidate_errors": 3,
+          "reference": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je po trzęsieniu ziemi z 1755 r",
+          "baseline": "portugaczycy je zniszczyli i zbudowali ponownie pod nazwą kasa branka ale porzucili je pod szęsieniu ziemi z 1755 roku",
+          "candidate": "portugaczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je pod trzęsieniu ziemi z 1755 roku"
+        },
+        {
+          "row_index": 108,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "mimo że w domu przebywały trzy osoby gdy uderzył w niego samochód żadna z nich nie odniosła obrażeń",
+          "baseline": "mimo że w tamto przebywały trzy osoby które uderzył w niego samochód szatna z nich nie odniosła obrażeń",
+          "candidate": "mimo że w domu przebywały trzy osoby gdy uderzył w niego samochód żadna z nich nie odniosła obrażeń"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 293,
+          "baseline_errors": 3,
+          "candidate_errors": 10,
+          "reference": "w stanach zjednoczonych zarejestrowano około 400 tysięcy przypadków stwardnienia rozsianego co czyni je najczęściej występującą chorobą neurologiczną wśród ludzi dorosłych w młodym i średnim przedziale wiekowym",
+          "baseline": "w stronach zjednoczonych zarejestrowano około 400 tysięcy przypadków stwardnienia rozsiennego co czyni je najczęściej występującą chorobą neurologiczną wśród ludzi dorosłych w młodym i średnim przydziale wiekowym",
+          "candidate": "w stonech zjednoczonych zarejestrowano około 400000 przypadków stwardnienia rozsiennego to czyni je najczęściej występującą chorobą neurologiczną wśród ludź w dorosłych młodymi i średnim przydziale wiekowym"
+        },
+        {
+          "row_index": 129,
+          "baseline_errors": 3,
+          "candidate_errors": 9,
+          "reference": "starożytni egipcjanie z okresu nowego państwa patrzyli z podziwem na budowle swoich przodków które liczyły sobie wtedy ponad tysiąc lat",
+          "baseline": "starożytni egipcjalnie z okresu nowego państwa patrzyli z podziwem na budowę swoich przodków które liczyły sobie wtedy ponad 1000 lat",
+          "candidate": "sarożytni egipcja niezokresjonowego państwa patrzyli spodziwem na budowę swoich przodków które liczyły sobie wtedy ponad 1000 lat"
+        },
+        {
+          "row_index": 179,
+          "baseline_errors": 6,
+          "candidate_errors": 12,
+          "reference": "kuchnia jawajska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione dodatki jawajczyków to orzeszki ziemne papryczki chilli i różne aromatyczne przyprawy",
+          "baseline": "kuchnia jawańska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione do rarki jawańczyków to oszyszki ziemne papryczki chili i różne aromatyczne przyprawy",
+          "candidate": "kuchnia jawańska która z łatwą dostępą na całe marihipelagu obejmuje prosto przyprawione danie a ulubione dodatki jawańczyków to oszyszki ziemne papyczki chili i różne aromatyczne przyprawy"
+        },
+        {
+          "row_index": 118,
+          "baseline_errors": 5,
+          "candidate_errors": 9,
+          "reference": "szerokie bulwary przeszklone fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami rynkiem z xviii wieku i starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską europę niż tradycyjną turcję",
+          "baseline": "szerokie bulwary przeszkodne fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krótejmi czerwonymi dachówkami rynkiem z xviii wieku i z starymi meczetami i kościołami choć w mieście panuje atmosfera przywołująca bardziej śródziemno morską europę niż tradycyjną turcję",
+          "candidate": "szerokie bulwary przeszkone fronty budynków i nowoczesne galerie handlowe współstnieją z tradycyjnymi dachami krytyjnymi czerwonymi dachówkami rynkiem z xviii wieku i starimi meczetami i kościołami choć w mieście panuje atmosferę przywołująca bardziej śródziem na morzgą europy niż tradycyjną turcję"
+        },
+        {
+          "row_index": 191,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "istnieje dużo społecznych i politycznych efektów np zastosowanie systemu metrycznego zmiana z absolutyzmu na republikanizm nacjonalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego władcy",
+          "baseline": "istnieje dużo społecznych i politycznych efektów np zastosowanie systemu metrycznego zmiana zaczął odsłonę na republikanizm nacjonalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego władcy",
+          "candidate": "istnieje dużo społecznych i politycznych efektów np zastosowanie systemu metrycznego zmiana zaczął odsłonę republikanizm nacionalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego łapcy"
+        },
+        {
+          "row_index": 228,
+          "baseline_errors": 3,
+          "candidate_errors": 6,
+          "reference": "jamie siminoff będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działalność gdy jego dzwonek u drzwi nie był słyszalny ze sklepu w warsztacie",
+          "baseline": "jamie siminoff będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działalność gdy jego zwonek u drzwi nie był słyszany ze sklepów w warsztacie",
+          "candidate": "gzajmii siminow będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działalność gdy jego zwonek u drzwi nie był słyszany ze sklepów w warszawie"
+        },
+        {
+          "row_index": 264,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "teorie te zakładają że ludzie mają określone potrzeby i lub pragnienia które zostały przyswojone w procesie dojrzewania do dorosłości",
+          "baseline": "teorie te zakładają że ludzie mają określone potrzeby i lub pragnienia które zostały przyswojone w procesie dojrzewania do dorosłości",
+          "candidate": "teoriety zakładają że ludzie mają określone potrzeby i lub pragnienia które zostały przeswojone w procesie dojrzewania do dorosłości"
+        },
+        {
+          "row_index": 287,
+          "baseline_errors": 6,
+          "candidate_errors": 9,
+          "reference": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się medalowym podium",
+          "baseline": "mając tylko 18 medali dziennie wiele krajów nie stuwało upracować ją na medalowym podjom",
+          "candidate": "majostr tylko 18 medali dzień niewiele krajów nie stuwało upracować ją na medalowym podjom"
+        },
+        {
+          "row_index": 302,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "onz liczy na utworzenie funduszu pomocowego dla krajów które zmuszone są reagować na skutki globalnego ocieplenia",
+          "baseline": "omz liczy na otworzenie funduszu pomocowego dla krajów które zmuszone są reagować na skutki globalnego ocieplenia",
+          "candidate": "om zedli się na otworzenie funduszu pomocowego dla krajów które zmuszone są reagować na skutki globalnego cieplenia"
+        },
+        {
+          "row_index": 316,
+          "baseline_errors": 6,
+          "candidate_errors": 9,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek podjęte w tym momencie działania iraku położą kres wojny z religijnym rosnącej przymocy bądź zagrożeniu chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek budjęte w tym momencie działania iraku położą kres w wojnie telelegijnym rosnącej przy mocy bądź zagrożeniu chaosem"
+        }
+      ]
+    }
+  }
+}
