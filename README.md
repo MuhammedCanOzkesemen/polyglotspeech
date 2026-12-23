@@ -164,8 +164,8 @@ validation, but the later comparison did not confirm an improvement (see
 uv sync                          # install locked dependencies (add --extra asr for models)
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
-uv run python -m mypy            # type check (strict); runs in CI
-uv run pytest                    # tests (>= 80% coverage); run in CI
+uv run python -m mypy            # type check (strict)
+uv run pytest                    # tests (>= 80% coverage)
 uv run pip-audit                 # dependency vulnerability scan
 uv run python -m pre_commit install   # run ruff before every commit
 ```
@@ -181,9 +181,14 @@ bash scripts/export-notebook-constraints.sh
 The pre-commit hooks call `uv`, so `uv` must be on `PATH`. On Windows, if uv was installed
 with `pip install --user uv`, add `%APPDATA%\Python\Python312\Scripts` to the user `PATH`.
 
-On the Windows development machine, Smart App Control blocks unsigned native libraries that mypy, pytest
-and pip-audit load. They therefore run in GitHub Actions on every pull request, and the pre-commit
-hooks only run ruff. See the rule in [AGENTS.md](AGENTS.md).
+**On the maintainer's Windows machine none of these commands is run.** Smart App Control blocks unsigned
+native libraries that mypy, pytest and pip-audit load, so all checks run in GitHub Actions on every
+pull request, and the pre-commit hook is switched off there. See the rule in [AGENTS.md](AGENTS.md). Only
+the secret scan runs locally before a push; it needs git and grep, no Python:
+
+```bash
+bash scripts/check-secrets.sh
+```
 
 Tools are started with `python -m` where possible. On Windows machines with Smart App
 Control, freshly generated `.exe` launchers in `.venv\Scripts` (such as `mypy.exe`) can be
