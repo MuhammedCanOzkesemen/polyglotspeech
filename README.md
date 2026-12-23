@@ -1,10 +1,10 @@
 # PolyglotSpeech
 
-Speech recognition and language analysis for **Polish**, **English** and **Turkish**.
+Speech recognition for **Polish**, **English** and **Turkish**.
 
-PolyglotSpeech transcribes speech with Whisper, then extracts named entities, part-of-speech
-tags and keywords from the transcript. Polish ASR is improved with LoRA fine-tuning, and every
-result is measured on held-out data.
+PolyglotSpeech finds the speech in a recording, transcribes it with Whisper and warns when the
+text looks wrong. Every result is measured on held-out data. Language analysis (named entities,
+word classes, keywords) is planned for after the first complete version.
 
 > **Status:** work in progress (day 5). Sections marked *pending* are filled in only
 > when the corresponding result has actually been measured.
@@ -112,6 +112,19 @@ FLEURS pl_pl / validation (revision 70bb2e84b976)
   decoded    : 50 utterances, 458.2 s, all 16 kHz mono
 ```
 
+## Transcribe a recording
+
+```bash
+polyglotspeech transcribe recording.wav --lang tr
+```
+
+This needs the optional `asr` extra and, for the default model (large-v3), a GPU. It reads WAV, FLAC,
+Ogg or MP3 up to 60 seconds. Silero VAD removes everything that is not speech, so silence never
+reaches the model. Text that repeats itself or has too few or too many words for the length of the speech gets a
+warning; it is never changed. `--json` adds the time of every stage. The recording stays in memory, and
+neither audio nor text is stored or logged. The code is in `src/polyglotspeech/pipeline`; how well the
+protection works on difficult audio is [not measured yet](docs/robustness-plan.md).
+
 ## Evaluation
 
 Model inference needs the optional `asr` extra (PyTorch and transformers) and is run on a GPU
@@ -209,4 +222,5 @@ blocked, while `python -m <tool>` runs the same code.
   under CC-BY-4.0. Revision pinned in `src/polyglotspeech/data/fleurs.py`.
 - [Whisper](https://github.com/openai/whisper) — code MIT; the
   [whisper-small weights](https://huggingface.co/openai/whisper-small) used here are Apache-2.0.
+- [Silero VAD](https://github.com/snakers4/silero-vad) — code and model MIT.
 - This project is licensed under the MIT licence. See [LICENSE](LICENSE).

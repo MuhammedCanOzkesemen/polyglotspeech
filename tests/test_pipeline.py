@@ -1,0 +1,192 @@
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from pathlib import Path
+
+import numpy as np
+import numpy.typing as npt
+import pytest
+
+from polyglotspeech import cli
+from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec, ModelSpec
+from polyglotspeech.languages import Language
+from polyglotspeech.pipeline import (
+    AudioError,
+    OutputWarning,
+    Segment,
+    SileroDetector,
+    SpeechPipeline,
+    SpeechSettings,
+    check_output,
+)
+from tests.conftest import encode_wav
+from tests.fakes import ScriptedTranscriber
+
+PL, EN, TR = Language.POLISH, Language.ENGLISH, Language.TURKISH
+RATE = 16_000
+
+
+class FixedDetector:
+    """Reports the same speech for every recording."""
+
+    settings = SpeechSettings()
+
+    def __init__(self, *seconds: tuple[float, float]) -> None:
+        self._segments = [Segment(round(a * RATE), round(b * RATE)) for a, b in seconds]
+
+    def detect(self, audio: npt.NDArray[np.float32]) -> list[Segment]:
+        return self._segments
+
+
+class RecordingTranscriber(ScriptedTranscriber):
+    """Also keeps the length of the audio it receives."""
+
+    seconds: tuple[float, ...] = ()
+
+    def transcribe(
+        self, audios: Sequence[npt.NDArray[np.float32]], language: Language
+    ) -> list[str]:
+        self.seconds = tuple(audio.size / RATE for audio in audios)
+        return super().transcribe(audios, language)
+
+
+def test_only_speech_reaches_the_model() -> None:
+    transcriber = RecordingTranscriber(["Dzień dobry.", "Do widzenia."])
+    pipeline = SpeechPipeline(transcriber, FixedDetector((1, 3), (8, 9.5)))
+
+    result = pipeline.transcribe(encode_wav(12.0), PL)
+
+    assert result.text == "Dzień dobry. Do widzenia."
+    assert transcriber.batches == [(2, PL)]
+    assert transcriber.seconds == (2.0, 1.5)
+    assert (result.audio_seconds, result.speech_seconds, result.pieces) == (12.0, 3.5, 2)
+    assert result.speech_found
+    assert result.warnings == ()
+
+
+def test_the_model_is_not_called_without_speech() -> None:
+    transcriber = ScriptedTranscriber(["Dziękuję."])
+
+    result = SpeechPipeline(transcriber, FixedDetector()).transcribe(encode_wav(2.0), PL)
+
+    assert (result.text, result.speech_found, result.warnings) == ("", False, ())
+    assert transcriber.batches == []
+
+
+def test_every_stage_is_timed() -> None:
+    pipeline = SpeechPipeline(ScriptedTranscriber(["Evet."]), FixedDetector((0, 1)))
+    result = pipeline.transcribe(encode_wav(1.0), TR)
+    assert list(result.stage_seconds) == ["read", "detect_speech", "transcribe", "check"]
+    assert result.total_seconds == sum(result.stage_seconds.values()) > 0
+
+
+def test_the_text_does_not_appear_in_repr() -> None:
+    pipeline = SpeechPipeline(ScriptedTranscriber(["secret words"]), FixedDetector((0, 1)))
+    assert "secret" not in repr(pipeline.transcribe(encode_wav(1.0), EN))
+
+
+def test_unusable_audio_is_reported() -> None:
+    with pytest.raises(AudioError):
+        SpeechPipeline(ScriptedTranscriber([]), FixedDetector()).transcribe(b"", PL)
+
+
+def test_warnings_of_all_pieces_are_combined_once_and_the_text_is_kept() -> None:
+    texts = ["Nie, nie, nie, nie.", "Nie, nie, nie, nie.", "..."]
+    detector = FixedDetector((0, 2), (5, 7), (10, 12))
+    result = SpeechPipeline(ScriptedTranscriber(texts), detector).transcribe(encode_wav(12.0), PL)
+    assert result.warnings == (OutputWarning.NO_TEXT, OutputWarning.REPETITION)
+    assert result.text == " ".join(texts)
+
+
+@pytest.mark.parametrize(
+    ("text", "seconds", "expected"),
+    [
+        ("Evet.", 0.9, []),  # a short answer with its padding
+        ("Bugün hava çok güzel.", 2.0, []),
+        ("", 2.0, [OutputWarning.NO_TEXT]),
+        ("...", 2.0, [OutputWarning.NO_TEXT]),
+        ("Dziękuję.", 19.4, [OutputWarning.TOO_FEW_WORDS]),  # speech replaced by a phrase
+        ("one two three four five six", 1.0, [OutputWarning.TOO_MANY_WORDS]),
+        ("no no no", 1.0, [OutputWarning.REPETITION]),
+        ("!!!!!!!!", 1.0, [OutputWarning.REPETITION, OutputWarning.NO_TEXT]),
+    ],
+)
+def test_check_output(text: str, seconds: float, expected: list[OutputWarning]) -> None:
+    assert check_output(text, seconds, EN) == expected
+
+
+@pytest.fixture
+def loaded_models(monkeypatch: pytest.MonkeyPatch) -> list[ModelSpec]:
+    """Replace both models of the command line; record which speech model was requested."""
+    requested: list[ModelSpec] = []
+
+    def load(
+        device: str | None, adapter: AdapterSpec | None, model: ModelSpec
+    ) -> ScriptedTranscriber:
+        requested.append(model)
+        return ScriptedTranscriber(["Ne, ne, ne, ne?"])
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
+    monkeypatch.setattr(SileroDetector, "load", lambda: FixedDetector((0, 2)))
+    return requested
+
+
+def test_transcribe_command(
+    tmp_path: Path, loaded_models: list[ModelSpec], capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "recording.wav"
+    path.write_bytes(encode_wav(2.0))
+
+    assert cli.main(["transcribe", str(path), "--lang", "tr"]) == cli.EXIT_OK
+
+    output = capsys.readouterr()
+    assert output.out == "Ne, ne, ne, ne?\n"
+    assert output.err == "warning: repetition\n"
+    assert loaded_models == [WHISPER_MODELS["large-v3"]]
+
+
+def test_transcribe_command_as_json(
+    tmp_path: Path, loaded_models: list[ModelSpec], capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "recording.wav"
+    path.write_bytes(encode_wav(2.0))
+    argv = ["transcribe", str(path), "--lang", "tr", "--model", "large-v3-turbo", "--json"]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(capsys.readouterr().out)
+    assert (report["text"], report["warnings"]) == ("Ne, ne, ne, ne?", ["repetition"])
+    assert report["speech_found"] is True
+    assert report["total_seconds"] > 0
+    assert loaded_models == [WHISPER_MODELS["large-v3-turbo"]]
+
+
+def test_transcribe_command_reports_missing_speech(
+    tmp_path: Path,
+    loaded_models: list[ModelSpec],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(SileroDetector, "load", FixedDetector)
+    path = tmp_path / "recording.wav"
+    path.write_bytes(encode_wav(2.0))
+
+    assert cli.main(["transcribe", str(path), "--lang", "pl"]) == cli.EXIT_OK
+    assert "No speech detected" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("content", [None, b"not audio"], ids=["missing", "not audio"])
+def test_transcribe_command_refuses_a_bad_file_before_loading_a_model(
+    tmp_path: Path,
+    loaded_models: list[ModelSpec],
+    capsys: pytest.CaptureFixture[str],
+    content: bytes | None,
+) -> None:
+    path = tmp_path / "recording.wav"
+    if content is not None:
+        path.write_bytes(content)
+
+    assert cli.main(["transcribe", str(path), "--lang", "pl"]) == cli.EXIT_DATA_ERROR
+    assert "error:" in capsys.readouterr().err
+    assert loaded_models == []
