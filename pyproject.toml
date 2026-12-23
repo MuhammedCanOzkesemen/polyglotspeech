@@ -24,6 +24,7 @@ polyglotspeech = "polyglotspeech.cli:main"
 
 [project.optional-dependencies]
 asr = [
+    "silero-vad>=6.3",  # MIT; needs only packaging and torch
     "torch>=2.8",
     "transformers>=5",
 ]
@@ -94,7 +95,7 @@ ignore_missing_imports = true
 
 # Optional "asr" and "train" extras: installed in CI, absent on the Windows development machine.
 [[tool.mypy.overrides]]
-module = ["torch", "torch.*", "transformers", "transformers.*", "peft", "peft.*"]
+module = ["torch", "torch.*", "transformers", "transformers.*", "peft", "peft.*", "silero_vad"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
