@@ -115,7 +115,7 @@ limits: [model-comparison-plan.md](model-comparison-plan.md).
 ### C. Robustness
 Three parts: engine and end-to-end latency (at most 1.5 s median and 3 s at the 95th percentile), an automatic
 test under difficult conditions, and a pilot with our own microphones. Data, rule, privacy, cost and limits are in
-the draft [robustness-plan.md](robustness-plan.md), which replaces the short entry in the table above.
+[robustness-plan.md](robustness-plan.md), which replaces the short entry in the table above.
 
 **A gap that remains:** no large spontaneous Polish set with a suitable licence was found.
 On the Polish ASR leaderboard the median WER was 14% for read and 31% for conversational speech, so
@@ -158,11 +158,12 @@ Postponed by decision of 22 December 2026. The table records the options for lat
 Common Voice Turkish is the first candidate (CC0, 135 h, 1,816 speakers in release 25.0; no
 re-hosting, no re-identification). English needs no training.
 
-Success criteria for F stay: FLEURS `better`, MLS dev not `worse`, no decoding loops.
+Success criteria for F: FLEURS `better`; a loss of 1 point or more ruled out on MLS dev and on the other two languages; no
+decoding loops. "Not worse" alone is no proof ([limits](robustness-plan.md#5-the-rule)).
 
 ### H. Own contributions
-A layer that marks uncertain words, correction of names checked against the audio, and a C++ engine, in this order. Draft with targets,
-sample sizes, cost and stop rules: [contributions-plan.md](contributions-plan.md).
+A layer that marks uncertain words, correction of names checked against the audio, and a C++ engine, in this order. Targets, sample sizes,
+cost and stop rules: [contributions-plan.md](contributions-plan.md).
 
 ## 6. Architecture of the demo
 

@@ -95,8 +95,8 @@ Validation and development data only.
 |---|---|---|
 | Is invented text gone? **Generated** silence and noise | the 57 clips of B | text for at most 2%, per language |
 | Is invented text gone? **Recorded** noise | at least 150 recorded clips without speech (MUSAN noise, CC BY 4.0) | text for at most 2%, per language |
-| Is real speech kept? | the four clean sets | no utterance rejected as "no speech"; WER not `worse`, and the upper end of the interval below +0.5 points |
-| Does it help in noise? | babble at 5 dB | WER not `worse`, loops gone |
+| Is real speech kept? | the four clean sets | no utterance rejected as "no speech"; a loss of 0.5 points or more is ruled out ([rule](robustness-plan.md#5-the-rule)) |
+| Does it help in noise? | babble at 5 dB | a loss of 2 points or more is ruled out, loops gone |
 | Short and quiet speech? | one-word answers and speech lowered by 20 dB, from experiment C's recordings | reported per word, including real "Evet", "Dziękuję" and "Thank you" |
 | What does it cost? | latency on a T4 | reported; target below 0.1 s per utterance |
 
@@ -114,7 +114,7 @@ once, on other recordings than those used for the final numbers.
 
 ## 5. Order
 
-D follows B2 and C, because C decides which model is protected and supplies the recordings. Cohere
+D follows B2 and C. Its settings above are already used by the minimal pipeline of C3; D measures them. C decides which model is protected and supplies the recordings. Cohere
 Transcribe 2 gets the same layers if it reaches C; its claim to stay silent without speech is checked in
 B2. Until D is finished, no demo is shown.
 

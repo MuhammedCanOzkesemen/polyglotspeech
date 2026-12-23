@@ -1,7 +1,7 @@
 # How do the finalists behave outside clean recordings? Plan for experiment C
 
-Status: **draft, nothing is implemented or measured**. Written on 23 December 2026. The rule and the limits
-are fixed before the first measurement. The list of models waits for experiment
+Status: **rule and limits decided on 23 December 2026, nothing is implemented or measured**. They are fixed
+before the first measurement. The list of models waits for experiment
 B2 (Cohere Transcribe 2, prepared in its own pull request). No training, no test split.
 
 ## 1. Question
@@ -84,6 +84,10 @@ inherently biometric.
 
 ## 4. C3: engine and end-to-end latency
 
+**C3 needs something to measure.** Before it starts, a minimal pipeline is built without a user interface: decoding, voice
+detection with the settings fixed in the [hallucination plan](hallucination-plan.md#3-plan-three-layers), model, output
+checks. It records the time of every stage, and later becomes the core of the product.
+
 **Limits: median at most 1.5 s, 95th percentile at most 3 s**, for the complete system.
 
 | | Definition |
@@ -110,20 +114,51 @@ limit. So large-v3 needs a faster engine to qualify there.
 | transformers, FP16 | reference, used in A and B |
 | faster-whisper (CTranslate2, MIT), FP16 | about 1.8 times as fast in its own benchmark |
 | faster-whisper, INT8 with FP16 | less memory; only if FP16 passes |
+| whisper.cpp (MIT), FP16 | the later [C++ engine](contributions-plan.md#5-c-speech-engine) uses it, so its accuracy is tested only once |
 
-An engine passes if the upper end of the 95% interval of its WER difference to the reference is below +0.5 points on
-each of the four clean sets, and if it adds no loops. Text without speech is compared as well.
+An engine passes if a loss is ruled out on each of the four clean sets (limit in section 5) and it adds no loops. Text
+without speech is compared as well.
 
 ## 5. The rule
 
-For each finalist, with the fastest engine that passed:
+### No demonstrated loss is not proof of no loss
 
-1. **Latency is a condition.** A model that misses a limit of section 4 cannot be chosen for that way of use.
-2. **Accuracy decides among the rest**, by five main comparisons fixed here: degraded FLEURS in Polish, in English and in
-   Turkish (each pooled over its five versions), AMI table microphone, and EdAcc. Because there are five, each uses
-   a 99% interval. A model that is demonstrably better in at least one and worse in none is proposed.
-3. **If they contradict each other, or show no difference**, B's result stands: large-v3 is the more accurate one.
-   If neither model is ahead anywhere, people weigh cost against the small lead of large-v3.
+An interval from -1 to +4 points contains zero and still allows a serious loss. So every comparison has one of four results, and
+the acceptable loss is fixed here, before the data exist:
+
+| Result | Condition |
+|---|---|
+| **better** | the 99% interval of the difference lies completely on the good side |
+| **loss ruled out** | the upper end of the 95% interval is below the limit in the next table. A smaller, real loss is possible and is reported |
+| **loss shown** | the 95% interval lies completely on the bad side and reaches the limit or more |
+| **not decided** | everything else. **It counts as not passed**, never as equal |
+
+| Comparison | Largest acceptable loss in WER | Reason |
+|---|---|---|
+| Another engine or INT8, same model, clean sets | **0.5 points** | the user gains only speed, so little may be lost |
+| Voice detection and output checks, clean sets | **0.5 points** | the same |
+| Another model or an adapter, clean sets | **1.0 point** | as in B |
+| Degraded FLEURS, AMI table microphone, EdAcc, babble | **2.0 points** | as in B; the error rate is several times higher there |
+| Loops, share of utterances, every comparison | **0.5 percentage points** | a loop makes a transcript useless |
+
+**Loops are counted separately.** In B, one loop of 220 errors widened the 95% interval in babble from ±1.7 to ±6.6 points. No limit could be
+tested with that. In the difficult conditions an utterance therefore contributes at most as many errors as it has reference words, and loops
+have a limit of their own. WER without this cap is reported next to it.
+
+**Can the limits be tested?** If two models are truly equal, a limit of 2 points is met with a probability of 98% when the interval is ±1.0
+points wide, 74% at ±1.5 and 50% at ±2.0 (*calculated*). About ±1 to ±1.5 is expected here, estimated from B. If C1's trial run shows wider
+intervals, more AMI and EdAcc segments are drawn **before** any model difference is looked at.
+
+### Choosing the model
+
+Large-v3 is the default, because it was the more accurate model in B. For each model the fastest engine that passed is used.
+
+1. **Another model replaces it on quality** if it is *better* in at least one of the five main comparisons and *loss ruled out* holds in all
+   others. The five are degraded FLEURS in Polish, in English and in Turkish (each pooled over its five versions), AMI table microphone, and EdAcc.
+   Five comparisons at 99% keep the chance of a false advantage at 5% or less overall.
+2. **Latency is a condition.** If large-v3 misses a limit of section 4 with every engine, turbo is the candidate, and its loss is stated
+   openly. If that loss exceeds a limit above, a faster way to run large-v3 is examined first.
+3. **Otherwise large-v3 stays.**
 
 All other numbers describe and explain; they do not decide. The rule proposes, people decide.
 
@@ -140,7 +175,7 @@ All other numbers describe and explain; they do not decide. The rule proposes, p
 
 | Part | GPU time on one T4 (*estimate*) |
 |---|---|
-| C3 | 1 to 1.5 h |
+| C3 | 1.5 to 2 h with four engines |
 | C1 | 2 to 3 h for both finalists, more if Cohere joins |
 | C2 | below 0.5 h |
 
@@ -157,5 +192,3 @@ All other numbers describe and explain; they do not decide. The rule proposes, p
 | Cohere Transcribe 2 in C | follows B2 |
 | Live text while speaking | not in the first version |
 | Access to AZON through BIGOS | check the terms first; the owner accepts them personally |
-| Interval for "worse" in section 5 | 99% for claiming an advantage, but 95% for noticing a loss. A 99% interval is wider, so it would overlook real losses more easily |
-| `whisper.cpp` as a fourth engine in C3 | add it, so that the later [C++ engine](contributions-plan.md#5-c-speech-engine) does not need a second set of accuracy tests |
