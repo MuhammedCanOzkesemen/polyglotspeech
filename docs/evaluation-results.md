@@ -68,11 +68,11 @@ come from the pinned version and still show no repetition; WER, CER and interval
 The rule fixed in advance for an inconclusive FLEURS result was to consider E2. The size of the MLS
 loss is new information, and E2 alone cannot add the variety that is missing.
 
-**Step 1: a diagnosis without training.** Evaluate what E1 already produced, on FLEURS validation
-and MLS dev: the checkpoints of steps 50, 100 and 200, and the final adapter at 25%, 50% and 75%
-strength. This answers E2's question (is there a point with the gain and without the loss?) for
-about 20 minutes of GPU time and a small addition to `eval`. The results are for diagnosis only: choosing the best of six on the
-same data would again be selection.
+**Step 1 (done: [result](e1-diagnosis-plan.md#6-result)): a diagnosis without training.** Evaluate what E1 already produced: the checkpoints of
+steps 50, 100 and 200, and the final adapter at 25%, 50% and 75% strength. This shows how gain and
+loss are related along E1's path. It is **not equivalent** to retraining with a lower learning rate
+and can only indicate whether E2 is worth a run. Plan and reading rules:
+[e1-diagnosis-plan.md](e1-diagnosis-plan.md).
 
 **Step 2: E3 with VoxPopuli, not with MLS.** The original plan was to train on MLS Polish. Two
 findings speak against it:
@@ -81,11 +81,11 @@ findings speak against it:
 - MLS transcripts have no casing or punctuation. Training on them would teach the model to drop
   both, which the later language analysis needs.
 
-VoxPopuli Polish (`facebook/voxpopuli`, revision `42f0187`, CC0 plus the European Parliament's legal
-notice) has 34,665 training utterances from 108 speakers, with punctuation and casing. In 31,365
-of them the raw and the normalised transcript agree after this project's normaliser, so a clean
-subset is available. Its weakness: formal parliamentary speech, so it adds speakers and
-vocabulary, but not spontaneous speech or dialogue.
+VoxPopuli Polish has punctuation and casing, and 108 speaker ids in training. After filtering and
+limiting each speaker, about 2,900 utterances from 107 speakers remain, as many as FLEURS has. Its
+weakness: formal parliamentary speech, so it adds speakers and vocabulary, but not spontaneous
+speech or dialogue. Quality, licence, privacy and open points:
+[e3-data-review.md](e3-data-review.md).
 
 Proposed E3, changing only the data: equal numbers of FLEURS and VoxPopuli utterances, quotation
 marks removed from the training labels, otherwise E1's settings and the same 445 steps. FLEURS

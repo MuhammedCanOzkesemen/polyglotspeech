@@ -66,6 +66,11 @@ The gain on FLEURS is not demonstrated, and the model got worse on other speech,
 overfitting to 1,446 training sentences. The base model stays in use. Analysis and next step:
 [docs/evaluation-results.md](docs/evaluation-results.md).
 
+A follow-up without training applied only part of E1's weight change. At 25% strength the gain on
+FLEURS is demonstrated (-1.21 points, -1.79 to -0.66) and MLS does not get worse (-0.20, -0.61 to +0.20).
+This was measured on development data and is not adopted; it shows that E1 moved too far from the base
+model: [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md#6-result).
+
 ## Live demo
 
 *Pending (day 8).*
@@ -165,6 +170,9 @@ blocked, while `python -m <tool>` runs the same code.
 ## Project documents
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design, data flow, evaluation and security decisions
+- [docs/quality-roadmap.md](docs/quality-roadmap.md) — proposed targets, models and experiments
+- [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
+- [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository
 
 ## Data and licences

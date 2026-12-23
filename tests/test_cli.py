@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from polyglotspeech import cli
-from polyglotspeech.asr.whisper import ModelSpec
+from polyglotspeech.asr.whisper import AdapterSpec
 from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
 from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
@@ -200,9 +200,46 @@ def test_eval_records_the_adapter(
 
     assert cli.main([*_eval_argv(tmp_path), "--adapter", f"owner/repo@{_COMMIT}"]) == cli.EXIT_OK
 
-    assert loaded == [ModelSpec("owner/repo", _COMMIT)]
+    assert loaded == [AdapterSpec("owner/repo", _COMMIT)]
     config = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))["config"]
-    assert config["adapter"] == {"repo_id": "owner/repo", "revision": _COMMIT}
+    assert config["adapter"] == {
+        "repo_id": "owner/repo",
+        "revision": _COMMIT,
+        "path": "adapter",
+        "scale": 1.0,
+    }
+
+
+def test_eval_of_a_scaled_checkpoint(
+    offline_split: list[tuple[Language, Split]], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    loaded: list[object] = []
+
+    def load(device: str | None, adapter: object) -> ScriptedTranscriber:
+        loaded.append(adapter)
+        return ScriptedTranscriber(["a", "b", "c"])
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
+    options = ["--adapter-path", "checkpoints/checkpoint-50", "--adapter-scale", "0.25"]
+    argv = [*_eval_argv(tmp_path), "--adapter", f"owner/repo@{_COMMIT}", *options]
+
+    assert cli.main(argv) == cli.EXIT_OK
+    assert loaded == [AdapterSpec("owner/repo", _COMMIT, "checkpoints/checkpoint-50", 0.25)]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--adapter-scale", "0.5"],  # without --adapter it would be ignored
+        ["--adapter", f"owner/repo@{_COMMIT}", "--adapter-scale", "0"],
+        ["--adapter", f"owner/repo@{_COMMIT}", "--adapter-scale", "1.5"],
+        ["--adapter", f"owner/repo@{_COMMIT}", "--adapter-path", "../other"],
+    ],
+)
+def test_invalid_adapter_options_are_refused(tmp_path: Path, options: list[str]) -> None:
+    with pytest.raises(SystemExit) as raised:
+        cli.main([*_eval_argv(tmp_path), *options])
+    assert raised.value.code == 2
 
 
 @pytest.mark.parametrize("value", ["owner/repo", "owner/repo@main", f"repo@{_COMMIT}"])

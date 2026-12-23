@@ -24,7 +24,13 @@ from typing import Any, Protocol
 import numpy as np
 import numpy.typing as npt
 
-from polyglotspeech.asr.whisper import DecodingConfig, ModelSpec, Transcriber, is_long_form
+from polyglotspeech.asr.whisper import (
+    AdapterSpec,
+    DecodingConfig,
+    ModelSpec,
+    Transcriber,
+    is_long_form,
+)
 from polyglotspeech.data.fleurs import FLEURS_REPO_ID, Split
 from polyglotspeech.eval.metrics import ErrorCounts, char_errors, total, word_errors
 from polyglotspeech.languages import Language
@@ -104,7 +110,7 @@ class RunConfig:
     dataset_revision: str
     normalizer_version: str
     dataset_repo_id: str = FLEURS_REPO_ID
-    adapter: ModelSpec | None = None  # LoRA adapter merged into the model, if any
+    adapter: AdapterSpec | None = None  # LoRA adapter merged into the model, if any
 
 
 def evaluate(
