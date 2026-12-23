@@ -62,9 +62,7 @@ _BITIG = WHISPER_MODELS["bitig-large-v1"]
 ENGINE_FILES: dict[str, dict[ModelSpec, EngineFiles]] = {
     CTRANSLATE2: {
         _LARGE: EngineFiles(
-            ModelSpec(
-                "Systran/faster-whisper-large-v3", "edaa852ec7e145841d8ffdb056a99866b5f0a478"
-            )
+            ModelSpec("Systran/faster-whisper-large-v3", "edaa852ec7e145841d8ffdb056a99866b5f0a478")
         ),
         _TURBO: EngineFiles(
             ModelSpec(
