@@ -67,3 +67,27 @@ jobs:
           uv export --locked --all-extras --no-emit-project --format requirements-txt \
             | sed -E 's/^(torch==[0-9.]+)\+cpu/\1/' > requirements-audit.txt
           uv run pip-audit --strict --disable-pip --requirement requirements-audit.txt
+
+  # Our definition of the voice detector must give the same result as the official ONNX model. This
+  # runs on every pull request, so an update of silero-vad, PyTorch or numpy cannot change it unnoticed.
+  silero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      # onnxruntime is needed only here, so it is not a dependency of the project.
+      - name: Compare with the official model
+        run: >-
+          uv run --no-sync --with onnxruntime==1.32.0 --with protobuf==7.37.1
+          --with flatbuffers==26.12.11 python scripts/check_silero.py

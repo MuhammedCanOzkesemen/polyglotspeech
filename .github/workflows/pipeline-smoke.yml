@@ -9,7 +9,6 @@ on:
       - "src/polyglotspeech/pipeline/**"
       - "src/polyglotspeech/asr/**"
       - "scripts/smoke_pipeline.py"
-      - "scripts/check_silero.py"
       - ".github/workflows/pipeline-smoke.yml"
       - "uv.lock"
 
@@ -39,23 +38,3 @@ jobs:
 
       - name: Transcribe real speech between silence
         run: uv run --no-sync python scripts/smoke_pipeline.py
-
-  # Our definition of the voice detector must give the same result as the official ONNX model.
-  silero:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - uses: astral-sh/setup-uv@v7
-        with:
-          python-version: "3.12"
-          enable-cache: true
-
-      - name: Install locked dependencies
-        run: uv sync --locked --extra asr --no-dev
-
-      - name: Compare with the official model
-        run: uv run --no-sync --with onnxruntime==1.32.0 python scripts/check_silero.py
