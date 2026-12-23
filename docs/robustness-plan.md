@@ -219,7 +219,8 @@ degraded FLEURS in Polish and English, AMI and EdAcc decide about Polish and Eng
 | 8 bit version of an engine | | | only if its FP16 version passes |
 
 If it passes, transcribe.cpp also becomes the base of the C++ comparison, so the engine is tested only once. It is younger than whisper.cpp.
-Its published accuracy was measured on English LibriSpeech only, so Polish and Turkish have to be shown here.
+Its makers publish FLEURS results for all our languages, but only for the 8 bit files, on the test split and with another normaliser. So the
+comparison with transformers on our data has to be made here.
 
 **Preference: one engine for both models.** Two engines are chosen only if they lower the median latency by at least 15% or the memory
 by at least 30%, the same threshold as for the [C++ engine](contributions-plan.md#5-c-speech-engine).
