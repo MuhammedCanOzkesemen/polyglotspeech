@@ -1,0 +1,92 @@
+"""The complete path from a recording to checked text, with the time of every stage."""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+
+from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Transcriber
+from polyglotspeech.languages import Language
+from polyglotspeech.pipeline.audio import DEFAULT_LIMITS, AudioLimits, read_recording
+from polyglotspeech.pipeline.checks import OutputWarning, check_output
+from polyglotspeech.pipeline.speech import SpeechDetector, join_segments
+
+
+@dataclass(frozen=True, slots=True)
+class Transcription:
+    """Result of one recording. The text is left out of ``repr``, so it cannot reach a log."""
+
+    text: str = field(repr=False)
+    language: Language
+    audio_seconds: float
+    speech_seconds: float
+    pieces: int
+    warnings: tuple[OutputWarning, ...]
+    stage_seconds: dict[str, float]
+
+    @property
+    def speech_found(self) -> bool:
+        return self.pieces > 0
+
+    @property
+    def total_seconds(self) -> float:
+        """Processing time from the received bytes to the checked text."""
+        return sum(self.stage_seconds.values())
+
+
+class SpeechPipeline:
+    """Reads, detects speech, transcribes and checks. Keeps nothing between recordings.
+
+    The caller decides how many recordings are processed at the same time.
+    """
+
+    def __init__(
+        self,
+        transcriber: Transcriber,
+        detector: SpeechDetector,
+        limits: AudioLimits = DEFAULT_LIMITS,
+    ) -> None:
+        self._transcriber = transcriber
+        self._detector = detector
+        self._limits = limits
+
+    def transcribe(self, recording: bytes, language: Language) -> Transcription:
+        """Transcribe an encoded recording. Without speech the model is not called.
+
+        Raises:
+            AudioError: If the recording cannot be used.
+        """
+        stages: dict[str, float] = {}
+
+        @contextmanager
+        def stage(name: str) -> Iterator[None]:
+            start = time.perf_counter()
+            yield
+            stages[name] = time.perf_counter() - start
+
+        with stage("read"):
+            audio = read_recording(recording, self._limits)
+        with stage("detect_speech"):
+            pieces = join_segments(self._detector.detect(audio), self._detector.settings)
+        texts: list[str] = []
+        with stage("transcribe"):
+            if pieces:
+                clips = [audio[piece.start : piece.end] for piece in pieces]
+                texts = self._transcriber.transcribe(clips, language)
+        with stage("check"):
+            found = {
+                warning
+                for piece, text in zip(pieces, texts, strict=True)
+                for warning in check_output(text, piece.speech_seconds, language)
+            }
+        return Transcription(
+            text=" ".join(text for text in texts if text),
+            language=language,
+            audio_seconds=audio.size / WHISPER_SAMPLE_RATE,
+            speech_seconds=sum(piece.speech_seconds for piece in pieces),
+            pieces=len(pieces),
+            warnings=tuple(warning for warning in OutputWarning if warning in found),
+            stage_seconds=stages,
+        )

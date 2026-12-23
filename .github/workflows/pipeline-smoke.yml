@@ -1,0 +1,40 @@
+# Runs the complete pipeline with real models on real speech. Separate from CI, because it
+# downloads models and data (public and pinned, no token) and takes longer.
+name: Pipeline smoke test
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/polyglotspeech/pipeline/**"
+      - "src/polyglotspeech/asr/**"
+      - "scripts/smoke_pipeline.py"
+      - ".github/workflows/pipeline-smoke.yml"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Transcribe real speech between silence
+        run: uv run --no-sync python scripts/smoke_pipeline.py

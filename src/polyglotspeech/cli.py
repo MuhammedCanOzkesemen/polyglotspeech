@@ -2,6 +2,7 @@
 
 Usage examples::
 
+    polyglotspeech transcribe recording.wav --lang tr
     polyglotspeech data info --lang pl --split validation
     polyglotspeech eval --lang pl --split validation --output-dir results/validation/pl
     polyglotspeech eval --lang pl --split test --final-test --output-dir results/test/pl
@@ -158,7 +159,7 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
+def _add_language(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--lang",
         type=parse_language,
@@ -166,6 +167,10 @@ def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
         metavar="{" + ",".join(lang.value for lang in Language) + "}",
         help="language code",
     )
+
+
+def _add_language_and_split(parser: argparse.ArgumentParser) -> None:
+    _add_language(parser)
     parser.add_argument("--split", type=Split, choices=list(Split), required=True)
 
 
@@ -174,6 +179,17 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("-v", "--verbose", action="store_true", help="show progress messages")
     commands = parser.add_subparsers(dest="command", required=True)
+
+    transcription = commands.add_parser(
+        "transcribe", help="transcribe one recording of at most 60 seconds (needs [asr])"
+    )
+    transcription.add_argument("file", type=Path, help="WAV, FLAC, Ogg or MP3")
+    _add_language(transcription)
+    _add_model_options(transcription)
+    transcription.set_defaults(model="large-v3")
+    transcription.add_argument(
+        "--json", action="store_true", help="print the text with warnings and times as JSON"
+    )
 
     data = commands.add_parser("data", help="dataset commands")
     data_commands = data.add_subparsers(dest="data_command", required=True)
@@ -718,6 +734,42 @@ def _nonspeech(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _transcribe(args: argparse.Namespace) -> int:
+    from polyglotspeech.pipeline import (
+        DEFAULT_LIMITS,
+        AudioError,
+        SileroDetector,
+        SpeechPipeline,
+        read_recording,
+    )
+
+    if not _supports_language(args.model, args.lang):
+        return EXIT_USAGE_ERROR
+    try:
+        # One byte more than allowed is enough to refuse a file without reading all of it.
+        with args.file.open("rb") as file:
+            recording = file.read(DEFAULT_LIMITS.max_bytes + 1)
+        read_recording(recording)  # refuse a bad file before loading a large model
+    except (OSError, AudioError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
+    result = SpeechPipeline(transcriber, SileroDetector.load()).transcribe(recording, args.lang)
+    if args.json:
+        report = asdict(result) | {
+            "speech_found": result.speech_found,
+            "total_seconds": result.total_seconds,
+        }
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return EXIT_OK
+    if not result.speech_found:
+        print("No speech detected", file=sys.stderr)
+    for warning in result.warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    print(result.text)
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command-line interface and return a process exit code."""
     parser = _build_parser()
@@ -732,6 +784,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         format="%(levelname)s %(name)s: %(message)s",
     )
     try:
+        if args.command == "transcribe":
+            return _transcribe(args)
         if args.command == "eval":
             return _evaluate(args)
         if args.command == "compare":

@@ -53,7 +53,7 @@ lost. Voice activity detection cannot catch it, because the clip does contain sp
 ```text
 audio -> 1. speech detection --none--> "No speech detected"
       -> 2. cut at pauses, at most 30 s per piece -> model
-      -> 3. output checks --suspicious--> one retry --still suspicious--> text with a warning
+      -> 3. output checks --suspicious--> text with a warning (a retry only if D shows a gain)
 ```
 
 | Layer | What it does | What it cannot do |
@@ -64,13 +64,17 @@ audio -> 1. speech detection --none--> "No speech detected"
 
 **Settings, fixed before the run:** threshold 0.5 (the default), speech of at least 250 ms, 300 ms of
 padding on both sides, so that beginnings and endings survive. Speech separated by a pause of more than 2 s goes
-to the model in separate pieces, because long silence inside a window invites invented text.
+to the model in separate pieces, because long silence inside a window invites invented text. The 2 s are an assumption that D tests (section 4).
 
 **Output checks:**
 
 1. a phrase or symbol repeated (`eval/errors.py`);
 2. fewer than 0.5 or more than 5 words per second **of detected speech**;
 3. no text although speech was detected.
+
+**No retry in the first version.** Decoding is greedy, so the same call returns the same text. A retry needs
+another setting (temperature, other cuts or the second model), and which one helps has to be measured first, in D.
+Until then suspicious text is shown with a warning.
 
 A first look at stored transcripts, per second of the whole clip because there is no VAD yet: on 1,582
 clean utterances, checks 1 and 2 flag one utterance of large-v3 and two of turbo. One is turbo's lost
@@ -112,6 +116,22 @@ Validation and development data only.
 
 If D1 meets the limits, layer 3 stays as a warning only. If VAD loses speech, its threshold is lowered
 once, on other recordings than those used for the final numbers.
+
+### The two-second pause
+
+The limit of 2 s, above which speech is cut into separate pieces, is **an assumption, not a measurement**. D
+tests it before the limit is used in a released version:
+
+- **Data:** pairs of FLEURS validation utterances in each language, joined with a pause of 0.5, 1, 2, 3 or 5 s.
+  The pause is filled once with silence and once with recorded room noise, at the level of the recording's own
+  background. Only pairs that fit into one 30 s window with the longest pause are used, so that every pause is
+  tested on the same pairs. Pairs mix two speakers; pauses of one speaker come from the recordings of C.
+- **Comparison:** the same pair **as one piece** and **cut at the pause**. A limit only decides which of the two
+  happens, so no separate run per limit is needed.
+- **Measured:** standard and capped WER, invented words, loops and latency, per language.
+- **Decision:** the limit becomes the longest pause up to which one piece rules out a loss of 0.5 points against
+  cutting, in every language ([rule](robustness-plan.md#5-the-rule)). If cutting is not worse even at 0.5 s, every pause is
+  cut, which is simpler. If nothing is decided, 2 s stays and is reported as unproven.
 
 ## 5. Order
 
