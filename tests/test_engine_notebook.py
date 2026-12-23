@@ -49,6 +49,11 @@ def _write(path: Path, content: dict[str, Any]) -> None:
     path.write_text(json.dumps(content), encoding="utf-8")
 
 
+def _rate(counts: dict[str, int]) -> float:
+    errors = counts["substitutions"] + counts["deletions"] + counts["insertions"]
+    return errors / counts["reference_length"]
+
+
 class Player:
     """Answers the commands of the notebook. The real parser checks every one of them first."""
 
@@ -60,7 +65,7 @@ class Player:
         args = cli._build_parser().parse_args(arguments)
         engines = {getattr(args, "engine", None)}
         engines |= {choice.engine for _, choice in getattr(args, "route", ())}
-        if self.broken in engines:
+        if self.broken and self.broken in engines:
             raise subprocess.CalledProcessError(1, arguments)
         {
             "compare": lambda _: self._compare(arguments),
@@ -93,9 +98,12 @@ class Player:
                 for i in range(self.media_clips)
             ]
         utterances = utterances[: args.limit]
-        kinds = ("substitutions", "deletions", "insertions")
-        errors = sum(u["words"][kind] for u in utterances for kind in kinds)
-        words = sum(u["words"]["reference_length"] for u in utterances)
+        words, chars = (
+            {kind: sum(u[unit][kind] for u in utterances) for kind in utterances[0][unit]}
+            for unit in ("words", "chars")
+        )
+        metrics = {"num_utterances": len(utterances), "words": words, "chars": chars}
+        metrics |= {"wer": _rate(words), "cer": _rate(chars)}
         config = _read(source / "summary.json")["config"] | {
             "model": asdict(cli.MODELS[args.model]),
             "precision": "fp16",
@@ -105,7 +113,7 @@ class Player:
         summary = {
             "config": config,
             "environment": ENVIRONMENT,
-            "metrics": {"num_utterances": len(utterances), "wer": errors / words},
+            "metrics": metrics,
         }
         _write(args.output_dir / "summary.json", summary)
         text = "".join(json.dumps(u) + "\n" for u in utterances)
