@@ -57,8 +57,9 @@ def _rate(counts: dict[str, int]) -> float:
 class Player:
     """Answers the commands of the notebook. The real parser checks every one of them first."""
 
-    def __init__(self, broken: str | None = None) -> None:
+    def __init__(self, broken: str | None = None, bitig_wins: bool = False) -> None:
         self.broken = broken
+        self.bitig_wins = bitig_wins
         self.media_clips = 0
 
     def play(self, arguments: list[str]) -> None:
@@ -88,6 +89,10 @@ class Player:
         # Whisper medium plays Bitig, and CTranslate2 loses accuracy: it plays Whisper small.
         actor = "medium" if args.model.startswith("bitig") else args.model
         actor = "small" if args.engine == CTRANSLATE2 else actor
+        if self.bitig_wins and args.dataset == "mediaspeech":
+            actor = {"bitig-large-v1": "large-v3", "large-v3": "small"}.get(args.model, actor)
+        elif self.bitig_wins and args.model.startswith("bitig"):
+            actor = "large-v3"
         source = (COHERE_RESULTS if actor == COHERE else WHISPER_RESULTS) / name / actor
         lines = (source / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
         utterances = [json.loads(line) for line in lines]
@@ -197,6 +202,16 @@ def test_the_notebook_runs_and_applies_the_rules(
     output = capsys.readouterr().out
     assert "FAIL" not in output
     assert re.search(r"transcribe\.cpp +1 +tr +0\.60 +0\.69 +0\.70 +under 5 s: 0\.54", output)
+
+
+def test_bitig_takes_turkish_if_it_is_better_outside_fleurs(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _run(Player(bitig_wins=True), monkeypatch, tmp_path)
+
+    result = _read(tmp_path / "engine-comparison-report" / "proposal.json")
+    assert result["turkish_model"]["most_accurate"] == "bitig-large-v1"
+    assert result["turkish_model"]["proposed"] in {"bitig-large-v1", "large-v3-turbo"}
 
 
 def test_an_engine_that_does_not_run_is_dropped_and_reported(
