@@ -115,7 +115,7 @@ stored transcripts of Whisper-small came out identical to the earlier runs. Raw 
 | small (reference) | 17.27 | 14.65 | 80.24 | 7.00 | 16.06 |
 | *proposed target* | *8* | *8* | | *5.5* | *10* |
 
-| One utterance at a time | median | 95th percentile | GPU memory |
+| One Polish utterance at a time | median | 95th percentile | GPU memory |
 |---|---|---|---|
 | large-v3 | 1.32 s | 2.34 s | 3.37 GB |
 | large-v3-turbo | 0.40 s | 0.58 s | 1.69 GB |

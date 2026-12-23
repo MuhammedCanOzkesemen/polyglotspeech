@@ -2,7 +2,7 @@
 
 Status: **rule and limits decided on 23 December 2026, nothing is implemented or measured**. They are fixed
 before the first measurement. B2 has answered which
-models take part; the resulting changes are proposed in [section 9](#9-proposed-changes-after-b2). No training, no test split.
+models take part; the resulting changes are in [section 9](#9-changes-after-b2). No training, no test split.
 
 ## 1. Question
 
@@ -96,12 +96,12 @@ checks. It records the time of every stage, and later becomes the core of the pr
 | Clock stops | when the final text is available to the user |
 | Included | transfer, audio decoding, voice detection, model, output checks |
 | Reported separately | cold start and queue of the hosting platform; network, because it depends on the user |
-| Data | the 50 utterances of B, one at a time, and the result per length: below 5 s, 5 to 15 s, 15 to 30 s |
+| Data | 50 validation utterances **per language**, one at a time. Languages are never pooled or inferred from each other. The result per length: below 5 s, 5 to 15 s, 15 to 30 s |
 | Hardware | one T4 for the decision, the demo GPU for information |
 
-**The limit is tighter than it looks.** B measured the model alone:
+**The limit is tighter than it looks.** B measured the model alone, **in Polish only**:
 
-| Model alone, one T4 | Median | 95th percentile | Left for everything else (median) |
+| Model alone, one T4, Polish | Median | 95th percentile | Left for everything else (median) |
 |---|---|---|---|
 | large-v3 | 1.32 s | 2.34 s | 0.18 s |
 | large-v3-turbo | 0.40 s | 0.58 s | 1.10 s |
@@ -190,13 +190,13 @@ All other numbers describe and explain; they do not decide. The rule proposes, p
 
 | Topic | Proposal |
 |---|---|
-| Cohere Transcribe 2 in C | yes, for Polish and English ([section 9](#9-proposed-changes-after-b2)) |
+| Cohere Transcribe 2 in C | yes, for Polish and English ([section 9](#9-changes-after-b2)) |
 | Live text while speaking | not in the first version |
 | Access to AZON through BIGOS | check the terms first; the owner accepts them personally |
 
-## 9. Proposed changes after B2
+## 9. Changes after B2
 
-Status: **proposal of 23 December 2026, not decided**. Sections 1 to 8 stay valid until it is accepted. Reason:
+Status: **accepted on 23 December 2026**. Where it differs from sections 1 to 8, this section is valid. Reason:
 [B2](cohere-comparison-plan.md#8-result) proposes Cohere Transcribe 2 for Polish and English, and faster-whisper cannot run it.
 
 ### Who takes part
@@ -204,7 +204,7 @@ Status: **proposal of 23 December 2026, not decided**. Sections 1 to 8 stay vali
 | Language | Default | Challenger |
 |---|---|---|
 | Polish, English | Cohere Transcribe 2 | large-v3, which takes over if Cohere fails a limit |
-| Turkish | large-v3 | large-v3-turbo; Bitig Large 1.0 in C1 only, if approved (same architecture as large-v3, so C3's result about engines applies) |
+| Turkish | large-v3 | large-v3-turbo and [Bitig Large 1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) (Apache 2.0, large-v3 trained further on Turkish) |
 
 The rule of section 5 is applied **per language** instead of once for all three. Degraded FLEURS in Turkish decides about Turkish;
 degraded FLEURS in Polish and English, AMI and EdAcc decide about Polish and English.
@@ -214,11 +214,11 @@ degraded FLEURS in Polish and English, AMI and EdAcc decide about Polish and Eng
 | Engine | Cohere | Whisper | Role |
 |---|---|---|---|
 | transformers, FP16 | yes | yes | reference; one engine for both |
-| [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) (MIT, C++), FP16 | yes | yes | one engine for both; **replaces whisper.cpp**, which has no Cohere |
+| [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) (MIT, C++), FP16 | yes | yes | one engine for both; tried instead of whisper.cpp, which has no Cohere. **It is not chosen before its accuracy and speed are shown** |
 | faster-whisper, FP16 | no | yes | only for Turkish, next to Cohere in transformers |
 | 8 bit version of an engine | | | only if its FP16 version passes |
 
-transcribe.cpp also becomes the base of the C++ comparison, so the engine is still tested only once. It is younger than whisper.cpp.
+If it passes, transcribe.cpp also becomes the base of the C++ comparison, so the engine is tested only once. It is younger than whisper.cpp.
 Its published accuracy was measured on English LibriSpeech only, so Polish and Turkish have to be shown here.
 
 **Preference: one engine for both models.** Two engines are chosen only if they lower the median latency by at least 15% or the memory
@@ -234,9 +234,10 @@ by at least 30%, the same threshold as for the [C++ engine](contributions-plan.m
 | 3. Speed of the whole system | Median at most 1.5 s, 95th percentile at most 3 s, with both models loaded? | 50 utterances per language, by length; languages alternate; 1, 2 and 4 requests | the limit is missed with every engine |
 | 4. Wrong language selected | Do the output checks notice it? | 50 Turkish utterances sent as Polish, 50 Polish sent as Turkish | report only |
 
-**Expected**, *calculated* from B2 for the model alone plus 0.5 s for detecting the end of speech (hands-free):
+**Expected**, *calculated* from B2 for the model alone plus 0.5 s for detecting the end of speech (hands-free).
+**Polish only**; nothing can be said about English and Turkish yet:
 
-| transformers, FP16 | Median | 95th percentile |
+| transformers, FP16, Polish | Median | 95th percentile |
 |---|---|---|
 | Cohere | 1.52 s | 2.23 s |
 | large-v3 | 1.82 s | 2.84 s |

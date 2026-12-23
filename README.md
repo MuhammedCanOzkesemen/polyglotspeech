@@ -39,8 +39,8 @@ Pretrained Whisper models on validation and development data, one session on one
 | medium | 8.66 | 9.04 | 37.26 | 5.81 | 10.40 | 0.95 s | 1.71 GB |
 | small | 17.27 | 14.65 | 80.24 | 7.00 | 16.06 | 0.51 s | 0.58 GB |
 
-Latency is the median for one utterance; babble is six competing talkers at 5 dB. Both models in bold go on;
-large-v3 leads by a small margin, turbo is about three times as fast. **Without speech, both invent text**, so
+Latency is the median for one Polish utterance; babble is six competing talkers at 5 dB. Both models in bold go on;
+large-v3 leads by a small margin, turbo is about three times as fast in Polish. **Without speech, both invent text**, so
 neither is used without protection yet. Intervals and limits:
 [docs/model-comparison-plan.md](docs/model-comparison-plan.md#8-result), plan against invented text:
 [docs/hallucination-plan.md](docs/hallucination-plan.md).
@@ -133,7 +133,7 @@ the base model with these tools ([result](#which-model-experiment-b)).
 
 `--model cohere-transcribe-2` selects Cohere Transcribe 2, which supports Polish and English but not
 Turkish. [notebooks/cohere_comparison.ipynb](notebooks/cohere_comparison.ipynb) compares it with the
-Whisper finalists (prepared, not run; [plan](docs/cohere-comparison-plan.md)). `--precision fp32` checks
+Whisper finalists ([result](docs/cohere-comparison-plan.md#8-result): 2.76% against 5.12% WER in Polish). `--precision fp32` checks
 whether FP16 changes a result. `polyglotspeech memory --route pl=cohere-transcribe-2 --route tr=large-v3`
 measures a system of several models with all of them loaded.
 

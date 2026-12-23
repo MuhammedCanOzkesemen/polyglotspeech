@@ -145,11 +145,13 @@ Run on 23 December 2026 with code commit `4bc1009`, on one T4. All mechanical ch
 | large-v3 | -2.36 (-3.12 to -1.65) | -1.69 (-2.04 to -1.37) | -20.20 (-28.96 to -15.00) | -0.70 (-1.24 to -0.19) |
 | large-v3-turbo | -2.75 (-3.49 to -2.06) | -2.28 (-3.14 to -1.66) | -20.60 (-22.73 to -18.48) | -1.22 (-1.77 to -0.69) |
 
-| One utterance at a time, model alone | median | 95th percentile |
+| One **Polish** utterance at a time, model alone | median | 95th percentile |
 |---|---|---|
 | Cohere Transcribe 2 | 1.02 s | 1.73 s |
 | large-v3 | 1.32 s | 2.34 s |
 | large-v3-turbo | 0.41 s | 0.58 s |
+
+English and Turkish latency were not measured. Turkish text needs more tokens per word, so these times must not be used for it.
 
 | Complete system, all models loaded | Whole GPU in use | Main memory, peak |
 |---|---|---|
@@ -191,14 +193,15 @@ The main statements are recomputed in CI by `tests/test_cohere_comparison_result
 
 ## 9. What does it mean for the architecture?
 
-Status: **assessment and proposal, not decided**. Written on 23 December 2026.
+Status: **accepted on 23 December 2026 as the plan for C3 and C1; the final architecture is decided after C1**. Cohere is the preferred candidate for
+Polish and English. Turkish is compared between large-v3, turbo and Bitig.
 
 | System | Polish | English | Turkish | GPU | For | Against |
 |---|---|---|---|---|---|---|
 | Only turbo | 5.51 | 5.30 | 7.64 | 2.0 GB | simplest and fastest | weakest in Polish, 30% WER with babble |
-| Only large-v3 | 5.12 | 4.79 | 7.30 | 3.9 GB | one model, every tool supports it | no answer to babble; too slow hands-free |
-| **Cohere and turbo** | **2.76** | **4.08** | 7.64 | 6.8 GB | Turkish answers in 0.4 s | second model |
-| **Cohere and large-v3** | **2.76** | **4.08** | 7.30 | 8.4 GB | best measured WER everywhere | second model, slowest Turkish |
+| Only large-v3 | 5.12 | 4.79 | 7.30 | 3.9 GB | one model, every tool supports it | no answer to babble; too slow hands-free in Polish (calculated) |
+| **Cohere and turbo** | **2.76** | **4.08** | 7.64 | 6.8 GB | smallest system with Cohere | second model |
+| **Cohere and large-v3** | **2.76** | **4.08** | 7.30 | 8.4 GB | best measured WER everywhere | second model, 1.6 GB more than with turbo |
 
 (WER on FLEURS validation.)
 
@@ -206,8 +209,8 @@ Status: **assessment and proposal, not decided**. Written on 23 December 2026.
 
 1. **Cohere earns the second model.** A third (MLS) to almost half (FLEURS) of the Polish errors disappear, two thirds with babble, and invented text without speech
    almost vanishes. It is also faster than large-v3.
-2. **Large-v3 for Turkish is not shown yet.** Its lead over turbo is 0.35 points (-0.23 to +0.94): *inconclusive*. For that it is three times
-   as slow and needs 1.6 GB more. In noise, nothing was measured in Turkish.
+2. **Large-v3 for Turkish is not shown yet.** Its lead over turbo is 0.35 points (-0.23 to +0.94): *inconclusive*. In Polish it is
+   three times as slow as turbo, and it needs 1.6 GB more. Turkish latency and Turkish speech in noise have not been measured.
 3. **A third candidate for Turkish costs no additional maintenance.** [Bitig Large 1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0)
    (Apache 2.0) is large-v3 trained further on Turkish, so our Whisper code can load it. Its author reports 5.94% against 7.48% on the same
    FLEURS validation split and 19.3% against 25.8% for a simulated distant microphone, but no gain on parliament speech. Not checked by us; it
@@ -223,7 +226,7 @@ Status: **assessment and proposal, not decided**. Written on 23 December 2026.
 | Two code paths and two sets of failures | both sit behind one `Transcriber` interface, but every engine, update and robustness test is needed twice |
 | Cohere takes **no prompt and no word list** (model card) | the simple baseline "names as a prompt" exists only for Turkish; name correction must work on the finished text |
 | Two different scales of confidence | the reliability layer needs its own calibration per model |
-| faster-whisper does not support Cohere | see the [C3 proposal](robustness-plan.md#9-proposed-changes-after-b2): one engine that runs both |
+| faster-whisper does not support Cohere | see the [C3 plan](robustness-plan.md#9-changes-after-b2): one engine that runs both |
 | A wrong language setting | Cohere cannot write Turkish at all; whether our output checks notice it is unknown and measured in C3 |
 | The LoRA code is written for Whisper | acceptable: Polish needed training most, and Cohere removes that need for now |
 
