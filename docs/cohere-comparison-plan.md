@@ -1,7 +1,9 @@
 # Cohere Transcribe 2 for Polish and English? Plan for experiment B2
 
 Status: **prepared, not run**. Measurements and rule were fixed on 22 December 2026, before any
-result of B or B2. Nothing is trained and no test split is used.
+result of B or B2. On 23 December, after B, its two finalists were filled in and the memory of a complete
+system became a measurement instead of a sum ([section 4](#4-memory-of-the-complete-system)); the rule is
+unchanged. Nothing is trained and no test split is used.
 
 ## 1. Question
 
@@ -20,8 +22,12 @@ Whisper; it can only be added to it. B2 therefore compares two systems:
 |---|---|---|---|
 | `CohereLabs/cohere-transcribe-2.0` | about 2.15 B | Apache 2.0, no access request | `e7a14c47621a` |
 
-The finalists come from B: the most accurate Whisper model and the most efficient one, which may be the
-same model. Both go on to experiment C.
+The finalists come from B ([result](model-comparison-plan.md#8-result)). Both go on to experiment C:
+
+| Finalist | Why | Polish FLEURS | Polish MLS | English |
+|---|---|---|---|---|
+| large-v3 | most accurate | 5.12% | 5.08% | 4.79% |
+| large-v3-turbo | most efficient | 5.51% | 5.67% | 5.30% |
 
 ## 2. Same conditions as B
 
@@ -57,28 +63,52 @@ finalist:
 1. **Accuracy, Polish first.** The routed system wins if it is demonstrably better on at least one
    Polish set and worse on none, unless it loses more in English than it gains on clean Polish speech.
    The reverse holds for Whisper only.
-2. **Cost.** The routed system keeps two models loaded, so it always needs more memory and **can only win
+2. **Cost.** The routed system keeps two models loaded, so it needs more memory and **can only win
    on accuracy**. Whisper only is proposed on cost if it is not slower either and the intervals rule out
    a loss of more than 1 point on clean speech and 2 points with babble.
 3. **Otherwise the choice stays open.**
 
 The Turkish difference enters the rule as exactly zero. The rule proposes; people decide.
 
-## 4. What people review before deciding
+## 4. Memory of the complete system
+
+Adding the two peaks only estimates what the routed system needs, because one model computes at a time.
+So each of the four systems (either finalist, alone or with Cohere) runs in a process of its own:
+
+1. all its models are loaded and **stay loaded**, as in a running service;
+2. the 16 longest validation utterances of Polish, English and Turkish are transcribed one at a time, each by
+   the model responsible for the language.
+
+| Recorded | Meaning |
+|---|---|
+| allocated | peak of the tensors. Same definition as in B, so **the rule uses this value** |
+| reserved | what PyTorch took from the GPU for them |
+| whole GPU | everything in use on the device after the work, CUDA context included. **This decides which GPU is large enough** |
+| main memory | peak of the process, loading included |
+
+- From B: large-v3 alone needs 3.37 GB, turbo 1.69 GB (allocated). Cohere has about 2.15 billion parameters, so
+  its weights alone take about 4.3 GB in FP16 (*calculated, not measured*).
+- The memory is measured first, directly after a short trial of Cohere. If two models do not fit on
+  a T4 together, the notebook stops within minutes. That is then a result, not a mistake.
+- Batches of 16 are measured per model only. Offline work can load one model after the other, so it needs
+  the larger of the two, not both.
+- One request at a time is assumed. Parallel requests would need more memory for every system.
+
+## 5. What people review before deciding
 
 | Result | Why |
 |---|---|
 | Size of the gain | A second model family means two code paths, two licences and two sets of failures. A demonstrated gain can still be too small for that |
-| Text invented without speech | Cohere reports none on its own benchmark. Our 57 clips check this independently |
+| Text invented without speech | Cohere reports none on its own benchmark. Our 57 clips check this independently. Both finalists wrote something for all 57 ([why](hallucination-plan.md)); the table shows words and any output |
 | Speech with babble | Cohere claims robustness to noise; ours is one condition, C adds more |
-| Speed and memory on a T4 | The demo will run on another GPU, so this is an indication |
+| Speed, and memory of the complete system, on a T4 | The demo will run on another GPU, so this is an indication |
 | Serving | faster-whisper and CTranslate2 do not support this model. A CPU version would need another runtime |
 | Fine-tuning | our LoRA code is written for Whisper |
 
 If Cohere is proposed, it goes to C together with both Whisper finalists. The final decision follows
 accuracy, noise, real microphones and latency, in that order of evidence and not from B2 alone.
 
-## 5. Limits
+## 6. Limits
 
 - Validation data chooses the model, so the winner's numbers are slightly optimistic.
 - All sets are read speech, and MLS dev has 4 speakers.
@@ -87,15 +117,14 @@ accuracy, noise, real microphones and latency, in that order of evidence and not
 - The finalists are chosen on the same data that B2 uses. This favours Whisper slightly.
 - Two comparisons on four sets: one isolated result is weak evidence.
 
-## 6. Running it
+## 7. Running it
 
-[notebooks/cohere_comparison.ipynb](../notebooks/cohere_comparison.ipynb), **after B**. `FINALISTS` in the
-first code cell is empty on purpose and must be filled with B's finalists and their Polish FLEURS WER; until
-then the notebook stops immediately. The WER is a check: the finalists must reproduce it within 0.2
-points.
+[notebooks/cohere_comparison.ipynb](../notebooks/cohere_comparison.ipynb). B's finalists and
+their Polish FLEURS WER are filled in; they must reproduce it within 0.2 points, or a check fails.
+`tests/test_cohere_notebook.py` rehearses the whole notebook in CI with B's stored results instead of a GPU.
 
 Kaggle: GPU T4 x2 (one is used), Internet on, no secret, *Save Version → Save & Run All*. Expected
-duration 1 to 2 hours (*estimate*; Cohere has not been timed on a T4). Cohere runs first on 16
+duration 1.5 to 2.5 hours (*estimate*; Cohere has not been timed on a T4). Cohere runs first on 16
 utterances, so a loading, memory or precision problem shows within minutes. The report is
 `cohere-comparison-report.zip`.
 

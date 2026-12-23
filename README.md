@@ -134,7 +134,8 @@ the base model with these tools ([result](#which-model-experiment-b)).
 `--model cohere-transcribe-2` selects Cohere Transcribe 2, which supports Polish and English but not
 Turkish. [notebooks/cohere_comparison.ipynb](notebooks/cohere_comparison.ipynb) compares it with the
 Whisper finalists (prepared, not run; [plan](docs/cohere-comparison-plan.md)). `--precision fp32` checks
-whether FP16 changes a result.
+whether FP16 changes a result. `polyglotspeech memory --route pl=cohere-transcribe-2 --route tr=large-v3`
+measures a system of several models with all of them loaded.
 
 ## Training
 

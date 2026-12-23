@@ -92,15 +92,15 @@ GPU times are *estimates* for one Kaggle T4. All selection uses validation or de
 | | Experiment | Question | GPU time | Decision |
 |---|---|---|---|---|
 | **A** | E1 diagnosis ([done](e1-diagnosis-plan.md)) | Do gain and loss come together? No: at 25% adapter strength there is a gain and no demonstrated loss | 0.5 h | how carefully to fine-tune later |
-| **B** | medium, large-v3 and turbo: accuracy in PL, EN and TR, robustness, speed, memory (approved, prepared) | Which model? | 1.5-2 h | base model; targets fixed |
-| **B2** | Cohere Transcribe 2 against the finalists of B, in PL and EN ([plan](cohere-comparison-plan.md); approved, prepared) | Is a second model for Polish and English worth it? | 1-2 h | whether Cohere joins C |
+| **B** | medium, large-v3 and turbo: accuracy in PL, EN and TR, robustness, speed, memory ([done](model-comparison-plan.md#8-result)) | Which model? large-v3 by accuracy; turbo stays as the efficient finalist | 1.5-2 h | base model; targets fixed |
+| **B2** | Cohere Transcribe 2 against the finalists of B, in PL and EN ([plan](cohere-comparison-plan.md); approved, prepared) | Is a second model for Polish and English worth it, in accuracy and in memory? | 1.5-2.5 h | whether Cohere joins C |
 | **C** | Robustness of the most accurate **and** the most efficient model of B, and of Cohere if B2 proposes it | Noise, silence, accents | 1-1.5 h per model | final model; what the system must guard against |
 | **D** | VAD and decoding: at most 3 configurations | Fewer hallucinations without lost words? | 1-1.5 h | serving configuration |
 | **E** | INT8 on CPU | How much accuracy does it cost? | 0 h (CPU, 1-2 h) | offer a CPU version or not |
 | **F** | E3 on the chosen model (**postponed**) | Does Polish still improve? | 4-7 h | reconsidered after B and C |
 | **G** | Final test, once | The published numbers | 0.5-1 h | none, report only |
 
-Total: about 10.5 to 18.5 GPU hours including F, B2 and up to three models in C. Kaggle shows the remaining weekly quota on the notebook page.
+Total: about 11 to 19 GPU hours including F, B2 and up to three models in C. Kaggle shows the remaining weekly quota on the notebook page.
 
 **What A means for F:** E1 moved too far from the base model. If B selects another model, E1's weights are
 not used further, but F should use a lower learning rate and treat adapter strength as an option that is
@@ -120,7 +120,8 @@ accuracy, noise, real microphones and latency. Quality comes first; some more la
 
 ### B2. Cohere Transcribe 2
 Runs after B with the same data, normaliser, decoding and statistics. Because Turkish stays with Whisper,
-Cohere would be a second model in memory and can win on accuracy only. Measurements, rule and limits:
+Cohere would be a second model in memory and can win on accuracy only. The memory of each complete system is
+measured with all its models loaded. Measurements, rule and limits:
 [cohere-comparison-plan.md](cohere-comparison-plan.md).
 
 ### C. Robustness
