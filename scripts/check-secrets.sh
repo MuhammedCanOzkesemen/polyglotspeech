@@ -3,8 +3,8 @@
 #
 #   bash scripts/check-secrets.sh [BASE]     (BASE defaults to origin/main)
 #
-# Checks all tracked files, every line added by a commit in BASE..HEAD (also if a later commit
-# removed it), and the e-mail addresses of those commits. It finds known patterns only.
+# Checks all tracked files, the messages and added lines of the commits in BASE..HEAD (also if a
+# later commit removed them), and the e-mail addresses of those commits. It finds known patterns only.
 set -euo pipefail
 
 base="${1:-origin/main}"
@@ -20,19 +20,24 @@ found=0
 if git grep -lIE -e "$patterns"; then
   echo "The files above contain a possible secret or personal data." >&2
   found=1
+elif [ "$?" -gt 1 ]; then
+  echo "The scan of the tracked files failed." >&2
+  exit 2
 fi
 
 commits="$(git rev-list "$base..HEAD")"
 for commit in $commits; do
-  added="$(git show --format=%B --unified=0 --no-color "$commit" | grep -E '^([^-]|$)' || true)"
-  if grep -qE -e "$patterns" <<<"$added"; then
+  message="$(git log -1 --format=%B "$commit")"
+  added="$(git show --format= --unified=0 --no-color "$commit" | grep -v '^-' || true)"
+  if grep -qE -e "$patterns" <<<"$message"$'\n'"$added"; then
     echo "Commit $commit contains a possible secret or personal data." >&2
     found=1
   fi
 done
 
-if [ -n "$commits" ] &&
-  git log --no-merges --format='%ae%n%ce' "$base..HEAD" | grep -qvE '(@users\.noreply\.|^noreply@)github\.com$'; then
+addresses="$(git log --no-merges --format='%ae%n%ce' "$base..HEAD")"
+if [ -n "$addresses" ] &&
+  grep -qvE '(@users\.noreply\.|^noreply@)github\.com$' <<<"$addresses"; then
   echo "A commit uses an e-mail address other than a GitHub noreply address." >&2
   found=1
 fi
