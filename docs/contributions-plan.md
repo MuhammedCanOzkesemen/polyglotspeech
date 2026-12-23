@@ -1,7 +1,7 @@
 # What do we build beyond a ready-made model? Plan for three contributions
 
-Status: **draft, nothing is implemented**. Written on 23 December 2026. Order and targets were discussed by the project
-owner and two reviewers; points still open are in [section 8](#8-open-decisions). Work starts after experiments B2 and
+Status: **order, targets and limits decided on 23 December 2026, nothing is implemented**. Decisions and open proposals are in
+[section 8](#8-decisions-and-open-proposals). Work starts after experiments B2 and
 [C](robustness-plan.md). Training stays conditional and needs separate approval.
 
 ## 1. Goal
@@ -12,7 +12,7 @@ owner and two reviewers; points still open are in [section 8](#8-open-decisions)
 |---|---|---|---|
 | 1 | Reliability layer: marks words that are probably wrong | no | it finds too few wrong words |
 | 2 | Name correction: uses the user's own list of names, checked against the audio | no | a simple prompt with the names works equally well |
-| 3 | C++ speech engine | no | measurements show no gain |
+| 3 | C++ speech engine and its comparison with Python | no | never: the comparison is always made and published. The engine enters the product only with a gain |
 | conditional | LoRA on the chosen model; a small draft model for speed | yes | C1 or C3 shows no need |
 
 The parts exist in research; the combination, and measurements for inflected Polish and Turkish names, were not found in our
@@ -132,29 +132,37 @@ that are missing in the dictionary get the endings of similar ones. English need
 
 ## 5. C++ speech engine
 
-**Rule: measurement decides what is written in C++, and whether it stays.** C3 records the time of every stage. Work begins only on a stage
-that costs enough to matter.
+**The comparison is certain, the use in the product is not** (decided on 23 December 2026). We write our own small C++ program and
+compare it with the Python service. The result is published even if Python wins.
 
 | In scope | Out of scope |
 |---|---|
-| audio buffer, voice detection, end of speech, call of the model, a small command line program | own matrix kernels, own model format, a graphical interface, live text |
+| audio buffer, voice detection, end of speech, call of the model, a small command line program with time measurement | own matrix kernels, own model format, a graphical interface, live text |
 
-- **One engine if possible.** `whisper.cpp` (MIT) already contains voice detection and has a simple C interface. With faster-whisper in Python and
-  `whisper.cpp` in C++, every accuracy test would be needed twice. C3 should therefore also measure `whisper.cpp`.
+| Compared on the same recordings and hardware | |
+|---|---|
+| Quality | WER with the limits of the [robustness plan](robustness-plan.md#5-the-rule), loops, text without speech |
+| User experience | time from the end of speech to the final text (median and 95th percentile), start time, longest pause under load |
+| Resources | peak memory, size of the installation |
+| Maintenance | lines of own code, dependencies, build time, what a new model version requires |
+
+- **One engine in the product.** `whisper.cpp` (MIT) already contains voice detection and has a simple C interface. C3 measures it next to the other
+  engines, so its accuracy is tested once.
+- **It enters the product if** it passes the limits for another engine **and** lowers the median latency by at least 15% or the memory by at least
+  30%. A smaller gain does not pay for maintaining two languages.
+- **C3 decides what is optimised first**: the stage that costs the most time.
 - **First experiment: shorter windows.** Whisper always computes 30 s, but our clean utterances fill 39% of that on average.
   `whisper.cpp` can shorten the window. The gain on a T4 is limited: turbo needs 0.40 s in total with an encoder of the same size,
   so at most that much of large-v3's 1.32 s can be the encoder. On a CPU or a phone the share may be larger. Known risk: loops when the window is short.
-- **It stays if** the text passes the engine rule of [C3](robustness-plan.md#4-c3-engine-and-end-to-end-latency) and the median latency falls by at least
-  15% or memory by at least 30%. Otherwise the result is documented and Python remains.
-- **Quality:** unit tests, address and undefined-behaviour sanitizers, the same test recordings as Python. It is built and tested in GitHub Actions and
-  measured on Kaggle, never on the Windows machine.
+- **Quality of the code:** unit tests, address and undefined-behaviour sanitizers, the same test recordings as Python. It is built and tested in
+  GitHub Actions and measured on Kaggle, never on the Windows machine.
 
 ## 6. Conditional work
 
 | Work | Condition | Notes |
 |---|---|---|
 | **LoRA on the chosen model** | C1 shows a demonstrated, specific weakness, for example distant microphones | The model hears clean audio and teaches a copy that hears the degraded version; no transcripts needed. Adapter scale (alpha / r) of 0.5 or less: E1 used 2.0 and was better at a quarter of its strength; a [study on Swiss German](https://arxiv.org/html/2606.07608) reports loops at 2.0 and none at 0.2, although it changed other settings too. Memory on a T4 is unknown and tested first |
-| **Draft model for large-v3** | no engine in C3 meets the limit | A small network proposes words and large-v3 checks them, so the text stays practically the same. A [similar project](https://github.com/maxkuo-gc/whisper-draft) reports 2.7 to 3.5 times faster text generation |
+| **Draft model for large-v3** | large-v3 misses the latency limit with every engine in C3 | A small network proposes words and large-v3 checks them, so the text stays practically the same. A [similar project](https://github.com/maxkuo-gc/whisper-draft) reports 2.7 to 3.5 times faster text generation |
 
 **Not planned:** free rewriting by a language model (it can change correct text), voting of three models (no gain on clean speech in
 B), turbo as a draft model ([1.02 to 1.27 times](https://arxiv.org/html/2507.21522) on a CPU).
@@ -173,14 +181,29 @@ and work on building, deploying and improving speech models and tools. C, C++ or
 | **LoRA** | medium; code exists | 4 to 7 h | none | other languages get worse | **high if needed**; E1 already shows the method |
 | **Draft model** | medium | 3 to 6 h, about 20 to 70 GB of temporary files | none | disk space; speed gain disappears in other engines | medium |
 
-## 8. Open decisions
+## 8. Decisions and open proposals
 
-| Topic | Proposal |
+**Decided on 23 December 2026:**
+
+| Topic | Decision |
 |---|---|
-| **When does the first complete version appear?** | After the reliability layer and before name correction. A working product with one contribution is worth more than three unfinished ones |
-| **Gate of name correction** | Similarity to the list and the check against the audio; the reliability score only supports them (section 2) |
-| **Limit for wrong insertions** | 0.5% in group A as agreed, plus groups B and C. Tightened to 0.2% later if the first version passes easily |
-| **`whisper.cpp` in C3** | add as a fourth engine |
+| First complete version | after the reliability layer, before name correction |
+| Wrong insertions | below 0.5% in group A, together with groups B and C (section 4). To be tightened to 0.2% if the first version passes easily |
+| Gate of name correction | similarity to the list and the check against the audio; the reliability score only supports them |
+| Losses | limits fixed beforehand; "not decided" counts as not passed ([rule](robustness-plan.md#5-the-rule)) |
+| `whisper.cpp` | fourth engine in C3 |
+| C++ | the comparison is always made and published |
 
-**Order:** B2, C3, C1 (records probabilities), voice detection (D), reliability layer, **first complete version**, name correction, C++ engine.
-Each step ends with a decision, and each contribution can be dropped without affecting the others.
+**Order:** B2, minimal pipeline, C3, C1 (records probabilities), voice detection (D), reliability layer, **first complete version**, name
+correction, C++ engine and comparison. Each step ends with a decision.
+
+**Proposed, not decided:**
+
+| Topic | Finding | Proposal |
+|---|---|---|
+| Language detection | the roadmap lets the system detect the language, but every measurement so far was given the right one | measure it on C1's recordings, by length; until then the user chooses |
+| Readability | our WER ignores punctuation and capitals. With both, large-v3 goes from 5.1% to 9.0% in Polish, 7.3% to 14.5% in Turkish and 4.8% to 10.9% in English (B, no new run) | report it as a second number; it needs no GPU |
+| Several users at once | latency is measured one request at a time | measure 1, 2 and 4 parallel requests in C3; beyond the limit, a clear waiting message |
+| Turbo first, large-v3 for uncertain sentences | could give short waiting times without training | calculate it from C1's stored results, only if large-v3 is too slow. Compare it with the draft model before training anything |
+| General language analysis | [ARCHITECTURE.md](../ARCHITECTURE.md) still plans three separate tool chains for entities, word classes and keywords, and Whisper-small as the model | drop it in favour of name correction, and rewrite the document after B2 |
+| Extra CPU version in INT8 (experiment E) | large models are probably too slow on two free cores | keep only as a row in the C++ comparison |
