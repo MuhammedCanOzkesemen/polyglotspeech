@@ -2,6 +2,7 @@
 
 Usage examples::
 
+    polyglotspeech transcribe recording.wav --lang tr
     polyglotspeech data info --lang pl --split validation
     polyglotspeech eval --lang pl --split validation --output-dir results/validation/pl
     polyglotspeech eval --lang pl --split test --final-test --output-dir results/test/pl
@@ -9,7 +10,6 @@ Usage examples::
     polyglotspeech compare --baseline results/a/pl --candidate results/b/pl --output cmp.json
     polyglotspeech bench --lang pl --batch-size 1 --output bench.json
     polyglotspeech nonspeech --model medium --output nonspeech.json
-    polyglotspeech transcribe recording.wav --lang tr
     polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
 
@@ -154,6 +154,17 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-v", "--verbose", action="store_true", help="show progress messages")
     commands = parser.add_subparsers(dest="command", required=True)
 
+    transcription = commands.add_parser(
+        "transcribe", help="transcribe one recording of at most 60 seconds (needs [asr])"
+    )
+    transcription.add_argument("file", type=Path, help="WAV, FLAC, Ogg or MP3")
+    _add_language(transcription)
+    _add_model_options(transcription)
+    transcription.set_defaults(model="large-v3")
+    transcription.add_argument(
+        "--json", action="store_true", help="print the text with warnings and times as JSON"
+    )
+
     data = commands.add_parser("data", help="dataset commands")
     data_commands = data.add_subparsers(dest="data_command", required=True)
     info = data_commands.add_parser("info", help="download a FLEURS split and summarise it")
@@ -228,17 +239,6 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     nonspeech.add_argument("--output", type=Path, required=True, metavar="FILE")
     _add_model_options(nonspeech)
-
-    transcription = commands.add_parser(
-        "transcribe", help="transcribe one recording of at most 60 seconds (needs [asr])"
-    )
-    transcription.add_argument("file", type=Path, help="WAV, FLAC, Ogg or MP3")
-    _add_language(transcription)
-    _add_model_options(transcription)
-    transcription.set_defaults(model="large-v3")
-    transcription.add_argument(
-        "--json", action="store_true", help="print the text with warnings and times as JSON"
-    )
 
     training = commands.add_parser(
         "train",
@@ -628,6 +628,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         format="%(levelname)s %(name)s: %(message)s",
     )
     try:
+        if args.command == "transcribe":
+            return _transcribe(args)
         if args.command == "eval":
             return _evaluate(args)
         if args.command == "compare":
@@ -636,8 +638,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _bench(args)
         if args.command == "nonspeech":
             return _nonspeech(args)
-        if args.command == "transcribe":
-            return _transcribe(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)
