@@ -911,8 +911,8 @@ def _system(args: argparse.Namespace) -> int:
     }
     _write_json(args.output, report)
     for users, languages in waiting.items():
-        for language, value in languages.items():
-            print(f"{users} users, {language}: p50 {value['p50']:.2f} s, p95 {value['p95']:.2f} s")
+        for code, value in languages.items():
+            print(f"{users} users, {code}: p50 {value['p50']:.2f} s, p95 {value['p95']:.2f} s")
     return EXIT_OK
 
 
