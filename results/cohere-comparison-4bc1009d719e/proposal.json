@@ -1,0 +1,27 @@
+{
+  "code_commit": "4bc1009d719e503a56810f2b237a1fe9b2849aad",
+  "checks": {
+    "every set is complete": true,
+    "every run used the pinned model in FP16": true,
+    "the finalists are within 0.2 points of their WER in experiment B": true,
+    "all models write different transcripts": true,
+    "same environment for all models": true,
+    "the memory was measured in the same environment": true,
+    "only the precision differs in the FP16 check": true,
+    "Cohere in FP16 is within 0.2 points of FP32": true
+  },
+  "proposals": {
+    "large-v3": {
+      "remaining": [
+        "cohere-transcribe-2 and large-v3"
+      ],
+      "reason": "accuracy"
+    },
+    "large-v3-turbo": {
+      "remaining": [
+        "cohere-transcribe-2 and large-v3-turbo"
+      ],
+      "reason": "accuracy"
+    }
+  }
+}

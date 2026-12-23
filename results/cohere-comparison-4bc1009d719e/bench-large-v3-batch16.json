@@ -1,0 +1,47 @@
+{
+  "model": {
+    "repo_id": "openai/whisper-large-v3",
+    "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+  },
+  "adapter": null,
+  "language": "pl",
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "sequential"
+  },
+  "precision": "fp16",
+  "speed": {
+    "utterances": 96,
+    "audio_seconds": 901.98,
+    "batch_size": 16,
+    "repeats": 2,
+    "real_time_factor": 0.04725606714228692,
+    "real_time_factor_per_repeat": [
+      0.048704882259030136,
+      0.04580725202554369
+    ],
+    "batch_latency_seconds": {
+      "p50": 6.758486984499996,
+      "p95": 8.57294215100004,
+      "max": 9.036306294000042
+    }
+  },
+  "peak_gpu_memory_gb": 7.423,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "4bc1009d719e503a56810f2b237a1fe9b2849aad"
+  }
+}

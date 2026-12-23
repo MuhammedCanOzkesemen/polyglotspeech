@@ -1,0 +1,610 @@
+{
+  "baseline": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "candidate": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.052983351561550616,
+      "low": 0.042163441815445124,
+      "high": 0.06447752655190472
+    },
+    "candidate": {
+      "estimate": 0.04083120670798396,
+      "low": 0.031807389418351144,
+      "high": 0.05035286652863036
+    },
+    "difference": {
+      "estimate": -0.012152144853566655,
+      "low": -0.01770240491270106,
+      "high": -0.006908407270989371
+    },
+    "relative_change": {
+      "estimate": -0.22935779816513757,
+      "low": -0.3144483932165152,
+      "high": -0.14226737468894413
+    },
+    "conclusion": "better",
+    "clusters": 150,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.024824530528582373,
+      "low": 0.01911850881087943,
+      "high": 0.031145175222684538
+    },
+    "candidate": {
+      "estimate": 0.018799561067516925,
+      "low": 0.013824017801960964,
+      "high": 0.024595862946012573
+    },
+    "difference": {
+      "estimate": -0.006024969461065447,
+      "low": -0.008733607405093444,
+      "high": -0.003551126888497265
+    },
+    "relative_change": {
+      "estimate": -0.2427022518765638,
+      "low": -0.3386311897122154,
+      "high": -0.15228366013598116
+    },
+    "conclusion": "better",
+    "clusters": 150,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.052983351561550616,
+      "cer": 0.024824530528582373,
+      "substitution_rate": 0.0381577348401993,
+      "deletion_rate": 0.009600194434317658,
+      "insertion_rate": 0.005225422287033661,
+      "substitution_categories": {
+        "number": 51,
+        "diacritics": 1,
+        "ending": 48,
+        "similar": 71,
+        "other": 143
+      },
+      "word_boundary_errors": 12,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 7
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "2",
+          "hypothesis": "two",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "martellys",
+          "hypothesis": "martellis",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        },
+        {
+          "reference": "wasnt",
+          "hypothesis": "an",
+          "count": 3
+        },
+        {
+          "reference": "36",
+          "hypothesis": "six",
+          "count": 2
+        },
+        {
+          "reference": "7th",
+          "hypothesis": "seventh",
+          "count": 2
+        },
+        {
+          "reference": "arly",
+          "hypothesis": "arlie",
+          "count": 2
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 2
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 2
+        },
+        {
+          "reference": "ehrenstrahl",
+          "hypothesis": "esdral",
+          "count": 2
+        },
+        {
+          "reference": "eighteen",
+          "hypothesis": "18",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.04083120670798396,
+      "cer": 0.018799561067516925,
+      "substitution_rate": 0.029772754891238304,
+      "deletion_rate": 0.0077773727062826585,
+      "insertion_rate": 0.0032810791104629965,
+      "substitution_categories": {
+        "number": 45,
+        "diacritics": 3,
+        "ending": 42,
+        "similar": 73,
+        "other": 82
+      },
+      "word_boundary_errors": 15,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "36",
+          "hypothesis": "six",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 3
+        },
+        {
+          "reference": "chhappan",
+          "hypothesis": "chapan",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "ehrenstrahl",
+          "hypothesis": "estral",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "feathers",
+          "hypothesis": "feather",
+          "count": 3
+        },
+        {
+          "reference": "johndroe",
+          "hypothesis": "jondro",
+          "count": 3
+        },
+        {
+          "reference": "martellys",
+          "hypothesis": "martellis",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "siminoff",
+          "hypothesis": "simonoff",
+          "count": 3
+        },
+        {
+          "reference": "structure",
+          "hypothesis": "structures",
+          "count": 3
+        },
+        {
+          "reference": "suggests",
+          "hypothesis": "suggest",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 141,
+          "reference_words": 2198,
+          "baseline_wer": 0.042766151046405826,
+          "candidate_wer": 0.03275705186533212
+        },
+        "8-15 s": {
+          "utterances": 229,
+          "reference_words": 5236,
+          "baseline_wer": 0.05137509549274255,
+          "candidate_wer": 0.038388082505729566
+        },
+        "over 15 s": {
+          "utterances": 24,
+          "reference_words": 795,
+          "baseline_wer": 0.09182389937106918,
+          "candidate_wer": 0.07924528301886792
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 51,
+          "reference_words": 1266,
+          "baseline_wer": 0.09320695102685624,
+          "candidate_wer": 0.0703001579778831
+        },
+        "without digits": {
+          "utterances": 343,
+          "reference_words": 6963,
+          "baseline_wer": 0.04566996984058595,
+          "candidate_wer": 0.0354732155680023
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 77,
+      "utterances_worse": 21,
+      "utterances_unchanged": 296,
+      "largest_improvements": [
+        {
+          "row_index": 316,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing us china relations thought the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979",
+          "baseline": "the nsa he assisted carter in a diplomatically handling war of affairs such as camp david accords 1978 normalizing u s china relations thought the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979",
+          "candidate": "the nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing us china relations thought the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979"
+        },
+        {
+          "row_index": 3,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "baseline": "then laka sing to the lead and singing the bajshams",
+          "candidate": "then laka singh took the lead in singing the bhajans"
+        },
+        {
+          "row_index": 85,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "they can see very well in the dark with night vision and move very stealthily too ocelots hunt their prey by blending in with their surroundings then pouncing on their prey",
+          "baseline": "they can see very well in the dark with night vision and move very stealthily too also allowed to hunt their prey by blending in with their surroundings and prancing on their prey",
+          "candidate": "they can see very well in the dark with night vision and move very stealthily too ocelots hunt their prey by blending in with their surroundings and pouncing on their prey"
+        },
+        {
+          "row_index": 91,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "former house speaker newt gingrich texas governor rick perry and congresswoman michele bachmann finished in fourth fifth and sixth place respectively",
+          "baseline": "former house speaker newt gingrich texas governor rick perry and congresswoman michelle backman finished in 4th 5th and 6th place respectively",
+          "candidate": "former house speaker newt gingrich texas governor rick perry and congresswoman michelle bachmann finished in fourth fifth and sixth place respectively"
+        },
+        {
+          "row_index": 344,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing us china relations thought the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979",
+          "baseline": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords normalizing us china relations through the late 1970s the iranian revolution which led to the iran hostage crisis in the soviet invasion in afghanistan",
+          "candidate": "as nsa he assisted carter in diplomatically handling world affairs such as the camp david accords 1978 normalizing us china relations through the late 1970s the iranian revolution which led to the iran hostage crisis 1979 and the soviet invasion in afghanistan 1979"
+        },
+        {
+          "row_index": 352,
+          "baseline_errors": 9,
+          "candidate_errors": 5,
+          "reference": "her first was the slalom where she earned a did not finish in her first run 36 of the 116 competitors had the same result in that race",
+          "baseline": "her first was slalom brigitte did not finish in her first run thirty six of 106 competitors had the same result in that race",
+          "candidate": "her first was slalom where she earned a did not finish in her first run thirty six of 106 competitors had the same result in that race"
+        },
+        {
+          "row_index": 22,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "thousands of years ago a man called aristarchus said that the solar system moved around the sun",
+          "baseline": "thousands of years ago a man called aris churse said the solar system moved around the sun",
+          "candidate": "thousands of years ago a man called aristarchus said that the solar system moved around the sun"
+        },
+        {
+          "row_index": 55,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "the northern part or sentinel range has antarcticas highest mountains the vinson massif peaking at 4892 m mount vinson",
+          "baseline": "the northern part or central range has antarcticas highest mountains the vincent massif peaking at 4892 meters mount vincent",
+          "candidate": "the northern part or sentinel range has antarcticas highest mountains the vinson massif peaking at 4892 meters mount vinson"
+        },
+        {
+          "row_index": 168,
+          "baseline_errors": 6,
+          "candidate_errors": 3,
+          "reference": "her first was the slalom where she earned a did not finish in her first run 36 of the 116 competitors had the same result in that race",
+          "baseline": "her first was the slalom where she earned a did not finish in her first run thirty six of the one hundred and six competitors had the same result in that race",
+          "candidate": "her first was the slalom where she earned a did not finish in her first run thirty six of the 106 competitors had the same result in that race"
+        },
+        {
+          "row_index": 197,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "the arabs also brought islam to the lands and it took in a big way in the comoros and mayotte",
+          "baseline": "the arabs also brought islam to the land and it took in a big way in comros and mayat",
+          "candidate": "the arabs also brought islam to the lands and it took in a big way in comoros and mayotte"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 221,
+          "baseline_errors": 1,
+          "candidate_errors": 5,
+          "reference": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggested that even though this is the tail of a young dinosaur the sample shows adult plumage and not a chicks down",
+          "baseline": "the feather structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggested that even though this is the tail of a young dinosaur the sample shows adult plumage and not a chicks down",
+          "candidate": "the feather structures suggest that they were not used in flight but rather for temperature regulation or display the researchers suggested that even this even though this is the tail of a young dinosaur the sample shows adult plumage and not a chicks down"
+        },
+        {
+          "row_index": 47,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggested that even though this is the tail of a young dinosaur the sample shows adult plumage and not a chicks down",
+          "baseline": "the feathers structure suggests that they were not used in flight but rather for temperature regulation or display the researchers suggest that even though this is the tail of a young dinosaur the sample shows an adult plumage and not a chicks down",
+          "candidate": "the feather structures suggest that they were not used in flight but rather for temperature regulation or display the researchers suggest that even though this is the tail of a young dinosaur the sample shows an adult plumage and not a chicks down"
+        },
+        {
+          "row_index": 35,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "the war expenditures of u s imperialism in the conquest of the philippines were paid for by the filipino people themselves",
+          "baseline": "the war expenditures of u s imperialism and the conquest of the philippines were paid for by the filipino people themselves",
+          "candidate": "the war expenditures of us imperialism and the conquest of the philippines were paid for by the filipino people themselves"
+        },
+        {
+          "row_index": 39,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "her first was the slalom where she earned a did not finish in her first run 36 of the 116 competitors had the same result in that race",
+          "baseline": "her first was the shalom where she earned a did not finish in her first run 36 of the 116 competitors had the same result in that race",
+          "candidate": "her first was the shalom where she earned a did not finish in her first run thirty six of the 116 competitors had the same result in that race"
+        },
+        {
+          "row_index": 78,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "baseline": "examples of on site activities include hunting fishing photography bird watching and visiting parks and studying information about the ecosystem",
+          "candidate": "examples of on site activities include hunting fishing photography birdwatching and visiting parks and studying information about the ecosystem"
+        },
+        {
+          "row_index": 253,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "the war expenditures of u s imperialism in the conquest of the philippines were paid for by the filipino people themselves",
+          "baseline": "the war expenditures of u s imperialism in the conquest of the philippines were paid by the filipino people themselves",
+          "candidate": "the war expenditures of us imperialism in the conquest of the philippines were paid by the filipino people themselves"
+        },
+        {
+          "row_index": 296,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "in the churchyard there are interesting marble sculptures of doves over some tombs",
+          "baseline": "in the churchyard there are interesting marble sculptures of doves over some tombs",
+          "candidate": "in the churchyard there are interesting marble sculptures of some of doves over some tombs"
+        },
+        {
+          "row_index": 65,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "science now indicates that this massive carbon economy has dislodged the biosphere from one of its stable states that has supported human evolution for the past two million years",
+          "baseline": "science now indicates that this massive carbon economy has dislodged the biosphere from one of its stable states that has supported human evolution for the past two million years",
+          "candidate": "science now indicates that this massive carbon economy has dislodged the biosphere from one of its its stable states that has supported human evolution for the past two million years"
+        },
+        {
+          "row_index": 108,
+          "baseline_errors": 3,
+          "candidate_errors": 4,
+          "reference": "the northern part or sentinel range has antarcticas highest mountains the vinson massif peaking at 4892 m mount vinson",
+          "baseline": "the northern part or sentinel range has antarcticas highest mountains the vinson massif peaking at 482 meters mount venison",
+          "candidate": "the northern part or sentinel range has antarcticas highest mountains the venison massif peaking at 482 meters mount venison"
+        },
+        {
+          "row_index": 118,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "since students are often the most critical audience the blog writer begins to strive to improve writing to avoid criticism",
+          "baseline": "since students are often the most critical audience the blog writer begins to strive to improve writing to avoid criticism",
+          "candidate": "since students are often the most critical audience the blog writer begins to strive to improving writing to avoid criticism"
+        }
+      ]
+    }
+  }
+}

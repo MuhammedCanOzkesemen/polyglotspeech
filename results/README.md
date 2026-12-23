@@ -100,6 +100,20 @@ large-v3 and large-v3-turbo on five sets, in one session. Files as in the model 
 
 Reading and limits: [docs/model-comparison-plan.md](../docs/model-comparison-plan.md#8-result).
 
+## Cohere Transcribe 2 against Whisper (experiment B2)
+
+Produced by [notebooks/cohere_comparison.ipynb](../notebooks/cohere_comparison.ipynb): Cohere Transcribe 2, large-v3
+and large-v3-turbo on the Polish and English sets, in one session. Files as in experiment B, plus:
+
+- `memory-*.json`: memory of a complete system with all its models loaded at the same time.
+- `pl-fleurs-fp32/` and `compare-precision.json`: Cohere in FP32, to check FP16.
+
+| Run | Proposal of the rule | Code commit |
+|---|---|---|
+| `cohere-comparison-4bc1009d719e` | Cohere for Polish and English next to either finalist (accuracy) | `4bc1009` |
+
+Reading and limits: [docs/cohere-comparison-plan.md](../docs/cohere-comparison-plan.md#8-result).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
@@ -110,4 +124,5 @@ CC BY 4.0; normalised forms are modified by this project's normaliser. Hypothese
 OpenAI's [whisper-small](https://huggingface.co/openai/whisper-small),
 [medium](https://huggingface.co/openai/whisper-medium) and
 [large-v3](https://huggingface.co/openai/whisper-large-v3) (Apache-2.0) and
-[large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) (MIT). No audio is included. Training adapters are stored in a private Hugging Face repository, not here.
+[large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) (MIT),
+and by Cohere's [cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) (Apache-2.0). No audio is included. Training adapters are stored in a private Hugging Face repository, not here.

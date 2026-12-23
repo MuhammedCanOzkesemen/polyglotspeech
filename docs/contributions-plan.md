@@ -52,7 +52,7 @@ inside a sentence), so these are indications.
 
 R1 and R2 combine the signals in a logistic regression with a handful of weights, small enough to read and to test.
 
-**R2 has to earn its place.** Run one after the other, large-v3 and turbo need 1.32 + 0.40 = 1.72 s (*calculated*), above the
+**R2 has to earn its place.** Run one after the other, large-v3 and turbo need 1.32 + 0.40 = 1.72 s in Polish (*calculated*), above the
 limit of 1.5 s. Work on [language models](https://arxiv.org/html/2612.35041) found that a second, smaller model often adds
 little to the first model's own probabilities. R2 is used only if it finds at least 5 points more of the wrong words with
 the same number of marks, the interval of that gain is above zero, and the whole system stays within the latency limits.

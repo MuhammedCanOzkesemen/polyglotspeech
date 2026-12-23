@@ -71,7 +71,11 @@ class Gain:
 
 @dataclass(frozen=True, slots=True)
 class Cost:
-    """What one user needs: median latency of one utterance, and peak GPU memory."""
+    """What one user needs: median latency of one utterance, and peak GPU memory.
+
+    A system of several models needs the memory measured with all of them loaded
+    (``polyglotspeech memory``), not the sum or the largest of their own peaks.
+    """
 
     latency_seconds: float
     memory_gb: float
@@ -84,6 +88,9 @@ class Proposal:
     remaining: tuple[str, ...]
     reason: str
 
+
+# Two systems that use the same model for a language do not differ in it.
+SAME_MODEL = Gain(0.0, 0.0, 0.0, demonstrated=False)
 
 Gains = Mapping[str, Gain]  # by measurement, for one ordered pair of models
 
