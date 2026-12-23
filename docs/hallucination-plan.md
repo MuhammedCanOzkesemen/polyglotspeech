@@ -53,7 +53,7 @@ lost. Voice activity detection cannot catch it, because the clip does contain sp
 ```text
 audio -> 1. speech detection --none--> "No speech detected"
       -> 2. cut at pauses, at most 30 s per piece -> model
-      -> 3. output checks --suspicious--> one retry --still suspicious--> text with a warning
+      -> 3. output checks --suspicious--> text with a warning (a retry only if D shows a gain)
 ```
 
 | Layer | What it does | What it cannot do |
@@ -71,6 +71,10 @@ to the model in separate pieces, because long silence inside a window invites in
 1. a phrase or symbol repeated (`eval/errors.py`);
 2. fewer than 0.5 or more than 5 words per second **of detected speech**;
 3. no text although speech was detected.
+
+**No retry in the first version.** Decoding is greedy, so the same call returns the same text. A retry needs
+another setting (temperature, other cuts or the second model), and which one helps has to be measured first, in D.
+Until then suspicious text is shown with a warning.
 
 A first look at stored transcripts, per second of the whole clip because there is no VAD yet: on 1,582
 clean utterances, checks 1 and 2 flag one utterance of large-v3 and two of turbo. One is turbo's lost
