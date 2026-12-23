@@ -956,7 +956,7 @@ requires-dist = [
     { name = "pyarrow", specifier = ">=23.0.1,<24" },
     { name = "rapidfuzz", specifier = ">=3.9.7,<4" },
     { name = "safetensors", marker = "extra == 'asr'", specifier = ">=0.8.0" },
-    { name = "silero-vad", marker = "extra == 'asr'", specifier = ">=6.3" },
+    { name = "silero-vad", marker = "extra == 'asr'", specifier = ">=6.3,<7" },
     { name = "soundfile", specifier = ">=0.14.0" },
     { name = "torch", marker = "extra == 'asr'", specifier = ">=2.8", index = "https://download.pytorch.org/whl/cpu" },
     { name = "transformers", marker = "extra == 'asr'", specifier = ">=5" },

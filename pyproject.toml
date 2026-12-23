@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Polish, English and Turkish speech recognition with NLP analysis, built to be measured."
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "huggingface-hub>=2.8.0",
@@ -25,7 +25,8 @@ polyglotspeech = "polyglotspeech.cli:main"
 [project.optional-dependencies]
 asr = [
     "safetensors>=0.8.0",
-    "silero-vad>=6.3",  # MIT; needs only packaging and torch
+    # Below 7: pipeline/silero.py defines the network of version 6. MIT; needs only packaging and torch.
+    "silero-vad>=6.3,<7",
     "torch>=2.8",
     "transformers>=5",
 ]

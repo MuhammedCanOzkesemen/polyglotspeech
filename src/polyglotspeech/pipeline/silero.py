@@ -2,8 +2,10 @@
 
 PyTorch 2.16 removed ``torch.jit.load``, which silero-vad 6.3 uses to load its default model
 (https://github.com/snakers4/silero-vad/issues/846). The package also contains the same weights as
-safetensors and a definition of the network for another framework (``tinygrad_model.py``, MIT),
-which this module follows. scripts/check_silero.py compares the result with the official ONNX model.
+safetensors and a definition of the network for another framework (``tinygrad_model.py``), which this module follows.
+Copyright (c) 2020-present Silero Team, MIT licence: see THIRD_PARTY_NOTICES.md.
+
+CI compares the result with the official ONNX model (scripts/check_silero.py).
 
 Imports torch, so import this module only when it is used.
 """
