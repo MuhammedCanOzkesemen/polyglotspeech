@@ -156,9 +156,7 @@ def test_a_gain_is_read_from_a_comparison_report() -> None:
 
 
 def test_an_added_model_for_some_languages_can_only_win_on_accuracy() -> None:
-    whisper, added = Cost(1.0, 4.0), Cost(0.1, 4.5)
-    routed = added.alongside(whisper)
-    assert routed == Cost(0.1, 8.5)
+    whisper, routed = Cost(1.0, 4.0), Cost(0.1, 7.5)  # memory with both models loaded
 
     def decide(**changes: Gain) -> Proposal:
         gains = {**_gains(**changes), "tr-fleurs": SAME_MODEL}

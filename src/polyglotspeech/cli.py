@@ -9,6 +9,7 @@ Usage examples::
     polyglotspeech compare --baseline results/a/pl --candidate results/b/pl --output cmp.json
     polyglotspeech bench --lang pl --batch-size 1 --output bench.json
     polyglotspeech nonspeech --model medium --output nonspeech.json
+    polyglotspeech memory --route pl=cohere-transcribe-2 --route tr=large-v3 --output mem.json
     polyglotspeech eval --model cohere-transcribe-2 --lang en --split validation --output-dir r/en
     polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
@@ -16,6 +17,7 @@ Usage examples::
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import logging
 import re
@@ -34,6 +36,7 @@ from polyglotspeech.asr.whisper import (
     FP16,
     FP32,
     WHISPER_MODELS,
+    WHISPER_SAMPLE_RATE,
     AdapterSpec,
     ModelSpec,
     Transcriber,
@@ -108,6 +111,14 @@ def _adapter(args: argparse.Namespace) -> AdapterSpec | None:
     return AdapterSpec(
         args.adapter.repo_id, args.adapter.revision, args.adapter_path, args.adapter_scale
     )
+
+
+def _route(value: str) -> tuple[Language, str]:
+    code, _, model = value.partition("=")
+    language = parse_language(code)
+    if model not in MODELS:
+        raise argparse.ArgumentTypeError(f"unknown model {model!r}, expected {', '.join(MODELS)}")
+    return language, model
 
 
 def _add_model_options(parser: argparse.ArgumentParser) -> None:
@@ -239,6 +250,28 @@ def _build_parser() -> argparse.ArgumentParser:
     nonspeech.add_argument("--output", type=Path, required=True, metavar="FILE")
     _add_model_options(nonspeech)
 
+    memory = commands.add_parser(
+        "memory",
+        help="measure the memory of a whole system, with all its models loaded (needs [asr])",
+    )
+    memory.add_argument(
+        "--route",
+        type=_route,
+        action="append",
+        required=True,
+        metavar="LANG=MODEL",
+        help="the model that transcribes a language; repeat it for every language",
+    )
+    memory.add_argument(
+        "--limit",
+        type=_positive_int,
+        default=16,
+        metavar="N",
+        help="transcribe the N longest validation utterances of each language",
+    )
+    memory.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+    memory.add_argument("--output", type=Path, required=True, metavar="FILE")
+
     training = commands.add_parser(
         "train",
         help="LoRA fine-tuning on the train split, selected on validation (needs [train])",
@@ -320,6 +353,37 @@ def _peak_gpu_memory_gb(device: str) -> float | None:
     import torch  # optional dependency, only reached when CUDA is in use
 
     return float(round(torch.cuda.max_memory_allocated(device) / 1e9, 3))
+
+
+def _gpu_memory_gb(device: str) -> dict[str, float] | None:
+    """GPU memory of this process and of the whole device; None on a CPU.
+
+    ``peak_allocated`` is what tensors needed, ``peak_reserved`` what PyTorch took for them.
+    ``device_used`` also contains the CUDA context and any other process. PyTorch keeps what it
+    reserved, so read after the work it is close to the peak.
+    """
+    if not device.startswith("cuda"):
+        return None
+    import torch  # optional dependency, only reached when CUDA is in use
+
+    free, total = torch.cuda.mem_get_info(device)
+    values = {
+        "allocated": torch.cuda.memory_allocated(device),
+        "peak_allocated": torch.cuda.max_memory_allocated(device),
+        "peak_reserved": torch.cuda.max_memory_reserved(device),
+        "device_used": total - free,
+        "device_total": total,
+    }
+    return {name: round(value / 1e9, 3) for name, value in values.items()}
+
+
+def _peak_host_memory_gb() -> float | None:
+    """Peak main memory of this process, loading included; None where it is not Linux."""
+    if not sys.platform.startswith("linux"):
+        return None
+    import resource  # does not exist on Windows
+
+    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024 / 1e9, 3)
 
 
 def _installed_commit_matches(expected: str | None) -> bool:
@@ -572,6 +636,57 @@ def _bench(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _memory(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.run import environment_info
+
+    route: dict[Language, str] = dict(args.route)
+    if len(route) != len(args.route):
+        print("error: --route names a language twice", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if not all(_supports_language(model, language) for language, model in route.items()):
+        return EXIT_USAGE_ERROR
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+
+    # The longest utterances need the most memory. Only those are kept in memory themselves.
+    audios = {}
+    for language in route:
+        samples = iter_samples(download_split(language, Split.VALIDATION), language)
+        audios[language] = heapq.nlargest(args.limit, (s.audio for s in samples), key=len)
+
+    # Every model stays loaded, as in a running service.
+    models = {
+        name: _load_transcriber(args.device, None, MODELS[name], None)
+        for name in dict.fromkeys(route.values())
+    }
+    device = next(iter(models.values())).device
+    loaded = _gpu_memory_gb(device)
+    for language, name in route.items():
+        for audio in audios[language]:
+            models[name].transcribe([audio], language)
+
+    report = {
+        "route": {language.value: name for language, name in route.items()},
+        "models": {name: asdict(model.model) for name, model in models.items()},
+        "precision": {name: model.precision for name, model in models.items()},
+        "batch_size": 1,
+        "utterances": {language.value: len(clips) for language, clips in audios.items()},
+        "longest_seconds": {
+            language.value: len(clips[0]) / WHISPER_SAMPLE_RATE
+            for language, clips in audios.items()
+        },
+        "gpu_memory_after_loading_gb": loaded,
+        "gpu_memory_gb": _gpu_memory_gb(device),
+        "peak_host_memory_gb": _peak_host_memory_gb(),
+        "environment": environment_info(device, _device_name(device)),
+    }
+    _write_json(args.output, report)
+    print(f"{' + '.join(models)}: GPU {report['gpu_memory_gb']}")
+    print(f"peak main memory: {report['peak_host_memory_gb']} GB")
+    return EXIT_OK
+
+
 def _nonspeech(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.robustness import non_speech_clips, transcribe_non_speech
     from polyglotspeech.eval.run import environment_info
@@ -625,6 +740,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _bench(args)
         if args.command == "nonspeech":
             return _nonspeech(args)
+        if args.command == "memory":
+            return _memory(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)

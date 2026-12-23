@@ -71,17 +71,14 @@ class Gain:
 
 @dataclass(frozen=True, slots=True)
 class Cost:
-    """What one user needs: median latency of one utterance, and peak GPU memory."""
+    """What one user needs: median latency of one utterance, and peak GPU memory.
+
+    A system of several models needs the memory measured with all of them loaded
+    (``polyglotspeech memory``), not the sum or the largest of their own peaks.
+    """
 
     latency_seconds: float
     memory_gb: float
-
-    def alongside(self, other: Cost) -> Cost:
-        """Cost of this model while another one stays loaded for the remaining languages.
-
-        Adding the two peaks slightly overstates the memory: only one model computes at a time.
-        """
-        return Cost(self.latency_seconds, self.memory_gb + other.memory_gb)
 
 
 @dataclass(frozen=True, slots=True)

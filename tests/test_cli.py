@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from polyglotspeech import cli
-from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec
+from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec, ModelSpec
 from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
 from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
@@ -610,3 +612,88 @@ def test_each_model_is_loaded_by_its_family_with_the_chosen_precision(
     assert loaded == [(cli.MODELS[model], "fp32")]
     config = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))["config"]
     assert config["precision"] == "fp32"
+
+
+def _memory_argv(tmp_path: Path, *routes: str) -> list[str]:
+    options = [part for route in routes for part in ("--route", route)]
+    return ["memory", *options, "--limit", "2", "--output", str(tmp_path / "memory.json")]
+
+
+def test_memory_is_measured_with_all_models_of_the_system_loaded(
+    offline_split: list[tuple[Language, Split]],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    loaded: dict[str, ScriptedTranscriber] = {}
+    measurements: list[tuple[int, int]] = []
+
+    def load(
+        device: str | None, adapter: AdapterSpec | None, model: ModelSpec, precision: str | None
+    ) -> ScriptedTranscriber:
+        loaded[model.repo_id] = ScriptedTranscriber(["text"] * 10)
+        return loaded[model.repo_id]
+
+    def measure(device: str) -> dict[str, float]:
+        measurements.append((len(loaded), sum(len(t.batches) for t in loaded.values())))
+        return {"peak_allocated": float(len(measurements))}
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
+    monkeypatch.setattr(cli, "_gpu_memory_gb", measure)
+    cohere = "cohere-transcribe-2"
+    argv = _memory_argv(tmp_path, f"pl={cohere}", f"en={cohere}", "tr=large-v3")
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    # Two models for three languages: measured after loading and after the last utterance.
+    assert measurements == [(2, 0), (2, 6)]
+    polish, english = [(1, Language.POLISH)] * 2, [(1, Language.ENGLISH)] * 2
+    assert loaded[cli.MODELS[cohere].repo_id].batches == polish + english
+    assert loaded[cli.MODELS["large-v3"].repo_id].batches == [(1, Language.TURKISH)] * 2
+    report = json.loads((tmp_path / "memory.json").read_text(encoding="utf-8"))
+    assert report["route"] == {"pl": cohere, "en": cohere, "tr": "large-v3"}
+    assert report["gpu_memory_after_loading_gb"] == {"peak_allocated": 1.0}
+    assert report["gpu_memory_gb"] == {"peak_allocated": 2.0}
+    assert report["longest_seconds"]["tr"] == pytest.approx(3.0)
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR  # never overwrites a result
+
+
+@pytest.mark.parametrize("routes", [["tr=cohere-transcribe-2"], ["pl=small", "pl=medium"]])
+def test_an_impossible_route_is_refused_before_loading(
+    routes: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    assert cli.main(_memory_argv(tmp_path, *routes)) == cli.EXIT_USAGE_ERROR
+
+
+@pytest.mark.parametrize("route", ["pl=unknown", "pl", "xx=small"])
+def test_a_malformed_route_is_refused(route: str, tmp_path: Path) -> None:
+    with pytest.raises(SystemExit) as raised:
+        cli.main(_memory_argv(tmp_path, route))
+    assert raised.value.code == 2
+
+
+def test_gpu_memory_separates_this_process_from_the_whole_device(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cuda = SimpleNamespace(
+        mem_get_info=lambda device: (6e9, 16e9),
+        memory_allocated=lambda device: 7e9,
+        max_memory_allocated=lambda device: 8e9,
+        max_memory_reserved=lambda device: 9e9,
+    )
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+
+    assert cli._gpu_memory_gb("cuda") == {
+        "allocated": 7.0,
+        "peak_allocated": 8.0,
+        "peak_reserved": 9.0,
+        "device_used": 10.0,
+        "device_total": 16.0,
+    }
+    assert cli._gpu_memory_gb("cpu") is None
+
+
+def test_peak_host_memory_is_in_gigabytes() -> None:
+    peak = cli._peak_host_memory_gb()
+    # A test process needs far more than 10 MB and far less than 100 GB: this catches a wrong unit.
+    assert (peak is None) if sys.platform == "win32" else (peak is not None and 0.01 < peak < 100)
