@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-medium",
+      "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.10400588019110621,
+      "low": 0.08642191291068421,
+      "high": 0.12287915925607314
+    },
+    "candidate": {
+      "estimate": 0.07644248438074237,
+      "low": 0.06012382811554644,
+      "high": 0.09485906519688898
+    },
+    "difference": {
+      "estimate": -0.027563395810363836,
+      "low": -0.038544371681520424,
+      "high": -0.017302590634691924
+    },
+    "relative_change": {
+      "estimate": -0.26501766784452296,
+      "low": -0.36317588577383353,
+      "high": -0.17055702859743077
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.027827537974528232,
+      "low": 0.021586767177389825,
+      "high": 0.035118389303130736
+    },
+    "candidate": {
+      "estimate": 0.022404358175259504,
+      "low": 0.015947841109427346,
+      "high": 0.029855323156170864
+    },
+    "difference": {
+      "estimate": -0.0054231797992687295,
+      "low": -0.009942925478263512,
+      "high": -0.00017052268984610975
+    },
+    "relative_change": {
+      "estimate": -0.19488536155202818,
+      "low": -0.34364981228770636,
+      "high": -0.006455651441199911
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.10400588019110621,
+      "cer": 0.027827537974528232,
+      "substitution_rate": 0.08158765159867695,
+      "deletion_rate": 0.009922822491730982,
+      "insertion_rate": 0.012495406100698273,
+      "substitution_categories": {
+        "number": 69,
+        "diacritics": 11,
+        "ending": 62,
+        "similar": 177,
+        "other": 125
+      },
+      "word_boundary_errors": 36,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 13
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "genişliğiyle",
+          "hypothesis": "ile",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "koşulun",
+          "hypothesis": "koşunun",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "olimpiyat",
+          "hypothesis": "olympiad",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurt",
+          "hypothesis": "yurtdışında",
+          "count": 3
+        },
+        {
+          "reference": "yüzde",
+          "hypothesis": "80lik",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.07644248438074237,
+      "cer": 0.022404358175259504,
+      "substitution_rate": 0.05898566703417861,
+      "deletion_rate": 0.008452774715178243,
+      "insertion_rate": 0.00900404263138552,
+      "substitution_categories": {
+        "number": 55,
+        "diacritics": 11,
+        "ending": 32,
+        "similar": 127,
+        "other": 96
+      },
+      "word_boundary_errors": 29,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 12
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdde",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "birleşik",
+          "hypothesis": "orta",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "krezel",
+          "hypothesis": "kresel",
+          "count": 3
+        },
+        {
+          "reference": "kuzey",
+          "hypothesis": "kuzeydoğusunda",
+          "count": 3
+        },
+        {
+          "reference": "maciej",
+          "hypothesis": "masiej",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "shyama",
+          "hypothesis": "şiyama",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.13908872901678657,
+          "candidate_wer": 0.08393285371702638
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.09560342283859545,
+          "candidate_wer": 0.06816169961640602
+        },
+        "over 15 s": {
+          "utterances": 71,
+          "reference_words": 1636,
+          "baseline_wer": 0.11246943765281174,
+          "candidate_wer": 0.09168704156479218
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 45,
+          "reference_words": 899,
+          "baseline_wer": 0.12791991101223582,
+          "candidate_wer": 0.08453837597330367
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.09927360774818401,
+          "candidate_wer": 0.07484041382346467
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 119,
+      "utterances_worse": 40,
+      "utterances_unchanged": 179,
+      "largest_improvements": [
+        {
+          "row_index": 208,
+          "baseline_errors": 9,
+          "candidate_errors": 2,
+          "reference": "eski meclis sözcüsü newt gingrich teksas valisi rick perry ve kongre üyesi michele bachmann sırasıyla dördüncü beşinci ve altıncı oldular",
+          "baseline": "eski meclis sözcüsü neve gingrich texas valisi rick perry ve kongreviyesi michelle bachman sırasıyla 4 5 ve 6 oldular",
+          "candidate": "eski meclis sözcüsü neft gingrich teksas valisi rick perry ve kongre üyesi michelle bachmann sırasıyla dördüncü beşinci ve altıncı oldular"
+        },
+        {
+          "row_index": 277,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "tuzlu su timsahları okyanusta sürekli yaşamazlar birincil yaşam alanları rockhamptonın kuzeyindeki ırmak haliçleridir",
+          "baseline": "tuzlu su kimsahları okyanusda sürekli yaşamazlar birinci liyahşam alanları rockhamptonun kuzeyindeki ırmak hal içleridir",
+          "candidate": "tuzlu su timsahları okyanusta sürekli yaşamazlar birinci yaşam alanları rockhamptonın kuzeyindeki ırmak haliçleridir"
+        },
+        {
+          "row_index": 21,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor",
+          "baseline": "japonlar en büyüğü 10 şu olan 7 bin civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor",
+          "candidate": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor"
+        },
+        {
+          "row_index": 77,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "baseline": "araba çarptığımda evde 3 kişi vardı ancak hiç biri zarar görmedi",
+          "candidate": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi"
+        },
+        {
+          "row_index": 204,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "moldovadaki temel inanç ortodoks hristiyanlığıdır",
+          "baseline": "moldovadaki temel inanç ortolog suresi de anlıyordur",
+          "candidate": "moldovadaki temel inanç ortodoks hristiyanlığıdır"
+        },
+        {
+          "row_index": 311,
+          "baseline_errors": 8,
+          "candidate_errors": 4,
+          "reference": "eski meclis sözcüsü newt gingrich teksas valisi rick perry ve kongre üyesi michele bachmann sırasıyla dördüncü beşinci ve altıncı oldular",
+          "baseline": "eski meclis sözcüsü newt gingrich texas valisi rick perry ve kongreyecisi michelle bachman sırasıyla 4 5 ve 6 oldular",
+          "candidate": "eski meclis sözcüsü nift gingrich texas valisi rick perry ve kongre ilişkisi michelle bachmann sırasıyla dördüncü beşinci ve altıncı oldular"
+        },
+        {
+          "row_index": 6,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "başlıca yerel birası number onedır çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır diğer yerel birasının adı da manta dır",
+          "baseline": "başlıca yerel virası number onedır çok karmaşık bir vira olmasa da hoş ve ferahlatıcıdır diğer yerel virasının adı da mantadır",
+          "candidate": "başlıca yerel birası number onedır çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır diğer yerel birasının adı da mantıdır"
+        },
+        {
+          "row_index": 34,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi",
+          "baseline": "araba çarptığında evde 3 kişi vardı ancak hiçbir zarar görmediniz",
+          "candidate": "araba çarptığında evde üç kişi vardı ancak hiçbiri zarar görmedi"
+        },
+        {
+          "row_index": 68,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "bm ayriyeten küresel ısınmadan etkilenen ülkelerin küresel ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor",
+          "baseline": "dm ayrı yeten kürese ısınmadan etkilenen ülkelerin kürese ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor",
+          "candidate": "bm ayrı yeten küresel ısınmadan etkilenen ülkelerin küresel ısınmanın etkileriyle baş etmelerine yardımcı olacak bir fonu tamamlamayı ümit ediyor"
+        },
+        {
+          "row_index": 108,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "arjantin dünyanın en iyi polo takımlarından birine ve en iyi oyunculara sahip olmakla meşhurdur",
+          "baseline": "arjantin dünyanın en iyi polo takımlarından birine ve en iyi oyunculara sahip olmak ile meşhur",
+          "candidate": "arjantin dünyanın en iyi polo takımlarından birine ve en iyi oyunculara sahip olmakla meşhurdur"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 219,
+          "baseline_errors": 12,
+          "candidate_errors": 15,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engellik ayakçısı masiej krezel ve repber anna ogarzinska super gyi 13 olarak bitirdi güney koreli jong sor park super g erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı masiej kresel ve redber anna ogarzinska superjiyi 13 olarak bitirdi güney koreli jongsour park superji erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 271,
+          "baseline_errors": 1,
+          "candidate_errors": 4,
+          "reference": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "baseline": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "candidate": "kruger ulusal parkı güney afrikanın kuzeydoğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur"
+        },
+        {
+          "row_index": 335,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "baseline": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "candidate": "kruger ulusal parkı knp güney afrikanın kuzeydoğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur"
+        },
+        {
+          "row_index": 32,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "kruger ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimbabve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "baseline": "kurugel ulusal parkı knp güney afrikanın kuzey doğusunda yer alır ve doğuda mozambik kuzeyde zimba ve sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur",
+          "candidate": "kurugel ulusal parkı knp güney atakanın kuzeydoğusunda yer alır ve doğuda mozambik kuzeyde zimbabwe sınırı boyunca uzanır ve güney sınırı timsah nehrinden oluşur"
+        },
+        {
+          "row_index": 106,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "filipinli eski bir polis filipinin başkenti manilada otobüslerini kaçırarak hong konglu turistleri rehin aldı",
+          "baseline": "filipinli eski bir polis filipinin başkenti manilada otobüslerini kaçırarak hong konglu turistleri rehin aldı",
+          "candidate": "filipinli eski bir polis filipinin başkenti manilada otobüslerini kaçırarak hongkonglu turistleri rehin aldı"
+        },
+        {
+          "row_index": 171,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "ibrani ailesinin yaşamının çoğu açık havada geçiyordu",
+          "baseline": "ibrani ailesinin yaşamının çoğu açık havada geçiyordu",
+          "candidate": "ibrani ailesinin yaşamının çoğu açık havada geçiyor orada"
+        },
+        {
+          "row_index": 221,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "baseline": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "candidate": "ilk başta yurt dışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler"
+        },
+        {
+          "row_index": 261,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "baseline": "ilk başta yurtdışına da gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "candidate": "ilk başta yurt dışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini verirler"
+        },
+        {
+          "row_index": 285,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "baseline": "ilk başta yurtdışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler",
+          "candidate": "ilk başta yurt dışına gittiğinizde insanlar muhtemelen sabırlı ve anlayışlı olurlar yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler"
+        },
+        {
+          "row_index": 300,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun için de açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez",
+          "baseline": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun için de açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez",
+          "candidate": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun içinde açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez"
+        }
+      ]
+    }
+  }
+}

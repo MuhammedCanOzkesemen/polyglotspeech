@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.16060271958838662,
+      "low": 0.14068249314051168,
+      "high": 0.18204079614656865
+    },
+    "candidate": {
+      "estimate": 0.07295112091142962,
+      "low": 0.05833329463124652,
+      "high": 0.0888062120779776
+    },
+    "difference": {
+      "estimate": -0.087651598676957,
+      "low": -0.10091087016802079,
+      "high": -0.07503089365903189
+    },
+    "relative_change": {
+      "estimate": -0.5457665903890161,
+      "low": -0.6080003910068426,
+      "high": -0.4866794056187049
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.04311550636794189,
+      "low": 0.035739710180076135,
+      "high": 0.051478975524572625
+    },
+    "candidate": {
+      "estimate": 0.02336138990454222,
+      "low": 0.016815244944193623,
+      "high": 0.030741841493739566
+    },
+    "difference": {
+      "estimate": -0.01975411646339967,
+      "low": -0.02485369927257854,
+      "high": -0.014206200674243349
+    },
+    "relative_change": {
+      "estimate": -0.4581673306772909,
+      "low": -0.561827134093456,
+      "high": -0.34187198164768934
+    },
+    "conclusion": "better",
+    "clusters": 145,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.16060271958838662,
+      "cer": 0.04311550636794189,
+      "substitution_rate": 0.12991547225284822,
+      "deletion_rate": 0.013781697905181918,
+      "insertion_rate": 0.016905549430356485,
+      "substitution_categories": {
+        "number": 89,
+        "diacritics": 11,
+        "ending": 119,
+        "similar": 275,
+        "other": 213
+      },
+      "word_boundary_errors": 37,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 14
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 7
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "binlerce",
+          "hypothesis": "1000lerce",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "g",
+          "hypothesis": "13",
+          "count": 3
+        },
+        {
+          "reference": "genişliğiyle",
+          "hypothesis": "ile",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "madalya",
+          "hypothesis": "madalyaya",
+          "count": 3
+        },
+        {
+          "reference": "mayotteta",
+          "hypothesis": "mayotta",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarsinska",
+          "count": 3
+        },
+        {
+          "reference": "olimpiyat",
+          "hypothesis": "olympiat",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "seork",
+          "hypothesis": "seoul",
+          "count": 3
+        },
+        {
+          "reference": "sivil",
+          "hypothesis": "civil",
+          "count": 3
+        },
+        {
+          "reference": "tüyünü",
+          "hypothesis": "tüyün",
+          "count": 3
+        },
+        {
+          "reference": "yansıtır",
+          "hypothesis": "yanstır",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.07295112091142962,
+      "cer": 0.02336138990454222,
+      "substitution_rate": 0.05586181550900404,
+      "deletion_rate": 0.009371554575523704,
+      "insertion_rate": 0.007717750826901874,
+      "substitution_categories": {
+        "number": 61,
+        "diacritics": 9,
+        "ending": 35,
+        "similar": 105,
+        "other": 94
+      },
+      "word_boundary_errors": 34,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 11
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdnin",
+          "count": 3
+        },
+        {
+          "reference": "artırabilir",
+          "hypothesis": "arttırabilir",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "fit",
+          "hypothesis": "feet",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "mayotteta",
+          "hypothesis": "mayotta",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogorzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurtdışına",
+          "hypothesis": "dışına",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.19904076738609114,
+          "candidate_wer": 0.09112709832134293
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.15107701386839775,
+          "candidate_wer": 0.0637356152257303
+        },
+        "over 15 s": {
+          "utterances": 71,
+          "reference_words": 1636,
+          "baseline_wer": 0.17053789731051344,
+          "candidate_wer": 0.08740831295843521
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 45,
+          "reference_words": 899,
+          "baseline_wer": 0.17686318131256953,
+          "candidate_wer": 0.09454949944382647
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.15738498789346247,
+          "candidate_wer": 0.06867708562623817
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 221,
+      "utterances_worse": 14,
+      "utterances_unchanged": 103,
+      "largest_improvements": [
+        {
+          "row_index": 149,
+          "baseline_errors": 10,
+          "candidate_errors": 0,
+          "reference": "kış aylarında kuzey kutbu veya antarktika bölgelerini ziyaret ederseniz kutup gecesini yaşarsınız bu da güneşin ufkun üzerinde yükselmemesi demektir",
+          "baseline": "kışaydırında kuzey kutlu veya antartika bölgeleriniz yerdedersiniz kutup gecesini yaşarsınız bu da gönüşün ufkun üzerinde yükselme mesli demektir",
+          "candidate": "kış aylarında kuzey kutbu veya antarktika bölgelerini ziyaret ederseniz kutup gecesini yaşarsınız bu da güneşin ufkun üzerinde yükselmemesi demektir"
+        },
+        {
+          "row_index": 144,
+          "baseline_errors": 8,
+          "candidate_errors": 0,
+          "reference": "doğum kontrol hapının tıbbi bir gereklilik olarak görülmesi için hem kadın hem de erkekler tarafından kendisine iletilen çok sayıda olumlu yorum ve destek nedeniyle bu çıkarıma ulaştı",
+          "baseline": "doğun kontrol yapının tıbbi bir gerektirik olarak görünmesi için hem kadın hem de erkekler tarafından kendisine iletilen çok sayıda olunluyuorum ve destek nedeniyle bu çakarıma ulaştır",
+          "candidate": "doğum kontrol hapının tıbbi bir gereklilik olarak görülmesi için hem kadın hem de erkekler tarafından kendisine iletilen çok sayıda olumlu yorum ve destek nedeniyle bu çıkarıma ulaştı"
+        },
+        {
+          "row_index": 250,
+          "baseline_errors": 16,
+          "candidate_errors": 8,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engellik ayakçısı masiyesh kreisel ve rehber anna ogarsinska süperciyi 13 olarak bitirdi güney koreli yong seoul park süperciyi erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogorzinska super gyi 13 olarak bitirdi güney koreli jong seo park super g erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 100,
+          "baseline_errors": 13,
+          "candidate_errors": 6,
+          "reference": "dehşete düşen kral on altıncı louis iki küçük çocuğu 11 yaşındaki marie therese ve dört yaşındaki louis charles kraliçe marie antoinette ve kralın kız kardeşi madam elizabeth kalabalık bir kadın grubu tarafından 6 ekim 1789 tarihinde zorla versaydan parise sürüldü",
+          "baseline": "dehşete düşen kral 16 luy 2 küçük çocuğu 11 yaşındaki maria teres ve 4 yaşındaki louis charles kraliçe maria antoinette ve kralın kız kardeşim adam elizabeth kalabalık bir kadın grubu tarafından 6 2789 tarihinde zorla versaidan parise sürüldü",
+          "candidate": "dehşete düşen kral 16 louis iki küçük çocuğu 11 yaşındaki marie thérèse ve 4 yaşındaki louis charles kraliçe marie antoinette ve kralın kız kardeşi madame elizabeth kalabalık bir kadın grubu tarafından 6 ekim 1789 tarihinde zorla versaillesden parise sürüldü"
+        },
+        {
+          "row_index": 129,
+          "baseline_errors": 8,
+          "candidate_errors": 1,
+          "reference": "bushun sözcüsü gordon johndroe kuzey korenin bu vaadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi",
+          "baseline": "bu şun sözcüsü gordon john rowe kuzey korenin bu vadini kore yarım adasında kanıtlanabilir nükleer silahsızlandırmayı sağlamay yolunda büyük bir adım olarak niteledi",
+          "candidate": "bushun sözcüsü gordon jondro kuzey korenin bu vaadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi"
+        },
+        {
+          "row_index": 22,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "bushun sözcüsü gordon johndroe kuzey korenin bu vaadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi",
+          "baseline": "bu şun sözcüsü gordon jondro kuzey korenin bu vadini kore yarım adasında kanıtlanabilir nükleer silahsızlandırmayı sağlamay yolunda büyük bir adım olarak niteledi",
+          "candidate": "bushun sözcüsü gordon jondro kuzey korenin bu vaadini kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi"
+        },
+        {
+          "row_index": 202,
+          "baseline_errors": 6,
+          "candidate_errors": 0,
+          "reference": "abd emperyalizminin filipinleri fethetmek için yaptığı savaş harcamaları filipin halkının kendisi tarafından karşılanıyordu",
+          "baseline": "abde enperyalizmenin fripinleri fet etmek için yaptığı savaş harcamaları fripin halkının kendisi tarafından karşılanıyordu",
+          "candidate": "abd emperyalizminin filipinleri fethetmek için yaptığı savaş harcamaları filipin halkının kendisi tarafından karşılanıyordu"
+        },
+        {
+          "row_index": 219,
+          "baseline_errors": 17,
+          "candidate_errors": 11,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engellik ayakçısı masiec kresel ve rapper anna ogarsinska süperciyi 13 olarak bitirdi günek koreli jong seoul park süperciyi erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogorzinska süperciyi 13 olarak bitirdi güney koreli jong sol park süperci erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 226,
+          "baseline_errors": 6,
+          "candidate_errors": 0,
+          "reference": "aucklandın iki limanın ortasında olması nedeniyle birçok plaj var en popüler olanları üç bölgededir",
+          "baseline": "alklandın ikilibanın ortasında olması nereden ile birçok plaj var en popüler olanları 3 bölgededir",
+          "candidate": "aucklandın iki limanın ortasında olması nedeniyle birçok plaj var en popüler olanları üç bölgededir"
+        },
+        {
+          "row_index": 233,
+          "baseline_errors": 7,
+          "candidate_errors": 1,
+          "reference": "dr molla göre hastalardan bazılarına böcek hastanede bulaşmış olabilir ve en azından ikisi hastane sağlık çalışanıdır",
+          "baseline": "doktor mollegger hastalardan bazı zırna böcek hastanede bulaşmış olabilir ve en azından 2 sahtane sağlık çalışanıdır",
+          "candidate": "dr mole göre hastalardan bazılarına böcek hastanede bulaşmış olabilir ve en azından ikisi hastane sağlık çalışanıdır"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 41,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "wifi ile çalışan bir kapı zili yaptığını söyledi",
+          "baseline": "wifi ile çalışan bir kapı zili yaptığını söyledi",
+          "candidate": "wi fi ile çalışan bir kapı zili yaptığını söyledi"
+        },
+        {
+          "row_index": 86,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "1000 pulu 2000 yılında david klöcker ehrenstrahl tarafından guinness rekorlar kitabına girmiş olan muazzam isveç krallarının büyük işleri idi",
+          "baseline": "1000 pulu 2000 yılında david clocker ehrenstrahl tarafından guinness rekorlar kitabına girmiş olan muazzam isveç krallarının büyük işleri idi",
+          "candidate": "1000 pulu 2000 yılında david clocher ehrenstrahl tarafından guinness rekorlar kitabına girmiş olan muazzam isveç krallarının büyük işleriydi"
+        },
+        {
+          "row_index": 101,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "portekizliler onu yıktılar ve casa branca adıyla yeniden inşa ettiler ancak 1755teki bir depremden sonra onu terk ettiler",
+          "baseline": "portekizliler onu yıktılar ve casa branca adıyla yeniden inşa ettiler ancak 1755teki bir depremden sonra onu terk ettiler",
+          "candidate": "portekizliler onu yıktılar ve casablanca adıyla yeniden inşa ettiler ancak 1755teki bir depremden sonra onu terk ettiler"
+        },
+        {
+          "row_index": 269,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "fakat ormanlar sadece mangrov bataklıkları değildir ganj ovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içerirler",
+          "baseline": "fakat ormanlar sadece mangrov bataklıkları değildir ganjovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içerirler",
+          "candidate": "fakat ormanlar sadece mangrove bataklıkları değildir ganjovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içirirler"
+        },
+        {
+          "row_index": 300,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun için de açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez",
+          "baseline": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun için de açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez",
+          "candidate": "telefon araması yapabilmek için uyduyu açıkça görebilmeniz bunun içinde açık havada bulunmanız gerektiğinden uydu telefonu çoğu zaman cep telefonunun yerine geçmez"
+        },
+        {
+          "row_index": 326,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "rapor amerika birleşik devletlerinde ortadoğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "baseline": "rapor amerika birleşik devletlerinde orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "candidate": "rapor abdnin orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor"
+        },
+        {
+          "row_index": 332,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "rapor amerika birleşik devletlerinde ortadoğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "baseline": "rapor amerika birleşik devletlerinde orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor",
+          "candidate": "rapor abdnin orta doğuya karşı politika hakkında açık bir müzakere ve bir uzlaşma istemiyle başlıyor"
+        },
+        {
+          "row_index": 141,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktır bu yöntem aslında çoğu bilimsel araştırmaya yön gösterir",
+          "baseline": "bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktadır bu yöntem aslında çoğu bilimsel araştırmaya yön gösterir",
+          "candidate": "bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktadır bu yöntem aslında çok bilimsel araştırmaya yön gösterir"
+        },
+        {
+          "row_index": 146,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "lütfen kampa hak ettiği tüm haysiyet ciddiyet ve saygıyla davranın holokost veya naziler hakkında şaka yapmayın",
+          "baseline": "lütfen kampa hak ettiği tüm haysiyet ciddiyet ve saygıyla davranın holokost veya naziler hakkında şaka yapmayın",
+          "candidate": "lütfen kampa hak ettiği tüm haysiyet ciddiyet ve saygıyla davranın holocaust veya naziler hakkında şaka yapmayın"
+        },
+        {
+          "row_index": 150,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "bu bana mantıklı gelmedi kesinlikle adil olmadığını düşünüyorum",
+          "baseline": "bu bana mantıklı gelmedi kesinlikle adil olmadığını düşünüyorum",
+          "candidate": "bu bana mantıklı gelmedi kesinlikle adil olmadığımı düşünüyorum"
+        }
+      ]
+    }
+  }
+}

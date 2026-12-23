@@ -1,0 +1,16 @@
+{
+  "code_commit": "8662d1cd95b0e7a63f992494d3c3df3074f65b20",
+  "checks": {
+    "every set is complete": true,
+    "every run used the pinned model": true,
+    "Whisper-small within 0.2 points of its published results": true,
+    "all models write different transcripts": true,
+    "same environment for all models": true
+  },
+  "proposal": {
+    "remaining": [
+      "large-v3"
+    ],
+    "reason": "accuracy"
+  }
+}

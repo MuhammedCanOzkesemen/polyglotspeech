@@ -1,0 +1,646 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": 5.0
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": 5.0
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.8023921832884097,
+      "low": 0.616872500975485,
+      "high": 1.033132923384698
+    },
+    "candidate": {
+      "estimate": 0.3002021563342318,
+      "low": 0.2416438761602707,
+      "high": 0.39402536833998736
+    },
+    "difference": {
+      "estimate": -0.5021900269541779,
+      "low": -0.7380250425261781,
+      "high": -0.30071010094478495
+    },
+    "relative_change": {
+      "estimate": -0.625866050808314,
+      "low": -0.731237140064894,
+      "high": -0.46040920110092415
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.4295533474821532,
+      "low": 0.31878542789510594,
+      "high": 0.5647912213852029
+    },
+    "candidate": {
+      "estimate": 0.16091066949643063,
+      "low": 0.12610987552493333,
+      "high": 0.21494546915288673
+    },
+    "difference": {
+      "estimate": -0.26864267798572256,
+      "low": -0.40514309353182504,
+      "high": -0.14906892136308583
+    },
+    "relative_change": {
+      "estimate": -0.6254000336870473,
+      "low": -0.7377308916673879,
+      "high": -0.4411901016183932
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.8023921832884097,
+      "cer": 0.4295533474821532,
+      "substitution_rate": 0.43547843665768193,
+      "deletion_rate": 0.061489218328840974,
+      "insertion_rate": 0.30542452830188677,
+      "substitution_categories": {
+        "number": 70,
+        "diacritics": 6,
+        "ending": 193,
+        "similar": 359,
+        "other": 1957
+      },
+      "word_boundary_errors": 18,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          9,
+          90,
+          110,
+          126,
+          132,
+          171,
+          276,
+          311,
+          329
+        ],
+        "overlong": [
+          1,
+          37,
+          67,
+          151,
+          228,
+          245,
+          284
+        ],
+        "repetition": [
+          1,
+          37,
+          75,
+          90,
+          217,
+          228,
+          284
+        ]
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "z",
+          "hypothesis": "w",
+          "count": 9
+        },
+        {
+          "reference": "w",
+          "hypothesis": "z",
+          "count": 8
+        },
+        {
+          "reference": "co",
+          "hypothesis": "to",
+          "count": 5
+        },
+        {
+          "reference": "do",
+          "hypothesis": "to",
+          "count": 5
+        },
+        {
+          "reference": "i",
+          "hypothesis": "w",
+          "count": 4
+        },
+        {
+          "reference": "iż",
+          "hypothesis": "że",
+          "count": 4
+        },
+        {
+          "reference": "na",
+          "hypothesis": "w",
+          "count": 4
+        },
+        {
+          "reference": "do",
+          "hypothesis": "z",
+          "count": 3
+        },
+        {
+          "reference": "i",
+          "hypothesis": "jest",
+          "count": 3
+        },
+        {
+          "reference": "i",
+          "hypothesis": "się",
+          "count": 3
+        },
+        {
+          "reference": "na",
+          "hypothesis": "do",
+          "count": 3
+        },
+        {
+          "reference": "na",
+          "hypothesis": "z",
+          "count": 3
+        },
+        {
+          "reference": "po",
+          "hypothesis": "i",
+          "count": 3
+        },
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 3
+        },
+        {
+          "reference": "się",
+          "hypothesis": "jest",
+          "count": 3
+        },
+        {
+          "reference": "auckland",
+          "hypothesis": "okręt",
+          "count": 2
+        },
+        {
+          "reference": "blogger",
+          "hypothesis": "bloger",
+          "count": 2
+        },
+        {
+          "reference": "branca",
+          "hypothesis": "branka",
+          "count": 2
+        },
+        {
+          "reference": "buddy",
+          "hypothesis": "budy",
+          "count": 2
+        },
+        {
+          "reference": "budowle",
+          "hypothesis": "budowne",
+          "count": 2
+        },
+        {
+          "reference": "był",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "casa",
+          "hypothesis": "kasa",
+          "count": 2
+        },
+        {
+          "reference": "do",
+          "hypothesis": "wiesz",
+          "count": 2
+        },
+        {
+          "reference": "drewna",
+          "hypothesis": "na",
+          "count": 2
+        },
+        {
+          "reference": "dwa",
+          "hypothesis": "2",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.3002021563342318,
+      "cer": 0.16091066949643063,
+      "substitution_rate": 0.18648921832884097,
+      "deletion_rate": 0.03992587601078167,
+      "insertion_rate": 0.07378706199460916,
+      "substitution_categories": {
+        "number": 54,
+        "diacritics": 11,
+        "ending": 119,
+        "similar": 190,
+        "other": 733
+      },
+      "word_boundary_errors": 5,
+      "decoding_failures": {
+        "empty": [
+          24,
+          249,
+          253
+        ],
+        "truncated": [
+          48,
+          62,
+          71
+        ],
+        "overlong": [
+          59
+        ],
+        "repetition": [
+          59
+        ]
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "iż",
+          "hypothesis": "że",
+          "count": 4
+        },
+        {
+          "reference": "np",
+          "hypothesis": "przykład",
+          "count": 4
+        },
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "budowle",
+          "hypothesis": "budowę",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "próbuje",
+          "hypothesis": "próbuję",
+          "count": 3
+        },
+        {
+          "reference": "100",
+          "hypothesis": "sto",
+          "count": 2
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 2
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 2
+        },
+        {
+          "reference": "hiszpanie",
+          "hypothesis": "hiszpanii",
+          "count": 2
+        },
+        {
+          "reference": "honsiu",
+          "hypothesis": "honshu",
+          "count": 2
+        },
+        {
+          "reference": "je",
+          "hypothesis": "jest",
+          "count": 2
+        },
+        {
+          "reference": "jeździec",
+          "hypothesis": "jeździc",
+          "count": 2
+        },
+        {
+          "reference": "kategorii",
+          "hypothesis": "klasyce",
+          "count": 2
+        },
+        {
+          "reference": "mahajany",
+          "hypothesis": "machajny",
+          "count": 2
+        },
+        {
+          "reference": "miejsce",
+          "hypothesis": "miejscu",
+          "count": 2
+        },
+        {
+          "reference": "na",
+          "hypothesis": "w",
+          "count": 2
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 2
+        },
+        {
+          "reference": "otwartą",
+          "hypothesis": "ostatnią",
+          "count": 2
+        },
+        {
+          "reference": "pieniądze",
+          "hypothesis": "zmianę",
+          "count": 2
+        },
+        {
+          "reference": "piwem",
+          "hypothesis": "firmem",
+          "count": 2
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 2
+        },
+        {
+          "reference": "pociągnie",
+          "hypothesis": "nie",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.8535791757049892,
+          "candidate_wer": 0.447939262472885
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.8034805890227577,
+          "candidate_wer": 0.23801874163319947
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.5266106442577031,
+          "candidate_wer": 0.1876750700280112
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 1.0208062418725619,
+          "candidate_wer": 0.30299089726918077
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.7698858138184633,
+          "candidate_wer": 0.2997871105089994
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 302,
+      "utterances_worse": 20,
+      "utterances_unchanged": 16,
+      "largest_improvements": [
+        {
+          "row_index": 284,
+          "baseline_errors": 440,
+          "candidate_errors": 12,
+          "reference": "jeśli ktoś jest członkiem subkultury pokazuje to poprzez wyrazisty i symboliczny styl który obejmuje modę manieryzmy i slang",
+          "baseline": "w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym roku w tym",
+          "candidate": "jeśli ktoś jest o tym skłonny pokazuje to poprzez wrażliwą symboliczność sterów które obejmuje młode a trwa niebezpieczne"
+        },
+        {
+          "row_index": 228,
+          "baseline_errors": 294,
+          "candidate_errors": 8,
+          "reference": "jamie siminoff będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działalność gdy jego dzwonek u drzwi nie był słyszalny ze sklepu w warsztacie",
+          "baseline": "w tym momencie że filmy z filmem w tym filmie z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z filmem z film",
+          "candidate": "jamie simion będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działanie gdy jego dzwonek już nie był usłyszany do sprawy na warsztacie"
+        },
+        {
+          "row_index": 37,
+          "baseline_errors": 296,
+          "candidate_errors": 13,
+          "reference": "kiedy po przywiezieniu rannych do szpitala walki ustały około 40 pozostałych więźniów zostało na dziedzińcu nie zgadzając się na powrót do własnych cel",
+          "baseline": "to jest to co w tej chwili rano jest to jest to co jest w tej chwili rano jest to jest to co jest w tej chwili rano jest to jest to co jest w tej chwili rano jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to jest to",
+          "candidate": "w sprawie podpisania radnych do szpitala na kocie ustały około 30 pozostałych wyników zostało na kiednicu zaskazują się na powrót do własnej pracy"
+        },
+        {
+          "row_index": 1,
+          "baseline_errors": 216,
+          "candidate_errors": 8,
+          "reference": "jakiekolwiek korekty lub żądania powinny trafiać najpierw do biura podróży a nie bezpośrednio do hotelu",
+          "baseline": "i kodziek korakty lub wiązania chodinie czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy wiesz czy",
+          "candidate": "jakikolwiek korekty wyglądania powinny dotknąć na swoje podróże a nie bezpośrednio do hotelu"
+        },
+        {
+          "row_index": 67,
+          "baseline_errors": 202,
+          "candidate_errors": 12,
+          "reference": "na cmentarzu przy kościele nad niektórymi nagrobkami są interesujące marmurowe rzeźby gołębi",
+          "baseline": "na przykład ruchu czynennotu czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochodach czy na grom w tamtych samochach czy",
+          "candidate": "tak samo przystosowywali się pierwotna populacja nie zmieniła się ani trochę"
+        },
+        {
+          "row_index": 245,
+          "baseline_errors": 33,
+          "candidate_errors": 11,
+          "reference": "w północnej części pasma sentinel range znajdują się najwyższe góry antarktydy vinson massif a najwyższy szczyt osiąga wysokość 4892 m",
+          "baseline": "u nas najczęściej pas ma w tym dnia zresztą najważniejsze koreata z tydzień w kilku chcą masywych a najwyższej w szczególnej rządu w tylkościu w związku z tym że jest w tej chwili szkodem",
+          "candidate": "w północnej części pasma szentynny z rejestr znajdują się najwyższe kory na terenie wilson massif a najwyższy szczyt oziągał około 40,5 metra"
+        },
+        {
+          "row_index": 25,
+          "baseline_errors": 34,
+          "candidate_errors": 16,
+          "reference": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli trzynaste miejsce w supergigancie jong seork park z korei południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących",
+          "baseline": "mówiłem o ludziomcy narodzie w matie i panie rady występującym w parwach polski jakoś przewodnictwa anna ogary zgadza je o 13 miejscach w superniacie jąk zework park w korei wózny rejdzają w 24 03 w antieprze w tym zawodniku w siedzące",
+          "candidate": "miodowidzący narkotik maciej krężek występujący w barwach polski i jegoś przewodnika anna ogarzyńska zajęli 13 miejsce w superdziwiancie yong seo park z korei w półdniowej zajął 24 miejsce w superdziwiancie w kategorii zawodników w szedzących"
+        },
+        {
+          "row_index": 191,
+          "baseline_errors": 25,
+          "candidate_errors": 8,
+          "reference": "istnieje dużo społecznych i politycznych efektów np zastosowanie systemu metrycznego zmiana z absolutyzmu na republikanizm nacjonalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego władcy",
+          "baseline": "istnieje dużo społecznych politycznych reprektów a wskroba stosowania się z tym ulepsza traktura a nie na zakończenie rachów i prawie nacjonalne i przekonanie a w sposób na nasz dorudny a nie tylko to pojedynczego",
+          "candidate": "istnieje dużo społecznych i politycznych efektów na przykład zastosowanie systemu wewnętrznego zmiana zasobów smog republikanizm racjonalizm i przekonanie że państwo należy do ludu a nie tylko do pojedynczego władcy"
+        },
+        {
+          "row_index": 210,
+          "baseline_errors": 21,
+          "candidate_errors": 4,
+          "reference": "niektóre raporty donoszą że było osiem ofiar śmiertelnych natomiast oficjalne raporty mówią o maksymalnie 30 rannych wciąż nie mamy ostatecznie potwierdzonych informacji",
+          "baseline": "w tym raportem do 8,8 na temat oficjalnej raporty może być umaniale 30,4 wtedy mamy ostatecznie podciągany w ich pomocy",
+          "candidate": "niektóre raporty donoszą że było 8 ofiar śmiertelnych natomiast oficjalne raporty mówią o maksymalnie 30 wciąż nie mamy ostatecznie potwierdzonych jej promocji"
+        },
+        {
+          "row_index": 217,
+          "baseline_errors": 20,
+          "candidate_errors": 3,
+          "reference": "artykuły wymagały jednomyślnego zatwierdzenia przez wszystkie stany przed wprowadzeniem jakichkolwiek zmian natomiast stany odnosiły się do rządu centralnego z takim lekceważeniem że ich przedstawiciele często się nie stawiali",
+          "baseline": "a raczej kółe wymagało jednomyślnego zatrzymania przez wszystkie stany przed kropaczeniem ich dowieźnian natomiast stany odnosiły się do wojennych akcelnych akcelnych akcelnych do stawiania a tej akcelnej stawiciele przez wszystko nie stawiali",
+          "candidate": "artykuły wymagały jednomyślnego zatwierdzenia przez wszystkie stany przed wprowadzeniem niektórych zmian natomiast stany odnosiły się do rządu zaczelnego z takim wystarczającym że ich przedstawiciele często się nie stawiali"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 59,
+          "baseline_errors": 6,
+          "candidate_errors": 220,
+          "reference": "to jest piąty cep martellyego w cztery lata",
+          "baseline": "to jest wielki test na leko",
+          "candidate": "nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie nie"
+        },
+        {
+          "row_index": 71,
+          "baseline_errors": 7,
+          "candidate_errors": 17,
+          "reference": "auckland rozciąga się między dwiema zatokami więc plaż jest tu sporo a te najpopularniejsze znajdują się w trzech obszarach",
+          "baseline": "okręt rozciąga się między dlema za to kanu więc plaż jest tu sporo a te najpopularniejsze znajdują się w cztero przestarach",
+          "candidate": "w tym miejscu znajdują się trzy obszary"
+        },
+        {
+          "row_index": 75,
+          "baseline_errors": 7,
+          "candidate_errors": 14,
+          "reference": "warto poświęcić pół godziny na spacer po tej intrygującej wiosce",
+          "baseline": "warto poświęcić poświęć poświęć poświęć poświęć i wziąć się wiosce",
+          "candidate": "marto poczuj się zbyt ulicy nie wiem jak tam to pokończyć ale będzie miło"
+        },
+        {
+          "row_index": 332,
+          "baseline_errors": 2,
+          "candidate_errors": 7,
+          "reference": "auckland rozciąga się między dwiema zatokami więc plaż jest tu sporo a te najpopularniejsze znajdują się w trzech obszarach",
+          "baseline": "okland rozciąga się między dwiema zatokami więc plaż jest już sporo a te najpopularniejsze znajdują się w trzech obszarach",
+          "candidate": "w tym filmie pokażę wam jak rozciąga się oakland między dwiema zatokami więc plaż jest tu sporo a te najpopularniejsze znajdują się w trzech obszarach"
+        },
+        {
+          "row_index": 48,
+          "baseline_errors": 13,
+          "candidate_errors": 17,
+          "reference": "podczas twoich pierwszych wyjazdów za granicę ludzie traktowali cię zapewne z cierpliwością i wyrozumiałością wiedząc że podróżny przybywający do obcego kraju musi się zaadaptować",
+          "baseline": "podczas twoich pierwszych pieniędzy zagranicę ludzie traktowali cię za pewnością i wyroczmią łaścją w jedną stronę podróżny przypytając do obcego kraju musisz się zaadaptować",
+          "candidate": "podróżny przypytając do obcego kraju musi się zaadaptować"
+        },
+        {
+          "row_index": 104,
+          "baseline_errors": 19,
+          "candidate_errors": 22,
+          "reference": "pierwszą konkurencją był slalom w którym nie ukończyła pierwszego biegu z takim samym wynikiem zakończyło wyścig 36 spośród 116 zawodników",
+          "baseline": "pierwszą konkurencję był oslalom którymi nam kontraktują wszystko piękne w takim samym wyjątej technologii 36 osi którzy z was to zawodnę nosią",
+          "candidate": "pierwszą konkurencją było z lallą która miała kontrafię od swojego biegu w takim samym wyniku i tak jak było wyścig 36 po fliki to 16 zawodów na osiąg zeszłego"
+        },
+        {
+          "row_index": 129,
+          "baseline_errors": 4,
+          "candidate_errors": 7,
+          "reference": "starożytni egipcjanie z okresu nowego państwa patrzyli z podziwem na budowle swoich przodków które liczyły sobie wtedy ponad tysiąc lat",
+          "baseline": "zarożytni egipcjani z okresu nowego państwa patrzyli z podziwem na budowne swoich płatków które liczyły sobie wtedy ponad tysiąc lat",
+          "candidate": "starożytni egipcjanie z okresu nowego państwa patrzyli z podziwem na budowę swoich chodków które liczyły sobie wtedy ponad tysiąc lat a nie bezpośrednio do hotelu"
+        },
+        {
+          "row_index": 62,
+          "baseline_errors": 10,
+          "candidate_errors": 12,
+          "reference": "planowano ściąć go we wtorek ale został uratowany po nadzwyczajnym orzeczeniu sądu",
+          "baseline": "panowanos ciążdowew torek ale został uratowany po nazwie cieniem ale cieni fonym",
+          "candidate": "w ramach partnerstwa"
+        },
+        {
+          "row_index": 186,
+          "baseline_errors": 10,
+          "candidate_errors": 12,
+          "reference": "początkowo sukienka była pod dużym wpływem kultury bizantyjskiej na wschodzie",
+          "baseline": "początkowo się niechom górę a jeszcze na tym wygrybisem bizgniet rozwija",
+          "candidate": "od początku lat 70 do lat 80 kiedy byłem dysponierem w pzn"
+        },
+        {
+          "row_index": 199,
+          "baseline_errors": 9,
+          "candidate_errors": 11,
+          "reference": "gdy dzwonisz do osoby która jest tysiące mil od ciebie używasz satelity",
+          "baseline": "dzwoni się do osoby które jest 1070 może też sobie przebiegać",
+          "candidate": "dzwonić do osoby która jest tysiącem z odczuwień może wasza kredyntacja a na rzecz"
+        }
+      ]
+    }
+  }
+}
