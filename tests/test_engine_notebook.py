@@ -1,0 +1,209 @@
+"""Rehearses notebooks/engine_comparison.ipynb without a GPU.
+
+The notebook's own code, ``polyglotspeech compare``, the summary of waiting times and the rules are
+real. Only the runs that need a GPU are replaced: by stored results of experiments B and B2, and by
+made-up waiting times.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from dataclasses import asdict
+from functools import partial
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import pytest
+
+from polyglotspeech import cli
+from polyglotspeech.asr.engines import CTRANSLATE2, TRANSCRIBE_CPP, TRANSFORMERS
+from polyglotspeech.eval import compare
+from polyglotspeech.eval.system import Timing, summarize_waiting
+from polyglotspeech.languages import Language
+
+ROOT = Path(__file__).resolve().parents[1]
+WHISPER_RESULTS = ROOT / "results" / "model-comparison-8662d1cd95b0"
+COHERE_RESULTS = ROOT / "results" / "cohere-comparison-4bc1009d719e"
+COHERE = "cohere-transcribe-2"
+ENVIRONMENT = {
+    "python": "3.13",
+    "platform": "Linux",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "installed_commit": None,
+    "packages": {},
+}
+
+
+def _read(path: Path) -> dict[str, Any]:
+    content: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return content
+
+
+def _write(path: Path, content: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(content), encoding="utf-8")
+
+
+class Player:
+    """Answers the commands of the notebook. The real parser checks every one of them first."""
+
+    def __init__(self, broken: str | None = None) -> None:
+        self.broken = broken
+        self.media_clips = 0
+
+    def play(self, arguments: list[str]) -> None:
+        args = cli._build_parser().parse_args(arguments)
+        engines = {getattr(args, "engine", None)}
+        engines |= {choice.engine for _, choice in getattr(args, "route", ())}
+        if self.broken in engines:
+            raise subprocess.CalledProcessError(1, arguments)
+        {
+            "compare": lambda _: self._compare(arguments),
+            "eval": self._evaluate,
+            "nonspeech": self._nonspeech,
+            "bench": self._bench,
+            "system": self._system,
+            "wrong-language": self._wrong_language,
+        }[args.command](args)
+
+    def _compare(self, arguments: list[str]) -> None:
+        assert cli.main(arguments) == cli.EXIT_OK
+
+    def _evaluate(self, args: Any) -> None:
+        assert args.split.value == "validation"
+        assert not args.final_test
+        choice = cli.Choice(args.model, args.engine)
+        assert cli._is_usable(choice, args.lang)
+        name = f"{args.lang.value}-{args.dataset}".replace("mediaspeech", "fleurs")
+        # Whisper medium plays Bitig, and CTranslate2 loses accuracy: it plays Whisper small.
+        actor = "medium" if args.model.startswith("bitig") else args.model
+        actor = "small" if args.engine == CTRANSLATE2 else actor
+        source = (COHERE_RESULTS if actor == COHERE else WHISPER_RESULTS) / name / actor
+        lines = (source / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
+        utterances = [json.loads(line) for line in lines]
+        utterances = [u for u in utterances if u["duration_seconds"] <= args.max_seconds]
+        if args.dataset == "mediaspeech":
+            utterances = [
+                {**utterances[i % len(utterances)], "row_index": i, "sample_id": i}
+                for i in range(self.media_clips)
+            ]
+        utterances = utterances[: args.limit]
+        kinds = ("substitutions", "deletions", "insertions")
+        errors = sum(u["words"][kind] for u in utterances for kind in kinds)
+        words = sum(u["words"]["reference_length"] for u in utterances)
+        config = _read(source / "summary.json")["config"] | {
+            "model": asdict(cli.MODELS[args.model]),
+            "precision": "fp16",
+            "engine": args.engine,
+            "max_seconds": args.max_seconds,
+        }
+        summary = {
+            "config": config,
+            "environment": ENVIRONMENT,
+            "metrics": {"num_utterances": len(utterances), "wer": errors / words},
+        }
+        _write(args.output_dir / "summary.json", summary)
+        text = "".join(json.dumps(u) + "\n" for u in utterances)
+        (args.output_dir / "utterances.jsonl").write_text(text, encoding="utf-8")
+
+    def _nonspeech(self, args: Any) -> None:
+        actor = "medium" if args.model.startswith("bitig") else args.model
+        shutil.copy(WHISPER_RESULTS / f"nonspeech-{actor}.json", args.output)
+
+    def _bench(self, args: Any) -> None:
+        assert args.lang is Language.TURKISH
+        actor = "medium" if args.model.startswith("bitig") else args.model
+        shutil.copy(WHISPER_RESULTS / f"bench-{actor}-batch{args.batch_size}.json", args.output)
+
+    def _system(self, args: Any) -> None:
+        languages = dict(args.route)
+        assert all(cli._is_usable(choice, language) for language, choice in languages.items())
+        fast = TRANSCRIBE_CPP in {choice.engine for choice in languages.values()}
+        timings = [
+            Timing(language, seconds, (0.5 if fast else 1.0) + seconds / 100, {"transcribe": 0.4})
+            for language in languages
+            for seconds in (4.0, 10.0, 20.0)
+        ]
+        report = {
+            "recordings": {language.value: args.limit for language in languages},
+            "load_seconds": {"a model": 20.0},
+            "waiting_by_users": {str(users): summarize_waiting(timings) for users in args.users},
+            "gpu_memory_gb": {"device_used": 8.0},
+            "peak_host_memory_gb": 5.0,
+        }
+        _write(args.output, report)
+
+    def _wrong_language(self, args: Any) -> None:
+        group = {"clips": 50, "clips_with_warning": 3, "median_confidence": 0.8}
+        report = {"right": group, "wrong": group, "lower_confidence_share": 0.5}
+        _write(args.output, report)
+
+
+def _run(player: Player, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, Any]:
+    """Execute every code cell in order and return the notebook's variables."""
+    notebook = _read(ROOT / "notebooks" / "engine_comparison.ipynb")
+    cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
+    pinned = re.search(r'^COMMIT = "([0-9a-f]{40})"$', cells[0], re.MULTILINE)
+    assert pinned is not None
+    commit = pinned[1]
+
+    def run(command: list[str], **options: object) -> SimpleNamespace:
+        if command[1:3] == ["-m", "polyglotspeech"]:
+            player.play(command[3:])
+        return SimpleNamespace(stdout=commit + "\n")  # what the check of the commit expects
+
+    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.chdir(tmp_path)
+    fast = partial(compare.compare_error_rates, replicates=200)
+    monkeypatch.setattr(compare, "compare_error_rates", fast)
+
+    variables: dict[str, Any] = {}
+    for number, source in enumerate(cells):
+        code = compile(source, f"cell {number}", "exec")
+        exec(code, variables)  # noqa: S102 - the notebook is part of this repository
+        player.media_clips = variables["UTTERANCES"]["tr-mediaspeech"]
+    return variables
+
+
+def test_the_notebook_runs_and_applies_the_rules(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    variables = _run(Player(), monkeypatch, tmp_path)
+
+    report = tmp_path / "engine-comparison-report"
+    assert report.with_suffix(".zip").is_file()
+    result = _read(report / "proposal.json")
+    assert all(result["checks"].values())
+    assert result["dropped_engines"] == {}
+    # transcribe.cpp writes the same text and is faster. CTranslate2 loses accuracy here.
+    assert result["passed"] == {TRANSFORMERS: True, TRANSCRIBE_CPP: True, CTRANSLATE2: False}
+    assert result["proposed_system"] == TRANSCRIBE_CPP
+    # Whisper medium plays Bitig and is worse, so large-v3 keeps Turkish or gives it to turbo.
+    assert result["turkish_model"]["most_accurate"] == "large-v3"
+    assert set(variables["one_user"](TRANSFORMERS)) == {"pl", "en", "tr"}
+    output = capsys.readouterr().out
+    assert "FAIL" not in output
+    assert re.search(r"transcribe\.cpp +1 +tr +0\.60 +0\.69 +0\.70 +under 5 s: 0\.54", output)
+
+
+def test_an_engine_that_does_not_run_is_dropped_and_reported(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _run(Player(broken=TRANSCRIBE_CPP), monkeypatch, tmp_path)
+
+    result = _read(tmp_path / "engine-comparison-report" / "proposal.json")
+    assert set(result["dropped_engines"]) == {TRANSCRIBE_CPP}
+    assert result["proposed_system"] == TRANSFORMERS
+    assert "DROPPED transcribe.cpp: eval" in capsys.readouterr().out
+
+
+def test_a_failure_of_the_reference_stops_the_notebook(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    with pytest.raises(subprocess.CalledProcessError):
+        _run(Player(broken=TRANSFORMERS), monkeypatch, tmp_path)
