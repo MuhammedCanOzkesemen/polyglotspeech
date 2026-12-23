@@ -6,10 +6,9 @@ speech must not reach it. The settings are fixed in that plan.
 
 from __future__ import annotations
 
-import threading
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Protocol
 
 import numpy as np
 import numpy.typing as npt
@@ -64,35 +63,24 @@ class SpeechDetector(Protocol):
 class SileroDetector:
     """Silero VAD (MIT). The model is part of the installed package, so nothing is downloaded.
 
-    Use :meth:`load`. The constructor takes the model and the function that turns its
-    probabilities into timestamps, which keeps the class testable.
+    Use :meth:`load`. The constructor takes the function that returns one speech probability per
+    chunk of 512 samples, which keeps the class testable.
     """
 
     def __init__(
         self,
-        model: Any,
-        find_timestamps: Callable[..., list[dict[str, int]]],
+        predict: Callable[[npt.NDArray[np.float32]], list[float]],
         settings: SpeechSettings = DEFAULT_SETTINGS,
     ) -> None:
-        self._model = model
-        self._find_timestamps = find_timestamps
+        self._predict = predict
         self._settings = settings
-        # The model keeps a state between audio chunks: two requests must not share it.
-        self._lock = threading.Lock()
 
     @classmethod
     def load(cls, settings: SpeechSettings = DEFAULT_SETTINGS) -> SileroDetector:
         """Load the detector. It runs on the CPU."""
-        import torch  # optional dependency, imported on use
+        from polyglotspeech.pipeline.silero import load_network  # imports torch on use
 
-        # Importing silero_vad limits PyTorch to one thread for the whole process, which would
-        # slow down speech recognition on a CPU.
-        threads = torch.get_num_threads()
-        try:
-            from silero_vad import get_speech_timestamps, load_silero_vad
-        finally:
-            torch.set_num_threads(threads)
-        return cls(load_silero_vad(), get_speech_timestamps, settings)
+        return cls(load_network(), settings)
 
     @property
     def settings(self) -> SpeechSettings:
@@ -100,19 +88,18 @@ class SileroDetector:
 
     def detect(self, audio: npt.NDArray[np.float32]) -> list[Segment]:
         """Return the speech segments in order; an empty list means no speech."""
-        import torch  # optional dependency, imported on use
+        from polyglotspeech.pipeline.silero import import_silero_vad  # imports torch on use
 
         settings = self._settings
-        with self._lock, torch.inference_mode():
-            found = self._find_timestamps(
-                torch.tensor(audio),
-                self._model,
-                threshold=settings.threshold,
-                sampling_rate=WHISPER_SAMPLE_RATE,
-                min_speech_duration_ms=round(settings.min_speech_seconds * 1000),
-                max_speech_duration_s=settings.max_piece_seconds,
-                speech_pad_ms=round(settings.padding_seconds * 1000),
-            )
+        found = import_silero_vad().utils_vad.get_speech_timestamps_from_probs(
+            self._predict(audio),
+            sampling_rate=WHISPER_SAMPLE_RATE,
+            threshold=settings.threshold,
+            min_speech_duration_ms=round(settings.min_speech_seconds * 1000),
+            max_speech_duration_s=settings.max_piece_seconds,
+            speech_pad_ms=round(settings.padding_seconds * 1000),
+            audio_length_samples=audio.size,
+        )
         return [Segment(int(item["start"]), int(item["end"])) for item in found]
 
 

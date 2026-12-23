@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
-from typing import Any
-
 import numpy as np
 import pytest
 
@@ -22,30 +19,22 @@ def _segments(*seconds: tuple[float, float]) -> list[Segment]:
     return [Segment(round(start * RATE), round(end * RATE)) for start, end in seconds]
 
 
-class ScriptedVad:
-    """Stands in for the neural network: returns prepared probabilities, chunk by chunk."""
-
-    def __init__(self, probabilities: Sequence[float]) -> None:
-        self._probabilities = probabilities
-        self._position = 0
-
-    def reset_states(self) -> None:
-        self._position = 0
-
-    def __call__(self, chunk: Any, sampling_rate: int) -> Any:
-        import torch
-
-        assert (chunk.shape, sampling_rate) == ((CHUNK,), RATE)
-        self._position += 1
-        return torch.tensor(self._probabilities[self._position - 1])
-
-
 def _scripted_detector(speech: list[tuple[float, float]], seconds: float) -> SileroDetector:
-    from silero_vad import get_speech_timestamps
-
+    """The real rules for segments, with prepared probabilities instead of the network."""
     times = np.arange(0, seconds * RATE, CHUNK) / RATE
     probabilities = [float(any(start <= t < end for start, end in speech)) for t in times]
-    return SileroDetector(ScriptedVad(probabilities), get_speech_timestamps)
+    return SileroDetector(lambda audio: probabilities)
+
+
+def test_the_network_gives_the_published_score_for_silence() -> None:
+    pytest.importorskip("torch")
+    from polyglotspeech.pipeline.silero import load_network
+
+    # https://github.com/snakers4/silero-vad/issues/846 reports 0.0108 for both official models.
+    # scripts/check_silero.py compares complete recordings.
+    scores = load_network()(np.zeros(CHUNK + 1, dtype=np.float32))
+    assert len(scores) == 2  # an incomplete chunk counts
+    assert scores[0] == pytest.approx(0.0108, abs=1e-4)
 
 
 def test_loading_keeps_the_thread_count_of_the_process() -> None:
@@ -62,7 +51,9 @@ def test_loading_keeps_the_thread_count_of_the_process() -> None:
 def test_generated_audio_without_speech_is_not_speech() -> None:
     pytest.importorskip("torch")
     detector = SileroDetector.load()
-    found = [clip.name for clip in non_speech_clips() if detector.detect(clip.audio)]
+    found = [
+        (clip.kind, clip.level_dbfs) for clip in non_speech_clips() if detector.detect(clip.audio)
+    ]
     assert found == []
 
 
@@ -75,13 +66,6 @@ def test_speech_is_padded_and_short_sounds_are_ignored() -> None:
     assert len(segments) == 1
     assert segments[0].start / RATE == pytest.approx(0.7, abs=0.05)
     assert segments[0].end / RATE == pytest.approx(2.3, abs=0.05)
-
-
-def test_a_second_recording_is_not_influenced_by_the_first() -> None:
-    pytest.importorskip("torch")
-    detector = _scripted_detector([(1.0, 2.0)], seconds=3.0)
-    audio = np.zeros(3 * RATE, dtype=np.float32)
-    assert detector.detect(audio) == detector.detect(audio)
 
 
 def test_long_speech_is_cut_at_a_pause() -> None:

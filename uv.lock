@@ -919,6 +919,7 @@ dependencies = [
 
 [package.optional-dependencies]
 asr = [
+    { name = "safetensors" },
     { name = "silero-vad" },
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
@@ -927,6 +928,7 @@ asr = [
 train = [
     { name = "accelerate" },
     { name = "peft" },
+    { name = "safetensors" },
     { name = "silero-vad" },
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
@@ -953,6 +955,7 @@ requires-dist = [
     { name = "polyglotspeech", extras = ["asr"], marker = "extra == 'train'" },
     { name = "pyarrow", specifier = ">=23.0.1,<24" },
     { name = "rapidfuzz", specifier = ">=3.9.7,<4" },
+    { name = "safetensors", marker = "extra == 'asr'", specifier = ">=0.8.0" },
     { name = "silero-vad", marker = "extra == 'asr'", specifier = ">=6.3" },
     { name = "soundfile", specifier = ">=0.14.0" },
     { name = "torch", marker = "extra == 'asr'", specifier = ">=2.8", index = "https://download.pytorch.org/whl/cpu" },
