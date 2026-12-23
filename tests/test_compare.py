@@ -218,3 +218,25 @@ def test_stored_baseline_run_loads_and_reproduces_its_wer() -> None:
 def test_unreadable_runs_are_reported(tmp_path: Path) -> None:
     with pytest.raises(ComparisonError, match="not a readable evaluation run"):
         compare.load_run(tmp_path)
+
+
+def test_two_models_may_handle_long_audio_differently_but_not_search_differently() -> None:
+    def run(model: str, long_form: str, beams: int = 1) -> Run:
+        decoding = {"num_beams": beams, "max_new_tokens": 440, "long_form": long_form}
+        return make_run([1, 2] * 15, _singletons(30), model=model, decoding=decoding)
+
+    compare.check_comparable(run("a", "sequential"), run("b", "chunks"))
+    with pytest.raises(ComparisonError, match="decoding"):
+        compare.check_comparable(run("a", "sequential"), run("a", "chunks"))
+    with pytest.raises(ComparisonError, match="decoding"):
+        compare.check_comparable(run("a", "sequential"), run("b", "chunks", beams=5))
+
+
+def test_a_different_precision_is_listed_and_older_runs_count_as_their_device_default() -> None:
+    older, fp16, fp32 = (
+        make_run([1], [0]),
+        make_run([1], [0], precision="fp16"),
+        make_run([1], [0], precision="fp32"),
+    )
+    assert compare.environment_differences(older, fp16) == {}
+    assert compare.environment_differences(fp16, fp32) == {"precision": ["fp16", "fp32"]}

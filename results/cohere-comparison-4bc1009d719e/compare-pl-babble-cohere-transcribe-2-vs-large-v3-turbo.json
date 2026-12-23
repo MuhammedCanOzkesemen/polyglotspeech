@@ -1,0 +1,590 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": 5.0,
+    "precision": "fp16"
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": 5.0,
+    "precision": "fp16"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.30424528301886794,
+      "low": 0.27479023740889974,
+      "high": 0.3342054956188695
+    },
+    "candidate": {
+      "estimate": 0.09821428571428571,
+      "low": 0.0833479103450372,
+      "high": 0.11404880071990528
+    },
+    "difference": {
+      "estimate": -0.20603099730458221,
+      "low": -0.22726564060121926,
+      "high": -0.1847713227436828
+    },
+    "relative_change": {
+      "estimate": -0.67718715393134,
+      "low": -0.7102536023410346,
+      "high": -0.6421757754654632
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.1581854138529809,
+      "low": 0.13816758941501958,
+      "high": 0.17929791999400144
+    },
+    "candidate": {
+      "estimate": 0.05305807447424272,
+      "low": 0.04343803570220099,
+      "high": 0.06374666309688462
+    },
+    "difference": {
+      "estimate": -0.10512733937873818,
+      "low": -0.12158772835676926,
+      "high": -0.08925369713222726
+    },
+    "relative_change": {
+      "estimate": -0.6645830157036133,
+      "low": -0.710762502943149,
+      "high": -0.6112291936871085
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.30424528301886794,
+      "cer": 0.1581854138529809,
+      "substitution_rate": 0.2151280323450135,
+      "deletion_rate": 0.03975741239892183,
+      "insertion_rate": 0.049359838274932614,
+      "substitution_categories": {
+        "number": 49,
+        "diacritics": 10,
+        "ending": 139,
+        "similar": 242,
+        "other": 837
+      },
+      "word_boundary_errors": 5,
+      "decoding_failures": {
+        "empty": [
+          179,
+          249
+        ],
+        "truncated": [
+          59,
+          103,
+          132,
+          142,
+          146,
+          228,
+          311
+        ],
+        "overlong": [
+          186,
+          199,
+          267
+        ],
+        "repetition": [
+          186,
+          258
+        ]
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "w",
+          "hypothesis": "z",
+          "count": 4
+        },
+        {
+          "reference": "budowle",
+          "hypothesis": "budowę",
+          "count": 3
+        },
+        {
+          "reference": "do",
+          "hypothesis": "z",
+          "count": 3
+        },
+        {
+          "reference": "iż",
+          "hypothesis": "że",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "w",
+          "hypothesis": "na",
+          "count": 3
+        },
+        {
+          "reference": "z",
+          "hypothesis": "w",
+          "count": 3
+        },
+        {
+          "reference": "buddy",
+          "hypothesis": "buddhy",
+          "count": 2
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 2
+        },
+        {
+          "reference": "do",
+          "hypothesis": "w",
+          "count": 2
+        },
+        {
+          "reference": "dwa",
+          "hypothesis": "2",
+          "count": 2
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 2
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 2
+        },
+        {
+          "reference": "filipińskiego",
+          "hypothesis": "filipijskiego",
+          "count": 2
+        },
+        {
+          "reference": "i",
+          "hypothesis": "niż",
+          "count": 2
+        },
+        {
+          "reference": "i",
+          "hypothesis": "pierwszej",
+          "count": 2
+        },
+        {
+          "reference": "jej",
+          "hypothesis": "i",
+          "count": 2
+        },
+        {
+          "reference": "lakkha",
+          "hypothesis": "lack",
+          "count": 2
+        },
+        {
+          "reference": "mahajany",
+          "hypothesis": "machajny",
+          "count": 2
+        },
+        {
+          "reference": "manieryzmy",
+          "hypothesis": "manieryzm",
+          "count": 2
+        },
+        {
+          "reference": "mniej",
+          "hypothesis": "nie",
+          "count": 2
+        },
+        {
+          "reference": "np",
+          "hypothesis": "przykład",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.09821428571428571,
+      "cer": 0.05305807447424272,
+      "substitution_rate": 0.0747978436657682,
+      "deletion_rate": 0.015330188679245283,
+      "insertion_rate": 0.008086253369272238,
+      "substitution_categories": {
+        "number": 28,
+        "diacritics": 5,
+        "ending": 65,
+        "similar": 92,
+        "other": 254
+      },
+      "word_boundary_errors": 1,
+      "decoding_failures": {
+        "empty": [
+          246
+        ],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "30",
+          "hypothesis": "trzydziestu",
+          "count": 3
+        },
+        {
+          "reference": "40",
+          "hypothesis": "czterdziestu",
+          "count": 3
+        },
+        {
+          "reference": "blogger",
+          "hypothesis": "bloger",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "piwem",
+          "hypothesis": "filem",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "tysiące",
+          "hypothesis": "tysiącem",
+          "count": 3
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "budowle",
+          "hypothesis": "budowę",
+          "count": 2
+        },
+        {
+          "reference": "cel",
+          "hypothesis": "celów",
+          "count": 2
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 2
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 2
+        },
+        {
+          "reference": "m",
+          "hypothesis": "metrów",
+          "count": 2
+        },
+        {
+          "reference": "molla",
+          "hypothesis": "mola",
+          "count": 2
+        },
+        {
+          "reference": "odniosła",
+          "hypothesis": "odniosł",
+          "count": 2
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 2
+        },
+        {
+          "reference": "polo",
+          "hypothesis": "polu",
+          "count": 2
+        },
+        {
+          "reference": "prawosławie",
+          "hypothesis": "prawosławieństwo",
+          "count": 2
+        },
+        {
+          "reference": "prosimy",
+          "hypothesis": "musimy",
+          "count": 2
+        },
+        {
+          "reference": "te",
+          "hypothesis": "tę",
+          "count": 2
+        },
+        {
+          "reference": "upierzenie",
+          "hypothesis": "ubierzenie",
+          "count": 2
+        },
+        {
+          "reference": "wojnie",
+          "hypothesis": "wojny",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.37310195227765725,
+          "candidate_wer": 0.1393709327548807
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.27951807228915665,
+          "candidate_wer": 0.0819277108433735
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.20728291316526612,
+          "candidate_wer": 0.056022408963585436
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 0.34850455136540964,
+          "candidate_wer": 0.12613784135240572
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.29765821559899364,
+          "candidate_wer": 0.0940584478420747
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 271,
+      "utterances_worse": 5,
+      "utterances_unchanged": 62,
+      "largest_improvements": [
+        {
+          "row_index": 228,
+          "baseline_errors": 25,
+          "candidate_errors": 4,
+          "reference": "jamie siminoff będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działalność gdy jego dzwonek u drzwi nie był słyszalny ze sklepu w warsztacie",
+          "baseline": "współpraca zgodnie z sprawami jest to",
+          "candidate": "jamie simeon będący dyrektorem generalnym ring wcześniej zwrócił uwagę że firma rozpoczęła działalność gdy jego dzwonek do drzwi nie był słyszalny do sprawy w warsztacie"
+        },
+        {
+          "row_index": 179,
+          "baseline_errors": 25,
+          "candidate_errors": 9,
+          "reference": "kuchnia jawajska teraz łatwo dostępna na całym archipelagu obejmuje prosto przyprawione dania a ulubione dodatki jawajczyków to orzeszki ziemne papryczki chilli i różne aromatyczne przyprawy",
+          "baseline": "",
+          "candidate": "kuchnia jajańska która jest łatwo dostępna na całym atlantyku obejmuje prosto przygotowane dania a ulubione dodatki jajańskich to sztuki ziemne papryki i różne aromatyczne przyprawy"
+        },
+        {
+          "row_index": 237,
+          "baseline_errors": 17,
+          "candidate_errors": 2,
+          "reference": "w stanach zjednoczonych zarejestrowano około 400 tysięcy przypadków stwardnienia rozsianego co czyni je najczęściej występującą chorobą neurologiczną wśród ludzi dorosłych w młodym i średnim przedziale wiekowym",
+          "baseline": "w stanach zjednoczonych zarejestrowano około 400 tysięcy przypadków spawienia roszcjanego co się niej w tym czasie występujących podglomu neuro lubicjność których ludzi dorosłych młodych i świetlnych przypadków",
+          "candidate": "w stanach zjednoczonych zarejestrowano około 400 tysięcy przypadków stwardnienia rozsianego co czyni je najczęściej występującą chorobą neurologiczną wśród ludzi dorosłych w młodym i średnim przekolorowym wieku"
+        },
+        {
+          "row_index": 16,
+          "baseline_errors": 18,
+          "candidate_errors": 4,
+          "reference": "arly velasquez z meksyku zajął piętnaste miejsce w supergigancie w kategorii siedzącej mężczyzn adam hall z nowej zelandii zajął dziewiąte miejsce w supergigancie w kategorii stojącej mężczyzn",
+          "baseline": "andrew velázquez w meksyku zajął pierwszym zafel w tej chwili w tej chwili mężczyzn adam holt z nowej zbawdy w tej chwili w tej chwili mężczyzn",
+          "candidate": "andrew velasquez z meksyku zajął 15 miejsce w supergigancie w kategorii siedzącej mężczyzn adam hall z nowej zelandii zajął 9 miejsce w supergigancie w kategorii siedzącej mężczyzn"
+        },
+        {
+          "row_index": 152,
+          "baseline_errors": 14,
+          "candidate_errors": 0,
+          "reference": "jeśli wybierzesz się na arktykę lub antarktydę zimą przeżyjesz noc polarną podczas której słońce nie wschodzi nad horyzontem",
+          "baseline": "jeśli wybierzesz się na arktykę i antarktydę winą przeżyjesz noszkolarną podczas której słończenie wschodzi nad horyzontem nie korzystasz na pokrytanie że on już nie",
+          "candidate": "jeśli wybierzesz się na arktykę lub antarktydę zimą przeżyjesz noc polarną podczas której słońce nie wschodzi nad horyzontem"
+        },
+        {
+          "row_index": 199,
+          "baseline_errors": 16,
+          "candidate_errors": 2,
+          "reference": "gdy dzwonisz do osoby która jest tysiące mil od ciebie używasz satelity",
+          "baseline": "dzwonić do osoby która jest tysiącem z od ciebie może być z akademickim ja mam na ruchu która jest z nami",
+          "candidate": "gdy dzwonisz do osoby która jest tysiącem od ciebie używasz satelity"
+        },
+        {
+          "row_index": 22,
+          "baseline_errors": 16,
+          "candidate_errors": 3,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "postrzega że nikt nie jest w stanie dać gwarancji i że tych obiektych które w tym momencie działania iraku powołują krew zbomina te wybiegki dosnącej przemocy być zagrożeniem chaosu",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojny na tle wybuchu rosnącej przemocy bez zagrożeniu chaosem"
+        },
+        {
+          "row_index": 87,
+          "baseline_errors": 16,
+          "candidate_errors": 3,
+          "reference": "izrael domaga się trwałej obecności militarnej w dolinie przez dziesięć lat po podpisaniu porozumienia a ap wyraża zgodę na taką obecność tylko na pięć lat",
+          "baseline": "izrael domaga się odpałego do końca medytalnej dolinie w przypadku obostrzenia zorozumienia na automotę a ap wyrażał wkodę na taką uczestnictwo na kieńcach",
+          "candidate": "izrael domaga się trwałej obecności militarnej w dolinie przez 10 lat po podpisaniu porozumienia a at wyraża zgodę na taką obecność tylko na 5 lat"
+        },
+        {
+          "row_index": 105,
+          "baseline_errors": 18,
+          "candidate_errors": 5,
+          "reference": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają za molestowanie często mogą być śledzone chwytane za ręce itp",
+          "baseline": "kobiety powinny wiedzieć o żadnicy kulturalnym a spodowe zachowanie które mają na podestowanie szczęśnomu do mieszkańców jak w tym samym zadawnej intersorciach",
+          "candidate": "kobiety powinny wiedzieć że różnice kulturowe mogą spowodować zachowania które uznają za molestowanie często mogą być kradzione gdy to nazywającej cenią"
+        },
+        {
+          "row_index": 174,
+          "baseline_errors": 17,
+          "candidate_errors": 4,
+          "reference": "zima może być bardziej mroźna niż się wydaje temperatura rzadko spada poniżej zera ale w połączeniu z wiatrem i wilgocią odczucie chłodu jest większe niż pokazuje termometr",
+          "baseline": "widzima może być bardziej mroźna niż się wydaje centraktura rzadko składa poni na ziara ale w położeniu z biartem i ziakociąg ludzie chłodzą zwiększe niż na to jeszcze momenty",
+          "candidate": "zima może być bardziej mroźna niż się wydaje temperatura rzadko spada poniżej zera ale w połączeniu z wiatrem i wilgocią odbicie chłodu jest większe niż przypomnijesz w termometrze"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 116,
+          "baseline_errors": 7,
+          "candidate_errors": 8,
+          "reference": "niektóre festiwale oferują miejsca biwakowe przeznaczone dla rodzin z małymi dziećmi",
+          "baseline": "niektóre festiwany oferują miejsce obywatury oznaczone dla rodzin i moich wierzyń",
+          "candidate": "niektóre festiwale oferują dostęp do kultury znaczonej dla różnych osób"
+        },
+        {
+          "row_index": 175,
+          "baseline_errors": 4,
+          "candidate_errors": 5,
+          "reference": "powierzchnia parku obejmuje 19500 km2 i dzieli się na 14 różnych ekostref charakteryzujących się odmienną florą i fauną",
+          "baseline": "powierzchnia parku obejmuje 19,5 tys km2 i dzieli się na 14 różnych ekostrych charakteryzujących się ogólną florą i fauną",
+          "candidate": "powierzchnia parku obejmuje 19,5 tysiąca kilometrów kwadratowych i dzieli się na 14 różnych ekosystemów charakteryzujących się odmienną florą i fauną"
+        },
+        {
+          "row_index": 235,
+          "baseline_errors": 2,
+          "candidate_errors": 3,
+          "reference": "mimo że w domu przebywały trzy osoby gdy uderzył w niego samochód żadna z nich nie odniosła obrażeń",
+          "baseline": "mimo że w domu przytąpłyły trzy osoby gdy uderzył w niego samochód żadna z nich nie odniosła obrony",
+          "candidate": "mimo że w domu przepływały trzy osoby gdy uderzył w niego samochód żaden z nich nie odniósł obrażeń"
+        },
+        {
+          "row_index": 285,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często ferują najsurowsze oceny",
+          "baseline": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny",
+          "candidate": "bloger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny"
+        },
+        {
+          "row_index": 310,
+          "baseline_errors": 3,
+          "candidate_errors": 4,
+          "reference": "to jest piąty cep martellyego w cztery lata",
+          "baseline": "to jest piąty cep matylego w tary latach",
+          "candidate": "to jest piąty cel martellego w półtorej latach"
+        }
+      ]
+    }
+  }
+}

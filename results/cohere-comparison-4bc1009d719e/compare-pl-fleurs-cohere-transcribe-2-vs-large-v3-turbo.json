@@ -1,0 +1,590 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.05508760107816712,
+      "low": 0.04591148619012027,
+      "high": 0.06490180413602957
+    },
+    "candidate": {
+      "estimate": 0.027628032345013476,
+      "low": 0.021038991555287843,
+      "high": 0.03499019674706355
+    },
+    "difference": {
+      "estimate": -0.02745956873315364,
+      "low": -0.03487851798883635,
+      "high": -0.020590228096631958
+    },
+    "relative_change": {
+      "estimate": -0.49847094801223246,
+      "low": -0.5913320407722452,
+      "high": -0.4022980365341409
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.018835616438356163,
+      "low": 0.014254157262401033,
+      "high": 0.02411530531936712
+    },
+    "candidate": {
+      "estimate": 0.012420412888288636,
+      "low": 0.008082549161273114,
+      "high": 0.017599477876976292
+    },
+    "difference": {
+      "estimate": -0.006415203550067528,
+      "low": -0.010113102826289364,
+      "high": -0.002515864770556065
+    },
+    "relative_change": {
+      "estimate": -0.34058898847631247,
+      "low": -0.517209435115486,
+      "high": -0.1426842106066712
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.05508760107816712,
+      "cer": 0.018835616438356163,
+      "substitution_rate": 0.04615902964959569,
+      "deletion_rate": 0.00488544474393531,
+      "insertion_rate": 0.004043126684636119,
+      "substitution_categories": {
+        "number": 28,
+        "diacritics": 10,
+        "ending": 46,
+        "similar": 127,
+        "other": 63
+      },
+      "word_boundary_errors": 2,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "tybetański",
+          "hypothesis": "tibetański",
+          "count": 4
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "passę",
+          "hypothesis": "pasę",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "turystami",
+          "hypothesis": "torystami",
+          "count": 3
+        },
+        {
+          "reference": "tysiące",
+          "hypothesis": "tysiącem",
+          "count": 3
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "auckland",
+          "hypothesis": "oakland",
+          "count": 2
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 2
+        },
+        {
+          "reference": "dwa",
+          "hypothesis": "2",
+          "count": 2
+        },
+        {
+          "reference": "jest",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "mahajany",
+          "hypothesis": "machajny",
+          "count": 2
+        },
+        {
+          "reference": "manili",
+          "hypothesis": "manilii",
+          "count": 2
+        },
+        {
+          "reference": "na",
+          "hypothesis": "nad",
+          "count": 2
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 2
+        },
+        {
+          "reference": "przybywający",
+          "hypothesis": "przebywający",
+          "count": 2
+        },
+        {
+          "reference": "singh",
+          "hypothesis": "sing",
+          "count": 2
+        },
+        {
+          "reference": "strzeleckiego",
+          "hypothesis": "strzeckiego",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.027628032345013476,
+      "cer": 0.012420412888288636,
+      "substitution_rate": 0.022742587601078168,
+      "deletion_rate": 0.0020215633423180594,
+      "insertion_rate": 0.0028638814016172507,
+      "substitution_categories": {
+        "number": 27,
+        "diacritics": 8,
+        "ending": 21,
+        "similar": 53,
+        "other": 26
+      },
+      "word_boundary_errors": 1,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "30",
+          "hypothesis": "trzydziestu",
+          "count": 3
+        },
+        {
+          "reference": "blogger",
+          "hypothesis": "bloger",
+          "count": 3
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "15",
+          "hypothesis": "piętnastu",
+          "count": 2
+        },
+        {
+          "reference": "40",
+          "hypothesis": "czterdziestu",
+          "count": 2
+        },
+        {
+          "reference": "6",
+          "hypothesis": "sześć",
+          "count": 2
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "honsiu",
+          "hypothesis": "honshū",
+          "count": 2
+        },
+        {
+          "reference": "mahajany",
+          "hypothesis": "mahayany",
+          "count": 2
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 2
+        },
+        {
+          "reference": "strzeleckiego",
+          "hypothesis": "strzelskiego",
+          "count": 2
+        },
+        {
+          "reference": "te",
+          "hypothesis": "tę",
+          "count": 2
+        },
+        {
+          "reference": "ziemie",
+          "hypothesis": "ziemię",
+          "count": 2
+        },
+        {
+          "reference": "łupieżcze",
+          "hypothesis": "łupieszcze",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.055856832971800434,
+          "candidate_wer": 0.026030368763557483
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.05542168674698795,
+          "candidate_wer": 0.028380187416331994
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.047619047619047616,
+          "candidate_wer": 0.028011204481792718
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 0.06631989596879063,
+          "candidate_wer": 0.053315994798439535
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.05341590865105477,
+          "candidate_wer": 0.023804915811883105
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 120,
+      "utterances_worse": 17,
+      "utterances_unchanged": 201,
+      "largest_improvements": [
+        {
+          "row_index": 316,
+          "baseline_errors": 7,
+          "candidate_errors": 0,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek podjęte w tym momencie działania iraku położą kres w wojnie nad religijnym rosnąc jej przemocy bądź zagrożeniu chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem"
+        },
+        {
+          "row_index": 238,
+          "baseline_errors": 6,
+          "candidate_errors": 1,
+          "reference": "potem inicjatywę przejął lakkha singh śpiewając badżany",
+          "baseline": "potem inicjatywę przyjął lach ha sing zbiewając bajany",
+          "candidate": "potem inicjatywę przejął lakha singh śpiewając badżany"
+        },
+        {
+          "row_index": 16,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "arly velasquez z meksyku zajął piętnaste miejsce w supergigancie w kategorii siedzącej mężczyzn adam hall z nowej zelandii zajął dziewiąte miejsce w supergigancie w kategorii stojącej mężczyzn",
+          "baseline": "arli velázquez z meksyku zajął 15 miejsce w supergigancie w kategorii siedzącej mężczyzn adam hall z nowej zelandii zajął 9 miejsce w supergigancie w kategorii siedzącej mężczyzn",
+          "candidate": "arlie velasquez z meksyku zajął piętnaste miejsce w supergigancie w kategorii siedzącej mężczyzn adam hall z nowej zelandii zajął dziewiąte miejsce w supergigancie w kategorii stojącej mężczyzn"
+        },
+        {
+          "row_index": 25,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli trzynaste miejsce w supergigancie jong seork park z korei południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących",
+          "baseline": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli 13 miejsce w supergigancie yongseorg park z korei południowej zajął 24 miejsce w supergigancie w kategorii zawodników siedzących",
+          "candidate": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli trzynaste miejsce w supergigancie jong seok park z korei południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących"
+        },
+        {
+          "row_index": 78,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "nie wiem czy macie tego świadomość ale większość towarów z ameryki środkowej trafiła do tego kraju bez żadnych opłat celnych",
+          "baseline": "nie wiem czy mając tego świadomość ale większość towary z ameryki środkowej trafia do tego kraju bez żadnych opłacalnych",
+          "candidate": "nie wiem czy macie tego świadomość ale większość towarów z ameryki środkowej trafia do tego kraju bez żadnych opłat celnych"
+        },
+        {
+          "row_index": 102,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojny nad religijnym rosnącej przemocy bądź zagrożeniem chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem"
+        },
+        {
+          "row_index": 287,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się medalowym podium",
+          "baseline": "mając tylko 18 medali dziennie wiele krajów nie stuwało upracować ją na medalowym podium",
+          "candidate": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się na medalowym podium"
+        },
+        {
+          "row_index": 110,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "w założeniu buddyzm tybetański jest bardzo prosty w jego skład wchodzi joga kundalini medytacja i ścieżka wszechogarniającej miłości",
+          "baseline": "w założeniu buddhyzm tibetański jest bardzo prosty w jego skład wchodzi yoga kundalini medytacja i ścieżka przeogadniającej miłości",
+          "candidate": "w założeniu buddyzm tybetański jest bardzo prosty w jego skład wchodzi joga kundalini medytacja i ścieżka przeogarniającej miłości"
+        },
+        {
+          "row_index": 151,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "robin uthappa wykonał rekordowy wynik w inningach trafił 11 czwórek i 2 szóstki osiągając 70 runów w 41 rozegranych piłkach",
+          "baseline": "robin utapa wykonał rekordowy wynik w inningach trafił 11 4 i 2 6 osiągając 70 ranów w 41 rozegranych piłkach",
+          "candidate": "robin utapa wykonał rekordowy wynik w inningach trafił 11 czwórek i 2 szóstki osiągając 70 runów w 41 rozegranych piłkach"
+        },
+        {
+          "row_index": 161,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "nhk doniosło też iż elektrownia atomowa kashiwazaki kariwa w prefekturze niigata działa tak jak zwykle",
+          "baseline": "nhk doniosło też iż elektrownia atomowa kashiva zaki kariwa w prefekturze nigata działa tak jak zwykle",
+          "candidate": "nhk doniosło też iż elektrownia atomowa kashiwazaki kariwa w prefekturze niigata działa tak jak zwykle"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 175,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "powierzchnia parku obejmuje 19500 km2 i dzieli się na 14 różnych ekostref charakteryzujących się odmienną florą i fauną",
+          "baseline": "powierzchnia parku obejmuje 19,5 tys km2 i dzieli się na 14 różnych ekostref charakteryzujących się odmienną florą i fauną",
+          "candidate": "powierzchnia parku obejmuje 19,5 tysiąca kilometrów kwadratowych i dzieli się na czternaście różnych ekostref charakteryzujących się odmienną florą i fauną"
+        },
+        {
+          "row_index": 12,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żer po zapachu",
+          "baseline": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żer po zapachu",
+          "candidate": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia nażer po zapachu"
+        },
+        {
+          "row_index": 17,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "złoty medalista olimpijski miał wystartować na 100 m i 200 m stylem dowolnym oraz w trzech sztafetach podczas igrzysk wspólnoty narodów ale ponieważ narzekał na swoją formę pojawiły się wątpliwości co do jego spodziewanych wyników",
+          "baseline": "złoty medalista olimpijski miał wystartować na 100 m i 200 m w stylem dowolnym oraz w trzech sztafetach podczas igrzysk wspólnoty narodów ale ponieważ narzekał na swoją formę pojawiły się wątpliwości co do jego spodziewanych wyników",
+          "candidate": "złoty medalista olimpijski miał wystartować na 100 metrów i 200 metrów w stylem dowolnym oraz w trzech sztafetach podczas igrzysk wspólnoty narodów ale ponieważ narzekał na swoją formę pojawiły się wątpliwości co do jego spodziewanych wyników"
+        },
+        {
+          "row_index": 9,
+          "baseline_errors": 2,
+          "candidate_errors": 3,
+          "reference": "zgubiłem siostrę i jej koleżankę a po drodze minąłem dwie niepełnosprawne osoby na wózkach które przeskakiwali i popychali ludzie powiedział armand versace",
+          "baseline": "zgubiłem siostra i koleżankę a po drodze minąłem dwie niepełnosprawne osoby na wózkach które przeskakiwali i popychali ludzie powiedział armand versace",
+          "candidate": "zgubiłem siostrę i koleżankę a po drodze minąłem dwie niepełnosprawne osoby na wózkach które przeskakiwali i popychali ludzie powiedział arman belsace"
+        },
+        {
+          "row_index": 33,
+          "baseline_errors": 2,
+          "candidate_errors": 3,
+          "reference": "japonia posiada prawie 7000 wysp z których największa to honsiu co czyni z niej siódmą co do wielkości wyspę na świecie",
+          "baseline": "japonia posiada prawie 7 tysięcy wysp z których największa to honsiu co czyni z niej siódmą co do wielkości wyspę na świecie",
+          "candidate": "japonia posiada prawie 7 tysięcy wysp z których największa to honshū co czyni z niej siódmą co do wielkości wyspę na świecie"
+        },
+        {
+          "row_index": 80,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "na przykład nauka i kontakty z innymi są proponowane jako ważne powody korzystania z internetu james i in 1995",
+          "baseline": "na przykład nauka i kontakty z innymi są proponowane jako ważne powody skorzystania z internetu james i in 1995",
+          "candidate": "na przykład nauka i kontakty z innymi są proponowane jako ważne powody skorzystania z internetu james i inn 1995"
+        },
+        {
+          "row_index": 84,
+          "baseline_errors": 2,
+          "candidate_errors": 3,
+          "reference": "safari jest najpewniej największą atrakcją turystyczną w afryce i najważniejszym wydarzeniem dla wielu zwiedzających",
+          "baseline": "safari jest na pewno największą atrakcją turystyczną w afryce i najważniejszym wydarzeniem dla wielu zwiedzających",
+          "candidate": "safari jest na pewno i największą atrakcją turystyczną w afryce i najważniejszym wydarzeniem dla wielu zwiedzających"
+        },
+        {
+          "row_index": 107,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często ferują najsurowsze oceny",
+          "baseline": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny",
+          "candidate": "bloger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny"
+        },
+        {
+          "row_index": 141,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na 100 stóp",
+          "baseline": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na 100 stóp",
+          "candidate": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na sto stóp"
+        },
+        {
+          "row_index": 149,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "krokodyle różańcowe nie prowadzą aktywnego życia w oceanach ich podstawowym środowiskiem życia są ujścia rzek na północ od rockhampton",
+          "baseline": "krokodyle różańcowe nie prowadzą aktywnego życia w oceanach ich podstawowym środowiskiem życia są uściarze rzek na północ od rockhampton",
+          "candidate": "krokodyle różańcowe nie prowadzą aktywnego życia w oceanach ich podstawowym środowiskiem życia są u ścieżek na północ od rockhampton"
+        }
+      ]
+    }
+  }
+}

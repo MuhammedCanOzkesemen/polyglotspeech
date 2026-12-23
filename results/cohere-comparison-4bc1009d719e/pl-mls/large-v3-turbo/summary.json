@@ -1,0 +1,64 @@
+{
+  "config": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "4bc1009d719e503a56810f2b237a1fe9b2849aad"
+  },
+  "elapsed_seconds": 161.69349926899986,
+  "metrics": {
+    "num_utterances": 512,
+    "audio_hours": 2.0773138194444445,
+    "wer": 0.05669213704707912,
+    "cer": 0.015372661644078132,
+    "words": {
+      "hits": 15408,
+      "substitutions": 680,
+      "deletions": 140,
+      "insertions": 100,
+      "reference_length": 16228
+    },
+    "chars": {
+      "hits": 100404,
+      "substitutions": 551,
+      "deletions": 719,
+      "insertions": 293,
+      "reference_length": 101674
+    },
+    "empty_hypotheses": 0,
+    "long_form_utterances": 0
+  }
+}

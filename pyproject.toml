@@ -28,7 +28,7 @@ asr = [
     # Below 7: pipeline/silero.py defines the network of version 6. MIT; needs only packaging and torch.
     "silero-vad>=6.3,<7",
     "torch>=2.8",
-    "transformers>=5",
+    "transformers>=5.27",  # the first release with Cohere Transcribe 2
 ]
 # Fine-tuning on a GPU notebook (Kaggle/Colab); not installed on the development machine.
 train = [
@@ -97,7 +97,16 @@ ignore_missing_imports = true
 
 # Optional "asr" and "train" extras: installed in CI, absent on the Windows development machine.
 [[tool.mypy.overrides]]
-module = ["torch", "torch.*", "transformers", "transformers.*", "peft", "peft.*"]
+module = [
+    "torch",
+    "torch.*",
+    "transformers",
+    "transformers.*",
+    "tokenizers",
+    "tokenizers.*",
+    "peft",
+    "peft.*",
+]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

@@ -112,6 +112,7 @@ class RunConfig:
     dataset_repo_id: str = FLEURS_REPO_ID
     adapter: AdapterSpec | None = None  # LoRA adapter merged into the model, if any
     babble_snr_db: float | None = None  # competing talkers added to the audio, if any
+    precision: str | None = None  # of the model's weights and arithmetic, e.g. fp16
 
 
 def evaluate(
@@ -219,6 +220,7 @@ def _config_dict(config: RunConfig) -> dict[str, Any]:
         "dataset": {"repo_id": config.dataset_repo_id, "revision": config.dataset_revision},
         "normalizer_version": config.normalizer_version,
         "babble_snr_db": config.babble_snr_db,
+        "precision": config.precision,
     }
 
 

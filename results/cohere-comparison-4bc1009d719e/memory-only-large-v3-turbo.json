@@ -1,0 +1,58 @@
+{
+  "route": {
+    "pl": "large-v3-turbo",
+    "en": "large-v3-turbo",
+    "tr": "large-v3-turbo"
+  },
+  "models": {
+    "large-v3-turbo": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    }
+  },
+  "precision": {
+    "large-v3-turbo": "fp16"
+  },
+  "batch_size": 1,
+  "utterances": {
+    "pl": 16,
+    "en": 16,
+    "tr": 16
+  },
+  "longest_seconds": {
+    "pl": 22.62,
+    "en": 31.74,
+    "tr": 32.04
+  },
+  "gpu_memory_after_loading_gb": {
+    "allocated": 1.619,
+    "peak_allocated": 1.619,
+    "peak_reserved": 1.755,
+    "device_used": 1.865,
+    "device_total": 15.636
+  },
+  "gpu_memory_gb": {
+    "allocated": 1.628,
+    "peak_allocated": 1.694,
+    "peak_reserved": 1.9,
+    "device_used": 2.044,
+    "device_total": 15.636
+  },
+  "peak_host_memory_gb": 2.789,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "4bc1009d719e503a56810f2b237a1fe9b2849aad"
+  }
+}

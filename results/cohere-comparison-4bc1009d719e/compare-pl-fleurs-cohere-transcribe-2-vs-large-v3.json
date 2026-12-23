@@ -1,0 +1,590 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16"
+  },
+  "environment_differences": {},
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.05121293800539083,
+      "low": 0.042184389281228765,
+      "high": 0.06120410008414226
+    },
+    "candidate": {
+      "estimate": 0.027628032345013476,
+      "low": 0.021038991555287843,
+      "high": 0.03499019674706355
+    },
+    "difference": {
+      "estimate": -0.02358490566037736,
+      "low": -0.031214938427366726,
+      "high": -0.01651904127769172
+    },
+    "relative_change": {
+      "estimate": -0.4605263157894737,
+      "low": -0.563468106540862,
+      "high": -0.3523121562601101
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.018087979934400925,
+      "low": 0.013551751491258798,
+      "high": 0.02339197821138082
+    },
+    "candidate": {
+      "estimate": 0.012420412888288636,
+      "low": 0.008082549161273114,
+      "high": 0.017599477876976292
+    },
+    "difference": {
+      "estimate": -0.00566756704611229,
+      "low": -0.0092460893940055,
+      "high": -0.0019086172339762423
+    },
+    "relative_change": {
+      "estimate": -0.31333333333333335,
+      "low": -0.49152695159713167,
+      "high": -0.11204343397438023
+    },
+    "conclusion": "better",
+    "clusters": 143,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.05121293800539083,
+      "cer": 0.018087979934400925,
+      "substitution_rate": 0.0409366576819407,
+      "deletion_rate": 0.005390835579514825,
+      "insertion_rate": 0.00488544474393531,
+      "substitution_categories": {
+        "number": 28,
+        "diacritics": 10,
+        "ending": 39,
+        "similar": 93,
+        "other": 73
+      },
+      "word_boundary_errors": 8,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiem",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "osiemnaście",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "buddy",
+          "hypothesis": "buddhy",
+          "count": 2
+        },
+        {
+          "reference": "casa",
+          "hypothesis": "casabranca",
+          "count": 2
+        },
+        {
+          "reference": "cztery",
+          "hypothesis": "4",
+          "count": 2
+        },
+        {
+          "reference": "dwa",
+          "hypothesis": "2",
+          "count": 2
+        },
+        {
+          "reference": "ekostref",
+          "hypothesis": "ekostrew",
+          "count": 2
+        },
+        {
+          "reference": "honsiu",
+          "hypothesis": "honsyu",
+          "count": 2
+        },
+        {
+          "reference": "iż",
+          "hypothesis": "że",
+          "count": 2
+        },
+        {
+          "reference": "je",
+          "hypothesis": "jest",
+          "count": 2
+        },
+        {
+          "reference": "manili",
+          "hypothesis": "manilii",
+          "count": 2
+        },
+        {
+          "reference": "passę",
+          "hypothesis": "pasję",
+          "count": 2
+        },
+        {
+          "reference": "pociągnie",
+          "hypothesis": "nie",
+          "count": 2
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 2
+        },
+        {
+          "reference": "polo",
+          "hypothesis": "polu",
+          "count": 2
+        },
+        {
+          "reference": "przejął",
+          "hypothesis": "przyjął",
+          "count": 2
+        },
+        {
+          "reference": "strzeleckiego",
+          "hypothesis": "strzelackiego",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.027628032345013476,
+      "cer": 0.012420412888288636,
+      "substitution_rate": 0.022742587601078168,
+      "deletion_rate": 0.0020215633423180594,
+      "insertion_rate": 0.0028638814016172507,
+      "substitution_categories": {
+        "number": 27,
+        "diacritics": 8,
+        "ending": 21,
+        "similar": 53,
+        "other": 26
+      },
+      "word_boundary_errors": 1,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "30",
+          "hypothesis": "trzydziestu",
+          "count": 3
+        },
+        {
+          "reference": "blogger",
+          "hypothesis": "bloger",
+          "count": 3
+        },
+        {
+          "reference": "cañitas",
+          "hypothesis": "canitas",
+          "count": 3
+        },
+        {
+          "reference": "chilli",
+          "hypothesis": "chili",
+          "count": 3
+        },
+        {
+          "reference": "crocodile",
+          "hypothesis": "krokodile",
+          "count": 3
+        },
+        {
+          "reference": "dziesięć",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "ferują",
+          "hypothesis": "oferują",
+          "count": 3
+        },
+        {
+          "reference": "osiemdziesiąt",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "15",
+          "hypothesis": "piętnastu",
+          "count": 2
+        },
+        {
+          "reference": "40",
+          "hypothesis": "czterdziestu",
+          "count": 2
+        },
+        {
+          "reference": "6",
+          "hypothesis": "sześć",
+          "count": 2
+        },
+        {
+          "reference": "7000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "honsiu",
+          "hypothesis": "honshū",
+          "count": 2
+        },
+        {
+          "reference": "mahajany",
+          "hypothesis": "mahayany",
+          "count": 2
+        },
+        {
+          "reference": "początkowo",
+          "hypothesis": "początkowa",
+          "count": 2
+        },
+        {
+          "reference": "strzeleckiego",
+          "hypothesis": "strzelskiego",
+          "count": 2
+        },
+        {
+          "reference": "te",
+          "hypothesis": "tę",
+          "count": 2
+        },
+        {
+          "reference": "ziemie",
+          "hypothesis": "ziemię",
+          "count": 2
+        },
+        {
+          "reference": "łupieżcze",
+          "hypothesis": "łupieszcze",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 142,
+          "reference_words": 1844,
+          "baseline_wer": 0.04934924078091106,
+          "candidate_wer": 0.026030368763557483
+        },
+        "8-15 s": {
+          "utterances": 184,
+          "reference_words": 3735,
+          "baseline_wer": 0.05167336010709505,
+          "candidate_wer": 0.028380187416331994
+        },
+        "over 15 s": {
+          "utterances": 12,
+          "reference_words": 357,
+          "baseline_wer": 0.056022408963585436,
+          "candidate_wer": 0.028011204481792718
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 38,
+          "reference_words": 769,
+          "baseline_wer": 0.07282184655396619,
+          "candidate_wer": 0.053315994798439535
+        },
+        "without digits": {
+          "utterances": 300,
+          "reference_words": 5167,
+          "baseline_wer": 0.04799690342558545,
+          "candidate_wer": 0.023804915811883105
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 101,
+      "utterances_worse": 20,
+      "utterances_unchanged": 217,
+      "largest_improvements": [
+        {
+          "row_index": 102,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek podjęte w tym momencie działania iraku położą kres w wojnie nadal religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem"
+        },
+        {
+          "row_index": 316,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "baseline": "ostrzega że nikt nie jest w stanie dać gwarancji i że jakiekolwiek podjęte w tym momencie działania iraku położą kres w wojnie religijnym rosnącej przemocy bądź zagrożeniu chaosem",
+          "candidate": "ostrzega że nikt nie jest w stanie dać gwarancji iż jakiekolwiek podjęte w tym momencie działania iraku położą kres wojnie na tle religijnym rosnącej przemocy bądź zagrożeniu chaosem"
+        },
+        {
+          "row_index": 25,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli trzynaste miejsce w supergigancie jong seork park z korei południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących",
+          "baseline": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli 13 miejsce w supergigancie yongseo park z korei południowej zajął 24 miejsce w supergigancie w kategorii zawodników siedzących",
+          "candidate": "niedowidzący narciarz maciej krężel występujący w barwach polski i jego przewodniczka anna ogarzyńska zajęli trzynaste miejsce w supergigancie jong seok park z korei południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących"
+        },
+        {
+          "row_index": 56,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że puśliska odpadają od siodła jeśli pociągnie je spadający do tyłu jeździec",
+          "baseline": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że puśliska odpadają od siodła jeśli pociąg nie jest wpadający do tyłu jeździec",
+          "candidate": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że puśliska odpadają od siodła jeśli pociągnie je spadający do tyłu jeździec"
+        },
+        {
+          "row_index": 151,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "robin uthappa wykonał rekordowy wynik w inningach trafił 11 czwórek i 2 szóstki osiągając 70 runów w 41 rozegranych piłkach",
+          "baseline": "robin utapa wykonał rekordowy wynik w winningach trafił 11 4 i 2 6 osiągając 70 ranów w 41 rozegranych piłkach",
+          "candidate": "robin utapa wykonał rekordowy wynik w inningach trafił 11 czwórek i 2 szóstki osiągając 70 runów w 41 rozegranych piłkach"
+        },
+        {
+          "row_index": 155,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "istnieje dużo społecznych i politycznych efektów np zastosowanie systemu metrycznego zmiana z absolutyzmu na republikanizm nacjonalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego władcy",
+          "baseline": "istnieje dużo społecznych i politycznych efektów na przykład zastosowanie systemu metrycznego zmiana absolutizmu na republikanizm nacjonalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego władcy",
+          "candidate": "istnieje dużo społecznych i politycznych efektów np zastosowanie systemu metrycznego zmiana z absolutyzmu na republikanizm nacjonalizm i przekonanie iż państwo należy do ludu a nie tylko do pojedynczego władcy"
+        },
+        {
+          "row_index": 287,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się medalowym podium",
+          "baseline": "mając tylko 18 medali dziennie wiele krajów nie zdupało upracować ją na medalowym podium",
+          "candidate": "mając tylko osiemnaście medali dziennie wiele krajów nie zdołało uplasować się na medalowym podium"
+        },
+        {
+          "row_index": 299,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że puśliska odpadają od siodła jeśli pociągnie je spadający do tyłu jeździec",
+          "baseline": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że pół śliska odpadają od siodła jeśli pociąg nie jest spadający do tyłu jeździec",
+          "candidate": "następnie niektóre siodła w szczególności angielskie wyposażone są w zabezpieczenia które powodują że półśliska odpadają od siodła jeśli pociągnie je spadający do tyłu jeździec"
+        },
+        {
+          "row_index": 18,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je po trzęsieniu ziemi z 1755 r",
+          "baseline": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casabranca ale pożyczyli je po trzęsieniu ziemi z 1755 roku",
+          "candidate": "portugalczycy je zniszczyli i zbudowali ponownie pod nazwą casa branca ale porzucili je po trzęsieniu ziemi z 1755 roku"
+        },
+        {
+          "row_index": 23,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "hiszpanie dali początek okresowi kolonizacji który trwał trzy stulecia",
+          "baseline": "hiszpanie dali początek okresowej kolonizacji która trwała trzy stulecia",
+          "candidate": "hiszpanie dali początek okresowi kolonizacji który trwał trzy stulecia"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 12,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żer po zapachu",
+          "baseline": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żer po zapachu",
+          "candidate": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia nażer po zapachu"
+        },
+        {
+          "row_index": 97,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "kiedy po przywiezieniu rannych do szpitala walki ustały około 40 pozostałych więźniów zostało na dziedzińcu nie zgadzając się na powrót do własnych cel",
+          "baseline": "kiedy po przywiezieniu rannych do szpitala walki ustały około 40 pozostałych więźniów zostało na dziedzińcu nie zgadzając się na powrót do własnych cel",
+          "candidate": "kiedy po przywiezieniu rannych do szpitala walki ustały około czterdziestu pozostałych więźniów zostało na dziedzińcu nie zgadzając się na powrót do własnych celów"
+        },
+        {
+          "row_index": 175,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "powierzchnia parku obejmuje 19500 km2 i dzieli się na 14 różnych ekostref charakteryzujących się odmienną florą i fauną",
+          "baseline": "powierzchnia parku obejmuje 19,5 tys km2 i dzieli się na 14 różnych ekostrew charakteryzujących się odmienną florą i fauną",
+          "candidate": "powierzchnia parku obejmuje 19,5 tysiąca kilometrów kwadratowych i dzieli się na czternaście różnych ekostref charakteryzujących się odmienną florą i fauną"
+        },
+        {
+          "row_index": 44,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często ferują najsurowsze oceny",
+          "baseline": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny",
+          "candidate": "bloger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny"
+        },
+        {
+          "row_index": 74,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "możesz obejrzeć piramidy po zmroku i w ciszy zanim rozpocznie się pokaz",
+          "baseline": "możesz obejrzeć piramidy po zmroku i w ciszy zanim rozpocznie się pokaz",
+          "candidate": "możesz obejrzeć piramidę po zmroku i w ciszy zanim rozpocznie się pokaz"
+        },
+        {
+          "row_index": 107,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często ferują najsurowsze oceny",
+          "baseline": "blogger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny",
+          "candidate": "bloger zaczyna podejmować wysiłki by poprawić jakość swoich tekstów i uniknąć krytyki ponieważ uczniowie często oferują najsurowsze oceny"
+        },
+        {
+          "row_index": 138,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "zdaniem doktora molla niektórzy pacjenci mogli złapać wirusa w szpitalu a przynajmniej dwóch z nich było pracownikami opieki zdrowotnej zatrudnionymi w szpitalu",
+          "baseline": "zdaniem doktora molla niektórzy pacjenci mogli złapać wirusa w szpitalu a przynajmniej dwóch z nich było pracownikami opieki zdrowotnej zatrudnionymi w szpitalu",
+          "candidate": "zdaniem doktora mola niektórzy pacjenci mogli złapać wirusa w szpitalu a przynajmniej dwóch z nich było pracownikami opieki zdrowotnej zatrudnionymi w szpitalu"
+        },
+        {
+          "row_index": 141,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na 100 stóp",
+          "baseline": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na 100 stóp",
+          "candidate": "woda przelała się przez wał przeciwpowodziowy na odcinku szerokim na sto stóp"
+        },
+        {
+          "row_index": 158,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "park narodowy krugera knp leży na północnym wschodzie afryki południowej granicząc na wschodzie z mozambikiem na północy z zimbabwe a południową granicę wyznacza rzeka crocodile",
+          "baseline": "park narodowy krugera leży na północnym wschodzie afryki południowej granicząc na wschodzie z mozambikiem na północy z zimbabwe a południową granicę wyznacza rzeka crocodile",
+          "candidate": "park narodowy krugerra knp leży na północnym wschodzie afryki południowej granicząc na wschodzie z mozambikiem na północy z zimbabwe a południową granicę wyznacza rzeka krokodile"
+        },
+        {
+          "row_index": 162,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żer po zapachu",
+          "baseline": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żer po zapachu",
+          "candidate": "naukowcy uważają że oceloty śledzą i odnajdują zwierzęta do zjedzenia na żar po zapachu"
+        }
+      ]
+    }
+  }
+}

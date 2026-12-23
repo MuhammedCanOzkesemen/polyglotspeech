@@ -24,6 +24,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from polyglotspeech.asr.whisper import default_precision
 from polyglotspeech.eval.run import SUMMARY_FILE, UTTERANCES_FILE
 
 REPLICATES = 10_000
@@ -104,12 +105,17 @@ def check_comparable(baseline: Run, candidate: Run) -> None:
 
     An adapter is compared with exactly the base model it was merged into; otherwise the
     difference would mix the effect of the adapter with that of another model.
+
+    How audio beyond the model's window is handled (``long_form``) belongs to the model, so two
+    models may differ in it; beam size and token limit must still match.
     """
+    models = [run.summary["config"].get("model") for run in (baseline, candidate)]
     for key in _MUST_MATCH:
         ours, theirs = baseline.summary["config"].get(key), candidate.summary["config"].get(key)
+        if key == "decoding" and models[0] != models[1]:
+            ours, theirs = ({**(d or {}), "long_form": None} for d in (ours, theirs))
         if ours != theirs:
             raise ComparisonError(f"The runs differ in {key}: {ours!r} and {theirs!r}")
-    models = [run.summary["config"].get("model") for run in (baseline, candidate)]
     if candidate.summary["config"].get("adapter") and models[0] != models[1]:
         raise ComparisonError(f"The runs differ in the base model: {models[0]} and {models[1]}")
     for field in ("row_index", "sample_id", "speaker_id", "position", "reference_normalized"):
@@ -136,6 +142,9 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
             "device_name": environment["device_name"],
             "installed_commit": environment.get("installed_commit"),
             "batch_size": run.summary["config"]["batch_size"],
+            # Runs stored before the precision was recorded used the default of their device.
+            "precision": run.summary["config"].get("precision")
+            or default_precision(environment["device"]),
             **packages,
         }
 

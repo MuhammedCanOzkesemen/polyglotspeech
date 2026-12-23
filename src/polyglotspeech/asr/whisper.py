@@ -113,9 +113,35 @@ class Transcriber(Protocol):
     @property
     def device(self) -> str: ...
 
+    @property
+    def precision(self) -> str: ...
+
     def transcribe(
         self, audios: Sequence[npt.NDArray[np.float32]], language: Language
     ) -> list[str]: ...
+
+
+FP16 = "fp16"
+FP32 = "fp32"
+_DTYPES = {FP16: "float16", FP32: "float32"}  # names of the PyTorch types
+
+
+def default_precision(device: str) -> str:
+    """FP16 on a GPU, FP32 on a CPU."""
+    return FP16 if device.startswith("cuda") else FP32
+
+
+def resolve_dtype(precision: str | None, device: str) -> Any:
+    """The PyTorch type for a precision, or for the device's default precision."""
+    import torch  # optional dependency, imported on use
+
+    return getattr(torch, _DTYPES[precision or default_precision(device)])
+
+
+def precision_of(model: Any) -> str:
+    """The precision a loaded model really has, for the run record."""
+    dtype = str(model.dtype).removeprefix("torch.")
+    return next((name for name, value in _DTYPES.items() if value == dtype), dtype)
 
 
 def is_long_form(audio: npt.NDArray[np.float32]) -> bool:
@@ -204,8 +230,11 @@ class WhisperTranscriber:
         device: str | None = None,
         decoding: DecodingConfig | None = None,
         adapter: AdapterSpec | None = None,
+        precision: str | None = None,
     ) -> WhisperTranscriber:
-        """Load a pinned model. FP16 on CUDA, FP32 on CPU. Never runs remote code or kernels.
+        """Load a pinned model. Never runs remote code or kernels.
+
+        The default precision is FP16 on CUDA and FP32 on CPU.
 
         A LoRA ``adapter`` is merged in FP32, the precision it was trained in, before the
         conversion to FP16: the small weight updates are then rounded only once. It is refused
@@ -225,7 +254,7 @@ class WhisperTranscriber:
                     f"{adapter.label} was trained on {trained_on.label}, not on {spec.label}"
                 )
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        dtype = torch.float16 if device.startswith("cuda") else torch.float32
+        dtype = resolve_dtype(precision, device)
         processor = WhisperProcessor.from_pretrained(
             spec.repo_id, revision=spec.revision, trust_remote_code=False
         )
@@ -256,6 +285,10 @@ class WhisperTranscriber:
     @property
     def device(self) -> str:
         return self._device
+
+    @property
+    def precision(self) -> str:
+        return precision_of(self._model)
 
     def transcribe(
         self, audios: Sequence[npt.NDArray[np.float32]], language: Language

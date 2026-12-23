@@ -1,7 +1,7 @@
 # Quality roadmap: from Whisper-small to a system people can rely on
 
-Status: experiments A and B are done; **E2 and E3 are postponed**; the rest is a
-proposal. No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
+Status: experiments A, B and B2 are done; **E2 and E3 are postponed**; the rest
+is a proposal. No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
 
 ## 1. Conclusion
 
@@ -79,7 +79,8 @@ Considered, and not first choice:
 | Model | Reason |
 |---|---|
 | `nvidia/parakeet-tdt-0.6b-v3` (CC BY 4.0) | strong in Polish (7.31% FLEURS, 7.28% MLS in its model card), but no Turkish, and it needs another framework |
-| `Qwen/Qwen3-ASR-1.7B` (Apache 2.0) | supports all three languages; good reference point if the chosen model misses the targets |
+| `Qwen/Qwen3-ASR-1.7B` (Apache 2.0) | supports all three languages, but 12.04% in Polish FLEURS against 4.49% for large-v3 in the table of Cohere's model card |
+| `CohereLabs/cohere-transcribe-2.0` (Apache 2.0) | published on 4 December 2026 with a lower Polish error rate than large-v3; no Turkish, so it can only be added to Whisper: [measured in B2](cohere-comparison-plan.md#8-result) |
 | `NVIDIA-Nemotron-3.5-Transcribe-30B` | 34 billion parameters; does not fit the free hardware |
 
 Staying with Whisper keeps the whole pipeline (evaluation, LoRA, merging) usable.
@@ -92,13 +93,14 @@ GPU times are *estimates* for one Kaggle T4. All selection uses validation or de
 |---|---|---|---|---|
 | **A** | E1 diagnosis ([done](e1-diagnosis-plan.md)) | Do gain and loss come together? No: at 25% adapter strength there is a gain and no demonstrated loss | 0.5 h | how carefully to fine-tune later |
 | **B** | medium, large-v3 and turbo: accuracy in PL, EN and TR, robustness, speed, memory ([done](model-comparison-plan.md#8-result)) | Which model? large-v3 by accuracy; turbo stays as the efficient finalist | 1.5-2 h | base model; targets fixed |
-| **C** | Robustness of the chosen model and small | Noise, silence, accents | 1-1.5 h | what the system must guard against |
+| **B2** | Cohere Transcribe 2 against the finalists of B, in PL and EN ([done](cohere-comparison-plan.md#8-result)) | Is a second model for Polish and English worth it, in accuracy and in memory? Yes by the rule: 2.4 points better in Polish, two thirds fewer errors with babble, 2.2 times the memory | 1.5-2.5 h | whether Cohere joins C |
+| **C** | Robustness of the most accurate **and** the most efficient model of B, and of Cohere if B2 proposes it | Noise, silence, accents | 1-1.5 h per model | final model; what the system must guard against |
 | **D** | VAD and decoding: at most 3 configurations | Fewer hallucinations without lost words? | 1-1.5 h | serving configuration |
 | **E** | INT8 on CPU | How much accuracy does it cost? | 0 h (CPU, 1-2 h) | offer a CPU version or not |
 | **F** | E3 on the chosen model (**postponed**) | Does Polish still improve? | 4-7 h | reconsidered after B and C |
 | **G** | Final test, once | The published numbers | 0.5-1 h | none, report only |
 
-Total: 8.5 to 13.5 GPU hours including F. Kaggle shows the remaining weekly quota on the notebook page.
+Total: about 11 to 19 GPU hours including F, B2 and up to three models in C. Kaggle shows the remaining weekly quota on the notebook page.
 
 **What A means for F:** E1 moved too far from the base model. If B selects another model, E1's weights are
 not used further, but F should use a lower learning rate and treat adapter strength as an option that is
@@ -111,6 +113,16 @@ candidate: Polish accuracy first, losses in English and Turkish count against it
 only between models without a demonstrated difference. An earlier draft of this section preferred
 turbo unless another model was clearly better; that head start was removed. Measurements, rule and
 limits: [model-comparison-plan.md](model-comparison-plan.md).
+
+**If the choice stays open** (decided on 22 December 2026): the most efficient model is only a
+*provisional* candidate. It goes to C together with the most accurate one, and the final decision follows
+accuracy, noise, real microphones and latency. Quality comes first; some more latency is acceptable.
+
+### B2. Cohere Transcribe 2
+Runs after B with the same data, normaliser, decoding and statistics. Because Turkish stays with Whisper,
+Cohere would be a second model in memory and can win on accuracy only. The memory of each complete system is
+measured with all its models loaded. Measurements, rule and limits:
+[cohere-comparison-plan.md](cohere-comparison-plan.md).
 
 ### C. Robustness
 Three parts: engine and end-to-end latency (at most 1.5 s median and 3 s at the 95th percentile), an automatic
@@ -206,7 +218,7 @@ Working days; the original plan had 10. The proposal adds 3.
 
 | Day | Work | Result |
 |---|---|---|
-| 5 | run A; build and run B | model comparison, base model chosen, targets fixed |
+| 5 | run A; build and run B, then B2 | model comparison, finalists chosen, targets fixed |
 | 6 | build and run C | robustness report |
 | 7 | D: VAD, decoding, guards | serving configuration |
 | 8 | shared core, FastAPI, tests; E | service, INT8 result |
