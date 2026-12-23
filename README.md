@@ -228,6 +228,10 @@ blocked, while `python -m <tool>` runs the same code.
   under CC-BY-4.0. Revision pinned in `src/polyglotspeech/data/fleurs.py`.
 - [Whisper](https://github.com/openai/whisper) — code MIT; the
   [whisper-small weights](https://huggingface.co/openai/whisper-small) used here are Apache-2.0.
+- [MediaSpeech](https://www.openslr.org/108/) — Kolobov et al., 2021, licensed under CC-BY-4.0. A part of the Turkish
+  recordings checks Turkish outside FLEURS. Revision pinned in `src/polyglotspeech/data/mediaspeech.py`.
+- [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and
+  [Bitig Large 1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) — Apache-2.0. Compared, not yet chosen.
 - [Silero VAD](https://github.com/snakers4/silero-vad) — code and model MIT. Our network definition is adapted from it: see
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - This project is licensed under the MIT licence. See [LICENSE](LICENSE).
