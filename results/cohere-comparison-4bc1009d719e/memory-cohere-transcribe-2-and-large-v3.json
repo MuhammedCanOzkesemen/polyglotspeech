@@ -1,0 +1,63 @@
+{
+  "route": {
+    "pl": "cohere-transcribe-2",
+    "en": "cohere-transcribe-2",
+    "tr": "large-v3"
+  },
+  "models": {
+    "cohere-transcribe-2": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "large-v3": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    }
+  },
+  "precision": {
+    "cohere-transcribe-2": "fp16",
+    "large-v3": "fp16"
+  },
+  "batch_size": 1,
+  "utterances": {
+    "pl": 16,
+    "en": 16,
+    "tr": 16
+  },
+  "longest_seconds": {
+    "pl": 22.62,
+    "en": 31.74,
+    "tr": 32.04
+  },
+  "gpu_memory_after_loading_gb": {
+    "allocated": 7.425,
+    "peak_allocated": 7.425,
+    "peak_reserved": 7.938,
+    "device_used": 8.048,
+    "device_total": 15.636
+  },
+  "gpu_memory_gb": {
+    "allocated": 7.435,
+    "peak_allocated": 7.707,
+    "peak_reserved": 8.259,
+    "device_used": 8.404,
+    "device_total": 15.636
+  },
+  "peak_host_memory_gb": 9.754,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "4bc1009d719e503a56810f2b237a1fe9b2849aad"
+  }
+}

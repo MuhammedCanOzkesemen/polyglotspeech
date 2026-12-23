@@ -1,0 +1,47 @@
+{
+  "model": {
+    "repo_id": "CohereLabs/cohere-transcribe-2.0",
+    "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+  },
+  "adapter": null,
+  "language": "pl",
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "chunks cut at quiet points"
+  },
+  "precision": "fp16",
+  "speed": {
+    "utterances": 50,
+    "audio_seconds": 458.22,
+    "batch_size": 1,
+    "repeats": 2,
+    "real_time_factor": 0.11257557066147357,
+    "real_time_factor_per_repeat": [
+      0.11103133054864553,
+      0.11411981077430161
+    ],
+    "batch_latency_seconds": {
+      "p50": 1.0197486005000087,
+      "p95": 1.7286220868999633,
+      "max": 2.2037083499999426
+    }
+  },
+  "peak_gpu_memory_gb": 4.424,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "4bc1009d719e503a56810f2b237a1fe9b2849aad"
+  }
+}
