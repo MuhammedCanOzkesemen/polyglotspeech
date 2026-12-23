@@ -140,16 +140,19 @@ On the Polish ASR leaderboard the median WER was 14% for read and 31% for conver
 conversation will be clearly worse than the targets in section 3, and the README must say so.
 
 ### D. Hallucinations, loops, silence and missing text
+Findings from B, settings and acceptance limits: [hallucination-plan.md](hallucination-plan.md).
+
 | Problem | Measure |
 |---|---|
 | Text invented in silence or noise | Silero VAD (MIT) before the model; no speech means no transcription |
-| Repetition loops | detect them (`eval/errors.py`), then retry once with temperature fallback; if it persists, show a warning instead of the text |
-| Lost beginnings or endings | 200-400 ms padding around detected speech; measure the deletion rate |
+| Repetition loops | detect them (`eval/errors.py`), then retry once with temperature fallback; if it persists, show the text with a warning |
+| Lost beginnings or endings | 300 ms padding around detected speech; measure the deletion rate |
 | Long recordings | cut at pauses, no conditioning on earlier text |
 
 VAD is not free: published tests report that Silero takes part of pure noise for speech and can
 remove whispered speech. It is therefore judged on **both** sides: fewer false outputs and no
-`worse` WER. Beam search (5) is one of the three configurations. Denoising is not planned:
+`worse` WER. The three configurations are: no protection, VAD with cuts at pauses, and both plus output checks. Beam
+search is not among them, because B showed no failure that it would address. Denoising is not planned:
 it often removes information that Whisper uses, and C shows whether there is a need.
 
 ### E. CPU INT8
