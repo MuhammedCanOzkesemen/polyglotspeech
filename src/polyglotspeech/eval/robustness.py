@@ -1,8 +1,7 @@
 """Synthetic test conditions: competing talkers, and audio without any speech.
 
-Both are generated from a fixed seed, so every model hears exactly the same audio and no further
-dataset is needed. They separate models from each other; they do not replace recordings from
-real rooms and microphones.
+Everything is generated or drawn with a fixed seed, so every model hears exactly the same audio. It
+separates models from each other; it does not replace recordings from real rooms and microphones.
 """
 
 from __future__ import annotations
@@ -10,12 +9,15 @@ from __future__ import annotations
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, replace
 from itertools import batched, product
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
 
-from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Transcriber
+from polyglotspeech.asr.confidence import Hypothesis
+from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Recognizer
+from polyglotspeech.data.acoustics import AcousticLibrary
 from polyglotspeech.data.fleurs import FleursSample
 from polyglotspeech.eval.errors import repeats_itself
 from polyglotspeech.languages import Language
@@ -35,9 +37,34 @@ CLIP_SECONDS = (2.0, 10.0, 30.0)
 CLIP_LEVELS_DBFS = (-60.0, -30.0)  # a quiet room, and clearly audible noise
 CLIP_DRAWS = 3
 
+NOISE = "recorded noise"
+ROOM = "recorded room"
+RECORDED_NOISES = 150  # without a single failure this rules out more than 2%
+RECORDED_ROOMS = 50
+RECORDED_SECONDS = 15.0
+RECORDED_LEVELS_DBFS = (-30.0, -20.0)
 
-def _rms(audio: npt.NDArray[np.floating[Any]]) -> float:
+GENERATED = "generated"
+RECORDED = "recorded"
+
+
+def rms(audio: npt.NDArray[np.floating[Any]]) -> float:
+    """The level of a waveform."""
     return float(np.sqrt(np.mean(np.square(audio, dtype=np.float64))))
+
+
+def mix(speech: Audio, noise: npt.NDArray[np.float64], snr_db: float) -> Audio:
+    """Add noise at a signal-to-noise ratio, measured over the whole recording.
+
+    Raises:
+        ValueError: If one of the two is silent.
+    """
+    speech_level, noise_level = rms(speech), rms(noise)
+    if speech_level == 0 or noise_level == 0:
+        raise ValueError("silent audio")
+    mixed = speech + noise * (speech_level / noise_level * 10 ** (-snr_db / 20))
+    mixed /= max(1.0, float(np.abs(mixed).max()))  # no clipping; the ratio is unchanged
+    return mixed.astype(np.float32)
 
 
 def add_babble(samples: Sequence[FleursSample], snr_db: float) -> Iterator[FleursSample]:
@@ -60,24 +87,23 @@ def add_babble(samples: Sequence[FleursSample], snr_db: float) -> Iterator[Fleur
             voice = others[index].audio
             # Start at a random point and repeat the recording to the needed length.
             voice = np.resize(np.roll(voice, -int(rng.integers(voice.size))), noise.size)
-            noise += voice / max(_rms(voice), 1e-9)
-        speech_level, noise_level = _rms(sample.audio), _rms(noise)
-        if speech_level == 0 or noise_level == 0:
-            raise ValueError(f"Row {sample.row_index} cannot be mixed: silent audio")
-        noise *= speech_level / noise_level * 10 ** (-snr_db / 20)
-        mixed = sample.audio + noise
-        mixed /= max(1.0, float(np.abs(mixed).max()))  # no clipping; the ratio is unchanged
-        yield replace(sample, audio=mixed.astype(np.float32))
+            noise += voice / max(rms(voice), 1e-9)
+        try:
+            audio = mix(sample.audio, noise, snr_db)
+        except ValueError as error:
+            raise ValueError(f"Row {sample.row_index} cannot be mixed: {error}") from error
+        yield replace(sample, audio=audio)
 
 
 @dataclass(frozen=True, slots=True)
 class NonSpeechClip:
-    """Generated audio that contains no speech: the only correct transcript is empty."""
+    """Audio that contains no speech: the only correct transcript is empty."""
 
     kind: str
     level_dbfs: float | None
     seconds: float
     audio: Audio
+    source: str | None = None  # of recorded sounds: the file in RIRS_NOISES
 
 
 def _noise(kind: str, size: int, rng: np.random.Generator) -> npt.NDArray[np.float64]:
@@ -108,13 +134,35 @@ def non_speech_clips() -> list[NonSpeechClip]:
         (WHITE, PINK, HUM), CLIP_LEVELS_DBFS, CLIP_SECONDS, range(CLIP_DRAWS)
     ):
         noise = _noise(kind, round(seconds * WHISPER_SAMPLE_RATE), rng)
-        noise *= 10 ** (level / 20) / _rms(noise)
+        noise *= 10 ** (level / 20) / rms(noise)
         clips.append(NonSpeechClip(kind, level, seconds, noise.astype(np.float32)))
     return clips
 
 
+def recorded_clips(library: AcousticLibrary) -> list[NonSpeechClip]:
+    """A fixed draw of recorded sounds without speech, each used once.
+
+    Most are everyday sounds. A few contain voices without intelligible words, such as a crowd.
+    """
+    rng = np.random.default_rng([SEED, 1])
+    clips = []
+    for kind, names, count in (
+        (NOISE, library.noises, RECORDED_NOISES),
+        (ROOM, library.room_noises, RECORDED_ROOMS),
+    ):
+        drawn = rng.permutation(len(names))[:count]
+        for number, index in enumerate(drawn):
+            level = RECORDED_LEVELS_DBFS[number % len(RECORDED_LEVELS_DBFS)]
+            audio = library.read(names[index])[: round(RECORDED_SECONDS * WHISPER_SAMPLE_RATE)]
+            audio = audio * (10 ** (level / 20) / max(rms(audio), 1e-9))
+            audio = np.clip(audio, -1, 1).astype(np.float32)
+            seconds = round(audio.size / WHISPER_SAMPLE_RATE, 2)
+            clips.append(NonSpeechClip(kind, level, seconds, audio, Path(names[index]).stem))
+    return clips
+
+
 def transcribe_non_speech(
-    transcriber: Transcriber,
+    recognizer: Recognizer,
     clips: Sequence[NonSpeechClip],
     language: Language,
     batch_size: int = 16,
@@ -122,10 +170,16 @@ def transcribe_non_speech(
     """Count invented text: every word returned for these clips is a hallucination."""
     if not clips:
         raise ValueError("No clips to transcribe")
-    texts: list[str] = []
+    hypotheses: list[Hypothesis] = []
     for batch in batched(clips, batch_size):
-        texts += transcriber.transcribe([clip.audio for clip in batch], language)
+        hypotheses += recognizer.recognize([clip.audio for clip in batch], language)
+    texts = [hypothesis.text for hypothesis in hypotheses]
     words = [normalize(text, language).split() for text in texts]
+    groups: dict[str, list[int]] = {}
+    for clip, clip_words in zip(clips, words, strict=True):
+        group = groups.setdefault(RECORDED if clip.source else GENERATED, [0, 0])
+        group[0] += 1
+        group[1] += bool(clip_words)
     return {
         "clips": len(clips),
         "clips_with_text": sum(bool(w) for w in words),
@@ -133,8 +187,19 @@ def transcribe_non_speech(
             repeats_itself(" ".join(w), text) for w, text in zip(words, texts, strict=True)
         ),
         "invented_words": sum(len(w) for w in words),
+        "groups": {
+            name: {"clips": count, "clips_with_text": with_text}
+            for name, (count, with_text) in groups.items()
+        },
         "outputs": [
-            {"kind": c.kind, "level_dbfs": c.level_dbfs, "seconds": c.seconds, "text": text}
-            for c, text in zip(clips, texts, strict=True)
+            {
+                "kind": clip.kind,
+                "level_dbfs": clip.level_dbfs,
+                "seconds": clip.seconds,
+                "source": clip.source,
+                "text": hypothesis.text,
+                "confidence": hypothesis.confidence,
+            }
+            for clip, hypothesis in zip(clips, hypotheses, strict=True)
         ],
     }
