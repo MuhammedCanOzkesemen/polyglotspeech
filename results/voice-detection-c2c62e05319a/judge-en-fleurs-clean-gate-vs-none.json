@@ -1,0 +1,90 @@
+{
+  "verdict": "loss ruled out",
+  "max_loss": 0.005,
+  "decided_on": "WER",
+  "difference": {
+    "estimate": 0.0,
+    "interval_95": [
+      0.0,
+      0.0
+    ],
+    "interval_99": [
+      0.0,
+      0.0
+    ]
+  },
+  "difference_without_digits": {
+    "estimate": 0.0,
+    "interval_95": [
+      0.0,
+      0.0
+    ],
+    "interval_99": [
+      0.0,
+      0.0
+    ]
+  },
+  "utterances_with_digits": 65,
+  "more_loops": 0.0,
+  "baseline": {
+    "utterances": 393,
+    "reference_words": 8182,
+    "wer": 0.04045465656318748,
+    "capped_wer": 0.04045465656318748,
+    "substitutions_rate": 0.02945490100219995,
+    "deletions_rate": 0.007699828892691274,
+    "insertions_rate": 0.0032999266682962602,
+    "empty": 0,
+    "loops": 0,
+    "beginnings_lost": 0
+  },
+  "candidate": {
+    "utterances": 393,
+    "reference_words": 8182,
+    "wer": 0.04045465656318748,
+    "capped_wer": 0.04045465656318748,
+    "substitutions_rate": 0.02945490100219995,
+    "deletions_rate": 0.007699828892691274,
+    "insertions_rate": 0.0032999266682962602,
+    "empty": 0,
+    "loops": 0,
+    "beginnings_lost": 0
+  },
+  "versions": {
+    "clean": {
+      "baseline": {
+        "utterances": 393,
+        "reference_words": 8182,
+        "wer": 0.04045465656318748,
+        "capped_wer": 0.04045465656318748,
+        "substitutions_rate": 0.02945490100219995,
+        "deletions_rate": 0.007699828892691274,
+        "insertions_rate": 0.0032999266682962602,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 393,
+        "reference_words": 8182,
+        "wer": 0.04045465656318748,
+        "capped_wer": 0.04045465656318748,
+        "substitutions_rate": 0.02945490100219995,
+        "deletions_rate": 0.007699828892691274,
+        "insertions_rate": 0.0032999266682962602,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      }
+    }
+  },
+  "groups": {},
+  "under_one_second": {
+    "baseline": {
+      "utterances": 0
+    },
+    "candidate": {
+      "utterances": 0
+    }
+  }
+}

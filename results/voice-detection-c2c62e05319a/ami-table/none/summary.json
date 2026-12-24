@@ -1,0 +1,85 @@
+{
+  "config": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "handy-computer/cohere-transcribe-2.0-gguf",
+      "revision": "c5ee570b152bafdede71a08da15a10526d889209"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "by the engine"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "edinburghcstr/ami",
+      "revision": "46f28f2503e2ec48f8867a84eef356c70476beab"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transcribe.cpp",
+    "max_seconds": 30,
+    "condition": null,
+    "voice_detection": false,
+    "detection_mode": null,
+    "word_replacements": {
+      "uh": "",
+      "um": "",
+      "uhm": "",
+      "hm": "",
+      "hmm": "",
+      "mm": "",
+      "mmm": "",
+      "mhm": "",
+      "huh": "",
+      "er": "",
+      "erm": "",
+      "ok": "okay"
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "c2c62e05319a2701c9a832147fb71922c9a495b9"
+  },
+  "elapsed_seconds": 112.85071032399992,
+  "metrics": {
+    "num_utterances": 1200,
+    "audio_hours": 1.0070194618055557,
+    "wer": 0.23377125193199383,
+    "cer": 0.16570938534561844,
+    "words": {
+      "hits": 8657,
+      "substitutions": 1097,
+      "deletions": 598,
+      "insertions": 725,
+      "reference_length": 10352
+    },
+    "chars": {
+      "hits": 45593,
+      "substitutions": 1967,
+      "deletions": 2582,
+      "insertions": 3760,
+      "reference_length": 50142
+    },
+    "empty_hypotheses": 14,
+    "long_form_utterances": 0
+  }
+}

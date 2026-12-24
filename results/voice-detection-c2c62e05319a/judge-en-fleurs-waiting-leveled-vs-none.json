@@ -1,0 +1,90 @@
+{
+  "verdict": "loss ruled out",
+  "max_loss": 0.02,
+  "decided_on": "capped WER",
+  "difference": {
+    "estimate": 0.002688829137130286,
+    "interval_95": [
+      -0.0010939788760908373,
+      0.0068131954047066685
+    ],
+    "interval_99": [
+      -0.002109503334015298,
+      0.008289224202371739
+    ]
+  },
+  "difference_without_digits": {
+    "estimate": 0.001053582179409994,
+    "interval_95": [
+      -0.001230059651997813,
+      0.003948425697410215
+    ],
+    "interval_99": [
+      -0.001872942258509955,
+      0.005062596265620378
+    ]
+  },
+  "utterances_with_digits": 64,
+  "more_loops": 0.0,
+  "baseline": {
+    "utterances": 393,
+    "reference_words": 8182,
+    "wer": 0.040943534588120264,
+    "capped_wer": 0.040943534588120264,
+    "substitutions_rate": 0.030065998533365924,
+    "deletions_rate": 0.007333170373991689,
+    "insertions_rate": 0.0035443656807626497,
+    "empty": 0,
+    "loops": 0,
+    "beginnings_lost": 0
+  },
+  "candidate": {
+    "utterances": 393,
+    "reference_words": 8182,
+    "wer": 0.04363236372525055,
+    "capped_wer": 0.04363236372525055,
+    "substitutions_rate": 0.029699340014666342,
+    "deletions_rate": 0.007210950867758494,
+    "insertions_rate": 0.006722072842825715,
+    "empty": 0,
+    "loops": 0,
+    "beginnings_lost": 0
+  },
+  "versions": {
+    "waiting": {
+      "baseline": {
+        "utterances": 393,
+        "reference_words": 8182,
+        "wer": 0.040943534588120264,
+        "capped_wer": 0.040943534588120264,
+        "substitutions_rate": 0.030065998533365924,
+        "deletions_rate": 0.007333170373991689,
+        "insertions_rate": 0.0035443656807626497,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 393,
+        "reference_words": 8182,
+        "wer": 0.04363236372525055,
+        "capped_wer": 0.04363236372525055,
+        "substitutions_rate": 0.029699340014666342,
+        "deletions_rate": 0.007210950867758494,
+        "insertions_rate": 0.006722072842825715,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      }
+    }
+  },
+  "groups": {},
+  "under_one_second": {
+    "baseline": {
+      "utterances": 0
+    },
+    "candidate": {
+      "utterances": 0
+    }
+  }
+}
