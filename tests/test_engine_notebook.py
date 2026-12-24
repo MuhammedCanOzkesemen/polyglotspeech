@@ -11,7 +11,6 @@ import json
 import re
 import shutil
 import subprocess
-from dataclasses import asdict
 from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
@@ -24,6 +23,7 @@ from polyglotspeech.asr.engines import CTRANSLATE2, TRANSCRIBE_CPP, TRANSFORMERS
 from polyglotspeech.eval import compare
 from polyglotspeech.eval.system import Timing, summarize_waiting
 from polyglotspeech.languages import Language
+from tests.fakes import recorded_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 WHISPER_RESULTS = ROOT / "results" / "model-comparison-8662d1cd95b0"
@@ -78,7 +78,8 @@ class Player:
         }[args.command](args)
 
     def _compare(self, arguments: list[str]) -> None:
-        assert cli.main(arguments) == cli.EXIT_OK
+        if status := cli.main(arguments):
+            raise subprocess.CalledProcessError(status, arguments)
 
     def _evaluate(self, args: Any) -> None:
         assert args.split.value == "validation"
@@ -110,9 +111,7 @@ class Player:
         metrics = {"num_utterances": len(utterances), "words": words, "chars": chars}
         metrics |= {"wer": _rate(words), "cer": _rate(chars)}
         config = _read(source / "summary.json")["config"] | {
-            "model": asdict(cli.MODELS[args.model]),
-            "precision": "fp16",
-            "engine": args.engine,
+            **recorded_settings(args.engine, args.model),
             "max_seconds": args.max_seconds,
         }
         summary = {

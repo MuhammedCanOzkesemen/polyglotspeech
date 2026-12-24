@@ -6,8 +6,11 @@ from typing import Any
 import numpy as np
 import pytest
 
+from polyglotspeech import cli
+from polyglotspeech.asr.engines import ENGINE_FILES, TRANSFORMERS
 from polyglotspeech.eval import compare
 from polyglotspeech.eval.compare import ComparisonError, Run, compare_error_rates
+from tests.fakes import recorded_settings
 
 WORDS = 10
 RESULTS = Path(__file__).resolve().parents[1] / "results" / "baseline-validation-36d303948781"
@@ -240,3 +243,57 @@ def test_a_different_precision_is_listed_and_older_runs_count_as_their_device_de
     )
     assert compare.environment_differences(older, fp16) == {}
     assert compare.environment_differences(fp16, fp32) == {"precision": ["fp16", "fp32"]}
+
+
+def _with_audio_lengths(long_form: list[bool | None], **config: Any) -> Run:
+    run = make_run([1, 2] * 15, _singletons(30), **config)
+    for utterance, value in zip(run.utterances, long_form, strict=True):
+        if value is not None:
+            utterance["long_form"] = value
+    return run
+
+
+ENGINE_PAIRS = [
+    (engine, name)
+    for engine, files in ENGINE_FILES.items()
+    for name, spec in cli.MODELS.items()
+    if spec in files
+]
+
+
+@pytest.mark.parametrize(("engine", "name"), ENGINE_PAIRS)
+def test_every_engine_is_comparable_with_transformers_on_short_audio(
+    engine: str, name: str
+) -> None:
+    """Experiment C3 stopped here: Bitig's CTranslate2 files are in the original repository."""
+    short = [False] * 30
+    baseline = _with_audio_lengths(short, **recorded_settings(TRANSFORMERS, name))
+    candidate = _with_audio_lengths(short, **recorded_settings(engine, name))
+
+    compare.check_comparable(baseline, candidate)
+    assert set(compare.environment_differences(baseline, candidate)) == {"engine"}
+
+
+@pytest.mark.parametrize("evidence", [True, None], ids=["one long recording", "length unknown"])
+@pytest.mark.parametrize("side", [0, 1])
+def test_the_same_model_must_handle_long_audio_the_same_way_if_there_is_any(
+    evidence: bool | None, side: int
+) -> None:
+    lengths: list[list[bool | None]] = [[False] * 30, [False] * 30]
+    lengths[side][7] = evidence
+    runs = [
+        _with_audio_lengths(values, model="a", decoding={"num_beams": 1, "long_form": way})
+        for values, way in zip(lengths, ("sequential", "not supported"), strict=True)
+    ]
+    with pytest.raises(ComparisonError, match="differ in decoding"):
+        compare.check_comparable(*runs)
+
+
+@pytest.mark.parametrize("change", [{"num_beams": 5}, {"max_new_tokens": 100}])
+def test_short_audio_excuses_no_other_decoding_setting(change: dict[str, int]) -> None:
+    decoding = {"num_beams": 1, "max_new_tokens": 440, "long_form": "sequential"}
+    short = [False] * 30
+    baseline = _with_audio_lengths(short, model="a", decoding=decoding)
+    candidate = _with_audio_lengths(short, model="a", decoding=decoding | change)
+    with pytest.raises(ComparisonError, match="differ in decoding"):
+        compare.check_comparable(baseline, candidate)
