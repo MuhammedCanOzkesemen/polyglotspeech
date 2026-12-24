@@ -138,6 +138,14 @@ def test_ctranslate2_decodes_greedily_and_reports_a_confidence(
     assert transcriber.transcribe([], TR) == []
 
 
+def test_detected_languages_are_limited_to_ours(ctranslate2: SimpleNamespace) -> None:
+    found = [("<|cs|>", 0.5), ("<|pl|>", 0.3), ("<|en|>", 0.1), ("<|tr|>", 0.1)]
+    model = SimpleNamespace(detect_language=lambda features: [found] * len(features))
+    transcriber = CTranslate2Transcriber(model, _Processor(), _SPEC, "cpu", "fp32")
+    (scores,) = transcriber.language_probabilities([_audio(1)])
+    assert scores == pytest.approx({Language.POLISH: 0.6, Language.ENGLISH: 0.2, TR: 0.2})
+
+
 def test_ctranslate2_refuses_audio_that_would_be_cut() -> None:
     transcriber = CTranslate2Transcriber(None, None, _SPEC, "cpu", "fp32")
     with pytest.raises(ValueError, match="at most 30 s"):
@@ -168,7 +176,12 @@ def test_ctranslate2_loads_only_the_pinned_files(
         {
             "repo": bitig.repo_id,
             "revision": bitig.revision,
-            "allow_patterns": ["ct2/config.json", "ct2/model.bin", "ct2/vocabulary.json"],
+            "allow_patterns": [
+                "ct2/config.json",
+                "ct2/model.bin",
+                "ct2/vocabulary.json",
+                "ct2/vocabulary.txt",
+            ],
         }
     ]
     ((path, options),) = loaded

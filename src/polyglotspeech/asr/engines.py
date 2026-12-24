@@ -61,6 +61,9 @@ _BITIG = WHISPER_MODELS["bitig-large-v1"]
 # Converted files by engine and original model, all in FP16. Licences as for the originals.
 ENGINE_FILES: dict[str, dict[ModelSpec, EngineFiles]] = {
     CTRANSLATE2: {
+        WHISPER_MODELS["small"]: EngineFiles(  # to recognise the language
+            ModelSpec("Systran/faster-whisper-small", "536b0662742c02347bc0e980a01041f333bce120")
+        ),
         _LARGE: EngineFiles(
             ModelSpec("Systran/faster-whisper-large-v3", "edaa852ec7e145841d8ffdb056a99866b5f0a478")
         ),
@@ -96,7 +99,7 @@ ENGINE_FILES: dict[str, dict[ModelSpec, EngineFiles]] = {
         ),
     },
 }
-_CTRANSLATE2_FILES = ("config.json", "model.bin", "vocabulary.json")
+_CTRANSLATE2_FILES = ("config.json", "model.bin", "vocabulary.json", "vocabulary.txt")
 _CUDA_12_LIBRARIES = ("libcublasLt.so.12", "libcublas.so.12")
 
 
@@ -222,17 +225,12 @@ class CTranslate2Transcriber(_EngineTranscriber):
         if not audios:
             return []
 
-        import ctranslate2  # optional dependency, imported on use
-
-        features = self._processor.feature_extractor(
-            list(audios), sampling_rate=WHISPER_SAMPLE_RATE, return_tensors="np"
-        ).input_features
         tokenizer = self._processor.tokenizer
         prompt = tokenizer.convert_tokens_to_ids(
             ["<|startoftranscript|>", f"<|{language.value}|>", "<|transcribe|>", "<|notimestamps|>"]
         )
         results = self._model.generate(
-            ctranslate2.StorageView.from_array(np.ascontiguousarray(features, dtype=np.float32)),
+            self._features(audios),
             [prompt] * len(audios),
             beam_size=self._decoding.num_beams,
             max_length=len(prompt) + self._decoding.max_new_tokens,
@@ -247,6 +245,29 @@ class CTranslate2Transcriber(_EngineTranscriber):
             text = str(tokenizer.decode(tokens, skip_special_tokens=True)).strip()
             hypotheses.append(Hypothesis(text, math.exp(mean) if tokens else None))
         return hypotheses
+
+    def language_probabilities(
+        self, audios: Sequence[npt.NDArray[np.float32]]
+    ) -> list[dict[Language, float]]:
+        """How likely each of our languages is spoken, given that it is one of them.
+
+        Whisper judges the first 30 s.
+        """
+        results = []
+        for found in self._model.detect_language(self._features(audios)):
+            scores = dict(found)
+            ours = {language: float(scores[f"<|{language.value}|>"]) for language in Language}
+            total = sum(ours.values()) or 1.0
+            results.append({language: score / total for language, score in ours.items()})
+        return results
+
+    def _features(self, audios: Sequence[npt.NDArray[np.float32]]) -> Any:
+        import ctranslate2  # optional dependency, imported on use
+
+        features = self._processor.feature_extractor(
+            list(audios), sampling_rate=WHISPER_SAMPLE_RATE, return_tensors="np"
+        ).input_features
+        return ctranslate2.StorageView.from_array(np.ascontiguousarray(features, dtype=np.float32))
 
 
 class TranscribeCppTranscriber(_EngineTranscriber):
