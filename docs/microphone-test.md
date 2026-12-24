@@ -87,6 +87,12 @@ comparison of the microphones, because the speech is identical.
 
 It answers one question: **does the whole chain work with real recordings?** Only the models of the recorded languages are loaded, here Bitig.
 
+The same chain runs in GitHub Actions with two public recordings and the real model (`scripts/smoke_microphone.py`), so a mistake is found before any voice is
+uploaded. The trial does not have to wait for C1b: in Turkish even the voice detection of C1 cost nothing measurable, and the trial also transcribes without it.
+
+Run the notebook with *Run All*, without *Save Version* and without persistence, so that Kaggle stores no output with the texts. Upload only the four recordings and
+`session.json`.
+
 | Expected | |
 |---|---|
 | Recordings and transcripts | 4 and 16 (without voice detection, and its three modes) |
@@ -100,7 +106,7 @@ The WER of two sentences is not a result: one wrong word already changes it by s
 
 - [ ] Both files are downloaded
 - [ ] Dataset deleted on Kaggle, and its page is gone
-- [ ] Notebook deleted with all versions, because its output contains the texts
+- [ ] Session stopped, and the notebook deleted with all versions, because their output contains the texts
 - [ ] Recordings on the laptop and phone kept or deleted, as the speaker decides
 
 Git ignores audio and `session.json`, and [the check before every push](../scripts/check-secrets.sh) refuses them.
