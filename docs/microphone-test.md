@@ -23,7 +23,7 @@ result is a list of failures. It never ranks the models.
    choose *(none)* for the other. Speak a test sentence and look at the levels: the headset is normally louder.
 2. Choose the language and press *Begin*. With a phone: start its recording app before, and let it run without a break.
 3. Follow the page: 20 sentences, 20 short answers, 10 quiet sentences, 6 times free speech of up to 29 seconds, 3 times the silent room. Space starts and
-   stops, Enter goes on. The recording may begin directly before you speak; do not wait on purpose.
+   stops, Enter goes on. Leave about half a second before and after you speak.
 4. For free speech, write down **exactly** what you said, before any model has seen it.
 5. Press *Setup*. With a phone: stop it only then. One phone file belongs to one *Begin*. After a break, start a new one.
 6. Record the 20 sentences again with *processed by the browser*. For the laptop, choose *(none)* as the headset. This shows what noise suppression, echo cancellation and gain control change.
@@ -52,8 +52,8 @@ Choose the folder and press *Check the sound quality of the folder*. The report 
 | samples too loud | the voice was cut off at the top | more than a few |
 | without any signal | exact zeros: a dropout, or a driver that removes noise | it appears in the middle of words |
 
-The limits are rules of thumb. Each value is the median of the recordings of one microphone. The distance needs a short pause in the recording, so
-do not start to speak at the same moment as the recording.
+The limits are rules of thumb. Each value is the median of the recordings of one microphone. The distance is measured against the
+short pauses before and after you speak.
 
 ## 3. Approval before the upload
 
