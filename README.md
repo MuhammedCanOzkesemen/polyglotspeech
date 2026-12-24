@@ -66,7 +66,7 @@ quiet speech: it costs 2.6 points of WER in difficult English. Cohere (Polish, E
 six main comparisons. A distant microphone doubles the errors of Cohere, from 10.4% to 22.0%.
 
 - Result: [docs/robustness-result.md](docs/robustness-result.md)
-- Cause of the lost speech and the solution that is tested next: [docs/voice-detection.md](docs/voice-detection.md)
+- Cause of the lost speech, and the solution that C1b confirmed (*gate*: the detector only decides whether somebody speaks): [docs/voice-detection.md](docs/voice-detection.md)
 - Test with real microphones, prepared: [docs/microphone-test.md](docs/microphone-test.md)
 
 ### Test (final evaluation only)

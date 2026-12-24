@@ -88,7 +88,8 @@ comparison of the microphones, because the speech is identical.
 It answers one question: **does the whole chain work with real recordings?** Only the models of the recorded languages are loaded, here Bitig.
 
 The same chain runs in GitHub Actions with two public recordings and the real model (`scripts/smoke_microphone.py`), so a mistake is found before any voice is
-uploaded. The trial does not have to wait for C1b: in Turkish even the voice detection of C1 cost nothing measurable, and the trial also transcribes without it.
+uploaded. [C1b](voice-detection.md#5-result-of-c1b) proposes the mode *gate*, so that is the one to read first; the other three are for comparison. All recordings here are longer than a
+second, so the known weakness of the gate with very short answers does not appear in this trial.
 
 Run the notebook with *Run All*, without *Save Version* and without persistence, so that Kaggle stores no output with the texts. Upload only the four recordings and
 `session.json`.
