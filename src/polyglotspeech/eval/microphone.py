@@ -49,6 +49,7 @@ def transcribe_takes(
                         "id": take.id,
                         "kind": take.kind,
                         "device": take.device,
+                        "moment": take.moment,
                         "language": language.value,
                         "mode": mode,
                         "seconds": audio.size / WHISPER_SAMPLE_RATE,
@@ -74,6 +75,40 @@ def numbers(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             **(_silence(group) if key[1] == ROOM else _speech(group)),
         }
         for key, group in groups.items()
+    ]
+
+
+def compare_devices(
+    rows: Iterable[Mapping[str, Any]], devices: tuple[str, str] = ("headset", "laptop")
+) -> list[dict[str, Any]]:
+    """Which microphone fails, in recordings that both made of the same moment?
+
+    The speech is identical, so a difference comes from the microphone and its place.
+    """
+    moments: dict[tuple[Any, ...], dict[str, int]] = defaultdict(dict)
+    for row in rows:
+        language = Language(row["language"])
+        reference = _words(row["reference"], language)
+        if row["kind"] != ROOM and reference and row["device"] in devices:
+            key = (row["language"], row["kind"], row["mode"], row["id"], tuple(row["moment"]))
+            errors = word_errors(reference, _words(row["text"], language)).errors
+            moments[key][row["device"]] = errors
+    groups: dict[tuple[str, ...], list[tuple[int, int]]] = defaultdict(list)
+    for key, errors_of in moments.items():
+        if len(errors_of) == len(devices):
+            groups[key[:3]].append((errors_of[devices[0]], errors_of[devices[1]]))
+    return [
+        {
+            **dict(zip(("language", "kind", "mode"), key, strict=True)),
+            "pairs": len(pairs),
+            "both_right": sum(pair == (0, 0) for pair in pairs),
+            f"only_{devices[0]}_wrong": sum(a > 0 and b == 0 for a, b in pairs),
+            f"only_{devices[1]}_wrong": sum(a == 0 and b > 0 for a, b in pairs),
+            "both_wrong": sum(min(pair) > 0 for pair in pairs),
+            f"{devices[0]}_errors": sum(a for a, _ in pairs),
+            f"{devices[1]}_errors": sum(b for _, b in pairs),
+        }
+        for key, pairs in groups.items()
     ]
 
 

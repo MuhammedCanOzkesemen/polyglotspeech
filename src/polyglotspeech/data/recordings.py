@@ -31,6 +31,7 @@ class Take:
     language: Language | None  # None if nobody speaks
     reference: str = field(repr=False)
     path: Path = field(repr=False)
+    moment: tuple[float, float] | None = None  # the same for devices that recorded together
 
 
 def load_session(folder: Path) -> list[Take]:
@@ -65,4 +66,5 @@ def _take(folder: Path, entry: dict[str, Any]) -> Take:
         language=None if kind == ROOM else Language(entry["language"]),
         reference=str(entry["reference"]).strip(),
         path=folder / name,
+        moment=(float(entry["run"]), float(entry["start"])),
     )

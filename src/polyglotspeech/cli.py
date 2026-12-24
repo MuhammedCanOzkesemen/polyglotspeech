@@ -1268,7 +1268,7 @@ def _wrong_language(args: argparse.Namespace) -> int:
 
 
 def _microphone(args: argparse.Namespace) -> int:
-    from polyglotspeech.eval.microphone import numbers, transcribe_takes
+    from polyglotspeech.eval.microphone import compare_devices, numbers, transcribe_takes
     from polyglotspeech.eval.run import environment_info
 
     route = _usable_route(args)
@@ -1297,6 +1297,7 @@ def _microphone(args: argparse.Namespace) -> int:
         {
             **_describe_route(route, models),
             "results": result,
+            "same_moment": compare_devices(rows),
             "environment": environment_info(device, _device_name(device)),
         },
     )

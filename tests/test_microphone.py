@@ -14,7 +14,7 @@ import pytest
 from polyglotspeech import cli
 from polyglotspeech.data import FleursFormatError, load_session
 from polyglotspeech.data.recordings import DEVICES, KINDS
-from polyglotspeech.eval.microphone import numbers
+from polyglotspeech.eval.microphone import compare_devices, numbers
 from polyglotspeech.pipeline import Segment, SileroDetector, SpeechSettings
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
@@ -44,6 +44,7 @@ def recordings(tmp_path: Path) -> Path:
     folder.mkdir()
     entries = [
         _entry("pl-sentence-01", "sentence", "pl", "One two four."),
+        _entry("pl-sentence-01", "sentence", "pl", "One two four.", device="laptop"),
         _entry("pl-sentence-01", "sentence", "pl", "One two four.", device="phone"),
         _entry("tr-short-01", "short", "tr", "Evet."),
         _entry("pl-free-01", "free", "pl"),
@@ -64,7 +65,7 @@ def _change(folder: Path, **values: Any) -> None:
 
 def test_reads_a_session_without_showing_its_texts(recordings: Path) -> None:
     takes = load_session(recordings)
-    assert [take.language for take in takes] == ["pl", "pl", "tr", "pl", None]
+    assert [take.language for take in takes] == ["pl", "pl", "pl", "tr", "pl", None]
     assert takes[0].reference == "One two four."
     assert "four" not in repr(takes)
 
@@ -112,7 +113,7 @@ def test_texts_and_numbers_are_written_to_different_files(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    transcriber = ScriptedTranscriber(["one two three"] * 16)
+    transcriber = ScriptedTranscriber(["one two three"] * 20)
     transcriber.confidence = 0.5
     monkeypatch.setattr(cli, "_load_transcriber", lambda *arguments: transcriber)
     monkeypatch.setattr(SileroDetector, "load", _AllSpeech)
@@ -123,8 +124,8 @@ def test_texts_and_numbers_are_written_to_different_files(
     assert cli.main(argv) == cli.EXIT_OK
 
     rows = [json.loads(line) for line in texts.read_text(encoding="utf-8").splitlines()]
-    # Four recordings for Polish (the Turkish one has no model) in four modes.
-    assert len(rows) == 16
+    # Five recordings for Polish (the Turkish one has no model) in four modes.
+    assert len(rows) == 20
     assert {row["mode"] for row in rows} == {"none", "trim", "leveled", "gate"}
     assert rows[0]["reference"] == "One two four."
     published = output.read_text(encoding="utf-8")
@@ -133,6 +134,8 @@ def test_texts_and_numbers_are_written_to_different_files(
         assert text not in published
         assert text not in shown
     results = json.loads(published)["results"]
+    (pair,) = (p for p in json.loads(published)["same_moment"] if p["mode"] == "none")
+    assert (pair["pairs"], pair["both_wrong"], pair["laptop_errors"]) == (1, 1, 1)
     (phone,) = (r for r in results if r["device"] == "phone" and r["mode"] == "gate")
     assert (phone["recordings"], phone["reference_words"], phone["substitutions"]) == (1, 3, 1)
     assert phone["wrong_recordings"] == 1
@@ -161,6 +164,34 @@ def test_counts_what_goes_wrong() -> None:
     # "7" instead of "seven" is not counted here.
     assert (result["reference_words_no_digits"], result["errors_no_digits"]) == (4, 2)
     assert result["median_confidence"] is None
+
+
+def test_compares_only_what_both_microphones_heard() -> None:
+    def pair(name: str, headset: str, laptop: str, later: float = 0.0) -> list[dict[str, Any]]:
+        first = _row("Not now.", headset) | {"id": name, "device": "headset", "moment": [1.0, 2.0]}
+        second = first | {"device": "laptop", "text": laptop, "moment": [1.0, 2.0 + later]}
+        return [first, second]
+
+    rows = [
+        *pair("a", "not now", "not now"),
+        *pair("b", "not now", "now"),
+        *pair("c", "now", "not now"),
+        *pair("d", "now", ""),
+        *pair("e", "now", "", later=5.0),  # recorded again with one microphone only
+    ]
+    (result,) = compare_devices(rows)
+    assert result == {
+        "language": "en",
+        "kind": "short",
+        "mode": "none",
+        "pairs": 4,
+        "both_right": 1,
+        "only_headset_wrong": 1,
+        "only_laptop_wrong": 1,
+        "both_wrong": 1,
+        "headset_errors": 2,
+        "laptop_errors": 3,
+    }
 
 
 def test_the_recorder_cannot_send_anything_and_fits_the_reader() -> None:
@@ -192,7 +223,7 @@ def test_the_notebook_shows_only_numbers(
         return SimpleNamespace(stdout=commit + "\n")
 
     monkeypatch.setattr(
-        cli, "_load_transcriber", lambda *arguments: ScriptedTranscriber(["one two three"] * 40)
+        cli, "_load_transcriber", lambda *arguments: ScriptedTranscriber(["one two three"] * 50)
     )
     monkeypatch.setattr(SileroDetector, "load", _AllSpeech)
     monkeypatch.setattr("polyglotspeech.eval.run.installed_commit", lambda: commit)
@@ -208,5 +239,6 @@ def test_the_notebook_shows_only_numbers(
 
     shown = capsys.readouterr().out
     assert "WER 33.3% (1 of 3 words)" in shown
+    assert "1 pairs: 0 both right, 0 only headset wrong, 0 only laptop wrong, 1 both" in shown
     assert "one two" not in shown.lower()
     assert (folder / "private" / "texts.jsonl").is_file()
