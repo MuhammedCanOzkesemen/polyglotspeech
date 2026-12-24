@@ -1,0 +1,1008 @@
+{
+ "clean": {
+  "recordings": 338,
+  "level_dbfs": -34.42180992523812,
+  "default_and_c1": {
+   "speech_removed": 0,
+   "words_lost": 0,
+   "both": 0,
+   "level_if_removed": null,
+   "level_of_the_others": -34.42180992523812
+  },
+  "settings": [
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.00017894997659884923,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.850171138804287
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9114786914804289
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.964946309665657
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.00016862593948737715,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.8543668266142936
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9135511903766907
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9658920864443175
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 0.000146257192412521,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.8662054786861777
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9198274057707919
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9696010495728608
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 0.00011872642678192881,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.8934847124692904
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9386139352030094
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9780467146186761
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.00011872642678192881,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.8505725077013836
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 6.882691407648046e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9119538112471626
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.965295408080619
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.8558718298958387
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 5.85028769650084e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.91439130301583
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.966497859574463
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 6.882691407648046e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.879367719704926
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 3.0972111334416215e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.929146334092789
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9743008847392289
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9231668491208674
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9559097312337579
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9837219258162432
+   }
+  ]
+ },
+ "noise-5": {
+  "recordings": 338,
+  "level_dbfs": -33.2365332573293,
+  "default_and_c1": {
+   "speech_removed": 0,
+   "words_lost": 0,
+   "both": 0,
+   "level_if_removed": null,
+   "level_of_the_others": -33.2365332573293
+  },
+  "settings": [
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.00030972111334416207,
+    "over_half_second": 0,
+    "late_start": 4,
+    "nothing_found": 0,
+    "audio_kept": 0.8528234160149712
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9121628477485513
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 4.129614844588828e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9643868928812037
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.00030972111334416207,
+    "over_half_second": 0,
+    "late_start": 4,
+    "nothing_found": 0,
+    "audio_kept": 0.866667648468605
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00011012306252236875,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9204676442489634
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 2.4089419926768162e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.968626926426443
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 0.0001049610439666327,
+    "over_half_second": 0,
+    "late_start": 3,
+    "nothing_found": 0,
+    "audio_kept": 0.9039860872352113
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9443582982312191
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 2.4089419926768162e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9796658422642082
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 5.506153126118438e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.965643340963129
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 5.506153126118438e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9799875000222912
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 1.032403711147207e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9919391945471132
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.00031488313189989814,
+    "over_half_second": 0,
+    "late_start": 4,
+    "nothing_found": 0,
+    "audio_kept": 0.8554618710237324
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.0001170057539300168,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9143874471441467
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.966055887235129
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.0001737879580431132,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.8697434313797922
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00011012306252236875,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9225902275093067
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.969882711229918
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 0.00011012306252236875,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9130323696935768
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9498694743989144
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9817616180451613
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9782442997414756
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9882064449447884
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9952725556921024
+   }
+  ]
+ },
+ "room-noise-10": {
+  "recordings": 338,
+  "level_dbfs": -34.009783156991304,
+  "default_and_c1": {
+   "speech_removed": 3,
+   "words_lost": 2,
+   "both": 2,
+   "level_if_removed": -46.84543880679782,
+   "level_of_the_others": -34.004740847232206
+  },
+  "settings": [
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.0031574346832585415,
+    "over_half_second": 3,
+    "late_start": 7,
+    "nothing_found": 0,
+    "audio_kept": 0.8477100792749056
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.00241238333838064,
+    "over_half_second": 3,
+    "late_start": 5,
+    "nothing_found": 0,
+    "audio_kept": 0.9085878459922896
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 0.0014797786526443302,
+    "over_half_second": 2,
+    "late_start": 3,
+    "nothing_found": 0,
+    "audio_kept": 0.9619296263332927
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.0005213638741293395,
+    "over_half_second": 1,
+    "late_start": 4,
+    "nothing_found": 0,
+    "audio_kept": 0.8615981452671693
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00032004515045563415,
+    "over_half_second": 1,
+    "late_start": 3,
+    "nothing_found": 0,
+    "audio_kept": 0.9177343093416138
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 7.226825978030448e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9672357890007298
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.896060695314964
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9393286968460013
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 1.032403711147207e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9769753841450264
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9572615438525454
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9752131576119937
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9902701595625175
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.00027014563775018584,
+    "over_half_second": 0,
+    "late_start": 3,
+    "nothing_found": 0,
+    "audio_kept": 0.8526260984692312
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.00012388844533766486,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9126264785140465
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 1.3765382815296094e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9650808071939628
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.0001651845937835531,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.8648661999300823
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00011012306252236875,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9196538351868672
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 1.032403711147207e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9684246077994983
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 9.635767970707265e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.908924873867092
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.947486723341868
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9806194734030361
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9784028472108286
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9877977710891044
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 0.0,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9949758149028922
+   }
+  ]
+ },
+ "noise-0": {
+  "recordings": 338,
+  "level_dbfs": -31.44499939214256,
+  "default_and_c1": null,
+  "settings": [
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.0011167166808908956,
+    "over_half_second": 1,
+    "late_start": 6,
+    "nothing_found": 0,
+    "audio_kept": 0.8491750792492709
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.0003131624590479861,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.908980629853251
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 4.129614844588828e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.962398892504459
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.0007570960548412851,
+    "over_half_second": 1,
+    "late_start": 5,
+    "nothing_found": 0,
+    "audio_kept": 0.867204558576782
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00023745285356385762,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9202641011760221
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 4.129614844588828e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9680327791342781
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 0.0001049610439666327,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9092362055125349
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 8.259229689177656e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9470392392626601
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 2.4089419926768162e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.980253739132513
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 5.506153126118438e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9702069255014757
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 5.506153126118438e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9822785978421286
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 2.4089419926768162e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9924750849170647
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "speech_missed": 0.00039059273738402666,
+    "over_half_second": 0,
+    "late_start": 4,
+    "nothing_found": 0,
+    "audio_kept": 0.8534625395362633
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "speech_missed": 0.00011356440822619277,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9126440476353792
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "speech_missed": 4.129614844588828e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9647323106350689
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "speech_missed": 0.000301117749084602,
+    "over_half_second": 0,
+    "late_start": 3,
+    "nothing_found": 0,
+    "audio_kept": 0.8719743530023564
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "speech_missed": 0.00011012306252236875,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9235643920659556
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "speech_missed": 3.7854802742064255e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9697081466619707
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "speech_missed": 0.00011012306252236875,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.9160101051106404
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "speech_missed": 9.635767970707265e-05,
+    "over_half_second": 0,
+    "late_start": 2,
+    "nothing_found": 0,
+    "audio_kept": 0.951727641268759
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "speech_missed": 2.4089419926768162e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9828158770032107
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "speech_missed": 5.506153126118438e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.976902473436672
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "speech_missed": 5.506153126118438e-05,
+    "over_half_second": 0,
+    "late_start": 1,
+    "nothing_found": 0,
+    "audio_kept": 0.9872086557208808
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "speech_missed": 1.032403711147207e-05,
+    "over_half_second": 0,
+    "late_start": 0,
+    "nothing_found": 0,
+    "audio_kept": 0.9947787334749153
+   }
+  ]
+ }
+}
