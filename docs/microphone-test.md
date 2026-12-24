@@ -9,7 +9,8 @@ result is a list of failures. It never ranks the models.
 ## 1. Before recording
 
 - Create an empty folder **outside the repository** and outside folders that a cloud service copies, such as OneDrive.
-- Connect the headset. Then right-click [tools/start-recorder.ps1](../tools/start-recorder.ps1) and choose *Run with PowerShell*. It opens
+- Connect the headset. Then start [tools/start-recorder.ps1](../tools/start-recorder.ps1) in PowerShell, from the folder of the repository:
+  `powershell -NoProfile -File tools\start-recorder.ps1`. If Windows refuses it, do not change the execution policy; one microphone works without it. It opens
   [the recorder](../tools/recorder.html) at `http://localhost:8765/`, only for this computer. Use Chrome or Edge, and allow the microphone *while visiting
   the site*.
 - The page blocks every connection to the internet and writes only to the folder that you choose.
