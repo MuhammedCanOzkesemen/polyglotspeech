@@ -106,7 +106,7 @@ def _draw_noise(
 ) -> Audio:
     """Part of a random noise from a random point, repeated if it is too short."""
     for _ in range(_ATTEMPTS):
-        noise = library.read(names[rng.integers(len(names))])
+        noise = library.read(names[int(rng.integers(len(names)))])
         part = np.resize(np.roll(noise, -int(rng.integers(noise.size))), size)
         if rms(part) >= _MIN_NOISE_LEVEL:
             return part
