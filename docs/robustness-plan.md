@@ -282,6 +282,22 @@ even if it is faster.
 
 The 8 bit versions are not part of the first run. They follow only for an engine that passes in FP16.
 
+### C3: the first attempt (23 December 2026) and what changed after it
+
+The first run stopped after 53 minutes at the comparison of Bitig in CTranslate2 with Bitig in transformers. Both read files of the
+same repository, so the runs counted as the same model, and the same model had to handle audio over 30 s the same way. CTranslate2
+records "not supported" there. The other models passed only because their converted files are in other repositories.
+
+- **Comparison:** the same model may differ in this setting only if neither run contains a recording over 30 s. The recordings
+  decide it. One of unknown length counts as long. Beam size and token limit must always match. Reports now name the difference
+  and the number of recordings it concerns.
+- **Notebook:** the trial also checks that the engines can be compared. Everything that needs the GPU runs before the analysis. A
+  late failure costs only its own step, and then the notebook proposes nothing.
+- **Reuse:** accuracy of the first attempt is used only if all 17 runs and the three tests without speech are attached and complete.
+  Waiting times were not measured in the first attempt.
+
+The rules, the models, the data and the code that transcribes and scores are unchanged.
+
 ### What has to happen first
 
 1. The branches of B2 (Cohere) and of the pipeline are merged; C3 needs both.
