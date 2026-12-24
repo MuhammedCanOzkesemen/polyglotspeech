@@ -9,14 +9,17 @@ result is a list of failures. It never ranks the models.
 ## 1. Before recording
 
 - Create an empty folder **outside the repository** and outside folders that a cloud service copies, such as OneDrive.
-- Open [tools/recorder.html](../tools/recorder.html) in Chrome or Edge on the laptop. The page blocks every connection to the internet and writes only
-  to the folder that you choose.
-- Connect the headset, put the phone next to the laptop, and use the room as it is.
+- Connect the headset. Then right-click [tools/start-recorder.ps1](../tools/start-recorder.ps1) and choose *Run with PowerShell*. It opens
+  [the recorder](../tools/recorder.html) at `http://localhost:8765/`, only for this computer. Use Chrome or Edge, and allow the microphone *while visiting
+  the site*.
+- The page blocks every connection to the internet and writes only to the folder that you choose.
+- Put the phone next to the laptop, and use the room as it is.
 - Everybody else leaves the room: a voice in the background is personal data too.
 
 ## 2. Recording, about 25 minutes per language (*estimated*)
 
-1. Choose the folder, allow the microphones, and choose the **headset** and the **laptop**. They record at the same time.
+1. Choose the folder, allow the microphones, and choose the **headset** and the **laptop**. They record at the same time. With only one microphone,
+   choose *(none)* for the other. Speak a test sentence and look at the levels: the headset is normally louder.
 2. Choose the language. **Start a recording app on the phone, then press Begin.** The phone records without a break.
 3. Follow the page: 20 sentences, 20 short answers, 10 quiet sentences, 6 times free speech of up to 29 seconds, 3 times the silent room. Space starts and
    stops, Enter goes on. The recording may begin directly before you speak; do not wait on purpose.
@@ -25,6 +28,9 @@ result is a list of failures. It never ranks the models.
 6. Record the 20 sentences again with *processed by the browser*. This shows what noise suppression, echo cancellation and gain control change.
 7. Copy the phone file to the laptop by cable, choose *Add a file that the phone recorded*, and select it. The page finds the recordings in it by their
    loudness and cuts them. If it finds no match, it says so and saves nothing.
+
+**One microphone also works without the starter**, by opening `recorder.html` directly. Chrome does not remember the permission of a page that was opened
+as a file, and then hides the names of all microphones. The page can open only the standard microphone of Windows in that case.
 
 The silent room is recorded only with the first language. The page continues where it stopped, also on another day.
 
