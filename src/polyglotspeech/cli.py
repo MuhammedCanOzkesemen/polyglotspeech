@@ -747,7 +747,7 @@ def _conditions_allowed(args: argparse.Namespace) -> bool:
 
 def _evaluate(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.robustness import add_babble
-    from polyglotspeech.eval.run import RunConfig, Sample
+    from polyglotspeech.eval.run import RunConfig
 
     if args.split is Split.TEST and not args.final_test:
         print(
