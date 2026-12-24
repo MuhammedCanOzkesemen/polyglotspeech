@@ -1,0 +1,46 @@
+# Compares settings of the voice detection on the recordings of experiment C1. Detection only, so a
+# CPU is enough. The data is public and pinned.
+name: Voice detection study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/vad_study.py"
+      - ".github/workflows/vad-study.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vad-study-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [en-fleurs, pl-fleurs, tr-fleurs, ami-table, sounds]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Run the detector
+        run: uv run --no-sync python scripts/vad_study.py ${{ matrix.set }} report/${{ matrix.set }}.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vad-study-${{ matrix.set }}
+          path: report
