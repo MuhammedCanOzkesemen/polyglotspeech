@@ -350,7 +350,7 @@ Common Voice and AZON are left out for now. Both need an account or accepted ter
 - **Scoring of conversations:** hesitations (uh, um, hmm, mm and similar) are removed from both texts, and "ok" counts as "okay". Whisper
   leaves hesitations out on purpose. This would otherwise measure style.
 - **Numbers:** AMI, EdAcc and MediaSpeech spell them out. Every result is repeated without the utterances in which a text contains a digit.
-  Both analyses must agree, otherwise the comparison is *not decided*.
+  Both analyses must pass, otherwise the comparison is *not decided*. *Better* counts only if both say so.
 
 ### Choosing the models
 

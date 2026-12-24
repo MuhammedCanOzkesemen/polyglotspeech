@@ -1,5 +1,16 @@
 """Dataset access."""
 
+from polyglotspeech.data.acoustics import AcousticLibrary, load_acoustics
+from polyglotspeech.data.conversations import (
+    AMI_HEADSET,
+    AMI_TABLE,
+    EDACC,
+    SPOKEN_WORDS,
+    ConversationSample,
+    ConversationSet,
+    download_conversations,
+    iter_conversation_samples,
+)
 from polyglotspeech.data.fleurs import (
     FLEURS_REPO_ID,
     FLEURS_REVISION,
@@ -31,6 +42,9 @@ from polyglotspeech.data.mls import (
 )
 
 __all__ = [
+    "AMI_HEADSET",
+    "AMI_TABLE",
+    "EDACC",
     "FLEURS_REPO_ID",
     "FLEURS_REVISION",
     "FLEURS_SAMPLE_RATE",
@@ -38,6 +52,10 @@ __all__ = [
     "MEDIASPEECH_REVISION",
     "MLS_REPO_ID",
     "MLS_REVISION",
+    "SPOKEN_WORDS",
+    "AcousticLibrary",
+    "ConversationSample",
+    "ConversationSet",
     "FleursFormatError",
     "FleursSample",
     "FleursSplit",
@@ -47,11 +65,14 @@ __all__ = [
     "SplitStats",
     "compute_split_stats",
     "decode_audio",
+    "download_conversations",
     "download_mediaspeech",
     "download_mls_dev",
     "download_split",
+    "iter_conversation_samples",
     "iter_mediaspeech_samples",
     "iter_mls_samples",
     "iter_samples",
+    "load_acoustics",
     "parquet_filename",
 ]

@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import os
 import sys
+import zipfile
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -24,10 +25,13 @@ if sys.platform == "win32":  # pragma: no cover - platform specific
     sys.modules["rapidfuzz._feature_detector_cpp"] = None  # type: ignore[assignment]
 
 import numpy as np
+import numpy.typing as npt
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 import soundfile as sf
+
+from polyglotspeech.data.acoustics import AcousticLibrary
 
 FleursParquetFactory = Callable[..., Path]
 
@@ -100,3 +104,36 @@ def make_fleurs_parquet(tmp_path: Path) -> FleursParquetFactory:
         return path
 
     return factory
+
+
+@pytest.fixture
+def acoustics(tmp_path: Path) -> AcousticLibrary:
+    """A small archive with the names and formats of RIRS_NOISES."""
+    rng = np.random.default_rng(0)
+
+    def wav(samples: npt.NDArray[np.float64]) -> bytes:
+        buffer = io.BytesIO()
+        sf.write(buffer, samples, 16_000, format="WAV", subtype="PCM_16")
+        return buffer.getvalue()
+
+    def noise(seconds: float, channels: int = 1) -> bytes:
+        return wav(0.1 * rng.standard_normal((round(seconds * 16_000), channels)).clip(-3, 3))
+
+    echo = np.zeros((4_000, 2))
+    echo[100, 0], echo[2_100, 0] = 0.8, 0.4  # the direct sound after 100 samples, one echo
+    echo[:, 1] = 0.1  # another microphone
+    path = tmp_path / "rirs_noises.zip"
+    real = "RIRS_NOISES/real_rirs_isotropic_noises"
+    with zipfile.ZipFile(path, "w") as archive:
+        for i in range(3):
+            archive.writestr(f"RIRS_NOISES/pointsource_noises/noise-{i}.wav", noise(6))
+        archive.writestr("RIRS_NOISES/pointsource_noises/noise-short.wav", noise(2))
+        archive.writestr("RIRS_NOISES/pointsource_noises/noise_list", "text")
+        archive.writestr(f"{real}/RVB2014_type1_noise_largeroom1_1.wav", noise(16, 2))
+        archive.writestr(f"{real}/RVB2014_type1_rir_largeroom1_far_angla.wav", wav(echo))
+        archive.writestr(f"{real}/RVB2014_type1_rir_largeroom1_near_angla.wav", wav(echo))
+        archive.writestr(f"{real}/air_type1_air_phone_bt_office_hhp.wav", wav(echo))
+        archive.writestr(f"{real}/air_type1_air_phone_office_hfrp.wav", wav(echo))
+        archive.writestr(f"{real}/air_type1_air_binaural_office_0_1.wav", wav(echo))
+        archive.writestr(f"{real}/RWCP_type1_rir_circle_ane_1.wav", wav(echo))
+    return AcousticLibrary(path)
