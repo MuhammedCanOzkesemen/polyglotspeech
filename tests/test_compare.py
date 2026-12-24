@@ -298,4 +298,3 @@ def test_short_audio_excuses_no_other_decoding_setting(change: dict[str, int]) -
     candidate = _with_audio_lengths(short, model="a", decoding=decoding | change)
     with pytest.raises(ComparisonError, match="differ in decoding"):
         compare.check_comparable(baseline, candidate)
-
