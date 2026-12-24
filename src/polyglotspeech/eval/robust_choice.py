@@ -120,9 +120,7 @@ def _rates(utterances: Iterable[Utterance]) -> dict[str, Any]:
     words = sum(int(u["words"]["reference_length"]) for u in rows)
     if not words:
         return {"utterances": 0}
-    lost = [
-        leading_words_lost(u["reference_normalized"], u["hypothesis_normalized"]) for u in rows
-    ]
+    lost = [leading_words_lost(u["reference_normalized"], u["hypothesis_normalized"]) for u in rows]
     return {
         "utterances": len(rows),
         "reference_words": words,
