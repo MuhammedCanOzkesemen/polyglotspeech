@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -245,7 +246,7 @@ def test_a_different_precision_is_listed_and_older_runs_count_as_their_device_de
     assert compare.environment_differences(fp16, fp32) == {"precision": ["fp16", "fp32"]}
 
 
-def _with_audio_lengths(long_form: list[bool | None], **config: Any) -> Run:
+def _with_audio_lengths(long_form: Sequence[bool | None], **config: Any) -> Run:
     run = make_run([1, 2] * 15, _singletons(30), **config)
     for utterance, value in zip(run.utterances, long_form, strict=True):
         if value is not None:
@@ -297,3 +298,4 @@ def test_short_audio_excuses_no_other_decoding_setting(change: dict[str, int]) -
     candidate = _with_audio_lengths(short, model="a", decoding=decoding | change)
     with pytest.raises(ComparisonError, match="differ in decoding"):
         compare.check_comparable(baseline, candidate)
+
