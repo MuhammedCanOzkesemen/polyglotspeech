@@ -157,7 +157,7 @@ class Choice:
 
 
 # The names in polyglotspeech.eval.conditions, which is imported only when needed.
-_CONDITIONS = ("clean", "noise-10", "noise-5", "noise-0", "room", "room-noise-10")
+_CONDITIONS = ("clean", "noise-10", "noise-5", "noise-0", "room", "room-noise-10", "waiting")
 
 
 def _positive_int(value: str) -> int:

@@ -237,6 +237,19 @@ def propose_model(verdicts: Mapping[str, str]) -> str:
     return CHALLENGER if all(value in PASSED for value in verdicts.values()) else OPEN
 
 
+def propose_detection(passed: Mapping[str, bool], gate_against_leveled: str) -> str:
+    """Which voice detection a model gets (docs/voice-detection.md, section 4).
+
+    Args:
+        passed: Whether every mode keeps the accuracy and stays within the limit for text
+            without speech. "none" is the model without voice detection.
+        gate_against_leveled: What `propose_model` says about the gate as a challenger.
+    """
+    if passed["leveled"] and passed["gate"]:
+        return "gate" if gate_against_leveled == CHALLENGER else "leveled"
+    return next((mode for mode in ("leveled", "gate", "none") if passed[mode]), NOT_DECIDED)
+
+
 def propose_system(
     passed: Mapping[str, bool], confidences: Sequence[str], language_check: bool
 ) -> str | None:

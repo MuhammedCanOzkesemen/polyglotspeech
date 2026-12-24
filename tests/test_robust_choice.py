@@ -20,6 +20,7 @@ from polyglotspeech.eval.robust_choice import (
     USEFUL,
     Difference,
     judge,
+    propose_detection,
     propose_model,
     propose_system,
     verdict,
@@ -167,3 +168,22 @@ def test_a_system_that_misses_a_limit_is_not_proposed() -> None:
     assert propose_system({"A": True, "B": False}, useful, language_check=False) == "A"
     assert propose_system({"A": False, "B": True}, useless, language_check=True) == "B"
     assert propose_system({"A": False, "B": False}, useful, language_check=True) is None
+
+
+@pytest.mark.parametrize(
+    ("leveled", "gate", "none", "comparison", "expected"),
+    [
+        (True, True, False, "default", "leveled"),
+        (True, True, False, "open", "leveled"),
+        (True, True, True, "challenger", "gate"),
+        (False, True, True, "challenger", "gate"),
+        (True, False, True, "challenger", "leveled"),
+        (False, False, True, "default", "none"),
+        (False, False, False, "default", "not decided"),
+    ],
+)
+def test_the_choice_of_the_voice_detection(
+    leveled: bool, gate: bool, none: bool, comparison: str, expected: str
+) -> None:
+    passed = {"leveled": leveled, "gate": gate, "none": none}
+    assert propose_detection(passed, comparison) == expected

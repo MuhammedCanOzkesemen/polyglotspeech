@@ -32,7 +32,7 @@ def test_noise_has_the_requested_level(name: str, acoustics: AcousticLibrary) ->
 
 def test_the_audio_depends_only_on_the_utterance(acoustics: AcousticLibrary) -> None:
     samples = _speech()
-    for name in ("noise-5", "room", "room-noise-10"):
+    for name in ("noise-5", "room", "room-noise-10", "waiting"):
         together, alone = _in(name, acoustics, samples), _in(name, acoustics, samples[2:])
         np.testing.assert_array_equal(together[2], alone[0])
 
@@ -63,6 +63,23 @@ def test_a_room_adds_an_echo_and_keeps_time_and_level() -> None:
     assert int(np.argmax(wet)) == 1_000  # the word stays where it was
     assert wet[3_000] / wet[1_000] == pytest.approx(0.5, abs=0.01)
     assert rms(wet) == pytest.approx(rms(click), rel=0.01)
+
+
+def test_waiting_adds_a_quiet_room_around_the_speech(acoustics: AcousticLibrary) -> None:
+    (sample,) = _speech(1)
+    (audio,) = _in("waiting", acoustics, [sample])
+    start, size = 5 * 16_000, sample.audio.size
+
+    assert audio.size == size + 2 * start
+    assert np.corrcoef(audio[start : start + size], sample.audio)[0, 1] > 0.99
+    assert 20 * np.log10(rms(sample.audio) / rms(audio[:start])) == pytest.approx(30, abs=6)
+    assert rms(audio[-start:]) > 0
+
+
+def test_waiting_never_makes_a_recording_longer_than_one_piece(acoustics: AcousticLibrary) -> None:
+    speech = (0.05 * np.random.default_rng(1).standard_normal(26 * 16_000)).astype(np.float32)
+    (audio,) = _in("waiting", acoustics, [MediaSpeechSample(0, speech, "a")])
+    assert audio.size == 30 * 16_000
 
 
 def test_silent_noises_are_an_error(
