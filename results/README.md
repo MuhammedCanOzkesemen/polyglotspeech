@@ -129,13 +129,28 @@ above, plus:
 
 Reading and limits: [docs/engine-comparison.md](../docs/engine-comparison.md).
 
+## Noise, rooms, distance and accents (experiment C1)
+
+Produced by [notebooks/robustness.ipynb](../notebooks/robustness.ipynb). One directory per set, `model@engine` and condition; `+voice-detection` means that the
+model received only the detected speech. Files as above, plus:
+
+- `judge-*.json`: the decision of the rule for one comparison. `confidence-*.json`: the value of the confidence. `language-*.json`: language detection.
+
+| Run | Proposal of the rules | Code commit |
+|---|---|---|
+| `robustness-317c2f60e5d5` | Cohere and Bitig stay; no system, because voice detection loses speech in English | `317c2f6` |
+
+Reading and limits: [docs/robustness-result.md](../docs/robustness-result.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
 [FLEURS](https://huggingface.co/datasets/google/fleurs) (Conneau et al., 2022), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), or from
 [MLS](https://huggingface.co/datasets/facebook/multilingual_librispeech) (Pratap et al., 2020), also
-CC BY 4.0, or from [MediaSpeech](https://www.openslr.org/108/) (Kolobov et al., 2021), also CC BY 4.0; normalised forms are modified by this project's normaliser. Hypotheses were produced by
+CC BY 4.0, or from [MediaSpeech](https://www.openslr.org/108/) ((Kolobov et al., 2021), also CC BY 4.0, or from
+[AMI](https://huggingface.co/datasets/edinburghcstr/ami) (Carletta, 2007), also CC BY 4.0, or from [EdAcc](https://huggingface.co/datasets/edinburghcstr/edacc) (Sanabria et al., 2023),
+licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which also applies to the files in `robustness-*/edacc`; normalised forms are modified by this project's normaliser. Hypotheses were produced by
 OpenAI's [whisper-small](https://huggingface.co/openai/whisper-small),
 [medium](https://huggingface.co/openai/whisper-medium) and
 [large-v3](https://huggingface.co/openai/whisper-large-v3) (Apache-2.0) and
