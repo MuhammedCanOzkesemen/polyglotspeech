@@ -81,6 +81,7 @@ from polyglotspeech.data import (
     iter_mls_samples,
     iter_samples,
     load_acoustics,
+    load_session,
 )
 from polyglotspeech.languages import Language, get_spec, parse_language
 from polyglotspeech.text import NORMALIZER_VERSION
@@ -156,6 +157,8 @@ class Choice:
         return self.name if self.engine == TRANSFORMERS else f"{self.name}@{self.engine}"
 
 
+# The names in polyglotspeech.pipeline.speech, which is imported only when needed.
+_DETECTION_MODES = ("trim", "leveled", "gate")
 # The names in polyglotspeech.eval.conditions, which is imported only when needed.
 _CONDITIONS = ("clean", "noise-10", "noise-5", "noise-0", "room", "room-noise-10", "waiting")
 
@@ -483,6 +486,26 @@ def _build_parser() -> argparse.ArgumentParser:
     wrong.add_argument("--spoken", type=parse_language, required=True, metavar="LANG")
     wrong.add_argument("--limit", type=_positive_int, default=50, metavar="N")
 
+    microphone = commands.add_parser(
+        "microphone",
+        help="transcribe our own recordings; texts and numbers are kept apart (needs [asr])",
+    )
+    _add_route_options(microphone)
+    microphone.add_argument(
+        "--recordings",
+        type=Path,
+        required=True,
+        metavar="DIR",
+        help="folder that was filled by tools/recorder.html",
+    )
+    microphone.add_argument(
+        "--texts",
+        type=Path,
+        required=True,
+        metavar="FILE",
+        help="where the texts go. They are personal data; --output contains only numbers",
+    )
+
     training = commands.add_parser(
         "train",
         help="LoRA fine-tuning on the train split, selected on validation (needs [train])",
@@ -727,7 +750,7 @@ def _add_voice_detection(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--detection-mode",
-        choices=("trim", "leveled", "gate"),
+        choices=_DETECTION_MODES,
         default="trim",
         help="trim: only detected speech reaches the model, leveled: the same, but the detector "
         "hears every recording equally loud, gate: a recording with speech stays whole",
@@ -1244,6 +1267,43 @@ def _wrong_language(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _microphone(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.microphone import numbers, transcribe_takes
+    from polyglotspeech.eval.run import environment_info
+
+    route = _usable_route(args)
+    if route is None:
+        return EXIT_USAGE_ERROR
+    if args.texts.exists():
+        print(f"error: {args.texts} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    takes = load_session(args.recordings)
+    models = {
+        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        for choice in dict.fromkeys(route.values())
+    }
+    router = LanguageRouter({language: models[choice] for language, choice in route.items()})
+    recognizers: dict[str, Recognizer] = {"none": router}
+    for mode in _DETECTION_MODES:
+        recognizers[mode] = _speech_only(router, mode)
+    rows = transcribe_takes(takes, recognizers, list(route))
+    device = next(iter(models.values())).device
+    result = numbers(rows)
+    args.texts.parent.mkdir(parents=True, exist_ok=True)
+    lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    args.texts.write_text("".join(lines), encoding="utf-8")
+    _write_json(
+        args.output,
+        {
+            **_describe_route(route, models),
+            "results": result,
+            "environment": environment_info(device, _device_name(device)),
+        },
+    )
+    print(f"{len(takes)} recordings, {len(rows)} transcripts. No text is shown here.")
+    return EXIT_OK
+
+
 def _nonspeech(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.robustness import (
         non_speech_clips,
@@ -1365,6 +1425,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _system(args)
         if args.command == "wrong-language":
             return _wrong_language(args)
+        if args.command == "microphone":
+            return _microphone(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)
