@@ -15,7 +15,7 @@ from polyglotspeech import cli
 from polyglotspeech.data import FleursFormatError, load_session
 from polyglotspeech.data.recordings import DEVICES, KINDS
 from polyglotspeech.eval.microphone import numbers
-from polyglotspeech.pipeline import Segment, SileroDetector
+from polyglotspeech.pipeline import Segment, SileroDetector, SpeechSettings
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
 
@@ -99,8 +99,8 @@ def test_refuses_a_folder_without_recordings(tmp_path: Path) -> None:
 
 
 class _AllSpeech:
-    def __init__(self, settings: object) -> None:
-        pass
+    def __init__(self, settings: SpeechSettings) -> None:
+        self.settings = settings
 
     def detect(self, audio: Any) -> list[Segment]:
         return [Segment(0, audio.size)]
