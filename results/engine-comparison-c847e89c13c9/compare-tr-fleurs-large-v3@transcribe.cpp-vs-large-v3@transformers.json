@@ -1,0 +1,481 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "handy-computer/whisper-large-v3-gguf",
+      "revision": "274ad1d1cf680b7ee53cc70f78461394cd3a344b"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "by the engine"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transcribe.cpp",
+    "max_seconds": 30
+  },
+  "environment_differences": {
+    "engine": [
+      "transformers",
+      "transcribe.cpp"
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "by the engine"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.072881982981872,
+      "low": 0.05810806305448142,
+      "high": 0.08849493531161422
+    },
+    "candidate": {
+      "estimate": 0.0732519422863485,
+      "low": 0.0584752724954868,
+      "high": 0.0889621464201296
+    },
+    "difference": {
+      "estimate": 0.0003699593044765076,
+      "low": 0.0,
+      "high": 0.000931272117712795
+    },
+    "relative_change": {
+      "estimate": 0.0050761421319796,
+      "low": 0.0,
+      "high": 0.013477088948786969
+    },
+    "conclusion": "inconclusive",
+    "clusters": 144,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.02322478628255176,
+      "low": 0.016678120322349263,
+      "high": 0.030566688036639606
+    },
+    "candidate": {
+      "estimate": 0.023249493502001284,
+      "low": 0.01674227982374923,
+      "high": 0.0305943105176567
+    },
+    "difference": {
+      "estimate": 2.470721944952315e-05,
+      "low": -0.00016933797436350284,
+      "high": 0.0002716045890706658
+    },
+    "relative_change": {
+      "estimate": 0.0010638297872340718,
+      "low": -0.007187942368477089,
+      "high": 0.012987435191596546
+    },
+    "conclusion": "inconclusive",
+    "clusters": 144,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.072881982981872,
+      "cer": 0.02322478628255176,
+      "substitution_rate": 0.05623381428042915,
+      "deletion_rate": 0.009433962264150943,
+      "insertion_rate": 0.007214206437291898,
+      "substitution_categories": {
+        "number": 61,
+        "diacritics": 9,
+        "ending": 35,
+        "similar": 105,
+        "other": 94
+      },
+      "word_boundary_errors": 34,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 11
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdnin",
+          "count": 3
+        },
+        {
+          "reference": "artırabilir",
+          "hypothesis": "arttırabilir",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "fit",
+          "hypothesis": "feet",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "mayotteta",
+          "hypothesis": "mayotta",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogorzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurtdışına",
+          "hypothesis": "dışına",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.0732519422863485,
+      "cer": 0.023249493502001284,
+      "substitution_rate": 0.05660377358490566,
+      "deletion_rate": 0.009433962264150943,
+      "insertion_rate": 0.007214206437291898,
+      "substitution_categories": {
+        "number": 60,
+        "diacritics": 9,
+        "ending": 36,
+        "similar": 106,
+        "other": 95
+      },
+      "word_boundary_errors": 34,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 11
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 5
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 5
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdnin",
+          "count": 3
+        },
+        {
+          "reference": "artırabilir",
+          "hypothesis": "arttırabilir",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "fit",
+          "hypothesis": "feet",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "mayotteta",
+          "hypothesis": "mayotta",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogorzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurtdışına",
+          "hypothesis": "dışına",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.09112709832134293,
+          "candidate_wer": 0.09112709832134293
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.0637356152257303,
+          "candidate_wer": 0.06403068751844201
+        },
+        "over 15 s": {
+          "utterances": 70,
+          "reference_words": 1600,
+          "baseline_wer": 0.0875,
+          "candidate_wer": 0.088125
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 44,
+          "reference_words": 863,
+          "baseline_wer": 0.09501738122827347,
+          "candidate_wer": 0.09501738122827347
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.06867708562623817,
+          "candidate_wer": 0.06911732335461149
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 0,
+      "utterances_worse": 2,
+      "utterances_unchanged": 335,
+      "largest_improvements": [],
+      "largest_regressions": [
+        {
+          "row_index": 16,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer radarı tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır",
+          "baseline": "hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer radarı tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır",
+          "candidate": "hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer rudder tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır"
+        },
+        {
+          "row_index": 309,
+          "baseline_errors": 3,
+          "candidate_errors": 4,
+          "reference": "amazon altı mile varan genişliğiyle aynı zamanda dünya üzerindeki en geniş nehirdir",
+          "baseline": "amazon 6 mile varan genişliği ile aynı zamanda dünya üzerindeki en geniş nehirdir",
+          "candidate": "amazon altım ile varan genişliği ile aynı zamanda dünya üzerindeki en geniş nehirdir"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "dropbox-dash/faster-whisper-large-v3-turbo",
+      "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "not supported"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "ctranslate2",
+    "max_seconds": 30
+  },
+  "environment_differences": {
+    "engine": [
+      "transformers",
+      "ctranslate2"
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "not supported"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.07639659637439881,
+      "low": 0.05984759753825788,
+      "high": 0.09492032337703216
+    },
+    "candidate": {
+      "estimate": 0.07639659637439881,
+      "low": 0.06003750617616673,
+      "high": 0.09491960440384252
+    },
+    "difference": {
+      "estimate": 0.0,
+      "low": -0.0011047841840293793,
+      "high": 0.0011140096027949821
+    },
+    "relative_change": {
+      "estimate": 0.0,
+      "low": -0.01435406698564579,
+      "high": 0.014999999999999908
+    },
+    "conclusion": "inconclusive",
+    "clusters": 144,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.022261204724020357,
+      "low": 0.015831065990021227,
+      "high": 0.029591362490636642
+    },
+    "candidate": {
+      "estimate": 0.02218708306567179,
+      "low": 0.015789680563217178,
+      "high": 0.029501272648060826
+    },
+    "difference": {
+      "estimate": -7.412165834856946e-05,
+      "low": -0.00026263054798286413,
+      "high": 5.023519499663415e-05
+    },
+    "relative_change": {
+      "estimate": -0.0033296337402886067,
+      "low": -0.012531415586319615,
+      "high": 0.002427480464125127
+    },
+    "conclusion": "inconclusive",
+    "clusters": 144,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.07639659637439881,
+      "cer": 0.022261204724020357,
+      "substitution_rate": 0.059378468368479466,
+      "deletion_rate": 0.008509064002959674,
+      "insertion_rate": 0.008509064002959674,
+      "substitution_categories": {
+        "number": 55,
+        "diacritics": 11,
+        "ending": 32,
+        "similar": 127,
+        "other": 96
+      },
+      "word_boundary_errors": 29,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 12
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdde",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "birleşik",
+          "hypothesis": "orta",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "krezel",
+          "hypothesis": "kresel",
+          "count": 3
+        },
+        {
+          "reference": "kuzey",
+          "hypothesis": "kuzeydoğusunda",
+          "count": 3
+        },
+        {
+          "reference": "maciej",
+          "hypothesis": "masiej",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "shyama",
+          "hypothesis": "şiyama",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.07639659637439881,
+      "cer": 0.02218708306567179,
+      "substitution_rate": 0.059378468368479466,
+      "deletion_rate": 0.008509064002959674,
+      "insertion_rate": 0.008509064002959674,
+      "substitution_categories": {
+        "number": 55,
+        "diacritics": 11,
+        "ending": 32,
+        "similar": 127,
+        "other": 96
+      },
+      "word_boundary_errors": 30,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 12
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdde",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "birleşik",
+          "hypothesis": "orta",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "krezel",
+          "hypothesis": "kresel",
+          "count": 3
+        },
+        {
+          "reference": "kuzey",
+          "hypothesis": "kuzeydoğusunda",
+          "count": 3
+        },
+        {
+          "reference": "maciej",
+          "hypothesis": "masiej",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "shyama",
+          "hypothesis": "şiyama",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.08393285371702638,
+          "candidate_wer": 0.08393285371702638
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.06816169961640602,
+          "candidate_wer": 0.06816169961640602
+        },
+        "over 15 s": {
+          "utterances": 70,
+          "reference_words": 1600,
+          "baseline_wer": 0.091875,
+          "candidate_wer": 0.091875
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 44,
+          "reference_words": 863,
+          "baseline_wer": 0.08458864426419467,
+          "candidate_wer": 0.08227114716106605
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.07484041382346467,
+          "candidate_wer": 0.075280651551838
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 1,
+      "utterances_worse": 1,
+      "utterances_unchanged": 335,
+      "largest_improvements": [
+        {
+          "row_index": 135,
+          "baseline_errors": 3,
+          "candidate_errors": 1,
+          "reference": "ilki slalom yarıştı ve ilkinde yarışı tamamlayamadı 116 yarışmacının 36sı aynı kaderi paylaştı",
+          "baseline": "iyi ki salom yarıştı ve ilkinde yarışı tamamlayamadı 116 yarışmacının 36sı aynı kaderi paylaştı",
+          "candidate": "ilki salom yarıştı ve ilkinde yarışı tamamlayamadı 116 yarışmacının 36sı aynı kaderi paylaştı"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 20,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "tibet budizmi budanın öğretilerine dayanan ancak mahayana sevgi yolu ile ve hint yogasından alınan birçok teknikle genişletilen bir öğretidir",
+          "baseline": "tibet budizmi budanın öğretilerine dayanan ancak mahayana sevgi yolu ile ve hint yogasından alınan birçok teknikle geliştirilen bir öğretidir",
+          "candidate": "tibet budizmi budanın öğretilerine dayanan ancak mahayana sevgi yolu ile ve hint yogasından alınan bir çok teknikle geliştirilen bir öğretidir"
+        }
+      ]
+    }
+  }
+}

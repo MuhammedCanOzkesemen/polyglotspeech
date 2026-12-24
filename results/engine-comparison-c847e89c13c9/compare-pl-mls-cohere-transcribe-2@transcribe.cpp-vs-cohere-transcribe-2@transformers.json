@@ -1,0 +1,524 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "validation",
+    "model": {
+      "repo_id": "handy-computer/cohere-transcribe-2.0-gguf",
+      "revision": "c5ee570b152bafdede71a08da15a10526d889209"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "by the engine"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transcribe.cpp",
+    "max_seconds": 30
+  },
+  "environment_differences": {
+    "engine": [
+      "transformers",
+      "transcribe.cpp"
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "chunks cut at quiet points",
+      "by the engine"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.03389203845205817,
+      "low": 0.03091528946637419,
+      "high": 0.03687381079061342
+    },
+    "candidate": {
+      "estimate": 0.03407690411634212,
+      "low": 0.03111749422042186,
+      "high": 0.037046325556920875
+    },
+    "difference": {
+      "estimate": 0.00018486566428395365,
+      "low": 0.0,
+      "high": 0.00039821754905759624
+    },
+    "relative_change": {
+      "estimate": 0.005454545454545379,
+      "low": 0.0,
+      "high": 0.01204819277108427
+    },
+    "conclusion": "inconclusive",
+    "clusters": 54,
+    "strata": 4
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.007484706021205028,
+      "low": 0.006533193285964465,
+      "high": 0.008495564754461596
+    },
+    "candidate": {
+      "estimate": 0.007514212089619765,
+      "low": 0.0065552445720334996,
+      "high": 0.008529214245486604
+    },
+    "difference": {
+      "estimate": 2.9506068414737297e-05,
+      "low": 0.0,
+      "high": 6.354887915517703e-05
+    },
+    "relative_change": {
+      "estimate": 0.003942181340341744,
+      "low": 0.0,
+      "high": 0.008559201141226769
+    },
+    "conclusion": "inconclusive",
+    "clusters": 54,
+    "strata": 4
+  },
+  "wer_by_block_segments": {
+    "5": {
+      "baseline": {
+        "estimate": 0.03389203845205817,
+        "low": 0.03052766997848079,
+        "high": 0.037256696259462284
+      },
+      "candidate": {
+        "estimate": 0.03407690411634212,
+        "low": 0.030738652418543712,
+        "high": 0.037436783711674436
+      },
+      "difference": {
+        "estimate": 0.00018486566428395365,
+        "low": 0.0,
+        "high": 0.0004259578852357906
+      },
+      "relative_change": {
+        "estimate": 0.005454545454545379,
+        "low": 0.0,
+        "high": 0.01243339253996445
+      },
+      "conclusion": "inconclusive",
+      "clusters": 105,
+      "strata": 4
+    },
+    "20": {
+      "baseline": {
+        "estimate": 0.03389203845205817,
+        "low": 0.03125199014682613,
+        "high": 0.03644544781761011
+      },
+      "candidate": {
+        "estimate": 0.03407690411634212,
+        "low": 0.031466977881738634,
+        "high": 0.03660722674176957
+      },
+      "difference": {
+        "estimate": 0.00018486566428395365,
+        "low": 0.0,
+        "high": 0.00038080731150037794
+      },
+      "relative_change": {
+        "estimate": 0.005454545454545379,
+        "low": 0.0,
+        "high": 0.011538461538461497
+      },
+      "conclusion": "inconclusive",
+      "clusters": 28,
+      "strata": 4
+    }
+  },
+  "conclusion_robust_to_block_length": true,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.03389203845205817,
+      "cer": 0.007484706021205028,
+      "substitution_rate": 0.025449839783090955,
+      "deletion_rate": 0.004621641607098842,
+      "insertion_rate": 0.0038205570618683755,
+      "substitution_categories": {
+        "number": 0,
+        "diacritics": 20,
+        "ending": 75,
+        "similar": 219,
+        "other": 99
+      },
+      "word_boundary_errors": 64,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "bieży",
+          "hypothesis": "bierze",
+          "count": 5
+        },
+        {
+          "reference": "bartelet",
+          "hypothesis": "bartlett",
+          "count": 4
+        },
+        {
+          "reference": "tem",
+          "hypothesis": "tym",
+          "count": 4
+        },
+        {
+          "reference": "dziatki",
+          "hypothesis": "dziadki",
+          "count": 3
+        },
+        {
+          "reference": "jakiemś",
+          "hypothesis": "jakimś",
+          "count": 3
+        },
+        {
+          "reference": "niema",
+          "hypothesis": "ma",
+          "count": 3
+        },
+        {
+          "reference": "ode",
+          "hypothesis": "odemnie",
+          "count": 3
+        },
+        {
+          "reference": "subiekt",
+          "hypothesis": "subjekt",
+          "count": 3
+        },
+        {
+          "reference": "z",
+          "hypothesis": "spod",
+          "count": 3
+        },
+        {
+          "reference": "z",
+          "hypothesis": "zdaleka",
+          "count": 3
+        },
+        {
+          "reference": "śród",
+          "hypothesis": "wśród",
+          "count": 3
+        },
+        {
+          "reference": "barrymore",
+          "hypothesis": "barrymur",
+          "count": 2
+        },
+        {
+          "reference": "będziem",
+          "hypothesis": "będziemy",
+          "count": 2
+        },
+        {
+          "reference": "dokoła",
+          "hypothesis": "dookoła",
+          "count": 2
+        },
+        {
+          "reference": "doktór",
+          "hypothesis": "doktor",
+          "count": 2
+        },
+        {
+          "reference": "kurhanek",
+          "hypothesis": "kurchanek",
+          "count": 2
+        },
+        {
+          "reference": "mimo",
+          "hypothesis": "mimowoli",
+          "count": 2
+        },
+        {
+          "reference": "myli",
+          "hypothesis": "myśli",
+          "count": 2
+        },
+        {
+          "reference": "niczym",
+          "hypothesis": "niczem",
+          "count": 2
+        },
+        {
+          "reference": "piosnkę",
+          "hypothesis": "piosenkę",
+          "count": 2
+        },
+        {
+          "reference": "ze",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "zwiedzenia",
+          "hypothesis": "zwiedzania",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.03407690411634212,
+      "cer": 0.007514212089619765,
+      "substitution_rate": 0.02563470544737491,
+      "deletion_rate": 0.004621641607098842,
+      "insertion_rate": 0.0038205570618683755,
+      "substitution_categories": {
+        "number": 0,
+        "diacritics": 20,
+        "ending": 75,
+        "similar": 221,
+        "other": 100
+      },
+      "word_boundary_errors": 64,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "bieży",
+          "hypothesis": "bierze",
+          "count": 5
+        },
+        {
+          "reference": "bartelet",
+          "hypothesis": "bartlett",
+          "count": 4
+        },
+        {
+          "reference": "tem",
+          "hypothesis": "tym",
+          "count": 4
+        },
+        {
+          "reference": "dziatki",
+          "hypothesis": "dziadki",
+          "count": 3
+        },
+        {
+          "reference": "jakiemś",
+          "hypothesis": "jakimś",
+          "count": 3
+        },
+        {
+          "reference": "niema",
+          "hypothesis": "ma",
+          "count": 3
+        },
+        {
+          "reference": "ode",
+          "hypothesis": "odemnie",
+          "count": 3
+        },
+        {
+          "reference": "subiekt",
+          "hypothesis": "subjekt",
+          "count": 3
+        },
+        {
+          "reference": "z",
+          "hypothesis": "spod",
+          "count": 3
+        },
+        {
+          "reference": "z",
+          "hypothesis": "zdaleka",
+          "count": 3
+        },
+        {
+          "reference": "śród",
+          "hypothesis": "wśród",
+          "count": 3
+        },
+        {
+          "reference": "barrymore",
+          "hypothesis": "barrymur",
+          "count": 2
+        },
+        {
+          "reference": "będziem",
+          "hypothesis": "będziemy",
+          "count": 2
+        },
+        {
+          "reference": "dokoła",
+          "hypothesis": "dookoła",
+          "count": 2
+        },
+        {
+          "reference": "doktór",
+          "hypothesis": "doktor",
+          "count": 2
+        },
+        {
+          "reference": "kurhanek",
+          "hypothesis": "kurchanek",
+          "count": 2
+        },
+        {
+          "reference": "mimo",
+          "hypothesis": "mimowoli",
+          "count": 2
+        },
+        {
+          "reference": "myli",
+          "hypothesis": "myśli",
+          "count": 2
+        },
+        {
+          "reference": "niczym",
+          "hypothesis": "niczem",
+          "count": 2
+        },
+        {
+          "reference": "piosnkę",
+          "hypothesis": "piosenkę",
+          "count": 2
+        },
+        {
+          "reference": "ze",
+          "hypothesis": "z",
+          "count": 2
+        },
+        {
+          "reference": "zwiedzenia",
+          "hypothesis": "zwiedzania",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "8-15 s": {
+          "utterances": 276,
+          "reference_words": 7266,
+          "baseline_wer": 0.031103770988164053,
+          "candidate_wer": 0.031241398293421416
+        },
+        "over 15 s": {
+          "utterances": 236,
+          "reference_words": 8962,
+          "baseline_wer": 0.03615264449899576,
+          "candidate_wer": 0.03637580897121178
+        }
+      },
+      "numbers": {
+        "without digits": {
+          "utterances": 512,
+          "reference_words": 16228,
+          "baseline_wer": 0.03389203845205817,
+          "candidate_wer": 0.03407690411634212
+        }
+      },
+      "speaker": {
+        "11295": {
+          "utterances": 142,
+          "reference_words": 3851,
+          "baseline_wer": 0.04700077901843677,
+          "candidate_wer": 0.04726045183069333
+        },
+        "5090": {
+          "utterances": 111,
+          "reference_words": 2948,
+          "baseline_wer": 0.021709633649932156,
+          "candidate_wer": 0.021709633649932156
+        },
+        "7775": {
+          "utterances": 118,
+          "reference_words": 4164,
+          "baseline_wer": 0.027137367915465897,
+          "candidate_wer": 0.027137367915465897
+        },
+        "8502": {
+          "utterances": 141,
+          "reference_words": 5265,
+          "baseline_wer": 0.036467236467236465,
+          "candidate_wer": 0.03684710351377018
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 0,
+      "utterances_worse": 3,
+      "utterances_unchanged": 509,
+      "largest_improvements": [],
+      "largest_regressions": [
+        {
+          "row_index": 122,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "minęło lato zżółkniały liścia i dżdżysta nadchodzi pora zawsze mam czekać twojego przyjścia na dzikich brzegach jeziora zawszeż po kniejach jak sarna płocha jak upiór błądzisz w noc ciemną",
+          "baseline": "minęło lato zżółkniały liścia i dziczysta nadchodzi pora zawsze mam czekać twojego przyjścia na dzikich brzegach jeziora zawszeż po kniejach jak sarna płocha jak upiór błądzisz w noc ciemną",
+          "candidate": "minęło lato zżółkniały liścia idź czysta nadchodzi pora zawsze mam czekać twojego przyjścia na dzikich brzegach jeziora zawszeż po kniejach jak sarna płocha jak upiór błądzisz w noc ciemną"
+        },
+        {
+          "row_index": 439,
+          "baseline_errors": 1,
+          "candidate_errors": 2,
+          "reference": "wskrzeszając przeszłość z niesłychaną mocą chwilami mam wrażenie jakbym siedział u was na wsi przed laty nawet ten garson podobny jest do walentego wrócisz i wszystko znowu będzie po dawnemu u nas w domu nic się nie zmieniło nie poznasz żeś tak długo nie był nie wróciłbym już do dawnego",
+          "baseline": "skrzeszając przeszłość z niesłychaną mocą chwilami mam wrażenie jakbym siedział u was na wsi przed laty nawet ten garson podobny jest do walentego wrócisz i wszystko znowu będzie po dawnemu u nas w domu nic się nie zmieniło nie poznasz żeś tak długo nie był nie wróciłbym już do dawnego",
+          "candidate": "skrzeszając przeszłość z niesłychaną mocą chwilami mam wrażenie jakbym siedział u was na wsi przed laty nawet ten garson podobny jest do valentego wrócisz i wszystko znowu będzie po dawnemu u nas w domu nic się nie zmieniło nie poznasz żeś tak długo nie był nie wróciłbym już do dawnego"
+        },
+        {
+          "row_index": 483,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "więc zagraża mi takie straszne niebezpieczeństwo żartujesz nie wierzysz a ja ci mówię że już się chwiejesz nad przepaścią i lada chwila możesz w nią runąć",
+          "baseline": "więc zagraża mi takie straszne niebezpieczeństwo żartujesz nie wierzysz a ja ci mówię że już się chwiejesz nad przepaścią i lada chwila możesz w nią runąć",
+          "candidate": "więc zagraża mi takie straszne niebezpieczeństwo żartujesz nie wierzysz a ja ci mówię że już się chwijesz nad przepaścią i lada chwila możesz w nią runąć"
+        }
+      ]
+    }
+  }
+}
