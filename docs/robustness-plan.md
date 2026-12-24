@@ -308,7 +308,7 @@ C1 and C2 follow as planned. **The architecture is final only after C1**; C2 loo
 
 ## 10. C1 in detail
 
-Status: **rules fixed on 24 December 2026, nothing is measured**. Where it differs from sections 2, 5 and 9, this section is
+Status: **measured on 24 December 2026, result in [robustness-result.md](robustness-result.md)**. The rules below were fixed before the run and are unchanged. Where it differs from sections 2, 5 and 9, this section is
 valid. Starting point: [engine-comparison.md](engine-comparison.md).
 
 ### Questions
