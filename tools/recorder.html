@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- Nothing can leave this page: no connection, image, form or script from anywhere else is allowed. -->
 <meta http-equiv="Content-Security-Policy"
-  content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; media-src blob:; form-action 'none'; base-uri 'none'">
+  content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; media-src blob:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PolyglotSpeech recorder</title>
 <style>
@@ -18,7 +18,7 @@
   button:disabled { opacity: .45; }
   #prompt { font-size: 1.6rem; line-height: 1.35; min-height: 5rem; margin: .5rem 0 1rem; }
   #hint, #progress, #level { color: #777; }
-  #message { min-height: 1.5rem; font-weight: 600; }
+  #message, #setupMessage { min-height: 1.5rem; font-weight: 600; }
   textarea { width: 100%; box-sizing: border-box; min-height: 6rem; }
   [hidden] { display: none !important; }
 </style>
@@ -32,7 +32,8 @@
   <button id="folder">1. Choose an empty folder outside the repository</button>
   <button id="microphones" disabled>2. Allow microphones</button>
   <label>Headset microphone <select id="headset" disabled></select></label>
-  <label>Laptop microphone, recorded at the same time <select id="laptop" disabled></select></label>
+  <label>Laptop microphone <select id="laptop" disabled></select></label>
+  <p>One microphone is enough. If you choose both, they record at the same time.</p>
   <label>Language
     <select id="language">
       <option value="pl">Polish</option><option value="en">English</option><option value="tr">Turkish</option>
@@ -40,10 +41,11 @@
   <label>What to record
     <select id="pass">
       <option value="normal">Everything, without processing by the browser</option>
-      <option value="processed">The 20 sentences again with the headset, processed by the browser</option>
+      <option value="processed">The 20 sentences again with one microphone, processed by the browser</option>
       <option value="phone">Add a file that the phone recorded at the same time</option>
     </select></label>
   <button id="begin" class="main" disabled>3. Begin</button>
+  <p id="setupMessage" role="alert"></p>
 </fieldset>
 
 <section id="work" hidden>
@@ -59,7 +61,7 @@
   </div>
   <div id="phone" hidden>
     <p>Choose the one long file that the phone recorded from before "Begin" until after "Setup". It is cut like the
-      recordings of the headset.</p>
+      other recordings.</p>
     <input type="file" id="file" accept="audio/*">
     <button id="setupFromPhone">Setup</button>
   </div>
@@ -177,7 +179,8 @@ const HINTS = {
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n + 1).padStart(2, "0");
 let folder, session = { version: 1, takes: [] };
-let context, taps = [], prompts = [], index = 0, device = "headset", timer = 0, busy = false;
+let context, taps = [], prompts = [], index = 0, timer = 0, busy = false;
+let wanted = []; // the names under which the chosen microphones are saved
 let chunks = {}; // samples of the running recording, by device
 let recording = false;
 let run = 0, started = 0; // when "Begin" and "Record" were pressed, in seconds
@@ -195,6 +198,7 @@ function plan(language, pass) {
   ];
 }
 
+const complain = (text) => { $("setupMessage").textContent = text; };
 const say = (text) => { $("message").textContent = text; };
 
 async function writeFile(name, content) {
@@ -234,7 +238,7 @@ async function saveTake(prompt, name, samples, rate, when) {
   await writeFile("session.json", JSON.stringify(session, null, 1));
 }
 
-const isDone = (prompt) => session.takes.some((take) => take.id === prompt.id && take.device === device);
+const isDone = (prompt) => wanted.every((name) => session.takes.some((take) => take.id === prompt.id && take.device === name));
 
 async function show() {
   const prompt = prompts[index];
@@ -243,7 +247,7 @@ async function show() {
   $("prompt").textContent = prompt.text;
   $("back").disabled = index === 0;
   $("next").disabled = !isDone(prompt) || index === prompts.length - 1;
-  const take = session.takes.find((t) => t.id === prompt.id && t.device === device);
+  const take = session.takes.find((t) => t.id === prompt.id && wanted.includes(t.device));
   $("writing").hidden = !(prompt.kind === "free" && take);
   if (!$("writing").hidden) {
     URL.revokeObjectURL($("player").src);
@@ -291,8 +295,20 @@ async function toggle() {
   }
 }
 
+// Chrome does not remember the permission of a page that was opened as a file. It then hides the names and
+// numbers of the microphones, even while one of them is in use, and only the standard one can be opened.
+const UNNAMED = "unnamed";
+
+/** The chosen microphones: [[name of the recordings, device id], ...], the headset first. */
+function chosen() {
+  const suffix = $("pass").value === "processed" ? "-processed" : "";
+  const list = ["headset", "laptop"].filter((name) => $(name).value).map((name) => [name + suffix, $(name).value]);
+  return suffix ? list.slice(0, 1) : list;
+}
+
 async function tap(id, name, processed) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id }, channelCount: 1,
+  const choice = id === UNNAMED ? {} : { deviceId: { exact: id } };
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { ...choice, channelCount: 1,
     echoCancellation: processed, noiseSuppression: processed, autoGainControl: processed } });
   const node = new AudioWorkletNode(context, "tap", { numberOfOutputs: 0 });
   node.port.onmessage = ({ data }) => { if (recording) chunks[name].push(data); };
@@ -305,11 +321,10 @@ async function openMicrophones(pass) {
   context = new AudioContext();
   const code = `registerProcessor("tap", class extends AudioWorkletProcessor {
     process(inputs) { const c = inputs[0][0]; if (c) this.port.postMessage(c.slice()); return true; } });`;
-  const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
-  await context.audioWorklet.addModule(url);
-  URL.revokeObjectURL(url);
-  taps = [await tap($("headset").value, device, processed)];
-  if (!processed && $("laptop").value) taps.push(await tap($("laptop").value, "laptop", false));
+  // Not a blob: address, which Chrome refuses here if the page was opened as a file.
+  await context.audioWorklet.addModule(`data:text/javascript,${encodeURIComponent(code)}`);
+  taps = [];
+  for (const [name, id] of chosen()) if (wanted.includes(name)) taps.push(await tap(id, name, processed));
 }
 
 async function closeMicrophones() {
@@ -354,7 +369,8 @@ function locate(takes, file) {
 async function addPhone(file) {
   const samples = await readAudio(file);
   const envelope = loudness(samples);
-  const runs = Map.groupBy(session.takes.filter((take) => take.device === "headset"), (take) => take.run);
+  const runs = Map.groupBy(session.takes.filter((take) => ["headset", "laptop"].includes(take.device)),
+    (take) => `${take.run} ${take.device}`);
   let best = { match: 0 };
   for (const takes of runs.values()) {
     const spoken = takes.filter((take) => take.kind !== "room");
@@ -379,7 +395,7 @@ async function addPhone(file) {
 }
 
 $("folder").onclick = async () => {
-  if (!window.showDirectoryPicker) { alert("Please open this page in Chrome or Edge on a computer."); return; }
+  if (!window.showDirectoryPicker) { complain("Please open this page in Chrome or Edge on a computer."); return; }
   folder = await window.showDirectoryPicker({ mode: "readwrite" });
   try {
     session = JSON.parse(await (await (await folder.getFileHandle("session.json")).getFile()).text());
@@ -392,23 +408,37 @@ $("folder").onclick = async () => {
 };
 
 $("microphones").onclick = async () => {
-  const permission = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const inputs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
-  permission.getTracks().forEach((track) => track.stop());
+  complain("");
+  let inputs;
+  try {
+    const permission = await navigator.mediaDevices.getUserMedia({ audio: true });
+    inputs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
+    permission.getTracks().forEach((track) => track.stop());
+  } catch (error) { complain(`No microphone can be used: ${error.message}`); return; }
+  const named = inputs.filter((d) => d.deviceId);
+  // Windows lists the standard microphone again under these names.
+  const real = named.filter((d) => !["default", "communications"].includes(d.deviceId));
+  const microphones = named.length === 0 ? [["Standard microphone of Windows", UNNAMED]]
+    : (real.length ? real : named).map((d, i) => [d.label || `Microphone ${i + 1}`, d.deviceId]);
   for (const id of ["headset", "laptop"]) {
-    const options = inputs.map((d, i) => new Option(d.label || `Microphone ${i + 1}`, d.deviceId));
-    $(id).replaceChildren(...(id === "laptop" ? [new Option("(none)", "")] : []), ...options);
+    $(id).replaceChildren(new Option("(none)", ""), ...microphones.map(([label, value]) => new Option(label, value)));
     $(id).disabled = false;
   }
+  if (microphones.length === 1) $("headset").selectedIndex = 1;
+  if (named.length === 0) complain("Chrome hides the microphones of a page that was opened as a file. One microphone works: " +
+    "the standard one of Windows. For two, open this page with tools/start-recorder.ps1.");
   $("begin").disabled = false;
 };
 
 $("begin").onclick = async () => {
   const pass = $("pass").value;
-  if (pass === "normal" && $("headset").value === $("laptop").value) {
-    alert("Please choose two different microphones, or none for the laptop."); return;
+  const ids = chosen().map(([, id]) => id);
+  complain("");
+  if (pass !== "phone" && ids.length === 0) { complain("Please choose at least one microphone."); return; }
+  if (pass === "normal" && ids.length === 2 && ids[0] === ids[1]) {
+    complain("Headset and laptop are the same microphone. Please choose (none) for one of them."); return;
   }
-  device = { normal: "headset", processed: "headset-processed", phone: "phone" }[pass];
+  wanted = pass === "phone" ? ["phone"] : chosen().map(([name]) => name);
   prompts = plan($("language").value, pass);
   run = Date.now() / 1000;
   index = Math.max(0, prompts.findIndex((prompt) => !isDone(prompt)));
@@ -416,8 +446,9 @@ $("begin").onclick = async () => {
   $("phone").hidden = pass !== "phone";
   try {
     if (pass !== "phone") await openMicrophones(pass);
-  } catch (error) { alert(`The microphone cannot be used: ${error.message}`); await closeMicrophones(); return; }
-  $("setup").hidden = true; $("work").hidden = false; $("level").textContent = ""; say("");
+  } catch (error) { complain(`The microphone cannot be used: ${error.message || error.name}`); await closeMicrophones(); return; }
+  $("setup").hidden = true; $("work").hidden = false; $("level").textContent = taps.map(({ name, stream }) => `${name}: ${stream.getAudioTracks()[0].label}`).join(" | ");
+  say("");
   if (pass === "phone") for (const id of ["progress", "hint", "prompt"]) $(id).textContent = "";
   else await show();
 };

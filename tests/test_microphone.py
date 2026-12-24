@@ -171,7 +171,7 @@ def test_the_recorder_cannot_send_anything_and_fits_the_reader() -> None:
     for kind in KINDS:
         assert f'kind: "{kind}"' in page
     for device in DEVICES:
-        assert f'"{device}"' in page
+        assert f'"{device.removesuffix("-processed")}"' in page
 
 
 def test_the_notebook_shows_only_numbers(

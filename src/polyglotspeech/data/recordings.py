@@ -17,7 +17,7 @@ from polyglotspeech.languages import Language
 SESSION_FILE = "session.json"
 ROOM = "room"  # nobody speaks
 KINDS = ("sentence", "short", "quiet", "free", ROOM)
-DEVICES = ("headset", "laptop", "phone", "headset-processed")
+DEVICES = ("headset", "laptop", "phone", "headset-processed", "laptop-processed")
 _FILE = re.compile(r"[a-z0-9-]+\.[a-z-]+\.wav")
 
 
