@@ -298,3 +298,16 @@ def test_short_audio_excuses_no_other_decoding_setting(change: dict[str, int]) -
     candidate = _with_audio_lengths(short, model="a", decoding=decoding | change)
     with pytest.raises(ComparisonError, match="differ in decoding"):
         compare.check_comparable(baseline, candidate)
+
+
+def test_a_different_handling_of_long_audio_is_reported_with_its_reach() -> None:
+    def run(way: str, long_recordings: int) -> Run:
+        lengths: list[bool | None] = [i < long_recordings for i in range(30)]
+        return _with_audio_lengths(lengths, decoding={"num_beams": 1, "long_form": way})
+
+    assert compare.long_audio_difference(run("a", 1), run("a", 1)) is None
+    for recordings in (0, 2):
+        assert compare.long_audio_difference(run("a", recordings), run("b", recordings)) == {
+            "long_form": ["a", "b"],
+            "recordings": recordings,
+        }

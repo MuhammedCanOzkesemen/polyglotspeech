@@ -718,6 +718,7 @@ def _compare(args: argparse.Namespace) -> int:
         cer = compare.compare_error_rates(baseline, candidate, "chars")
         blocks = compare.block_sensitivity(baseline, candidate)
         differences = compare.environment_differences(baseline, candidate)
+        long_audio = compare.long_audio_difference(baseline, candidate)
         if differences and args.require_same_environment:
             raise compare.ComparisonError(f"The environments differ: {differences}")
     except compare.ComparisonError as error:
@@ -728,6 +729,7 @@ def _compare(args: argparse.Namespace) -> int:
         "baseline": baseline.summary["config"],
         "candidate": candidate.summary["config"],
         "environment_differences": differences,
+        "long_audio_difference": long_audio,
         "bootstrap": {
             "replicates": compare.REPLICATES,
             "confidence": compare.CONFIDENCE,
@@ -758,6 +760,11 @@ def _compare(args: argparse.Namespace) -> int:
         print("note: the conclusion depends on the block length, so it is not robust")
     if differences:
         print(f"note: the environments differ in {', '.join(differences)}")
+    if long_audio:
+        print(
+            "note: audio over 30 s is handled differently, which concerns "
+            f"{long_audio['recordings']} recordings"
+        )
     return EXIT_OK
 
 
