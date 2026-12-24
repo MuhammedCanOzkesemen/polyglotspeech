@@ -106,7 +106,8 @@ class Player:
         conversation = args.dataset in {"ami-headset", "ami-table", "edacc"}
         dataset = "fleurs" if conversation else args.dataset
         source = _source(dataset, args.lang.value, args.model, args.engine)
-        utterances = [{**u, "confidence": 0.9, "group": None} for u in _utterances(source)]
+        extra: dict[str, Any] = {"confidence": 0.9, "group": None}
+        utterances = [u | extra for u in _utterances(source)]
         if conversation:
             utterances = [
                 {
