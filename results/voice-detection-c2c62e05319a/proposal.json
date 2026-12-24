@@ -1,0 +1,58 @@
+{
+  "code_commit": "c2c62e05319a2701c9a832147fb71922c9a495b9",
+  "usable": true,
+  "reused_measurements": 0,
+  "problems": [],
+  "checks": {
+    "every run is there": true,
+    "every run is complete": true,
+    "every run used FP16 on the GPU": true,
+    "every run used this code, on one kind of GPU": true,
+    "every run used validation data in its own condition and mode": true,
+    "clean speech is within 0.2 points of C1": true,
+    "every sound without speech was tried": true
+  },
+  "models": {
+    "cohere-transcribe-2": {
+      "keeps_the_accuracy": {
+        "leveled": false,
+        "gate": true
+      },
+      "quiet_without_speech": {
+        "none": true,
+        "leveled": true,
+        "gate": true
+      },
+      "gate_against_leveled": {
+        "pl-fleurs, difficult": "loss ruled out",
+        "pl-fleurs, clean": "loss ruled out",
+        "pl-fleurs, waiting": "loss ruled out",
+        "en-fleurs, difficult": "loss ruled out",
+        "en-fleurs, clean": "loss ruled out",
+        "en-fleurs, waiting": "loss ruled out",
+        "ami-table, difficult": "better",
+        "edacc, difficult": "better"
+      },
+      "proposal": "gate"
+    },
+    "bitig-large-v1": {
+      "keeps_the_accuracy": {
+        "leveled": false,
+        "gate": true
+      },
+      "quiet_without_speech": {
+        "none": false,
+        "leveled": true,
+        "gate": true
+      },
+      "gate_against_leveled": {
+        "tr-fleurs, difficult": "loss ruled out",
+        "tr-fleurs, clean": "not decided",
+        "tr-fleurs, waiting": "not decided",
+        "tr-mediaspeech, difficult": "loss ruled out",
+        "tr-mediaspeech, clean": "not decided"
+      },
+      "proposal": "gate"
+    }
+  }
+}

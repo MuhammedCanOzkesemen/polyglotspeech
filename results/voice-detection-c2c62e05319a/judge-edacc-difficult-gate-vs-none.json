@@ -1,0 +1,234 @@
+{
+  "verdict": "loss ruled out",
+  "max_loss": 0.02,
+  "decided_on": "capped WER",
+  "difference": {
+    "estimate": 5.4027770273920795e-05,
+    "interval_95": [
+      0.0,
+      0.00017701438806168706
+    ],
+    "interval_99": [
+      0.0,
+      0.00023678467722712768
+    ]
+  },
+  "difference_without_digits": {
+    "estimate": 5.6731151075055314e-05,
+    "interval_95": [
+      0.0,
+      0.00018572689034642743
+    ],
+    "interval_99": [
+      0.0,
+      0.00024872737435529206
+    ]
+  },
+  "utterances_with_digits": 32,
+  "more_loops": 0.0,
+  "baseline": {
+    "utterances": 1000,
+    "reference_words": 18509,
+    "wer": 0.11075692906153763,
+    "capped_wer": 0.11037873466962018,
+    "substitutions_rate": 0.051434437300772594,
+    "deletions_rate": 0.04149332757037117,
+    "insertions_rate": 0.017829164190393862,
+    "empty": 2,
+    "loops": 10,
+    "beginnings_lost": 13
+  },
+  "candidate": {
+    "utterances": 1000,
+    "reference_words": 18509,
+    "wer": 0.11081095683181155,
+    "capped_wer": 0.11043276243989411,
+    "substitutions_rate": 0.051434437300772594,
+    "deletions_rate": 0.04154735534064509,
+    "insertions_rate": 0.017829164190393862,
+    "empty": 3,
+    "loops": 10,
+    "beginnings_lost": 13
+  },
+  "versions": {
+    "none": {
+      "baseline": {
+        "utterances": 1000,
+        "reference_words": 18509,
+        "wer": 0.11075692906153763,
+        "capped_wer": 0.11037873466962018,
+        "substitutions_rate": 0.051434437300772594,
+        "deletions_rate": 0.04149332757037117,
+        "insertions_rate": 0.017829164190393862,
+        "empty": 2,
+        "loops": 10,
+        "beginnings_lost": 13
+      },
+      "candidate": {
+        "utterances": 1000,
+        "reference_words": 18509,
+        "wer": 0.11081095683181155,
+        "capped_wer": 0.11043276243989411,
+        "substitutions_rate": 0.051434437300772594,
+        "deletions_rate": 0.04154735534064509,
+        "insertions_rate": 0.017829164190393862,
+        "empty": 3,
+        "loops": 10,
+        "beginnings_lost": 13
+      }
+    }
+  },
+  "groups": {
+    "Indonesian English": {
+      "reference_words": 348,
+      "baseline": 0.23275862068965517,
+      "candidate": 0.23275862068965517
+    },
+    "Indian English": {
+      "reference_words": 446,
+      "baseline": 0.16591928251121077,
+      "candidate": 0.16591928251121077
+    },
+    "Japanese": {
+      "reference_words": 242,
+      "baseline": 0.1652892561983471,
+      "candidate": 0.1652892561983471
+    },
+    "Dutch": {
+      "reference_words": 269,
+      "baseline": 0.16356877323420074,
+      "candidate": 0.16356877323420074
+    },
+    "Vietnamese": {
+      "reference_words": 901,
+      "baseline": 0.13984461709211987,
+      "candidate": 0.13984461709211987
+    },
+    "Jamaican English": {
+      "reference_words": 459,
+      "baseline": 0.1394335511982571,
+      "candidate": 0.1394335511982571
+    },
+    "Brazilian": {
+      "reference_words": 337,
+      "baseline": 0.13649851632047477,
+      "candidate": 0.13649851632047477
+    },
+    "Chinese": {
+      "reference_words": 279,
+      "baseline": 0.13620071684587814,
+      "candidate": 0.13620071684587814
+    },
+    "French": {
+      "reference_words": 702,
+      "baseline": 0.1282051282051282,
+      "candidate": 0.1282051282051282
+    },
+    "Irish English": {
+      "reference_words": 1389,
+      "baseline": 0.1259899208063355,
+      "candidate": 0.1259899208063355
+    },
+    "Latin American": {
+      "reference_words": 263,
+      "baseline": 0.12547528517110265,
+      "candidate": 0.12547528517110265
+    },
+    "Bulgarian": {
+      "reference_words": 148,
+      "baseline": 0.12162162162162163,
+      "candidate": 0.12162162162162163
+    },
+    "Southern British English": {
+      "reference_words": 2835,
+      "baseline": 0.11957671957671957,
+      "candidate": 0.11992945326278659
+    },
+    "South African English": {
+      "reference_words": 524,
+      "baseline": 0.11450381679389313,
+      "candidate": 0.11450381679389313
+    },
+    "European": {
+      "reference_words": 845,
+      "baseline": 0.1076923076923077,
+      "candidate": 0.1076923076923077
+    },
+    "Mainstream US English": {
+      "reference_words": 2822,
+      "baseline": 0.09886605244507442,
+      "candidate": 0.09886605244507442
+    },
+    "Catalan": {
+      "reference_words": 303,
+      "baseline": 0.09570957095709572,
+      "candidate": 0.09570957095709572
+    },
+    "Eastern European": {
+      "reference_words": 506,
+      "baseline": 0.08893280632411067,
+      "candidate": 0.08893280632411067
+    },
+    "Don't know": {
+      "reference_words": 549,
+      "baseline": 0.08561020036429873,
+      "candidate": 0.08561020036429873
+    },
+    "Scottish English": {
+      "reference_words": 1110,
+      "baseline": 0.08198198198198198,
+      "candidate": 0.08198198198198198
+    },
+    "Italian": {
+      "reference_words": 1798,
+      "baseline": 0.0817575083426029,
+      "candidate": 0.0817575083426029
+    },
+    "Spanish": {
+      "reference_words": 245,
+      "baseline": 0.06938775510204082,
+      "candidate": 0.06938775510204082
+    },
+    "Egyptian": {
+      "reference_words": 476,
+      "baseline": 0.06932773109243698,
+      "candidate": 0.06932773109243698
+    },
+    "Latin": {
+      "reference_words": 356,
+      "baseline": 0.056179775280898875,
+      "candidate": 0.056179775280898875
+    },
+    "German": {
+      "reference_words": 357,
+      "baseline": 0.04481792717086835,
+      "candidate": 0.04481792717086835
+    }
+  },
+  "under_one_second": {
+    "baseline": {
+      "utterances": 200,
+      "reference_words": 379,
+      "wer": 0.49604221635883905,
+      "capped_wer": 0.47229551451187335,
+      "substitutions_rate": 0.2559366754617414,
+      "deletions_rate": 0.21108179419525067,
+      "insertions_rate": 0.029023746701846966,
+      "empty": 8,
+      "loops": 0,
+      "beginnings_lost": 2
+    },
+    "candidate": {
+      "utterances": 200,
+      "reference_words": 379,
+      "wer": 0.5461741424802111,
+      "capped_wer": 0.5277044854881267,
+      "substitutions_rate": 0.17678100263852242,
+      "deletions_rate": 0.34564643799472294,
+      "insertions_rate": 0.023746701846965697,
+      "empty": 57,
+      "loops": 0,
+      "beginnings_lost": 3
+    }
+  }
+}

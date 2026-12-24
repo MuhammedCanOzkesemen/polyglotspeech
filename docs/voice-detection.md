@@ -1,7 +1,7 @@
 # Voice detection: why it loses speech, and what to do
 
-Status: the cause is measured, **the solution is not confirmed with transcripts yet**. Written on 24 December 2026. The rules in section 4 are fixed
-before the run.
+Status: the cause is measured, and **C1b confirmed a solution with transcripts: _gate_** (section 5). The default setting is not changed yet. Sections 1 to 4
+were written on 24 December 2026, before the run.
 
 ## 1. The problem
 
@@ -78,3 +78,42 @@ Cohere runs in transcribe.cpp, which C1 found to be as accurate as transformers.
 
 - Both *leveled* and *gate* pass: *leveled*, unless *gate* is better on at least one set and no worse on the others.
 - Otherwise the one that passes; then *none* if it passes the second condition; otherwise nothing is proposed.
+
+## 5. Result of C1b
+
+Run on 24 December 2026 with commit `c2c62e0` on one Tesla T4. Data: [results/voice-detection-c2c62e05319a](../results/voice-detection-c2c62e05319a).
+All checks of the notebook passed. A separate program counted the errors of all 23,787 transcripts again without a difference.
+
+**The rules propose *gate* for both models.** Capped WER in percent:
+
+| | None | Leveled | Gate |
+|---|---|---|---|
+| Polish FLEURS: clean / difficult / waiting | 2.75 / 4.21 / 2.81 | 2.88 / 4.34 / 2.83 | 2.75 / 4.21 / 2.81 |
+| English FLEURS: clean / difficult / waiting | 4.05 / 4.80 / 4.09 | **4.53** / 5.19 / 4.36 | 4.05 / 4.80 / 4.09 |
+| Turkish FLEURS: clean / difficult / waiting | 5.90 / 9.79 / 6.68 | **6.05** / 9.88 / 5.96 | 5.90 / 9.79 / 6.68 |
+| Turkish MediaSpeech: clean / difficult | 14.72 / 16.71 | 14.30 / 16.87 | 14.72 / 16.71 |
+| AMI table, from 1 s | 19.27 | 19.48 | 19.28 |
+| EdAcc, from 1 s | 11.04 | 11.25 | 11.04 |
+| Sounds with text, of 257: Cohere, Polish / English | 1 / 0 | 1 / 1 | 0 / 0 |
+| Sounds with text, of 257: Bitig | **257** | 4 | 4 |
+
+- ***Leveled* fails for both models.** In bold: a loss above 0.5 points on clean speech is not ruled out. Equal loudness repaired most of the loss of C1, but
+  cutting the audio still costs a little.
+- ***Gate* loses nothing where it hears speech**, because the model then gets the whole recording.
+- **Bitig needs detection.** Without it, every sound without speech became text. With it, 4 of 200 recorded sounds did, which is exactly the limit of 2%.
+
+### Short answers are the remaining weakness
+
+Segments under one second were counted separately and are not part of the rules. There *gate* and *leveled* remove real words:
+
+| Under 1 s, 200 segments each | WER none | WER gate | Texts removed by the gate | Of these, correct without detection |
+|---|---|---|---|---|
+| AMI table | 52.26 | 60.00 | 50 | 23 |
+| EdAcc | 47.23 | 52.77 | 55 | 20 |
+
+Most of the correct ones are "yeah", "yes" and "okay". A product must therefore not drop such a recording silently, but say that no speech was found.
+Cohere hardly invents text, so it could also run without detection. That idea comes from these results, so it needs its own confirmation.
+
+### Not shown
+
+Real microphones (C2), and short answers in Polish and Turkish: AMI and EdAcc are English.
