@@ -92,6 +92,20 @@ const PHONE = `(async () => {
   }
   return addPhone(new File([toWav(heard, 16000)], "phone.wav"));
 })()`;
+// Two seconds of noise at -60 dBFS with one second of a louder "voice" in it, measured by the page.
+const QUALITY = `(async () => {
+  const rate = 48000;
+  const level = (dbfs) => (Math.random() - 0.5) * Math.sqrt(12) * 10 ** (dbfs / 20);
+  const signal = (voice, change = (x) => x) => change(Float32Array.from({ length: 2 * rate },
+    (_, i) => level(-60) + (i > rate / 2 && i < 1.5 * rate ? voice(i) : 0)));
+  const test = async (samples) => measure(new Blob([toWav(samples, rate)]));
+  const cut = (x) => { x.fill(0, 30000, 40000); return x; };
+  return {
+    clean: await test(signal(() => level(-20))), noisy: await test(signal(() => level(-54))),
+    narrow: await test(signal((i) => 0.1 * Math.sin(i / 48))), loud: await test(signal((i) => 2 * Math.sin(i / 48))),
+    cut: await test(signal(() => level(-20), cut)),
+  };
+})()`;
 const TAKES = `session.takes.map((take) => take.file)`;
 try {
   const file = await run(pathToFileURL(page).href, `return {
@@ -111,7 +125,9 @@ try {
   await send("Browser.grantPermissions", { origin: new URL(address).origin, permissions: ["audioCapture"] });
   const local = await run(address, `return {
     names: names("headset"), notice: $("setupMessage").textContent, same: await begin(1, 1),
-    two: await begin(1, 2), saved: await record(), takes: ${TAKES},
+    two: await begin(1, 2), saved: await record(), takes: ${TAKES}, quality: await ${QUALITY},
+    report: await (async () => { $("check").click(); await until("report", () => !/Measuring/.test($("quality").textContent));
+      return $("quality").textContent; })(),
     next: await begin(1, 2), progress: $("progress").textContent, second: await record(),
     laptop: await begin(0, 2, "processed"), processed: await record(), all: ${TAKES},
     alone: await begin(0, 2), third: await record(), phone: await ${PHONE} };`);
@@ -122,6 +138,18 @@ try {
   assert.match(local.saved, /headset: 1\.\d s, -\d+ dBFS( TOO LOUD)? \| laptop: 1\.\d s, -\d+ dBFS( TOO LOUD)? Saved/);
   assert.deepEqual(local.takes, ["pl-sentence-01.headset.wav", "pl-sentence-01.laptop.wav"]);
   assert.match(local.progress, /^2 of/);
+  const near = (value, expected, what) => assert.ok(Math.abs(value - expected) < 2, `${what}: ${value} instead of ${expected}`);
+  const { clean, noisy, narrow, loud, cut } = local.quality;
+  near(clean.noise, -60, "noise"); near(clean.speech, -20, "speech"); near(clean.gap, 40, "distance");
+  assert.ok(clean.high > 30 && clean.loud === 0 && clean.silent === 0, JSON.stringify(clean));
+  assert.ok(noisy.gap < 10, JSON.stringify(noisy));
+  assert.ok(narrow.gap > 30 && narrow.high < 6, JSON.stringify(narrow));
+  assert.ok(loud.loud > 10000, JSON.stringify(loud));
+  near(cut.silent * 100, 1000000 / 48000, "hundredths without signal");
+  assert.match(local.report, /^headset: 1 recordings\n  speech -\d+ dBFS, noise -\d+ dBFS, distance \d+ dB/);
+  assert.match(local.report, /\nlaptop: 1 recordings\n/);
+  assert.match(local.report, /pl-sentence-01, laptop: .*samples too loud/);
+  console.log(local.report);
   assert.equal(local.laptop, "started: laptop-processed: Fake Audio Input 2");
   assert.equal(local.all.at(-1), "pl-sentence-01.laptop-processed.wav");
   assert.equal(local.alone, "started: laptop: Fake Audio Input 2");

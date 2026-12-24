@@ -20,6 +20,7 @@
   #hint, #progress, #level { color: #777; }
   #message, #setupMessage { min-height: 1.5rem; font-weight: 600; }
   textarea { width: 100%; box-sizing: border-box; min-height: 6rem; }
+  pre { overflow-x: auto; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -46,6 +47,8 @@
     </select></label>
   <button id="begin" class="main" disabled>3. Begin</button>
   <p id="setupMessage" role="alert"></p>
+  <button id="check" disabled>Check the sound quality of the folder</button>
+  <pre id="quality" hidden></pre>
 </fieldset>
 
 <section id="work" hidden>
@@ -366,6 +369,77 @@ function locate(takes, file) {
   return best;
 }
 
+// Limits of the report, in dB. They are rules of thumb, not results of this project.
+const NOISY = 10; // speech is hardly louder than the room
+const NARROW = 6; // nothing of the voice is left in the high tones
+const HIGH_HZ = 5500;
+
+/** The value below which this share of the numbers lies. */
+const share = (values, part) => [...values].sort((a, b) => a - b)[Math.floor((values.length - 1) * part)];
+
+/** The level of every 20 ms, in dBFS. */
+function levels(samples, rate) {
+  const size = Math.round(rate / 50);
+  return Array.from({ length: Math.floor(samples.length / size) }, (_, frame) => {
+    let sum = 0;
+    for (let i = frame * size; i < (frame + 1) * size; i++) sum += samples[i] ** 2;
+    return 10 * Math.log10(sum / size + 1e-10);
+  });
+}
+
+/** Only the high tones. A headset in the phone mode of Bluetooth does not record them. */
+async function highTones(samples, rate) {
+  const offline = new OfflineAudioContext(1, samples.length, rate);
+  const source = offline.createBufferSource();
+  source.buffer = offline.createBuffer(1, samples.length, rate);
+  source.buffer.copyToChannel(samples, 0);
+  let last = source;
+  for (let i = 0; i < 6; i++) last = last.connect(new BiquadFilterNode(offline, { type: "highpass", frequency: HIGH_HZ }));
+  last.connect(offline.destination);
+  source.start();
+  return (await offline.startRendering()).getChannelData(0);
+}
+
+/** The quality of one recording of this page, without any text. */
+async function measure(file) {
+  const bytes = await file.arrayBuffer();
+  const rate = new DataView(bytes).getUint32(24, true); // written by toWav
+  const samples = Float32Array.from(new Int16Array(bytes, 44), (value) => value / 32768);
+  const all = levels(samples, rate), high = levels(await highTones(samples, rate), rate);
+  let loud = 0, zeros = 0, silent = 0;
+  for (const value of samples) {
+    if (Math.abs(value) > 0.99) loud++;
+    zeros = value === 0 ? zeros + 1 : 0;
+    if (zeros === Math.round(rate / 100)) silent += zeros; else if (zeros > rate / 100) silent++;
+  }
+  const noise = share(all, 0.1), speech = share(all, 0.95);
+  return { noise, speech, gap: speech - noise, high: share(high, 0.95) - share(high, 0.1), loud, silent: silent / rate };
+}
+
+async function qualityReport() {
+  const lines = [], problems = [];
+  for (const [name, takes] of Map.groupBy(session.takes, (take) => take.device)) {
+    const spoken = [], rooms = [];
+    for (const take of takes) {
+      const result = await measure(await (await folder.getFileHandle(take.file)).getFile());
+      (take.kind === "room" ? rooms : spoken).push(result);
+      const complaints = [];
+      if (result.silent > 0.05 && !name.endsWith("-processed")) complaints.push(`${result.silent.toFixed(2)} s without any signal`);
+      if (take.kind !== "room" && result.loud > 0) complaints.push(`${result.loud} samples too loud`);
+      if (take.kind !== "room" && result.gap < NOISY) complaints.push(`speech only ${result.gap.toFixed(0)} dB above the noise`);
+      if (complaints.length) problems.push(`  ${take.id}, ${name}: ${complaints.join("; ")}`);
+    }
+    const middle = (key) => share(spoken.map((result) => result[key]), 0.5).toFixed(0);
+    lines.push(`${name}: ${takes.length} recordings`);
+    if (spoken.length) {
+      lines.push(`  speech ${middle("speech")} dBFS, noise ${middle("noise")} dBFS, distance ${middle("gap")} dB, high tones ${middle("high")} dB`);
+      if (Number(middle("high")) < NARROW) lines.push("  The high tones are missing. Is it a Bluetooth headset in phone mode?");
+    }
+    if (rooms.length) lines.push(`  silent room ${share(rooms.map((room) => room.noise), 0.5).toFixed(0)} dBFS`);
+  }
+  return [...lines, "", problems.length ? `Problems:\n${problems.join("\n")}` : "No problems found."].join("\n");
+}
+
 async function addPhone(file) {
   const samples = await readAudio(file);
   const envelope = loudness(samples);
@@ -405,6 +479,14 @@ $("folder").onclick = async () => {
     $("folder").textContent = "1. Folder chosen";
   }
   $("microphones").disabled = false;
+  $("check").disabled = false;
+};
+
+$("check").onclick = async () => {
+  $("quality").hidden = false;
+  $("quality").textContent = "Measuring …";
+  try { $("quality").textContent = session.takes.length ? await qualityReport() : "The folder has no recordings."; }
+  catch (error) { $("quality").textContent = `Not measured: ${error.message}`; }
 };
 
 $("microphones").onclick = async () => {
