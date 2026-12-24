@@ -1278,6 +1278,12 @@ def _microphone(args: argparse.Namespace) -> int:
         print(f"error: {args.texts} already exists", file=sys.stderr)
         return EXIT_USAGE_ERROR
     takes = load_session(args.recordings)
+    # A first trial has one language, and the models of the others are several gigabytes.
+    if spoken := {take.language for take in takes if take.language}:
+        route = {language: choice for language, choice in route.items() if language in spoken}
+    if not route:
+        print("error: no --route for the languages of the recordings", file=sys.stderr)
+        return EXIT_USAGE_ERROR
     models = {
         choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
         for choice in dict.fromkeys(route.values())

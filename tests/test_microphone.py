@@ -115,15 +115,23 @@ def test_texts_and_numbers_are_written_to_different_files(
 ) -> None:
     transcriber = ScriptedTranscriber(["one two three"] * 20)
     transcriber.confidence = 0.5
-    monkeypatch.setattr(cli, "_load_transcriber", lambda *arguments: transcriber)
+    loaded = []
+
+    def load(*arguments: object) -> ScriptedTranscriber:
+        loaded.append(arguments)
+        return transcriber
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
     monkeypatch.setattr(SileroDetector, "load", _AllSpeech)
     output, texts = tmp_path / "numbers.json", tmp_path / "private" / "texts.jsonl"
-    argv = ["microphone", "--route", "pl=large-v3", "--recordings", str(recordings)]
+    argv = ["microphone", "--route", "pl=large-v3", "--route", "en=medium"]
+    argv += ["--recordings", str(recordings)]
     argv += ["--output", str(output), "--texts", str(texts)]
 
     assert cli.main(argv) == cli.EXIT_OK
 
     rows = [json.loads(line) for line in texts.read_text(encoding="utf-8").splitlines()]
+    assert len(loaded) == 1  # nobody speaks English
     # Five recordings for Polish (the Turkish one has no model) in four modes.
     assert len(rows) == 20
     assert {row["mode"] for row in rows} == {"none", "trim", "leveled", "gate"}
@@ -147,6 +155,12 @@ def test_texts_and_numbers_are_written_to_different_files(
 
     assert cli.main(argv) == cli.EXIT_USAGE_ERROR  # never overwrites a result
     output.unlink()
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+
+
+def test_needs_a_model_for_a_recorded_language(recordings: Path, tmp_path: Path) -> None:
+    argv = ["microphone", "--route", "en=medium", "--recordings", str(recordings)]
+    argv += ["--output", str(tmp_path / "n.json"), "--texts", str(tmp_path / "t.jsonl")]
     assert cli.main(argv) == cli.EXIT_USAGE_ERROR
 
 
