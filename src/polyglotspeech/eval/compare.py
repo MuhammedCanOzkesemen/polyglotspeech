@@ -150,6 +150,12 @@ def check_comparable(baseline: Run, candidate: Run) -> None:
             raise ComparisonError(f"The runs do not contain the same utterances ({field} differs)")
 
 
+def _detection_mode(run: Run) -> str | None:
+    """Runs from before the mode was recorded used the only one that existed."""
+    config = run.summary["config"]
+    return (config.get("detection_mode") or "trim") if config.get("voice_detection") else None
+
+
 def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any]]:
     """Recorded settings that differ and can shift results slightly (GPU, versions, batch size).
 

@@ -1,13 +1,19 @@
 from __future__ import annotations
 
 import numpy as np
+import numpy.typing as npt
 import pytest
 
 from polyglotspeech.eval.robustness import non_speech_clips
 from polyglotspeech.pipeline.speech import (
+    DETECTION_SETTINGS,
+    DetectionMode,
+    Piece,
     Segment,
     SileroDetector,
     SpeechSettings,
+    at_level,
+    find_speech,
     join_segments,
 )
 
@@ -100,3 +106,52 @@ def test_a_segment_over_the_limit_is_still_divided() -> None:
 
 def test_no_speech_gives_no_pieces() -> None:
     assert join_segments([]) == []
+
+
+def _rms(audio: npt.NDArray[np.float32]) -> float:
+    return float(np.sqrt(np.mean(np.square(audio, dtype=np.float64))))
+
+
+def test_the_detector_hears_quiet_and_loud_recordings_alike() -> None:
+    heard: list[npt.NDArray[np.float32]] = []
+
+    def predict(audio: npt.NDArray[np.float32]) -> list[float]:
+        heard.append(audio)
+        return [1.0] * (audio.size // CHUNK)
+
+    tone = np.sin(np.arange(2 * RATE) / 5).astype(np.float32)
+    detector = SileroDetector(predict, DETECTION_SETTINGS[DetectionMode.LEVELED])
+    for loudness in (0.001, 0.5):
+        detector.detect(tone * np.float32(loudness))
+
+    assert [_rms(audio) for audio in heard] == pytest.approx([0.1, 0.1], rel=1e-3)
+
+
+def test_the_level_is_limited_by_clipping_and_silence_stays_silent() -> None:
+    click = np.zeros(RATE, dtype=np.float32)
+    assert at_level(click, -20.0) is click
+    click[100] = 0.5
+    assert np.abs(at_level(click, -20.0)).max() == pytest.approx(1.0)
+
+
+def _found(mode: DetectionMode, seconds: float, *speech: tuple[float, float]) -> list[Piece]:
+    probabilities = _scripted_detector(list(speech), seconds)._predict
+    detector = SileroDetector(probabilities, DETECTION_SETTINGS[mode])
+    return find_speech(detector, np.ones(round(seconds * RATE), dtype=np.float32))
+
+
+def test_the_gate_keeps_everything_or_nothing() -> None:
+    speech = ((1.0, 3.0), (8.0, 9.0))
+    trimmed = _found(DetectionMode.LEVELED, 12, *speech)
+    (whole,) = _found(DetectionMode.GATE, 12, *speech)
+
+    assert len(trimmed) == 2
+    assert (whole.start, whole.end) == (0, 12 * RATE)
+    # The output checks still compare the text with the length of the speech.
+    assert whole.speech_seconds == pytest.approx(sum(p.speech_seconds for p in trimmed))
+    assert _found(DetectionMode.GATE, 12) == []
+
+
+def test_the_gate_cuts_a_recording_that_does_not_fit_into_one_piece() -> None:
+    speech = ((1.0, 20.0), (25.0, 44.0))
+    assert _found(DetectionMode.GATE, 45, *speech) == _found(DetectionMode.LEVELED, 45, *speech)

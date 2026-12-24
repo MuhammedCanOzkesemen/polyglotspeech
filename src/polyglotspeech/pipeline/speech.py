@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import Protocol
 
 import numpy as np
@@ -25,9 +26,29 @@ class SpeechSettings:
     padding_seconds: float = 0.3  # on both sides, so beginnings and endings survive
     max_pause_seconds: float = 2.0  # a longer pause starts a new piece; not measured yet
     max_piece_seconds: float = 30.0  # one Whisper window
+    # The detector hears every recording at this loudness, because it misses quiet speech
+    # (docs/voice-detection.md). The model still receives the original audio.
+    level_dbfs: float | None = None
+    # Give the model the whole recording if it contains speech and fits into one piece.
+    whole_recording: bool = False
 
 
 DEFAULT_SETTINGS = SpeechSettings()
+
+
+class DetectionMode(StrEnum):
+    """What the detector hears and what it removes."""
+
+    TRIM = "trim"  # as measured in experiment C1
+    LEVELED = "leveled"  # the same at a fixed loudness
+    GATE = "gate"  # only decides whether somebody speaks, and removes nothing
+
+
+DETECTION_SETTINGS = {
+    DetectionMode.TRIM: DEFAULT_SETTINGS,
+    DetectionMode.LEVELED: SpeechSettings(level_dbfs=-20.0),
+    DetectionMode.GATE: SpeechSettings(level_dbfs=-20.0, whole_recording=True),
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,6 +112,8 @@ class SileroDetector:
         from polyglotspeech.pipeline.silero import import_silero_vad  # imports torch on use
 
         settings = self._settings
+        if settings.level_dbfs is not None:
+            audio = at_level(audio, settings.level_dbfs)
         found = import_silero_vad().utils_vad.get_speech_timestamps_from_probs(
             self._predict(audio),
             sampling_rate=WHISPER_SAMPLE_RATE,
@@ -101,6 +124,25 @@ class SileroDetector:
             audio_length_samples=audio.size,
         )
         return [Segment(int(item["start"]), int(item["end"])) for item in found]
+
+
+def at_level(audio: npt.NDArray[np.float32], level_dbfs: float) -> npt.NDArray[np.float32]:
+    """The recording at a fixed loudness (RMS), or as loud as possible without clipping."""
+    rms = float(np.sqrt(np.mean(np.square(audio, dtype=np.float64)))) if audio.size else 0.0
+    if rms == 0:
+        return audio
+    gain = min(10 ** (level_dbfs / 20) / rms, 1 / float(np.abs(audio).max()))
+    return (audio * gain).astype(np.float32)
+
+
+def find_speech(detector: SpeechDetector, audio: npt.NDArray[np.float32]) -> list[Piece]:
+    """What the model should hear of a recording; an empty list means that nobody speaks."""
+    settings = detector.settings
+    pieces = join_segments(detector.detect(audio), settings)
+    fits = audio.size <= settings.max_piece_seconds * WHISPER_SAMPLE_RATE
+    if pieces and settings.whole_recording and fits:
+        return [Piece(0, audio.size, sum(piece.speech_seconds for piece in pieces))]
+    return pieces
 
 
 def join_segments(
