@@ -384,6 +384,11 @@ under one second are left out.
 **Text without speech.** At most 2% of the clips, for generated and for recorded sounds separately, through the complete pipeline. 150 noises
 and 50 room recordings are drawn.
 
+**Known before the run:** the functional check in CI already ran the voice detection on these 200 recordings. It takes **4 of them for speech**, all
+from the 150 noises. The model never receives the other 196, so at most 2.0% can produce text and this rule cannot fail for recorded sounds. That is a
+property of the voice detection, not a success of a model. The 95% interval of 4 of 200 reaches 5%, so a rate below 2% is **not shown**
+either. C1 tells what the models write for the four clips, and what they would write without voice detection.
+
 | Confidence for Cohere is | Language check | Proposal |
 |---|---|---|
 | not useful | any | A |

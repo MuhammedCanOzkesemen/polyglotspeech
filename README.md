@@ -45,6 +45,21 @@ neither is used without protection yet. Intervals and limits:
 [docs/model-comparison-plan.md](docs/model-comparison-plan.md#8-result), plan against invented text:
 [docs/hallucination-plan.md](docs/hallucination-plan.md).
 
+### Which engine, and which model for Turkish? (experiment C3)
+
+Complete system on one T4, one user, from the recording to the checked text. Median in seconds:
+
+| System | Polish | English | Turkish | Confidence |
+|---|---|---|---|---|
+| transformers (Cohere, large-v3) | 0.96 | 0.76 | 1.47 | yes |
+| transcribe.cpp (Cohere, large-v3) | **0.18** | **0.17** | 0.93 | no |
+| Cohere in transformers, large-v3 in CTranslate2 | 0.93 | 0.74 | **0.84** | yes |
+
+All engines keep the accuracy of the models. In Turkish, Bitig makes fewer errors than large-v3: 5.90% against 7.29% WER on FLEURS and
+14.69% against 17.75% on media recordings. Nothing is final: this is clean speech, and a wrongly selected language or a missing sentence is
+rarely noticed. Result and open risks: [docs/engine-comparison.md](docs/engine-comparison.md). Next is a test with noise, rooms, distance and accents:
+[docs/robustness-plan.md](docs/robustness-plan.md#10-c1-in-detail).
+
 ### Test (final evaluation only)
 
 | Language | Model | WER | CER |
@@ -150,6 +165,10 @@ Whisper finalists ([result](docs/cohere-comparison-plan.md#8-result): 2.76% agai
 whether FP16 changes a result. `polyglotspeech memory --route pl=cohere-transcribe-2 --route tr=large-v3`
 measures a system of several models with all of them loaded.
 
+`--condition noise-5 room` adds recorded noise or the sound of a real room, `--dataset ami-table` or `edacc` evaluates English conversations,
+and `--voice-detection` gives the model only the detected speech. `polyglotspeech judge` applies the decision rule to the results.
+[notebooks/robustness.ipynb](notebooks/robustness.ipynb) runs the whole test.
+
 ## Training
 
 Polish LoRA fine-tuning needs the optional `train` extra (adds peft and accelerate) and runs
@@ -218,6 +237,8 @@ blocked, while `python -m <tool>` runs the same code.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design, data flow, evaluation and security decisions
 - [docs/quality-roadmap.md](docs/quality-roadmap.md) — proposed targets, models and experiments
 - [docs/model-comparison-plan.md](docs/model-comparison-plan.md) — how the base model is chosen
+- [docs/engine-comparison.md](docs/engine-comparison.md) — engines, waiting time and the Turkish model
+- [docs/robustness-plan.md](docs/robustness-plan.md) — tests in difficult conditions and their rules
 - [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
 - [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository
@@ -230,6 +251,10 @@ blocked, while `python -m <tool>` runs the same code.
   [whisper-small weights](https://huggingface.co/openai/whisper-small) used here are Apache-2.0.
 - [MediaSpeech](https://www.openslr.org/108/) — Kolobov et al., 2021, licensed under CC-BY-4.0. A part of the Turkish
   recordings checks Turkish outside FLEURS. Revision pinned in `src/polyglotspeech/data/mediaspeech.py`.
+- [AMI](https://huggingface.co/datasets/edinburghcstr/ami) (CC-BY-4.0) and [EdAcc](https://huggingface.co/datasets/edinburghcstr/edacc)
+  (CC-BY-SA-4.0) — English meetings and accents. Revisions pinned in `src/polyglotspeech/data/conversations.py`.
+- [RIRS_NOISES](https://www.openslr.org/28/) — Ko et al., 2017, Apache-2.0. Recorded noises and rooms, pinned in
+  `src/polyglotspeech/data/acoustics.py`.
 - [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and
   [Bitig Large 1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) — Apache-2.0. Compared, not yet chosen.
 - [Silero VAD](https://github.com/snakers4/silero-vad) — code and model MIT. Our network definition is adapted from it: see
