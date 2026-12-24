@@ -114,6 +114,27 @@ Segments under one second were counted separately and are not part of the rules.
 Most of the correct ones are "yeah", "yes" and "okay". A product must therefore not drop such a recording silently, but say that no speech was found.
 Cohere hardly invents text, so it could also run without detection. That idea comes from these results, so it needs its own confirmation.
 
+### System B with the gate
+
+C1b ran Cohere in transcribe.cpp (system A). System B runs it in transformers, because only that gives a confidence. No new run is needed for the comparison:
+
+- The gate never changes a text. In all 6,753 cases where it opened on clean, difficult and conversational recordings, the text was identical to *none*.
+- The detector does not depend on the engine. So the texts of B with the gate follow from the [texts of C1](../results/robustness-317c2f60e5d5) and the decisions of C1b.
+
+| Capped WER, engine of B | None | Gate |
+|---|---|---|
+| Polish FLEURS: clean / noise 5 dB / room and noise | 2.76 / 3.82 / 4.63 | 2.76 / 3.82 / 4.63 |
+| English FLEURS: clean / noise 5 dB / room and noise | 4.05 / 4.73 / 4.84 | 4.05 / 4.73 / 4.84 |
+| AMI table: from 1 s / under 1 s | 19.29 / 52.26 | 19.30 / **60.00** |
+| EdAcc: from 1 s / under 1 s | 11.03 / 47.49 | 11.04 / **53.03** |
+
+Turkish is the same in A and B: Bitig in CTranslate2, as measured above.
+
+*Limits:* this is calculated, not run. The condition *waiting* was measured only with transcribe.cpp. The waiting time of B with the gate was not measured either.
+
+**Assessment:** B with the gate is the best supported choice for the first product: no measurable loss from 1 s, and a confidence for a warning. It needs a
+clear message when the gate stays closed. The decision is open until it is approved.
+
 ### Not shown
 
 Real microphones (C2), and short answers in Polish and Turkish: AMI and EdAcc are English.
