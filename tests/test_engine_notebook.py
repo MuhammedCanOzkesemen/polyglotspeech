@@ -34,7 +34,6 @@ ENVIRONMENT: dict[str, Any] = {
     "platform": "Linux",
     "device": "cuda",
     "device_name": "Tesla T4",
-    "installed_commit": None,
     "packages": {},
 }
 
@@ -57,13 +56,24 @@ def _rate(counts: dict[str, int]) -> float:
 class Player:
     """Answers the commands of the notebook. The real parser checks every one of them first."""
 
-    def __init__(self, broken: str | None = None, bitig_wins: bool = False) -> None:
+    def __init__(
+        self,
+        broken: str | None = None,
+        bitig_wins: bool = False,
+        broken_command: str | None = None,
+    ) -> None:
         self.broken = broken
         self.bitig_wins = bitig_wins
+        self.broken_command = broken_command
+        self.played: list[str] = []
+        self.commit = ""
         self.media_clips = 0
 
     def play(self, arguments: list[str]) -> None:
         args = cli._build_parser().parse_args(arguments)
+        self.played.append(args.command)
+        if self.broken_command and self.broken_command in " ".join(arguments):
+            raise subprocess.CalledProcessError(1, arguments)
         engines = {getattr(args, "engine", None)}
         engines |= {choice.engine for _, choice in getattr(args, "route", ())}
         if self.broken and self.broken in engines:
@@ -116,7 +126,7 @@ class Player:
         }
         summary = {
             "config": config,
-            "environment": ENVIRONMENT,
+            "environment": ENVIRONMENT | {"installed_commit": self.commit},
             "metrics": metrics,
         }
         _write(args.output_dir / "summary.json", summary)
@@ -163,6 +173,7 @@ def _run(player: Player, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dic
     pinned = re.search(r'^COMMIT = "([0-9a-f]{40})"$', cells[0], re.MULTILINE)
     assert pinned is not None
     commit = pinned[1]
+    player.commit = commit
 
     def run(command: list[str], **options: object) -> SimpleNamespace:
         if command[1:3] == ["-m", "polyglotspeech"]:
@@ -229,3 +240,93 @@ def test_a_failure_of_the_reference_stops_the_notebook(
 ) -> None:
     with pytest.raises(subprocess.CalledProcessError):
         _run(Player(broken=TRANSFORMERS), monkeypatch, tmp_path)
+
+
+def _first_attempt(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
+    """The folder that the first attempt left: every accuracy run, measured by its own commit."""
+    earlier = tmp_path / "earlier"
+    earlier.mkdir()
+    variables = _run(Player(), monkeypatch, earlier)
+    report = tmp_path / "input" / "first-attempt" / "engine-comparison-report"
+    shutil.copytree(earlier / "engine-comparison-report", report)
+    for path in report.rglob("summary.json"):
+        summary = _read(path)
+        summary["environment"]["installed_commit"] = variables["FIRST_ATTEMPT"]
+        _write(path, summary)
+    return report
+
+
+def test_a_complete_first_attempt_is_reused_and_only_the_rest_is_measured(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _first_attempt(monkeypatch, tmp_path)
+    player = Player()
+    variables = _run(player, monkeypatch, tmp_path)
+
+    assert not {"eval", "nonspeech"} & set(player.played)
+    assert player.played.count("system") == 3
+    result = _read(tmp_path / "engine-comparison-report" / "proposal.json")
+    assert result["usable"]
+    assert result["accuracy_measured_by"] == variables["FIRST_ATTEMPT"]
+    assert result["proposed_system"] == TRANSCRIBE_CPP
+
+
+@pytest.mark.parametrize("damage", ["missing run", "lost lines", "other commit"])
+def test_a_first_attempt_that_is_not_exactly_right_is_measured_again(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, damage: str
+) -> None:
+    run = _first_attempt(monkeypatch, tmp_path) / "tr-fleurs" / f"large-v3@{CTRANSLATE2}"
+    if damage == "missing run":
+        shutil.rmtree(run)
+    elif damage == "lost lines":
+        lines = (run / "utterances.jsonl").read_text(encoding="utf-8").splitlines(keepends=True)
+        (run / "utterances.jsonl").write_text("".join(lines[:-1]), encoding="utf-8")
+    else:
+        summary = _read(run / "summary.json")
+        summary["environment"]["installed_commit"] = "0" * 40
+        _write(run / "summary.json", summary)
+
+    player = Player()
+    _run(player, monkeypatch, tmp_path)
+
+    assert player.played.count("eval") == 10 + 17  # the trial of every model, then every run
+    result = _read(tmp_path / "engine-comparison-report" / "proposal.json")
+    assert result["usable"]
+    assert result["accuracy_measured_by"] == player.commit
+
+
+@pytest.mark.parametrize(
+    "command", ["bench --lang tr --model bitig", "compare --baseline", "system --route"]
+)
+def test_a_late_failure_keeps_the_measurements_and_proposes_nothing(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    command: str,
+) -> None:
+    _run(Player(broken_command=command), monkeypatch, tmp_path)
+
+    report = tmp_path / "engine-comparison-report"
+    assert report.with_suffix(".zip").is_file()
+    assert len(list(report.rglob("utterances.jsonl"))) == 17
+    result = _read(report / "proposal.json")
+    assert not result["usable"]
+    assert result["problems"]
+    assert result["proposed_system"] is None
+    assert result["turkish_model"] is None
+    assert "DO NOT USE THIS RESULT" in capsys.readouterr().out
+
+
+def test_the_trial_notices_runs_that_cannot_be_compared(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The first attempt noticed it only after an hour."""
+
+    def refuse(*_: object) -> None:
+        raise compare.ComparisonError("The runs differ in decoding")
+
+    monkeypatch.setattr(compare, "check_comparable", refuse)
+    player = Player()
+    with pytest.raises(compare.ComparisonError):
+        _run(player, monkeypatch, tmp_path)
+    assert player.played == ["eval"]
