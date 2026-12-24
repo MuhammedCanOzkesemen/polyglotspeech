@@ -17,6 +17,7 @@ from polyglotspeech.pipeline import (
     OutputWarning,
     Segment,
     SileroDetector,
+    SpeechOnly,
     SpeechPipeline,
     SpeechSettings,
     check_output,
@@ -100,6 +101,26 @@ def test_warnings_of_all_pieces_are_combined_once_and_the_text_is_kept() -> None
     assert result.text == " ".join(texts)
 
 
+def test_batches_are_reduced_to_speech_and_joined_again() -> None:
+    transcriber = RecordingTranscriber(["Dzień", "dobry.", "Do", "widzenia."])
+    model = SpeechOnly(transcriber, FixedDetector((1, 3), (8, 9.5)))
+    audio = np.zeros(12 * RATE, dtype=np.float32)
+
+    texts = [hypothesis.text for hypothesis in model.recognize([audio, audio], PL)]
+
+    assert texts == ["Dzień dobry.", "Do widzenia."]
+    assert transcriber.batches == [(4, PL)]
+    assert transcriber.seconds == (2.0, 1.5) * 2
+
+
+def test_recordings_without_speech_have_no_text_and_never_reach_the_model() -> None:
+    transcriber = ScriptedTranscriber(["Dziękuję."])
+    silent = SpeechOnly(transcriber, FixedDetector())
+    (hypothesis,) = silent.recognize([np.zeros(RATE, dtype=np.float32)], PL)
+    assert (hypothesis.text, hypothesis.confidence) == ("", None)
+    assert transcriber.batches == []
+
+
 @pytest.mark.parametrize(
     ("text", "seconds", "expected"),
     [
@@ -111,6 +132,9 @@ def test_warnings_of_all_pieces_are_combined_once_and_the_text_is_kept() -> None
         ("one two three four five six", 1.0, [OutputWarning.TOO_MANY_WORDS]),
         ("no no no", 1.0, [OutputWarning.REPETITION]),
         ("!!!!!!!!", 1.0, [OutputWarning.REPETITION, OutputWarning.NO_TEXT]),
+        ("これは テスト です", 1.0, [OutputWarning.OTHER_ALPHABET]),
+        ("The angle \u03b1 is small.", 1.0, []),  # one symbol is no other alphabet
+        ("Şu 5 m² çok güzel, naïve ñ.", 2.0, []),
     ],
 )
 def test_check_output(text: str, seconds: float, expected: list[OutputWarning]) -> None:
