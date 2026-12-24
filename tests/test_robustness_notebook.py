@@ -121,9 +121,7 @@ class Player:
         if self.cohere_fails_in_noise and args.model == COHERE and (name or "table") != "clean":
             utterances = [_spoil(u) if i % 5 == 0 else u for i, u in enumerate(utterances)]
         utterances = utterances[: args.limit]
-        words = {
-            kind: sum(u["words"][kind] for u in utterances) for kind in utterances[0]["words"]
-        }
+        words = {kind: sum(u["words"][kind] for u in utterances) for kind in utterances[0]["words"]}
         summary = {
             "config": _read(source / "summary.json")["config"]
             | recorded_settings(args.engine, args.model)
@@ -241,9 +239,7 @@ def test_a_model_that_fails_in_noise_loses_and_a_useful_confidence_counts(
     assert result["proposed_system"] == "B"
 
 
-def test_a_run_that_broke_off_is_continued(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
+def test_a_run_that_broke_off_is_continued(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     first = Player(broken="judge --baseline")
     result = _run(first, monkeypatch, tmp_path / "first")
     assert not result["usable"]
