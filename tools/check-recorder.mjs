@@ -104,6 +104,15 @@ const QUALITY = `(async () => {
     clean: await test(signal(() => level(-20))), noisy: await test(signal(() => level(-54))),
     narrow: await test(signal((i) => 0.1 * Math.sin(i / 48))), loud: await test(signal((i) => 2 * Math.sin(i / 48))),
     cut: await test(signal(() => level(-20), cut)),
+    ...await (async () => { // the same words: in one copy only the pauses are zero, in the other one a part of the words
+      const words = (i) => (Math.floor(i / 9600) % 3 ? level(-25) : 0);
+      const heard = await test(signal(words));
+      const gate = (x) => x.map((value, i) => (i > rate / 2 && i < 1.5 * rate && words(i) ? value : 0));
+      const drop = (x) => { x.fill(0, 40000, 47000); return x; };
+      const late = (x) => { const y = new Float32Array(x.length); y.set(x.subarray(0, x.length - 7200), 7200); return y; };
+      return { gated: lostSpeech(await test(signal(words, (x) => late(gate(x)))), heard),
+        dropped: lostSpeech(await test(signal(words, (x) => late(drop(x)))), heard), two: median([1, 5]) };
+    })(),
   };
 })()`;
 const TAKES = `session.takes.map((take) => take.file)`;
@@ -145,10 +154,14 @@ try {
   assert.ok(noisy.gap < 10, JSON.stringify(noisy));
   assert.ok(narrow.gap > 30 && narrow.high < 6, JSON.stringify(narrow));
   assert.ok(loud.loud > 10000, JSON.stringify(loud));
-  near(cut.silent * 100, 1000000 / 48000, "hundredths without signal");
+  assert.ok(Math.abs(cut.silent - 10000 / 48000) < 0.04, `without signal: ${cut.silent}`); // whole steps of 20 ms
+  assert.equal(local.quality.two, 3);
+  assert.equal(local.quality.gated, 0);
+  assert.ok(local.quality.dropped > 0.05, `dropped: ${local.quality.dropped}`);
   assert.match(local.report, /^headset: 1 recordings\n  speech -\d+ dBFS, noise -\d+ dBFS, distance \d+ dB/);
   assert.match(local.report, /\nlaptop: 1 recordings\n/);
   assert.match(local.report, /pl-sentence-01, laptop: .*samples too loud/);
+  assert.doesNotMatch(local.report, /SPEECH LOST/); // both fakes are silent between the beeps
   console.log(local.report);
   assert.equal(local.laptop, "started: laptop-processed: Fake Audio Input 2");
   assert.equal(local.all.at(-1), "pl-sentence-01.laptop-processed.wav");

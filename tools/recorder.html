@@ -373,9 +373,16 @@ function locate(takes, file) {
 const NOISY = 10; // speech is hardly louder than the room
 const NARROW = 6; // nothing of the voice is left in the high tones
 const HIGH_HZ = 5500;
+const REMOVED = -80; // no room is that quiet: the noise was removed
+const NOTHING = -100; // the level of exact zeros
 
 /** The value below which this share of the numbers lies. */
 const share = (values, part) => [...values].sort((a, b) => a - b)[Math.floor((values.length - 1) * part)];
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b), half = sorted.length / 2;
+  return sorted.length % 2 ? sorted[Math.floor(half)] : (sorted[half - 1] + sorted[half]) / 2;
+}
 
 /** The level of every 20 ms, in dBFS. */
 function levels(samples, rate) {
@@ -406,37 +413,60 @@ async function measure(file) {
   const rate = new DataView(bytes).getUint32(24, true); // written by toWav
   const samples = Float32Array.from(new Int16Array(bytes, 44), (value) => value / 32768);
   const all = levels(samples, rate), high = levels(await highTones(samples, rate), rate);
-  let loud = 0, zeros = 0, silent = 0;
-  for (const value of samples) {
-    if (Math.abs(value) > 0.99) loud++;
-    zeros = value === 0 ? zeros + 1 : 0;
-    if (zeros === Math.round(rate / 100)) silent += zeros; else if (zeros > rate / 100) silent++;
-  }
+  const loud = samples.filter((value) => Math.abs(value) > 0.99).length;
   const noise = share(all, 0.1), speech = share(all, 0.95);
-  return { noise, speech, gap: speech - noise, high: share(high, 0.95) - share(high, 0.1), loud, silent: silent / rate };
+  const first = all.findIndex((level) => level > NOTHING);
+  return { all, noise, speech, gap: speech - noise, high: share(high, 0.95) - share(high, 0.1), loud,
+    silent: all.filter((level) => level <= NOTHING).length / 50, start: (first < 0 ? all.length : first) / 50 };
+}
+
+/** Seconds of exact zeros while the other microphone, which recorded the same moment, heard speech. */
+function lostSpeech(own, other) {
+  const similar = (lag) => { // the devices do not start at exactly the same time
+    const pairs = own.all.map((level, i) => [level, other.all[i + lag]]).filter(([, level]) => level !== undefined);
+    const mean = (k) => pairs.reduce((sum, pair) => sum + pair[k], 0) / pairs.length;
+    const [a, b] = [mean(0), mean(1)];
+    let both = 0, first = 0, second = 0;
+    for (const [x, y] of pairs) { both += (x - a) * (y - b); first += (x - a) ** 2; second += (y - b) ** 2; }
+    return both / Math.sqrt(first * second || 1);
+  };
+  let lag = 0;
+  for (let i = -20; i <= 20; i++) if (similar(i) > similar(lag)) lag = i;
+  const heard = (i) => other.all[i + lag] > Math.max(other.speech - 25, REMOVED);
+  return own.all.filter((level, i) => level <= NOTHING && heard(i - 1) && heard(i) && heard(i + 1)).length / 50;
 }
 
 async function qualityReport() {
-  const lines = [], problems = [];
+  const lines = [], notes = [], problems = [], results = new Map();
+  for (const take of session.takes) results.set(take, await measure(await (await folder.getFileHandle(take.file)).getFile()));
   for (const [name, takes] of Map.groupBy(session.takes, (take) => take.device)) {
     const spoken = [], rooms = [];
     for (const take of takes) {
-      const result = await measure(await (await folder.getFileHandle(take.file)).getFile());
+      const result = results.get(take);
       (take.kind === "room" ? rooms : spoken).push(result);
       const complaints = [];
-      if (result.silent > 0.05 && !name.endsWith("-processed")) complaints.push(`${result.silent.toFixed(2)} s without any signal`);
+      if (take.kind !== "room" && result.silent > 0) {
+        const other = session.takes.find((t) => t !== take && t.id === take.id && t.run === take.run && t.start === take.start);
+        const lost = other ? lostSpeech(result, results.get(other)) : undefined;
+        const where = `${result.silent.toFixed(2)} s of exact silence, ${result.start.toFixed(2)} s of it at the start`;
+        if (lost === undefined) complaints.push(`${where}; no second microphone to compare with`);
+        else if (lost > 0.05) complaints.push(`SPEECH LOST: ${where}, ${lost.toFixed(2)} s while the ${other.device} heard speech`);
+        else notes.push(`  ${take.id}, ${name}: ${where}, none while the ${other.device} heard speech`);
+      }
       if (take.kind !== "room" && result.loud > 0) complaints.push(`${result.loud} samples too loud`);
       if (take.kind !== "room" && result.gap < NOISY) complaints.push(`speech only ${result.gap.toFixed(0)} dB above the noise`);
       if (complaints.length) problems.push(`  ${take.id}, ${name}: ${complaints.join("; ")}`);
     }
-    const middle = (key) => share(spoken.map((result) => result[key]), 0.5).toFixed(0);
+    const middle = (key) => median(spoken.map((result) => result[key])).toFixed(0);
     lines.push(`${name}: ${takes.length} recordings`);
     if (spoken.length) {
       lines.push(`  speech ${middle("speech")} dBFS, noise ${middle("noise")} dBFS, distance ${middle("gap")} dB, high tones ${middle("high")} dB`);
+      if (Number(middle("noise")) < REMOVED) lines.push("  Something removes the noise (driver or headset), so the distance says little.");
       if (Number(middle("high")) < NARROW) lines.push("  The high tones are missing. Is it a Bluetooth headset in phone mode?");
     }
-    if (rooms.length) lines.push(`  silent room ${share(rooms.map((room) => room.noise), 0.5).toFixed(0)} dBFS`);
+    if (rooms.length) lines.push(`  silent room ${median(rooms.map((room) => room.noise)).toFixed(0)} dBFS`);
   }
+  if (notes.length) lines.push("", "No problem:", ...notes);
   return [...lines, "", problems.length ? `Problems:\n${problems.join("\n")}` : "No problems found."].join("\n");
 }
 
