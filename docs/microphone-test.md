@@ -50,10 +50,13 @@ Choose the folder and press *Check the sound quality of the folder*. The report 
 | distance | how far speech is above the noise of the room | below 10 dB; from 20 dB on it is good |
 | high tones | the same above 5.5 kHz | below 6 dB: the voice sounds like a phone call, for example with a Bluetooth headset |
 | samples too loud | the voice was cut off at the top | more than a few |
-| without any signal | exact zeros: a dropout, or a driver that removes noise | it appears in the middle of words |
+| exact silence | the microphone delivered only zeros: a driver that removes noise, or a dropout | the report says SPEECH LOST: the other microphone heard speech at that moment |
 
 The limits are rules of thumb. Each value is the median of the recordings of one microphone. The distance is measured against the
 short pauses before and after you speak.
+
+A noise below -80 dBFS means that Windows, the driver or the headset removes the noise. The distance then says little about the room. Leave this switched on:
+people who try the product have it too.
 
 ## 3. Approval before the upload
 
@@ -79,6 +82,19 @@ Run [notebooks/microphone_test.ipynb](../notebooks/microphone_test.ipynb) as des
 comparison of the microphones, because the speech is identical.
 
 "4" and "four" count as different words. The numbers therefore also contain the errors in recordings without digits.
+
+### First trial: two sentences in Turkish
+
+It answers one question: **does the whole chain work with real recordings?** Only the models of the recorded languages are loaded, here Bitig.
+
+| Expected | |
+|---|---|
+| Recordings and transcripts | 4 and 16 (without voice detection, and its three modes) |
+| Pairs | 2 for every mode |
+| Good sign | the four modes give the same text, and headset and laptop agree |
+| Look closer | an empty text, a lost first word, or a mode that loses words only with the laptop |
+
+The WER of two sentences is not a result: one wrong word already changes it by several points. It is not published.
 
 ## 5. Afterwards
 
