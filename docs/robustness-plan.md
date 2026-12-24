@@ -58,14 +58,16 @@ The only data that no model can have seen. The pilot has **one speaker, the proj
 
 | Topic | Decision |
 |---|---|
-| Devices | phone, laptop and headset record **at the same time**, so a difference comes from the device and not from the speaker. A clap marks the start |
+| Devices | phone, laptop and headset record **at the same time**, so a difference comes from the device and not from the speaker. The [recorder](../tools/recorder.html) finds the recordings in the file of the phone |
 | Browser | the headset recording is repeated through the browser with noise suppression, echo cancellation and gain control on and off, because browsers normally switch them on |
-| Content per language | 20 newly written sentences with names and numbers; 20 short answers ("tak", "evet", "yes"); 3 minutes of free speech; 10 quiet sentences; 3 minutes of the room without speech |
+| Content per language | 20 newly written sentences with names and numbers; 20 short answers ("tak", "evet", "yes"); 3 minutes of free speech; 10 quiet sentences. Once: 1 minute of the room without speech |
 | Reference text | for free speech a person writes it **before** seeing any model output |
 | Result | WER per device, and a list of failures with their cause |
 
 **What it cannot show.** One speaker says nothing about other people, so C2 never ranks the models. In B even 338
 utterances left about ±0.6 points of uncertainty.
+
+How to record and measure: [microphone-test.md](microphone-test.md).
 
 ### Privacy
 

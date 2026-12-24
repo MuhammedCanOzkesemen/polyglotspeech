@@ -57,8 +57,17 @@ Complete system on one T4, one user, from the recording to the checked text. Med
 
 All engines keep the accuracy of the models. In Turkish, Bitig makes fewer errors than large-v3: 5.90% against 7.29% WER on FLEURS and
 14.69% against 17.75% on media recordings. Nothing is final: this is clean speech, and a wrongly selected language or a missing sentence is
-rarely noticed. Result and open risks: [docs/engine-comparison.md](docs/engine-comparison.md). Next is a test with noise, rooms, distance and accents:
-[docs/robustness-plan.md](docs/robustness-plan.md#10-c1-in-detail).
+rarely noticed. Result and open risks: [docs/engine-comparison.md](docs/engine-comparison.md).
+
+### What happens outside the studio? (experiment C1)
+
+Noise, rooms, a table microphone and accents, on validation data. **No system is proposed yet**, because the voice detection removes
+quiet speech: it costs 2.6 points of WER in difficult English. Cohere (Polish, English) and Bitig (Turkish) stay ahead of large-v3 in all
+six main comparisons. A distant microphone doubles the errors of Cohere, from 10.4% to 22.0%.
+
+- Result: [docs/robustness-result.md](docs/robustness-result.md)
+- Cause of the lost speech and the solution that is tested next: [docs/voice-detection.md](docs/voice-detection.md)
+- Test with real microphones, prepared: [docs/microphone-test.md](docs/microphone-test.md)
 
 ### Test (final evaluation only)
 
