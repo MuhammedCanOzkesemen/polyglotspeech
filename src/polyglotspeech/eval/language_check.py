@@ -14,6 +14,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE
 from polyglotspeech.languages import Language
 
 Detect = Callable[[Sequence[npt.NDArray[np.float32]]], list[dict[Language, float]]]
@@ -31,11 +32,13 @@ def check_language(
     ``noticed`` tells for every wrongly selected language how often the check raises an alarm.
     """
     outputs: list[Mapping[Language, float]] = []
+    lengths = []
     seconds = []
     for audio in recordings:
         start = time.perf_counter()
         outputs += detect([audio])
         seconds.append(time.perf_counter() - start)
+        lengths.append(round(audio.size / WHISPER_SAMPLE_RATE, 2))
     if not outputs:
         raise ValueError("No recordings to check")
     detected = [max(output, key=output.__getitem__) for output in outputs]
@@ -50,8 +53,11 @@ def check_language(
         },
         "median_seconds": median(seconds),
         "outputs": [
-            {language.value: round(value, 4) for language, value in output.items()}
-            for output in outputs
+            {
+                "audio_seconds": length,
+                **{language.value: round(value, 4) for language, value in output.items()},
+            }
+            for length, output in zip(lengths, outputs, strict=True)
         ],
     }
 

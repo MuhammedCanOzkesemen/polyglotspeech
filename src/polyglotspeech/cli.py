@@ -987,6 +987,7 @@ def _confidence(args: argparse.Namespace) -> int:
 
 
 def _detect_language(args: argparse.Namespace) -> int:
+    from polyglotspeech.data.conversations import SHORT_SECONDS
     from polyglotspeech.eval.language_check import check_language
     from polyglotspeech.eval.run import environment_info
 
@@ -1006,11 +1007,12 @@ def _detect_language(args: argparse.Namespace) -> int:
         CTranslate2Transcriber,
         _load_transcriber(args.device, None, MODELS[args.model], None, CTRANSLATE2),
     )
-    recordings = (
+    recordings: Iterable[Any] = (
         extra.samples(args.limit)
         if extra
         else iter_samples(download_split(args.lang, Split.VALIDATION), args.lang, limit=args.limit)
     )
+    recordings = (s for s in recordings if s.duration_seconds >= SHORT_SECONDS)
     conditions = {
         name: check_language(
             detector.language_probabilities, (sample.audio for sample in samples), args.lang

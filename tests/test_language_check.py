@@ -19,12 +19,12 @@ def test_both_mistakes_are_counted() -> None:
         assert len(audios) == 1  # as in use
         return [next(answers)]
 
-    report = check_language(detect, [np.zeros(10, dtype=np.float32)] * 4, PL)
+    report = check_language(detect, [np.zeros(16_000, dtype=np.float32)] * 4, PL)
 
     assert report["false_alarms"] == 0.25
     # The recording that sounds English would go unnoticed if English were selected.
     assert report["noticed"] == {"en": 0.75, "tr": 1.0}
-    assert report["outputs"][3] == {"pl": 0.3, "en": 0.6, "tr": 0.1}
+    assert report["outputs"][3] == {"audio_seconds": 1.0, "pl": 0.3, "en": 0.6, "tr": 0.1}
     with pytest.raises(ValueError, match="No recordings"):
         check_language(detect, [], PL)
 

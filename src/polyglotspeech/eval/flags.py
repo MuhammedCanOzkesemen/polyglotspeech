@@ -14,7 +14,7 @@ import numpy as np
 
 from polyglotspeech.data.conversations import SHORT_SECONDS
 from polyglotspeech.eval.compare import REPLICATES, SEED, Run
-from polyglotspeech.eval.robust_choice import word_errors
+from polyglotspeech.eval.robust_choice import NOT_DECIDED, NOT_USEFUL, USEFUL, word_errors
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.checks import check_output
 
@@ -23,10 +23,6 @@ MAX_FALSE_ALARMS = 0.05  # that the confidence may add while the threshold is se
 MAX_FALSE_ALARMS_SEEN = 0.075  # and on the other half
 MIN_EXTRA_FOUND = 0.2
 MIN_BAD = 20
-
-USEFUL = "useful"
-NOT_USEFUL = "not useful"
-NOT_DECIDED = "not decided"
 
 
 def _row(utterance: Mapping[str, Any], language: Language) -> dict[str, Any]:

@@ -374,10 +374,12 @@ A is Cohere in transcribe.cpp, B is Cohere in transformers; both have Bitig in C
 **Is a confidence useful?** A text is *bad* if more than 30% of its words are wrong. Half of the sentences set the threshold: the confidence may add
 false alarms on at most 5% of the good texts. The other half tests it. It is useful if it finds at least 20% more of the bad texts than
 the checks alone, with an interval above zero, and adds false alarms on at most 7.5%. With fewer than 20 bad texts the question is *not
-decided*.
+decided*. For Cohere it is asked on four sets: FLEURS in Polish and in English, AMI table microphone and EdAcc. It is useful if two of them say so, and
+not decided if fewer than two can answer.
 
 **Language check.** Whisper's language detection, limited to our three languages, with Whisper small and with the loaded Bitig. It passes if it
-notices at least 95% of the wrong selections and raises a false alarm for at most 2% of clean and 5% of difficult recordings (noise, rooms, EdAcc).
+notices at least 95% of the wrong selections and raises a false alarm for at most 2% of clean and 5% of difficult recordings (noise, rooms, EdAcc). Recordings
+under one second are left out.
 
 **Text without speech.** At most 2% of the clips, for generated and for recorded sounds separately, through the complete pipeline. 150 noises
 and 50 room recordings are drawn.
@@ -399,4 +401,4 @@ language in noise.
 
 ### Cost
 
-About 3 to 3.5 hours on one T4 (*estimate*), free on Kaggle, 8 GB of public data. No training, no test split, no recordings of our own.
+About 4.5 hours on one T4 (*estimated* from the times of C3), free on Kaggle, 8 GB of public data. No training, no test split, no recordings of our own.

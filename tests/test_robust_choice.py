@@ -15,10 +15,13 @@ from polyglotspeech.eval.robust_choice import (
     LOSS_SHOWN,
     MAX_LOSS_DIFFICULT,
     NOT_DECIDED,
+    NOT_USEFUL,
     OPEN,
+    USEFUL,
     Difference,
     judge,
     propose_model,
+    propose_system,
     verdict,
 )
 
@@ -142,3 +145,25 @@ def test_the_challenger_needs_an_advantage_and_no_possible_loss(
     verdicts: tuple[str, ...], expected: str
 ) -> None:
     assert propose_model({str(i): value for i, value in enumerate(verdicts)}) == expected
+
+
+@pytest.mark.parametrize(
+    ("confidences", "language_check", "expected"),
+    [
+        ([USEFUL, USEFUL, NOT_USEFUL, NOT_DECIDED], True, "B"),
+        ([USEFUL, NOT_USEFUL, NOT_USEFUL, NOT_USEFUL], False, "A"),
+        ([USEFUL, NOT_DECIDED, NOT_DECIDED, NOT_DECIDED], True, "A"),
+        ([USEFUL, NOT_DECIDED, NOT_DECIDED, NOT_DECIDED], False, "B"),
+    ],
+)
+def test_speed_wins_only_if_nothing_useful_is_lost(
+    confidences: list[str], language_check: bool, expected: str
+) -> None:
+    assert propose_system({"A": True, "B": True}, confidences, language_check) == expected
+
+
+def test_a_system_that_misses_a_limit_is_not_proposed() -> None:
+    useful, useless = [USEFUL] * 4, [NOT_USEFUL] * 4
+    assert propose_system({"A": True, "B": False}, useful, language_check=False) == "A"
+    assert propose_system({"A": False, "B": True}, useless, language_check=True) == "B"
+    assert propose_system({"A": False, "B": False}, useful, language_check=True) is None

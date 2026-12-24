@@ -34,6 +34,11 @@ LOSS_SHOWN = "loss shown"
 NOT_DECIDED = "not decided"
 PASSED = (BETTER, LOSS_RULED_OUT)
 
+# What a confidence is worth, decided in polyglotspeech.eval.flags.
+USEFUL = "useful"
+NOT_USEFUL = "not useful"
+MIN_SETS = 2  # that must agree
+
 MAX_LOSS_DIFFICULT = 0.02
 MAX_LOSS_CLEAN = 0.005
 MAX_MORE_LOOPS = 0.005  # share of utterances
@@ -44,6 +49,10 @@ MIN_GROUP_WORDS = 100
 DEFAULT = "default"
 CHALLENGER = "challenger"
 OPEN = "open"
+
+# The two systems of section 10. Both have Bitig in CTranslate2 for Turkish.
+SYSTEM_A = "A"  # Cohere in transcribe.cpp: fast, without a confidence
+SYSTEM_B = "B"  # Cohere in transformers: slower, with a confidence
 
 Utterance = Mapping[str, Any]
 Pair = tuple[Utterance, Utterance]
@@ -226,3 +235,22 @@ def propose_model(verdicts: Mapping[str, str]) -> str:
     if BETTER not in verdicts.values():
         return DEFAULT
     return CHALLENGER if all(value in PASSED for value in verdicts.values()) else OPEN
+
+
+def propose_system(
+    passed: Mapping[str, bool], confidences: Sequence[str], language_check: bool
+) -> str | None:
+    """Choose between a fast system without a confidence and a slower one with it.
+
+    Args:
+        passed: Whether system A and system B meet the limits for accuracy and time.
+        confidences: What the confidence of Cohere is worth on every set (eval/flags.py).
+        language_check: Whether language detection notices a wrongly selected language.
+    """
+    if not (passed[SYSTEM_A] and passed[SYSTEM_B]):
+        return next((name for name in (SYSTEM_A, SYSTEM_B) if passed[name]), None)
+    if confidences.count(USEFUL) >= MIN_SETS:
+        return SYSTEM_B
+    if len(confidences) - confidences.count(NOT_DECIDED) >= MIN_SETS or language_check:
+        return SYSTEM_A
+    return SYSTEM_B

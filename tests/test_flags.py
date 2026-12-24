@@ -5,7 +5,8 @@ from collections.abc import Sequence
 import pytest
 
 from polyglotspeech.eval.compare import Run
-from polyglotspeech.eval.flags import NOT_DECIDED, NOT_USEFUL, USEFUL, confidence_value
+from polyglotspeech.eval.flags import confidence_value
+from polyglotspeech.eval.robust_choice import NOT_DECIDED, NOT_USEFUL, USEFUL
 from tests.test_robust_choice import _WORDS, _wrong, make_run
 
 _GOOD, _BAD = _WORDS, _wrong(5)
