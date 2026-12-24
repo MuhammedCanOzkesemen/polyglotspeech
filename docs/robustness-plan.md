@@ -1,7 +1,7 @@
 # How do the finalists behave outside clean recordings? Plan for experiment C
 
-Status: **rule and limits decided on 23 December 2026, C3 is implemented, nothing is measured**. They are fixed
-before the first measurement. B2 has answered which
+Status: **C3 is measured ([engine-comparison.md](engine-comparison.md)); C1 is prepared, not run**. Rules and limits were fixed on
+23 December 2026, before the first measurement. B2 has answered which
 models take part; the resulting changes are in [section 9](#9-changes-after-b2). No training, no test split.
 
 ## 1. Question
