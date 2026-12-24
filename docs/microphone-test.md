@@ -1,6 +1,6 @@
 # Microphone test with our own voice (C2)
 
-Status: prepared, **nothing has been recorded or uploaded yet**. Decisions and privacy rules:
+Status: first test recordings with a headset and a laptop, **nothing uploaded, nothing transcribed**. The phone is not used for now, so its steps are optional. Decisions and privacy rules:
 [robustness-plan.md, section 3](robustness-plan.md#3-c2-pilot-with-our-own-recordings).
 
 **Question:** what goes wrong with a real microphone that public data does not show? One speaker says nothing about other people, so the
@@ -14,20 +14,20 @@ result is a list of failures. It never ranks the models.
   [the recorder](../tools/recorder.html) at `http://localhost:8765/`, only for this computer. Use Chrome or Edge, and allow the microphone *while visiting
   the site*.
 - The page blocks every connection to the internet and writes only to the folder that you choose.
-- Put the phone next to the laptop, and use the room as it is.
+- Use the room as it is. With a phone: put it next to the laptop.
 - Everybody else leaves the room: a voice in the background is personal data too.
 
 ## 2. Recording, about 25 minutes per language (*estimated*)
 
 1. Choose the folder, allow the microphones, and choose the **headset** and the **laptop**. They record at the same time. With only one microphone,
    choose *(none)* for the other. Speak a test sentence and look at the levels: the headset is normally louder.
-2. Choose the language. **Start a recording app on the phone, then press Begin.** The phone records without a break.
+2. Choose the language and press *Begin*. With a phone: start its recording app before, and let it run without a break.
 3. Follow the page: 20 sentences, 20 short answers, 10 quiet sentences, 6 times free speech of up to 29 seconds, 3 times the silent room. Space starts and
    stops, Enter goes on. The recording may begin directly before you speak; do not wait on purpose.
 4. For free speech, write down **exactly** what you said, before any model has seen it.
-5. Press *Setup* and only then stop the phone. One phone file belongs to one *Begin*. After a break, start a new one.
-6. Record the 20 sentences again with *processed by the browser*. This shows what noise suppression, echo cancellation and gain control change.
-7. Copy the phone file to the laptop by cable, choose *Add a file that the phone recorded*, and select it. The page finds the recordings in it by their
+5. Press *Setup*. With a phone: stop it only then. One phone file belongs to one *Begin*. After a break, start a new one.
+6. Record the 20 sentences again with *processed by the browser*. For the laptop, choose *(none)* as the headset. This shows what noise suppression, echo cancellation and gain control change.
+7. Only with a phone: copy the phone file to the laptop by cable, choose *Add a file that the phone recorded*, and select it. The page finds the recordings in it by their
    loudness and cuts them. If it finds no match, it says so and saves nothing.
 
 **One microphone also works without the starter**, by opening `recorder.html` directly. Chrome does not remember the permission of a page that was opened
@@ -37,9 +37,23 @@ The silent room is recorded only with the first language. The page continues whe
 
 | Compared | Tells |
 |---|---|
-| headset, laptop, phone, same moment | what the device changes, since the speech is identical |
+| headset and laptop, same moment | what the device changes, since the speech is identical |
 | headset with and without processing | what the browser changes; the sentences are spoken twice, so small differences mean nothing |
 | no voice detection, trimming as in C1, equal loudness, gate | whether [the cause found in C1](voice-detection.md) also appears with a real microphone |
+
+### Check the sound first
+
+Choose the folder and press *Check the sound quality of the folder*. The report is made in the browser, contains no text, and does not need the microphones.
+
+| Value | Meaning | Look closer if |
+|---|---|---|
+| distance | how far speech is above the noise of the room | below 10 dB; from 20 dB on it is good |
+| high tones | the same above 5.5 kHz | below 6 dB: the voice sounds like a phone call, for example with a Bluetooth headset |
+| samples too loud | the voice was cut off at the top | more than a few |
+| without any signal | exact zeros: a dropout, or a driver that removes noise | it appears in the middle of words |
+
+The limits are rules of thumb. Each value is the median of the recordings of one microphone. The distance needs a short pause in the recording, so
+do not start to speak at the same moment as the recording.
 
 ## 3. Approval before the upload
 
@@ -51,7 +65,8 @@ speaker agrees at that moment** to all of these points:
 - [ ] Content: no real names, addresses or account data
 - [ ] Date of deletion
 
-A first run with one language is enough to see whether everything works.
+**Two steps keep this small.** First only the two recordings of one sentence, to see that the whole chain works. Then one language. One sentence says nothing
+about accuracy.
 
 ## 4. Measurement
 
@@ -59,6 +74,9 @@ Run [notebooks/microphone_test.ipynb](../notebooks/microphone_test.ipynb) as des
 
 - `microphone-numbers.json`: levels, counts and WER per language, kind and device. No text, no name. It may be published after a look at it.
 - `private/texts.jsonl`: what was said and what the models wrote. It stays with the speaker, who finds the causes of the failures in it.
+
+`same_moment` in the numbers counts, for every sentence that both microphones heard, whether both, one or none of them led to a wrong text. This is the best
+comparison of the microphones, because the speech is identical.
 
 "4" and "four" count as different words. The numbers therefore also contain the errors in recordings without digits.
 
