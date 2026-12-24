@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -184,7 +184,7 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
 
 
 def cluster_totals(
-    utterances: Sequence[dict[str, Any]], values: npt.ArrayLike
+    utterances: Sequence[Mapping[str, Any]], values: npt.ArrayLike
 ) -> tuple[IntArray, IntArray]:
     """Sum per-utterance values (one row each) by group.
 

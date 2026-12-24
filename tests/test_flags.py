@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import pytest
 
 from polyglotspeech.eval.compare import Run
@@ -9,7 +11,7 @@ from tests.test_robust_choice import _WORDS, _wrong, make_run
 _GOOD, _BAD = _WORDS, _wrong(5)
 
 
-def _run(confidences: list[tuple[str, float | None]]) -> Run:
+def _run(confidences: Sequence[tuple[str, float | None]]) -> Run:
     run = make_run([text for text, _ in confidences])
     for utterance, (_, confidence) in zip(run.utterances, confidences, strict=True):
         utterance["confidence"] = confidence
