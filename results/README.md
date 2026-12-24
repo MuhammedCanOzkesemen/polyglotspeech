@@ -142,6 +142,12 @@ model received only the detected speech. Files as above, plus:
 
 Reading and limits: [docs/robustness-result.md](../docs/robustness-result.md).
 
+## Settings of the voice detection
+
+Produced by [scripts/vad_study.py](../scripts/vad_study.py) in GitHub Actions with commit `5443fdc`. `voice-detection-study-5443fdc2ec87` has one file per set: missed speech
+per setting, and agreement with the texts of C1. `sounds.json` counts sounds that are taken for speech. Reading:
+[docs/voice-detection.md](../docs/voice-detection.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from

@@ -138,3 +138,24 @@ and with several users it is large.
 - AMI has 21 speakers, so its intervals are approximate.
 - The protection against text without speech was tested on clips that contain nothing else. Long silence before or after speech is not tested.
 - Next: which voice detection keeps the speech, and C2 with real microphones.
+
+## 9. System A or B: open, with a third option
+
+Assessment, not a measurement. **A is the first candidate for speed, but it gives up the only warning that works for conversations and accents.** Both
+systems are within the limits for the waiting time, so speed alone does not decide it.
+
+| Option | For | Against |
+|---|---|---|
+| A: transcribe.cpp | About 5 times as fast for Polish and 4 times for English; 5.5 GB less main memory | No confidence |
+| B: transformers | Confidence, already measured, within the limits | 3.6 to 3.9 s with four users at once |
+| **C: a fast engine that also gives confidence** | Both | Has to be built or tested first |
+
+Ways to C, none of them measured:
+
+1. **Add token probabilities to transcribe.cpp.** The [request](https://github.com/handy-computer/transcribe.cpp/issues/164) was closed, but the maintainer is
+   open to a well-designed contribution for all model families. This fits the [planned C++ contribution](contributions-plan.md).
+2. **[CrispASR](https://github.com/CrispStrobe/CrispASR)**, MIT licence, supports this model. It documents confidence for the first Cohere model; for this one it is not
+   verified. The project is young and changes quickly.
+3. Make transformers faster, for example by batching several users.
+
+**Order:** repair the voice detection first, because it concerns every option. Until C exists, B is what the rule of C1 supports.
