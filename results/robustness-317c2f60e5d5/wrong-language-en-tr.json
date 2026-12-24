@@ -1,0 +1,563 @@
+{
+  "route": {
+    "en": "cohere-transcribe-2"
+  },
+  "models": {
+    "cohere-transcribe-2": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    }
+  },
+  "precision": {
+    "cohere-transcribe-2": "fp16"
+  },
+  "spoken": "tr",
+  "selected": "en",
+  "right": {
+    "clips": 50,
+    "clips_with_warning": 0,
+    "median_confidence": 0.9879095554351807,
+    "outputs": [
+      {
+        "text": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "warnings": [],
+        "confidence": 0.9991980791091919
+      },
+      {
+        "text": "Now widely available throughout the archipelago, Japanese cuisine features an array of simply seasoned dishes. The predominant flavorings, the Japanese favor, being peanuts, chilies, sugar (especially Japanese coconut sugar), and various aromatic spices.",
+        "warnings": [],
+        "confidence": 0.9578985571861267
+      },
+      {
+        "text": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+        "warnings": [],
+        "confidence": 0.9998793005943298
+      },
+      {
+        "text": "Then Laka Singh took the lead in singing the bhajans.",
+        "warnings": [],
+        "confidence": 0.9556945562362671
+      },
+      {
+        "text": "The major religion in Moldova is Orthodox Christian.",
+        "warnings": [],
+        "confidence": 0.9999971389770508
+      },
+      {
+        "text": "East African islands are in the Indian Ocean off the eastern coast of Africa.",
+        "warnings": [],
+        "confidence": 0.9413631558418274
+      },
+      {
+        "text": "Some festivals have special camping areas for families with young children.",
+        "warnings": [],
+        "confidence": 0.9999656677246094
+      },
+      {
+        "text": "The Tibetan Buddhism is based on the teachings of Buddha but were extended by the Mahayana path of love and by a lot of techniques from Indian yoga.",
+        "warnings": [],
+        "confidence": 0.9337965846061707
+      },
+      {
+        "text": "Pronunciation is relatively easy in Italian since most words are pronounced exactly how they are written.",
+        "warnings": [],
+        "confidence": 0.9973633885383606
+      },
+      {
+        "text": "In this dynamic transport shuttle, everyone is show connected with and supporting a transport system based on private cars.",
+        "warnings": [],
+        "confidence": 0.9617135524749756
+      },
+      {
+        "text": "As soon as you get out of the current, swimming back is no more difficult than normally.",
+        "warnings": [],
+        "confidence": 0.999721348285675
+      },
+      {
+        "text": "Local authorities are warning residents in the vicinity of the plant to stay indoors, turn off air conditioners, and not to drink tap water.",
+        "warnings": [],
+        "confidence": 0.9953279495239258
+      },
+      {
+        "text": "However, most signs are indicated only in Catalan because it is established by law as the first official language.",
+        "warnings": [],
+        "confidence": 0.9878934025764465
+      },
+      {
+        "text": "Although three people were inside the house when the car impacted it, none of them were hurt.",
+        "warnings": [],
+        "confidence": 0.9985211491584778
+      },
+      {
+        "text": "These theories suggest that people have certain needs and or desires which have been internalized as they mature to adulthood.",
+        "warnings": [],
+        "confidence": 0.981817364692688
+      },
+      {
+        "text": "She came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity.",
+        "warnings": [],
+        "confidence": 0.9892327785491943
+      },
+      {
+        "text": "Due to the long distance from the continent, mammals were unable to make the journey, making the giant tortoise the primary grazing animal in the Galapagos.",
+        "warnings": [],
+        "confidence": 0.9818387031555176
+      },
+      {
+        "text": "Eventually, wooden wheels were replaced by iron wheels. In 1767, the first full iron rails were introduced.",
+        "warnings": [],
+        "confidence": 0.9591861367225647
+      },
+      {
+        "text": "They are still trying to determine just how large the crash was and how the Earth will be affected.",
+        "warnings": [],
+        "confidence": 0.9955282211303711
+      },
+      {
+        "text": "Naturalists and philosophers focused on classical texts and in particular on the Bible and Latin.",
+        "warnings": [],
+        "confidence": 0.9610058665275574
+      },
+      {
+        "text": "A satellite phone is not generally a replacement for a mobile phone, as you have to be outdoors with clear line of sight to the satellite to make a phone call.",
+        "warnings": [],
+        "confidence": 0.9879257082939148
+      },
+      {
+        "text": "Some reports put the official death toll at 8, and official reports confirm that up to 30 were injured, but final numbers are not yet known.",
+        "warnings": [],
+        "confidence": 0.9737707376480103
+      },
+      {
+        "text": "Thousands of years ago, a man called Aristarchus said the solar system moved around the sun.",
+        "warnings": [],
+        "confidence": 0.9650579690933228
+      },
+      {
+        "text": "As soon as you get out of the current, swimming back is no more difficult than normally.",
+        "warnings": [],
+        "confidence": 0.9999023079872131
+      },
+      {
+        "text": "If you visit the Arctic or Antarctic areas in the winter, you will experience the polar night, which means that the sun doesn't rise above the horizon.",
+        "warnings": [],
+        "confidence": 0.9955734610557556
+      },
+      {
+        "text": "Skiing is a major traveling activity with many enthusiasts, occasionally known as \"ski bones\", planning entire vacations around skiing at a particular location.",
+        "warnings": [],
+        "confidence": 0.9710562825202942
+      },
+      {
+        "text": "A former Filipino policeman has kept Hong Kong tourists hostage by hijacking their bus in Manila, the capital of the Philippines.",
+        "warnings": [],
+        "confidence": 0.9986822009086609
+      },
+      {
+        "text": "Some reports put the official death toll at 8, and official reports confirm that up to 30 were injured, but final numbers are not yet known.",
+        "warnings": [],
+        "confidence": 0.9689446687698364
+      },
+      {
+        "text": "It's worth half an hour to stroll about the intriguing village.",
+        "warnings": [],
+        "confidence": 0.9995508193969727
+      },
+      {
+        "text": "Research in AI involves making machines to automate tasks that require intelligent behavior.",
+        "warnings": [],
+        "confidence": 0.9961779713630676
+      },
+      {
+        "text": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+        "warnings": [],
+        "confidence": 0.990263044834137
+      },
+      {
+        "text": "It has been scheduled to be cut down on Tuesday, but was saved after an emergency court ruling.",
+        "warnings": [],
+        "confidence": 0.9769795536994934
+      },
+      {
+        "text": "The first cases of the disease this season were reported in late July.",
+        "warnings": [],
+        "confidence": 0.9999927878379822
+      },
+      {
+        "text": "Members of a subculture often signal their membership through a distinctive and symbolic use of style, which includes fashions, mannerisms, and argot.",
+        "warnings": [],
+        "confidence": 0.9918791055679321
+      },
+      {
+        "text": "Although three people were inside the house when the car impacted it, none of them were hurt.",
+        "warnings": [],
+        "confidence": 0.9993216395378113
+      },
+      {
+        "text": "The war expenditures of US imperialism and the conquest of the Philippines were paid for by the Filipino people themselves.",
+        "warnings": [],
+        "confidence": 0.9837755560874939
+      },
+      {
+        "text": "Next, some saddles, particularly English saddles, have safety bars that allow a stirrup leather to fall off the saddle if pulled backwards by a falling rider.",
+        "warnings": [],
+        "confidence": 0.9955388307571411
+      },
+      {
+        "text": "We can start living more friendly to the environment, we can join to the environmental movement, and we can even be activists in order to reduce the future suffering in some degree.",
+        "warnings": [],
+        "confidence": 0.9706425070762634
+      },
+      {
+        "text": "The researchers suggested that even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+        "warnings": [],
+        "confidence": 0.9946273565292358
+      },
+      {
+        "text": "Her first was the Shalom, where she earned a did not finish in her first run. Thirty-six of the one hundred sixteen competitors had the same result in that race.",
+        "warnings": [],
+        "confidence": 0.9732310175895691
+      },
+      {
+        "text": "Career companies are well paid for delivering things quickly. Frequently, time is very important with business documents, merchandise, or spare parts for an urgent repair.",
+        "warnings": [],
+        "confidence": 0.9791499972343445
+      },
+      {
+        "text": "However, most signs are indicated only in Catalan because it is established by law as the first official language.",
+        "warnings": [],
+        "confidence": 0.9991266131401062
+      },
+      {
+        "text": "Out of 1,400 people polled prior to the 2010 federal election, those who opposed Australia becoming a republic grew by 8% since 2008.",
+        "warnings": [],
+        "confidence": 0.9622377157211304
+      },
+      {
+        "text": "Some animals, such as elephants and giraffes, tend to approach closely to cars and standard equipment will allow good viewing.",
+        "warnings": [],
+        "confidence": 0.9800564646720886
+      },
+      {
+        "text": "In the churchyard there are interesting marble sculptures of dust over some tombs.",
+        "warnings": [],
+        "confidence": 0.992881715297699
+      },
+      {
+        "text": "Some patients might have contracted the bug in the hospital, Dr. Maul thinks, and at least two were hospital health workers.",
+        "warnings": [],
+        "confidence": 0.9547259211540222
+      },
+      {
+        "text": "It uses satellite-based technology as opposed to older ground radar-based technology to allow air traffic controllers to pinpoint aircraft with greater precision and give pilots more accurate information.",
+        "warnings": [],
+        "confidence": 0.9710521697998047
+      },
+      {
+        "text": "The feather structures suggest that they were not used in flight, but rather for temperature regulation or display. The researchers suggest that even though this is the tail of a young dinosaur, the sample shows an adult plumage and not a chick's down.",
+        "warnings": [],
+        "confidence": 0.9750978350639343
+      },
+      {
+        "text": "Poland's men's visually impaired skier Masijev Kreskel and guide Anna Ogarzynska finished thirteenth in the Super G. South Korea's Jong Seok Park finished twenty-fourth in the men's sitting Super G.",
+        "warnings": [],
+        "confidence": 0.9117798805236816
+      },
+      {
+        "text": "Argentina is well known for having one of the best polo teams and players in the world.",
+        "warnings": [],
+        "confidence": 0.9995553493499756
+      }
+    ]
+  },
+  "wrong": {
+    "clips": 50,
+    "clips_with_warning": 6,
+    "median_confidence": 0.5477175712585449,
+    "outputs": [
+      {
+        "text": "Technology, choose me, sanal, bir, tul, sunarak, ketir, uranjilar, muse dekiapolar, injele, bir, birak, varum, ziarat, debilir, vea, sunfto, tul, kang, uzal, sanat, tesal, nim, bir, sunek, kapolabir,",
+        "warnings": [],
+        "confidence": 0.5438791513442993
+      },
+      {
+        "text": "Japanar, Anbuyu, Honsholan, Yedibinjiwaranda, Adaya, Sahibtir, Kibudurum, Japan Yaye, Yaruzunan, Anbuyuk, Yedinji, Adasio, Pyor.",
+        "warnings": [],
+        "confidence": 0.6807089447975159
+      },
+      {
+        "text": "Sonra Laka Singh Bajansen, so he learned me some newly darling elder.",
+        "warnings": [],
+        "confidence": 0.5467126369476318
+      },
+      {
+        "text": "Bir Alt Culture, Iro Lorak Belirlean, Niteliklar, Dilsal, Esthetic, Dini, Politik, Jinsal, Geography, Vea, Chichitli Faktorliren, Birk Combination Olabilir.",
+        "warnings": [],
+        "confidence": 0.6406450867652893
+      },
+      {
+        "text": "Baze Eyarlar, Uzalikvide Ingiliz Eyarliri, Dushmekto Olamvir Binijanin, Giriyechekmisile, Uzangidirisin, Eyarlan Dushmecin, Izinveran, Givanikchubukler, Bolnov.",
+        "warnings": [],
+        "confidence": 0.548722505569458
+      },
+      {
+        "text": "On the other day, Ike Altruk-Purak said that she could be a top-top, yet Michelin-Ile, Robin-Ut-Hapa, attested any sex score at the district.",
+        "warnings": [],
+        "confidence": 0.42864522337913513
+      },
+      {
+        "text": "Bashdja, Yeral Birus, Nambarwandir. Chokarma Shibirbira, Olmosada, Hoshwe, Feratatujudir. Diar, Yeral Birusun Adda, Mantadir.",
+        "warnings": [],
+        "confidence": 0.5819634795188904
+      },
+      {
+        "text": "ブスラムシュベカールオラーダー、スルトンマオルドクチャディシュクトル、ベクロアスファルトウゼリンディミシキバアラチュスルメニズムンキュンディイルドル。",
+        "warnings": [
+          "too_few_words",
+          "other_alphabet"
+        ],
+        "confidence": 0.6562813520431519
+      },
+      {
+        "text": "Kuskardishim, V. Arkadishim, Kaivetim, Yolda, Inzanlun, Uzimnan, Aplip, Itipkakto, Tekarlik, Sandalili, Ikangel, Vard, Dede, Armand, Var, Saje.",
+        "warnings": [],
+        "confidence": 0.5526136159896851
+      },
+      {
+        "text": "Bashitja Yarad Bira S Namber Wander Chokar Mushik Bir Bira Olmasada Hoshwe Farahtlat Jadar Diar Yarad Bira Snan Adda Mantadr",
+        "warnings": [],
+        "confidence": 0.535791277885437
+      },
+      {
+        "text": "Ilirisulan Fikirlar, Bashtkayarlar Deke, Daha Iron Telebegir Nazaran, Cholnutla, Usunkuru, Ganalve, Fazla Basit Lister Mister.",
+        "warnings": [],
+        "confidence": 0.5616719722747803
+      },
+      {
+        "text": "In Elištirlırkırı, Gerald Örangırır Oldunın, Bloke ñzalırırı, Elištırınınıkıűmñkıın, Jezñsına, Elištırımñtılıű.",
+        "warnings": [],
+        "confidence": 0.5631235241889954
+      },
+      {
+        "text": "Bilimin Sandar, Charpishmanan, Chopukbir, Patlamayanetan, Olden, Sulli Ornar.",
+        "warnings": [],
+        "confidence": 0.5691869854927063
+      },
+      {
+        "text": "Bishkek, soccer, and the Güealnik, which is the blue model, which is genius, top, the armor, and the gejaboe, and the dammit, the build, the build.",
+        "warnings": [],
+        "confidence": 0.3714195489883423
+      },
+      {
+        "text": "Urundirim is in Uzde Seksanik Birbulum, Orta Amerika Ulkederundeki, Oranna Luzerna, Vergilandirilde.",
+        "warnings": [],
+        "confidence": 0.5079593062400818
+      },
+      {
+        "text": "Ksasuli Solna, Chevik Kuvetekipman Narigi Angurevilar, Audu Egirdebe, Hukumnuliri Vibar Gazila, Etkisis Haregitirde.",
+        "warnings": [],
+        "confidence": 0.5106683373451233
+      },
+      {
+        "text": "Hava Traffic Control Jule Nin Uchakdar Daha Hassas Pirsikilde Sapta Masna Vepilotta Daha Dorubil Givar Messina Ola Nak Tanumakchin Skiyar Radar Tabana Teknojin Naksina Udutabana Teknojin Kulanush.",
+        "warnings": [],
+        "confidence": 0.5693928003311157
+      },
+      {
+        "text": "Malorka Mutfu, Akdiniziki Banzar Bulgilarda Oldogibe Echmek Sevze Veete, Uzalikle Domuzetinet Tayeldr Vebutunya Meklarda Zetinya Kulaner.",
+        "warnings": [],
+        "confidence": 0.570817232131958
+      },
+      {
+        "text": "Anjak isharethirinchu, yasalaragure, ilkrismi dit olarak, viderlandi etchen, yanjak katalanjer.",
+        "warnings": [],
+        "confidence": 0.5042694211006165
+      },
+      {
+        "text": "Yenikrauluktaki, Antikmusrular, Selefli, Nimburaktakdar, Anutta, Hairet, Silsen, Bakar, Lard, Vibo, Anutta, Ozaman, Nar, Binil, Dand, Hai, Skeed.",
+        "warnings": [],
+        "confidence": 0.5421570539474487
+      },
+      {
+        "text": "Tibet Buddhism, Buddha Nan Ureti Lenadayanan, Anjak Mahayana Sevgyolile, Vahintiogasanan Alanan, Birchok Technique de Gelish Litlan, Birch Ureti Dech.",
+        "warnings": [],
+        "confidence": 0.6640521287918091
+      },
+      {
+        "text": "Japanar, Anbuyu, Honshulan, Yedibinjiwaranda, Aday, Saektirke, Budurum, Japany, Yaruzun, Anbuyu, Yedinja, Dassiapur.",
+        "warnings": [],
+        "confidence": 0.6148200035095215
+      },
+      {
+        "text": "ブシュンスジュス、ゴールドン・ジョンドロー、クゼイコレイヌン・ブワーディネ、コレイヤルマダスンダ、カナタナビル、ニクレアル・シダス、ランドルマイ、サーラマ、ヨドンダビュー、ビュー、アドモララク、ネテレディ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7098389863967896
+      },
+      {
+        "text": "Zamanna, Jeninufus, Jenitjevrisna, Uyum Salamaya Bashadukja, Diar Population, Dangitikja, Daha Fakta Gurumaya Bashlarla.",
+        "warnings": [],
+        "confidence": 0.5869275331497192
+      },
+      {
+        "text": "",
+        "warnings": [
+          "no_text"
+        ],
+        "confidence": 0.5376207232475281
+      },
+      {
+        "text": "So, it's called Sutesdar, Brejerin, Yetishkin, Oldukter, Dunamekadar, Oldukunno Shirkan, Istalestri Lam, Billy Giriksenim, V, Vaya, Istikteri, Udundu, Oldukter, Koymaktadar.",
+        "warnings": [],
+        "confidence": 0.48076480627059937
+      },
+      {
+        "text": "イスパニョーラル、ウチェスルスラン、コロネレシメドネミネバシタッテ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7176769375801086
+      },
+      {
+        "text": "Cholnukla, Boschilichin, Yurti Sunda, Birkursa, Kayeti, Attermak, Asna, Kandilkin, Zde, Yuksekurin, Megirudom, Shansan, Za, Artra, Vilish.",
+        "warnings": [],
+        "confidence": 0.5404820442199707
+      },
+      {
+        "text": "Noel, Christian, and Mheimbayramnirnan Biridir, the Isanon Domgunolara Kutlanger.",
+        "warnings": [],
+        "confidence": 0.5054641366004944
+      },
+      {
+        "text": "Police, Jesse, and Yakta, she killed Gundur, all the blonde ones, so you're dead.",
+        "warnings": [],
+        "confidence": 0.45059439539909363
+      },
+      {
+        "text": "Mezela, Rameve, Socialesme, Intan, Kudomitin, Ramni, Motivation, Rodra, Tausi, Dirmekdir, James, V, Dialere, Vindokuzu, Zoksanbeš.",
+        "warnings": [],
+        "confidence": 0.5045526027679443
+      },
+      {
+        "text": "Zamanla, Yeninufus, Yeninchevrisn, Uyum Salamayabashadkja, Diar Population Nang Gitikja, Dahapakl Gurumayabashlarla.",
+        "warnings": [],
+        "confidence": 0.6015976071357727
+      },
+      {
+        "text": "Kurgai, Udusar, Parker, KNP, Guinea-Africa, Kusaydos, Nerl, Edo, Mozambique, Kusayd, Zimbabwe, Snur, Boinj, Uzan, E, Guinea, Snur, Timsah, Nerl, Nan, Udusur.",
+        "warnings": [],
+        "confidence": 0.5684076547622681
+      },
+      {
+        "text": "Billy means another, Ocelot, Larn, Diar, Hyvan, Larn, Yerin, Nelis, Nolduk, Larn, Sezerek, Coclea, Rak, Yemek, Al, Lamak, Icin, Ta, Kibetik, Larn, V, Bulduk, Larn, Dushnyar.",
+        "warnings": [],
+        "confidence": 0.5819907784461975
+      },
+      {
+        "text": "Araba Charpunda, Evde Uchkishivarda, Anja Kichpirza Rajor Mills.",
+        "warnings": [],
+        "confidence": 0.5052289366722107
+      },
+      {
+        "text": "He came at the Binale and then Chelsea and then Uchbomba, Daha, Kisat, Chelsea and then Pattad.",
+        "warnings": [],
+        "confidence": 0.5005537867546082
+      },
+      {
+        "text": "Salugunu, Kesilmessi, Pilananiordo, Ama, Olanus, Hailmahkemessi, Kararila, Kurterilde.",
+        "warnings": [],
+        "confidence": 0.5838230848312378
+      },
+      {
+        "text": "Bishkek Sukakdarunda, Güwelnik, Güstere, Bodomaduichin, Gennis Chapter, Yamanan, Gijevuinja, Devameti, Vildirilde.",
+        "warnings": [],
+        "confidence": 0.4897432029247284
+      },
+      {
+        "text": "Yorumu Soro Dunamilat, Mike Drušmasrassanachokkanushar, Ban Hazarlani Ordo, Oyudan Nedirinita Modrak Duyamadum, Tede.",
+        "warnings": [],
+        "confidence": 0.48129674792289734
+      },
+      {
+        "text": "Olympiad Altum Medaille Sahibinin, Uzmetrev, Iqusmetre, Sahibe, Stilbe, Ingilismiletar, Toplu, Oyunnananda, Uchbayrakirsin, Uzmesegirkiordo, Fakatskyatlnandolay, Zindeli, Shupaltunda.",
+        "warnings": [],
+        "confidence": 0.5491212010383606
+      },
+      {
+        "text": "Baza Festival, Kuchukchujukla Ailiritin, Ozarkamp Alanirna Saitr.",
+        "warnings": [],
+        "confidence": 0.497747004032135
+      },
+      {
+        "text": "Wi-Fi lay children, we'll come to see you up to no sorry day.",
+        "warnings": [],
+        "confidence": 0.5176900029182434
+      },
+      {
+        "text": "Kasasuli Songra, Chevik Kuwait Ekipman Narigi Angurevilar, Avliagirde, Vehikumnulir Bibar Gazila et Kisis Halegitirde.",
+        "warnings": [],
+        "confidence": 0.5011178255081177
+      },
+      {
+        "text": "Hava Traffic Control Julevinin, Uchaklar, Daha, Saspir, Shikilde, Sapta, Masna, Vepilotar, Daha, Doru, Bilgi, Varme, Sna, Ola, Nakta, Namakchin, Eski, Yar, Radar, Tabano, Teknojin, Nakshin, Udu, Tabano, Teknojin, Kulaner.",
+        "warnings": [],
+        "confidence": 0.6816239356994629
+      },
+      {
+        "text": "Yeran Marjilar, Tessisne Travandotrandar, Kapalamekianar, Drumadere, Kalimadere, Kapamadere, Echemesu, Ichemedere, Kunusunda, Ikazeydior.",
+        "warnings": [],
+        "confidence": 0.5166444778442383
+      },
+      {
+        "text": "",
+        "warnings": [
+          "no_text"
+        ],
+        "confidence": 0.44996893405914307
+      },
+      {
+        "text": "Point Marlon, V. Fairmont, Arasunaki, Arasi, Suk Suk Tanha, Girikalm, Sbulga, Lardangetan, Buffalo, Pittsburgh, Oteolnun, Enzol, Sriškošlarn, Sunyor.",
+        "warnings": [],
+        "confidence": 0.5939052700996399
+      },
+      {
+        "text": "ビリミンテメラマジュ、ビリミサリオンテムネドゥニアノンナスリシラミクトオードゥノオーティエチカルマクトゥ、ブヨンテムアスナチョービリミサララシトルマヤヨンヨステリシ。",
+        "warnings": [
+          "too_few_words",
+          "other_alphabet"
+        ],
+        "confidence": 0.741157591342926
+      },
+      {
+        "text": "Urundirim is in Uzde-Sexanik, Birbulim, Orta, Amerika, Ulkele, Nikke, Oranga, Luzern, Nagaland, Rilde.",
+        "warnings": [],
+        "confidence": 0.5238704085350037
+      },
+      {
+        "text": "Fakat or manar, sadja, bankrobatakter, deildr, gancho, vasana, birza manar, kaplan, birk or manar, kalan, son, parchalan, dechirilar.",
+        "warnings": [],
+        "confidence": 0.5514106154441833
+      }
+    ]
+  },
+  "lower_confidence_share": 1.0,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

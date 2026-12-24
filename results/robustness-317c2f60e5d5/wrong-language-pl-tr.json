@@ -1,0 +1,583 @@
+{
+  "route": {
+    "pl": "cohere-transcribe-2"
+  },
+  "models": {
+    "cohere-transcribe-2": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    }
+  },
+  "precision": {
+    "cohere-transcribe-2": "fp16"
+  },
+  "spoken": "tr",
+  "selected": "pl",
+  "right": {
+    "clips": 50,
+    "clips_with_warning": 0,
+    "median_confidence": 0.9864010810852051,
+    "outputs": [
+      {
+        "text": "Szerokie bulwary, przeszklone fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami, rynkiem z XVIII wieku i starymi meczetami i kościołami, choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską Europę niż tradycyjną Turcję.",
+        "warnings": [],
+        "confidence": 0.9985249638557434
+      },
+      {
+        "text": "Jakiekolwiek korekty lub żądania powinny trafiać najpierw do biura podróży, a nie bezpośrednio do hotelu",
+        "warnings": [],
+        "confidence": 0.9835972189903259
+      },
+      {
+        "text": "Wśród osób, które planują roczną przerwę, opcje podróży i nauki cieszą się coraz większą popularnością",
+        "warnings": [],
+        "confidence": 0.9981957077980042
+      },
+      {
+        "text": "Amerykański prezydent George W. Bush wyraził zadowolenie w związku z tym oświadczeniem",
+        "warnings": [],
+        "confidence": 0.9953340888023376
+      },
+      {
+        "text": "Hiszpanii dali początek okresowi kolonizacji, który trwał trzy stulecia.",
+        "warnings": [],
+        "confidence": 0.9696844220161438
+      },
+      {
+        "text": "Pacjent przebywał w Nigerii, gdzie odnotowano kilka przypadków wirusa Ebola.",
+        "warnings": [],
+        "confidence": 0.984440803527832
+      },
+      {
+        "text": "Prosimy traktować tę wizytynę z odpowiednią godnością, powagą i szacunkiem, prosimy nie żartować na tematy Holokaustu ani nazistów",
+        "warnings": [],
+        "confidence": 0.9551819562911987
+      },
+      {
+        "text": "Policja twierdzi, że kierowca pojazdu, który potrącił fotografa, raczej nie usłyszy zarzutów.",
+        "warnings": [],
+        "confidence": 0.996048629283905
+      },
+      {
+        "text": "Jeśli wybierzesz się na Arktykę lub Antarktydę zimą, przeżyjesz noc polarną, podczas której słońce nie wschodzi nad horyzontem.",
+        "warnings": [],
+        "confidence": 0.9933415055274963
+      },
+      {
+        "text": "„Zgubiłem siostrę i koleżankę, a po drodze minąłem dwie niepełnosprawne osoby na wózkach, które przeskakiwali i popychali ludzie” – powiedział Arman Velsacza.",
+        "warnings": [],
+        "confidence": 0.9441752433776855
+      },
+      {
+        "text": "Większa część życia rodziny hebrajskiej odbywała się na powietrzu.",
+        "warnings": [],
+        "confidence": 0.9892733097076416
+      },
+      {
+        "text": "Odległość od kontynentu była tak duża, że ssaki nie były w stanie się tam przedostać, przez co żółw olbrzymi stał się podstawowym gatunkiem żyjącym na Galapagos.",
+        "warnings": [],
+        "confidence": 0.9982107281684875
+      },
+      {
+        "text": "Naukowcy uważają, że oceloty śledzą i odnajdują zwierzęta do zjedzenia (żer) po zapachu.",
+        "warnings": [],
+        "confidence": 0.9745885729789734
+      },
+      {
+        "text": "Telefon satelitarny na ogół nie może być zamiennikiem telefonu komórkowego, ponieważ trzeba wyjść na zewnątrz i mieć dobrą widoczność satelity, aby się połączyć.",
+        "warnings": [],
+        "confidence": 0.9853240251541138
+      },
+      {
+        "text": "Telefon satelitarny na ogół nie może być zamiennikiem telefonu komórkowego, ponieważ trzeba wyjść na zewnątrz i mieć dobrą widoczność satelity, aby się połączyć.",
+        "warnings": [],
+        "confidence": 0.997477650642395
+      },
+      {
+        "text": "Widzą bardzo dobrze w ciemnościach dzięki zdolności widzenia w nocy oraz poruszając się kratkiem. Polują na swoje ofiary, wtapiając się w otoczenie, po czym rzucając się na zdobycz.",
+        "warnings": [],
+        "confidence": 0.977891743183136
+      },
+      {
+        "text": "Arlie Velasquez z Meksyku zajął piętnaste miejsce w supergigacie w kategorii siedzącej mężczyzn, Adam Hall z Nowej Zelandii zajął dziewiąte miejsce w supergigancie w kategorii stojącej mężczyzn.",
+        "warnings": [],
+        "confidence": 0.9565106630325317
+      },
+      {
+        "text": "Złoty medalista olimpijski miał wystartować na 100 metrów i 200 metrów w stylem dowolnym oraz w trzech sztafetach podczas Igrzysk Wspólnoty Narodów, ale ponieważ narzekał na swoją formę, pojawiły się wątpliwości co do jego spodziewanych wyników.",
+        "warnings": [],
+        "confidence": 0.9929248094558716
+      },
+      {
+        "text": "Portugalczycy je zniszczyli i zbudowali ponownie pod nazwą Casa Branca, ale porzucili je po trzęsieniu ziemi z 1755 roku.",
+        "warnings": [],
+        "confidence": 0.9974198937416077
+      },
+      {
+        "text": "Użycie technologii satelitarnej zamiast technologii radarowej starszej generacji pozwala kontrolerom ruchu lotniczego lokalizować samoloty z większą precyzją i przekazywać pilotom bardziej szczegółowe informacje.",
+        "warnings": [],
+        "confidence": 0.9973702430725098
+      },
+      {
+        "text": "Podstawą kuchni na Majorce, tak jak w innych podobnych obszarach Morza Śródziemnego, jest chleb, warzywa i mięso (zwłaszcza wieprzowina), jak również oliwa z oliwek.",
+        "warnings": [],
+        "confidence": 0.9927484393119812
+      },
+      {
+        "text": "Autobus z turystami z Hongkongu został porwany w Manili, stolicy Filipin, przez byłego filipińskiego policjanta, który wziął pasażerów jako zakładników.",
+        "warnings": [],
+        "confidence": 0.9807425737380981
+      },
+      {
+        "text": "Ostrzega, że nikt nie jest w stanie dać gwarancji, iż jakiekolwiek podjęte w tym momencie działania Iraku położą kres wojnie na tle religijnym, rosnącej przemocy bądź zagrożeniu chaosem.",
+        "warnings": [],
+        "confidence": 0.9859040379524231
+      },
+      {
+        "text": "Hiszpanie dali początek okresowi kolonizacji, który trwał trzy stulecia",
+        "warnings": [],
+        "confidence": 0.9764716029167175
+      },
+      {
+        "text": "Wśród osób, które planują roczną przerwę, opcje podróży i nauki cieszą się coraz większą popularnością",
+        "warnings": [],
+        "confidence": 0.9916605353355408
+      },
+      {
+        "text": "Niedowidzący narciarz Maciej Krężel, występujący w barwach Polski, i jego przewodniczka Anna Ogarzyńska zajęli trzynaste miejsce w supergigancie. Jong Seok Park z Korei Południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących.",
+        "warnings": [],
+        "confidence": 0.9732027053833008
+      },
+      {
+        "text": "Poproszony o komentarz Miller powiedział: „Podczas przesłuchania Mike dużo mówił. Tak naprawdę nie słyszałem, co mówił, bo się przygotowywałem”.",
+        "warnings": [],
+        "confidence": 0.9541796445846558
+      },
+      {
+        "text": "Potem inicjatywę przejął Luck Kazing, śpiewając badżany.",
+        "warnings": [],
+        "confidence": 0.9070038795471191
+      },
+      {
+        "text": "W tym sezonie pierwsze przypadki choroby zgłoszono pod koniec lipca.",
+        "warnings": [],
+        "confidence": 0.9835488796234131
+      },
+      {
+        "text": "W kontekście swojej stosunkowo trudnej, dostępnej lokalizacji Timbuktu stało się metaforą dla krain egzotycznych i odległych",
+        "warnings": [],
+        "confidence": 0.9864235520362854
+      },
+      {
+        "text": "Zdaniem doktora Mola niektórzy pacjenci mogli złapać wirusa w szpitalu, a przynajmniej dwóch z nich było pracownikami opieki zdrowotnej zatrudnionymi w szpitalu.",
+        "warnings": [],
+        "confidence": 0.9815377593040466
+      },
+      {
+        "text": "Hiszpanie dali początek okresowi kolonizacji, który trwał trzy stulecia",
+        "warnings": [],
+        "confidence": 0.9780111312866211
+      },
+      {
+        "text": "Arabowie przynieśli również islam na tę ziemię, który zdecydowanie przyjął się na Komorach i Majotcie.",
+        "warnings": [],
+        "confidence": 0.9830582141876221
+      },
+      {
+        "text": "Japonia posiada prawie siedem tysięcy wysp, z których największa to Honshū, co czyni z niej siódmą co do wielkości wyspę na świecie.",
+        "warnings": [],
+        "confidence": 0.9919490814208984
+      },
+      {
+        "text": "Śródlądowe szlaki wodne mogą być dobrym pomysłem na wakacje.",
+        "warnings": [],
+        "confidence": 0.9782926440238953
+      },
+      {
+        "text": "Na pokrytych lodem i śniegiem drogach występuje niewielkie tarcie, więc nie da się jechać tak, jak po czystym asfalcie.",
+        "warnings": [],
+        "confidence": 0.9925624132156372
+      },
+      {
+        "text": "Według mnie to nie miało sensu i na pewno nie było sprawiedliwe",
+        "warnings": [],
+        "confidence": 0.9952495694160461
+      },
+      {
+        "text": "Kiedy po przywiezieniu rannych do szpitala walki ustały, około czterdziestu pozostałych więźniów zostało na dziedzińcu, nie zgadzając się na powrót do własnych cel.",
+        "warnings": [],
+        "confidence": 0.9913816452026367
+      },
+      {
+        "text": "Ostatecznie wygrali jednym punktem (21 do 20) i tym samym przerwali passę piętnastu zwycięstw All Blacks pod rząd.",
+        "warnings": [],
+        "confidence": 0.9569156169891357
+      },
+      {
+        "text": "Według doniesień łupieszcze napady przeciągnęły się na całą noc przy nieobecności policji na ulicach Biszkeku.",
+        "warnings": [],
+        "confidence": 0.9753219485282898
+      },
+      {
+        "text": "Według mnie to nie miało sensu i na pewno nie było sprawiedliwe",
+        "warnings": [],
+        "confidence": 0.994877278804779
+      },
+      {
+        "text": "Rzecznik Busha Gordon John Roe określił przyrzeczenie Korei Północnej „wielkim krokiem w stronę wiarygodnej denuklearyzacji Półwyspu Koreańskiego”.",
+        "warnings": [],
+        "confidence": 0.9815171957015991
+      },
+      {
+        "text": "Mając tylko osiemnaście medali dziennie, wiele krajów nie zdołało uplasować się na medalowym podium.",
+        "warnings": [],
+        "confidence": 0.9880774617195129
+      },
+      {
+        "text": "Kurs zwykle obejmuje wszystkie omówione tu kwestie dużo bardziej szczegółowo i w połączeniu z praktyką",
+        "warnings": [],
+        "confidence": 0.9972966909408569
+      },
+      {
+        "text": "Bloger zaczyna podejmować wysiłki, by poprawić jakość swoich tekstów i uniknąć krytyki, ponieważ uczniowie często oferują najsurowsze oceny.",
+        "warnings": [],
+        "confidence": 0.9904839396476746
+      },
+      {
+        "text": "Naukowcy mówią, że wybuch spowodowany kolizją był potężny",
+        "warnings": [],
+        "confidence": 0.9863786101341248
+      },
+      {
+        "text": "Raport rozpoczyna się apelem o otwartą debatę i konsensus w kwestii polityki Stanów Zjednoczonych w stosunku do Bliskiego Wschodu",
+        "warnings": [],
+        "confidence": 0.9984090328216553
+      },
+      {
+        "text": "Często udział w rocznym kursie za granicą może w istotny sposób poprawić szanse na zdobycie wyższego wykształcenia w kraju ojczystym",
+        "warnings": [],
+        "confidence": 0.9949612021446228
+      },
+      {
+        "text": "Podczas Twoich pierwszych wyjazdów za granicę ludzie traktowali Cię zapewne z cierpliwością i wyrozumiałością, wiedząc, że podróżny przybywający do obcego kraju musi się zaadaptować.",
+        "warnings": [],
+        "confidence": 0.9855977892875671
+      },
+      {
+        "text": "Policja poinformowała, że ciało znajdowało się tam około doby.",
+        "warnings": [],
+        "confidence": 0.9864992499351501
+      }
+    ]
+  },
+  "wrong": {
+    "clips": 50,
+    "clips_with_warning": 16,
+    "median_confidence": 0.5467322468757629,
+    "outputs": [
+      {
+        "text": "テクノレジー チョズムサナルビルトゥルスナラキティル、オーランジラル、ミュゼデキアポダルインジェレイビル、ビラクワルムズヤレティデビル、ベアスノフトトゥルキャンギュザルサナティシャディルヌンビュースネカポダビル。",
+        "warnings": [
+          "too_few_words",
+          "other_alphabet"
+        ],
+        "confidence": 0.7355705499649048
+      },
+      {
+        "text": "ジャポンナー, anbu, honsholan, jedybinjiwaranda, adaya, sahetir, kibudurum, japonja, yaruzunan, anbu, jedybinji, adasio, pior.",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.5938876867294312
+      },
+      {
+        "text": "Sąra Laka Singh Bajansen, sojlan męsny, lidarli El Alda.",
+        "warnings": [],
+        "confidence": 0.5504317283630371
+      },
+      {
+        "text": "Bier alt culture, aero, lorak, bilirlea, niteliklar, dilsal, estetyk, dini, politik, ginsal, geografii, vea, chishtli, faktolirim, bierk, kombinacjonal, olabilir.",
+        "warnings": [],
+        "confidence": 0.6546412110328674
+      },
+      {
+        "text": "„Baze Eyarlar, Uzalikte de Ingez Eyarliri, Dushmekto Olambier, Binizinin, Giriyečeknese, Uzangidirisinin, Eyarlan, Dushmeksinin, Izinveran, Gyvanik, Chubukler, Bolnów.”",
+        "warnings": [],
+        "confidence": 0.5477986335754395
+      },
+      {
+        "text": "Obydwartyk i icha altyluk w rurak, zadejście krupierdopta, jedność rąk ile, robin uthapa, a też ta inny seks koronel, jedność też.",
+        "warnings": [],
+        "confidence": 0.3667807877063751
+      },
+      {
+        "text": "バシュジャー、ヤラルビルス、ナンバルワンダル、チョカーマシュピルビラ、オルマサダ、ホシュウェ、フェラタトジュダル、ディアル、ヤラルビルス、アドダ、マントダル。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7895928621292114
+      },
+      {
+        "text": "„Buzlamus, vekarliolarda, sultum ma oldukjadusukdur, vekuro asfalt uzirinde imiski, ve arasz surmenizmumkunde ildr.”",
+        "warnings": [],
+        "confidence": 0.5398518443107605
+      },
+      {
+        "text": "Krzyskaardyśmi, wy, arkaduszyn, kaibetem, jolda, insanlun, uzimnan, uplib, i tpkaktu, tekaliki, samnali, i kiangale, ward, de, armand, wy, sajje.",
+        "warnings": [],
+        "confidence": 0.44777390360832214
+      },
+      {
+        "text": "バシュリジャ・ヤラルビナ・ビラセ・ナンバーワンダルチョカ・モシュク・ビル・ビラ・オルマサダ・ホシュフェ・フェラト・ジャジャディア・ヤラル・ビラセナン・アディダ・マンタダル",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.6946964859962463
+      },
+      {
+        "text": "Ilirisulan Fikirlar, Baszka Yarlar Diki, Daha Iron Telebi Gliere Nazaran, Cho Onokla, Usun Kure, Ganalve, Fazla Basit Lichter Mister.",
+        "warnings": [],
+        "confidence": 0.5456658601760864
+      },
+      {
+        "text": "„En elektrilal kirde, generalde, oranżal, odunnan, blokje zalle, elektrilnan, kaczumaki, jezusne, elektrmie, tulshir.”",
+        "warnings": [],
+        "confidence": 0.47182825207710266
+      },
+      {
+        "text": "„Bilimin Sandaru, Charpishmanen, Chobuk, Birpatla, Mayanetan, Oldenu, Sojli, Ornar”",
+        "warnings": [],
+        "confidence": 0.5600008964538574
+      },
+      {
+        "text": "„Biszkiek, słuchacz, drunna, güealnik, küczli, rudomod, i cię, kęniś, czapli, amon, gęzy, bojun, zdewamet, i bildirilde.”",
+        "warnings": [],
+        "confidence": 0.4188380837440491
+      },
+      {
+        "text": "Urundlejmy z nim już ze 600 birbulum, ortomirka ulkie derundeki, oranna luzerna, melgielandirilde.",
+        "warnings": [],
+        "confidence": 0.4479732811450958
+      },
+      {
+        "text": "Ksasulę Solna, Czewikkuwe, Tekipman, Narigi, Angel, Evilar, Audy, Girdebe, Hukumnuli, Ribe, Argazila, Etkisis, Hariget, Rede.",
+        "warnings": [],
+        "confidence": 0.5528761744499207
+      },
+      {
+        "text": "Hawatrafic-Control-Julejnin, Uchakdar, Daha, Hassas, Pirsikilde, Sapta, Masna, Vepilotar, Daha, Doru, Bilgi, Varmasne, Ola, Nak, Tan, Makchin, Ski, Ar, Radar, Tabana, Teknojin, Naksine, Uydutabana, Teknojin, Kulaner.",
+        "warnings": [],
+        "confidence": 0.6520432829856873
+      },
+      {
+        "text": "マルローカモトフォー、アクティニゼキ、バンザーボルゲラーデ、オルドギビ、エチメキ、セブゼ、ウェエテ、ウェザーリクレドモゼティネ、タイオルド、ウェブトゥンヤメクラーデ、ゼティニャウェコーナー。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.6736354827880859
+      },
+      {
+        "text": "Anjak i šarčččččo, Jasalaragure, Ilkri Smydit Olarak, Biederlandči, Janžja, Katalanjadr.",
+        "warnings": [],
+        "confidence": 0.4553581178188324
+      },
+      {
+        "text": "„Jenny Kraluktaki, Antik Musrular, Selef Lirnin, Braktikdar, Anutar, Hairet, Silsen, Bakar, Lardweb, Anutar, Ozaman, Binil, Dand, Hai, Skeed.”",
+        "warnings": [],
+        "confidence": 0.5682376027107239
+      },
+      {
+        "text": "チビット・ボディズム、ブダナン・オレティレナダヤナン、アンジャク・マハヤナ・セギオ・リーレ、ベヒント・ヨガスナン・アラナン、ビルチョク・テクニック・ディゲリシュレティナン、ビル・オレティディシュ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7630753517150879
+      },
+      {
+        "text": "ジャポンナー, anbiu, hongshoolan, yedibinjiwaranda, ade, saik, tirki, budurum, japonu, yariuzun, anbiu, yedinja, ade, sepyur.",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.5923512578010559
+      },
+      {
+        "text": "ブシュンスルジュス、ゴールドン・ジョンドロー、クゼイコレイヌン、ブワーディネ、コレイヤルマダスンダ、カナタナビル、ニクレアルシダス、ランドルマイ、サーラマ、ヨドンダ、ビュー、ビュー、アドモララク、ネテレディ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7399675250053406
+      },
+      {
+        "text": "Zaman na, jenny nufus, jenny chyrus na, ujum salom ia baczadikta, diar pobielacjon, dan gitikta, daha, parktagurum ia baczla, lars.",
+        "warnings": [],
+        "confidence": 0.43633633852005005
+      },
+      {
+        "text": "",
+        "warnings": [
+          "no_text"
+        ],
+        "confidence": 0.7199723124504089
+      },
+      {
+        "text": "シュスコのスティズダル、ブレイデルン、イティシキのオルトクトル、ドゥナメカダル、オルゴルナシュルキャン、イチサレシュルラン、ビルリゲリクセネム、ベ、ベア、イスティクテレ、ウルンドゥーノ、オルテ、コイマクトル。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.6804802417755127
+      },
+      {
+        "text": "„Ispaniolar uczesirsuran kolonialeszmy do niebiesztawte”",
+        "warnings": [],
+        "confidence": 0.5191764831542969
+      },
+      {
+        "text": "チョーン・クラ・ボシリチン・ユーティシュンダ・ビル・コルサ・カイティ・アトルマク・アスナ・キャン・ドゥル・キンズ・デ・ユクセク・オレニメ・ゲルド・アメシャン・サンズ・アルトラ・ビルシュ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7373557686805725
+      },
+      {
+        "text": "Noel, Christian, Ann, Mheim, Bayram, Lernam, Biridir, Beisanon, Dom, Gnolara, Kutlanger.",
+        "warnings": [],
+        "confidence": 0.5340333580970764
+      },
+      {
+        "text": "Polis, Jesse, Ding, jak to się w wielu kundur, orda, blondyn, sojolidy.",
+        "warnings": [],
+        "confidence": 0.45527011156082153
+      },
+      {
+        "text": "„Mezera, ura, meve, socjalisty, intarn, kudomitin, ura, me, motywation, rola, tausi, drmek, james, v, diagere, pindoku, złoksambeś.”",
+        "warnings": [],
+        "confidence": 0.47163161635398865
+      },
+      {
+        "text": "Zamanla, jeninifus, jeninchevrisnu, ujum salom, ja baczadkja, tjalpopulation, nangitik, ja daha, paklugerum, ja baczadkja.",
+        "warnings": [],
+        "confidence": 0.5033868551254272
+      },
+      {
+        "text": "Krugaj, udusar, parka, knep, gwinea, afryka, no, kusei, do, sno, jeroler, e, do, da, mozambik, kusei, de, zimbabwe, sno, bo, in, jeroler, e, gwinea, sno, tim, sno, nerin, no, udus, sno,",
+        "warnings": [],
+        "confidence": 0.5834752917289734
+      },
+      {
+        "text": "ビリミンサンナル、オセリオットナルン、ディアルハイバンナル、イェルンネリスン、オルドクナルン、セゼレク、コクレアラ、ゲメク、アウラマク、イチン、ターキ、ベティクナルン、ウェブルドクナルン、ドシュニョー。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7175232768058777
+      },
+      {
+        "text": "„Arabacharpunda, ewde uczki śwarda, anja kichi przerar górmelis”",
+        "warnings": [],
+        "confidence": 0.4962315261363983
+      },
+      {
+        "text": "„Wikił metr, bi na lernę, chirisende, ucz, bomba, daha, kisate, chirisende, patrz”.",
+        "warnings": [],
+        "confidence": 0.4831170439720154
+      },
+      {
+        "text": "Salugnu, kessilmessi, pilananiordu, ama, olanuslu, hailmachkiemessi, kararila, kurterildu.",
+        "warnings": [],
+        "confidence": 0.5872977375984192
+      },
+      {
+        "text": "„Biski, sokakterun, da, gwalnik, kücz, le, bo, do, ma, do, e, chin, genis, chop, da, ja, ma, no, gieze, bo, in, da, de, wam, e, t, bil, drilde.”",
+        "warnings": [],
+        "confidence": 0.4754236340522766
+      },
+      {
+        "text": "ヨルムソルドゥナミラ、マイクドゥルシュマスレスナチョッコノシュアル、マンハザルナニオルド、オイズダンネディリニタモダラクドゥヤマドゥン、ディデ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7337928414344788
+      },
+      {
+        "text": "オリンピアトアルトンマダリアサイビニン、ユズメトレベイキューズメトレ、サルベスティルベイ、インギリズミレッダー、トプルオユンナランダ、ウチュバイラケルシンナ、ユズメセゲレキュールド、ファカチキャイテルナンドライ、ジンディリシュパアルトンダ。",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.7332853078842163
+      },
+      {
+        "text": "„Baza Festivalar, kuchukczużukla Aelirchen, ozal kamp Alanirna Saitr.”",
+        "warnings": [],
+        "confidence": 0.44075027108192444
+      },
+      {
+        "text": "Wi-Fi lejczał się, bierka pozyli i uptunu szoride.",
+        "warnings": [],
+        "confidence": 0.49767670035362244
+      },
+      {
+        "text": "Ksasuli sąra, czewik kobiet ekipman na wigiangurelar, avlje girde, wihukumnuliri, bibar gazila et kisis haaregetirde.",
+        "warnings": [],
+        "confidence": 0.45285579562187195
+      },
+      {
+        "text": "Hawat Traffic Control Julevinin, Uchakler, Daha, Sasper, Shikilde, Sapta, Masna, Vepilot, Daha, Doru, Bilgi, Varme, Sna, Ola, Nak, Tanama, Kichin, Eski, Yar, Rada, Tabano, Tekno, Jin, Nak, Sna, Udu, Tabano, Tekno, Jin, Kulaner.",
+        "warnings": [],
+        "confidence": 0.6797024011611938
+      },
+      {
+        "text": "„Jeran Margilar, Tessisne Trafundotrandere, Kapolamekianarda Drumadere, Klimadere Kapomadere, Echeśme Suyejczmadere Konusunda Ika Zedior.”",
+        "warnings": [],
+        "confidence": 0.5307307243347168
+      },
+      {
+        "text": "„Sum Ćodrak, austanja pomyślekali krinjerne, demirtekali krada, bierzutapmšedě, tama maan demirzanja pomyślekali krudonuma sŽkuldu.”",
+        "warnings": [],
+        "confidence": 0.43293502926826477
+      },
+      {
+        "text": "ポイントマーロン, евериронть, аросонать, атовонать, атовонать, натонать, натона, натона, ��������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+        "warnings": [
+          "repetition",
+          "other_alphabet"
+        ],
+        "confidence": 0.4697599709033966
+      },
+      {
+        "text": "ビリミン, tamelamaj, ビリミサリオン tam, neduń, anon, nasli, ślamik, to, od, no, orte, ecz, kar, makter, bo, on tam, asno, chu, ビリミサ, lara, śtter, maja, ją, ją, ster,",
+        "warnings": [
+          "other_alphabet"
+        ],
+        "confidence": 0.5024764537811279
+      },
+      {
+        "text": "Urodnirmyzin, uzdze, szeksany, birbury, ortom, Ameryka, ulkielerne, koran, luzerne, nagle, glandy, rilde.",
+        "warnings": [],
+        "confidence": 0.4142571985721588
+      },
+      {
+        "text": "Fakat ormanar, sadze, bankrobatakter, dejdr, kanszobasne, birza manar, kaplan, buk ormanar, kalanson, parcelar, dejdr.",
+        "warnings": [],
+        "confidence": 0.5850340127944946
+      }
+    ]
+  },
+  "lower_confidence_share": 1.0,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "route": {
+    "tr": "bitig-large-v1@ctranslate2"
+  },
+  "models": {
+    "bitig-large-v1@ctranslate2": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    }
+  },
+  "precision": {
+    "bitig-large-v1@ctranslate2": "fp16"
+  },
+  "spoken": "pl",
+  "selected": "tr",
+  "right": {
+    "clips": 50,
+    "clips_with_warning": 0,
+    "median_confidence": 0.9814384865206077,
+    "outputs": [
+      {
+        "text": "Teknoloji çözümü sanal bir tur sunarak getirir. Öğrenciler müzedeki yapıları inceleyebilir, bir akvaryum ziyaret edebilir veya sınıfta otururken güzel sanat eserlerinin büyüsüne kapılabilir.",
+        "warnings": [],
+        "confidence": 0.9991610655183527
+      },
+      {
+        "text": "Japonlar en büyük Honshu olan 7000 civarında adaya sahiptir ki bu durum Japonya'yı yeryüzünün en büyük yedinci adası yapıyor.",
+        "warnings": [],
+        "confidence": 0.957277081966702
+      },
+      {
+        "text": "Sonra Laka Singh Bajans'ın söylenmesinde liderliği ele aldı.",
+        "warnings": [],
+        "confidence": 0.8580354310665648
+      },
+      {
+        "text": "Bir alt kültürü ayrı olarak belirleyen nitelikler, dilsel, estetik, dini, politik, cinsel, coğrafi veya çeşitli faktörlerin bir kombinasyonu olabilir.",
+        "warnings": [],
+        "confidence": 0.9900037548870645
+      },
+      {
+        "text": "Bazı eyerler, özellikle de İngiliz eyerleri, düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur.",
+        "warnings": [],
+        "confidence": 0.9859059573831753
+      },
+      {
+        "text": "11 dörtlük ve 2 altılık vurarak sadece 41 topta 70 run ile Robin Uthapa atışta en yüksek skoru elde etmiştir.",
+        "warnings": [],
+        "confidence": 0.9637303112831598
+      },
+      {
+        "text": "Başlıca yerel birası number onedir. Çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır. Diğer yerel birasının adı da Manta'dır.",
+        "warnings": [],
+        "confidence": 0.9654239251223367
+      },
+      {
+        "text": "Buzlanmış ve karlı yollarda sürtünme oldukça düşüktür ve kuru asfalt üzerindeymiş gibi araç sürmeniz mümkün değildir.",
+        "warnings": [],
+        "confidence": 0.9978268031301624
+      },
+      {
+        "text": "Kız kardeşimi ve arkadaşını kaybettim. Yolda, insanların üzerinden atlayıp itip kalktığı tekerlekli sandalyeli iki engelli vardı, dedi Armand Versace.",
+        "warnings": [],
+        "confidence": 0.9887383183837126
+      },
+      {
+        "text": "Başlıca yerel birası number one'dir. Çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır. Diğer yerel birasının adı da manta'dır.",
+        "warnings": [],
+        "confidence": 0.9458967140998924
+      },
+      {
+        "text": "İleri sürülen fikirler, başka yerlerdeki daha ayrıntılı bilgilere nazaran çoğunlukla üstünkörü genel ve fazla basitleştirilmiştir.",
+        "warnings": [],
+        "confidence": 0.9702350641574079
+      },
+      {
+        "text": "En eleştiriler kilitli genelde öğrenciler olduğundan, blog yazarları eleştiriden kaçınmak için yazısını geliştirmeye çalışır.",
+        "warnings": [],
+        "confidence": 0.9714514507809026
+      },
+      {
+        "text": "Bilim insanları çarpışmanın çok büyük bir patlamaya neden olduğunu söylüyorlar.",
+        "warnings": [],
+        "confidence": 0.9873391787373391
+      },
+      {
+        "text": "Bişkek sokaklarında güvenlik güçleri bulunmadığı için geniş çaplı yağmanın gece boyunca devam ettiği bildirildi.",
+        "warnings": [],
+        "confidence": 0.9878289506233787
+      },
+      {
+        "text": "Ürünlerimizin %80'lik bir bölümü Orta Amerika ülkelerindeki oranlar üzerinden vergilendirildi.",
+        "warnings": [],
+        "confidence": 0.9958140664995392
+      },
+      {
+        "text": "Kısa süre sonra çevik kuvvet ekipmanları giyen görevliler avluya girdi ve hükümlüleri biber gazıyla etkisiz hale getirdi.",
+        "warnings": [],
+        "confidence": 0.9937321831323978
+      },
+      {
+        "text": "Hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer radarı tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır.",
+        "warnings": [],
+        "confidence": 0.9942676289203776
+      },
+      {
+        "text": "Mallorca mutfağı Akdeniz'deki benzer bölgelerde olduğu gibi ekmek, sebze ve ete, özellikle domuz etine dayalıdır ve bütün yemeklerde zeytinyağı kullanır.",
+        "warnings": [],
+        "confidence": 0.9784255978498319
+      },
+      {
+        "text": "Ancak işaretlerin çoğu yasalara göre ilk resmi dil olarak belirlendiği için yalnızca Katalancadır.",
+        "warnings": [],
+        "confidence": 0.9807225269560595
+      },
+      {
+        "text": "Yeni Krallık'taki antik Mısırlılar, seleflerinin bıraktıkları anıtlara hayret içerisinde bakarlardı ve bu anıtlar o zamanlar bin yıldan daha eskiydi.",
+        "warnings": [],
+        "confidence": 0.9855451635038714
+      },
+      {
+        "text": "Tibet Budizmi, Buda'nın öğretilerine dayanan ancak Mahayana sevgi yolu ile ve Hint yogasından alınan birçok teknikle geliştirilen bir öğretidir.",
+        "warnings": [],
+        "confidence": 0.9801801328942227
+      },
+      {
+        "text": "Japonlar en büyük Honshu olan 7000 civarında adaya sahiptir ki bu durum Japonya'yı yeryüzünün en büyük yedinci adası yapıyor.",
+        "warnings": [],
+        "confidence": 0.9676425511941519
+      },
+      {
+        "text": "Bush'un sözcüsü Gordon Jondro, Kuzey Kore'nin bu vaadini Kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi.",
+        "warnings": [],
+        "confidence": 0.9691706990932119
+      },
+      {
+        "text": "Zamanla yeni nüfus yeni çevresine uyum sağlamaya başladıkça diğer popülasyondan gittikçe daha farklı görünmeye başlarlar.",
+        "warnings": [],
+        "confidence": 0.9997176116696374
+      },
+      {
+        "text": "Sonuç olarak ağaçtan yapılmış tekerleklerin yerini demir tekerlekleri aldı. 1767'de tamamen demirden yapılma ilk raylar kullanıma sokuldu.",
+        "warnings": [],
+        "confidence": 0.9922519400405357
+      },
+      {
+        "text": "Söz konusu tezler, bireylerin yetişkin oldukları döneme kadar olgunlaşırken, içselleştirilen belirli gereksinim ve veya istekleri bulunduğunu ortaya koymaktadır.",
+        "warnings": [],
+        "confidence": 0.9737389334999239
+      },
+      {
+        "text": "İspanyollar üç asır süren Koronaleşme dönemini başlattı.",
+        "warnings": [],
+        "confidence": 0.9141902481284021
+      },
+      {
+        "text": "Çoğunlukla boş yıl için yurt dışında bir kursa kayıt yaptırmak aslında kendi ülkenizde yüksek öğrenime geri dönme şansınızı arttırabilir.",
+        "warnings": [],
+        "confidence": 0.9863369588140654
+      },
+      {
+        "text": "Noel, Hristiyanlığın en mühim bayramlarından biridir ve İsa'nın doğum günü olarak kutlanır.",
+        "warnings": [],
+        "confidence": 0.9714072209108244
+      },
+      {
+        "text": "Polis cesedin yaklaşık bir gündür orada bulunduğunu söyledi.",
+        "warnings": [],
+        "confidence": 0.9801571392280373
+      },
+      {
+        "text": "Mesela, öğrenme ve sosyalleşme internet kullanımı için önemli motivasyonlar olarak tavsiye edilmektedir. James ve Diğerleri",
+        "warnings": [],
+        "confidence": 0.9583536539654564
+      },
+      {
+        "text": "Zamanla yeni nüfus yeni çevresine uyum sağlamaya başladıkça diğer popülasyondan gittikçe daha farklı görünmeye başlarlar.",
+        "warnings": [],
+        "confidence": 0.999512338991617
+      },
+      {
+        "text": "Kurgel Ulusal Parkı).KNP), Güney Afrika'nın kuzeydoğusunda yer alır ve doğuda Mozambik kuzeyde Zimbabwe sınırı boyunca uzanır ve güney sınırı Timsah Nehrinden oluşur.",
+        "warnings": [],
+        "confidence": 0.9165875642221967
+      },
+      {
+        "text": "Bilim insanları, oselotların diğer hayvanları yerin neresinde olduklarını sezerek, koklayarak yemek için takip ettiklerini ve bulduklarını düşünüyor.",
+        "warnings": [],
+        "confidence": 0.9872613224189072
+      },
+      {
+        "text": "Araba çarptığında evde üç kişi vardı, ancak hiçbiri zarar görmediniz.",
+        "warnings": [],
+        "confidence": 0.94196130053586
+      },
+      {
+        "text": "Hükümet binalarının çevresinde 3 bomba daha 2 saat içerisinde patladı.",
+        "warnings": [],
+        "confidence": 0.9653036841331705
+      },
+      {
+        "text": "Salı günü kesilmesi planlanıyordu ama olağanüstü hal mahkemesi kararıyla kurtarıldı.",
+        "warnings": [],
+        "confidence": 0.9825473077486413
+      },
+      {
+        "text": "Bishkek sokaklarında güvenlik güçleri bulunmadığı için geniş çaplı yağmanın gece boyunca devam ettiği bildirildi.",
+        "warnings": [],
+        "confidence": 0.9889329859859745
+      },
+      {
+        "text": "Yorumu sorulduğunda Miller, ''Mike duruşma sırasında çok konuşuyor. Ben hazırlanıyordum, o yüzden ne dediğini tam olarak duyamadım.'' dedi.",
+        "warnings": [],
+        "confidence": 0.9692927893378604
+      },
+      {
+        "text": "Olimpiyat altın madalya sahibinin 100 metre ve 200 metre serbest stil ve İngiliz Milletler Topluluğu oyunlarında 3 bayrak yarışında yüzmesi gerekiyordu. Fakat şikayetlerinden dolayı zindeliği şüphe altında.",
+        "warnings": [],
+        "confidence": 0.9980522314008209
+      },
+      {
+        "text": "Bazı festivaller küçük çocuklu aileler için özel kamp alanlarına sahiptir.",
+        "warnings": [],
+        "confidence": 0.9861396681975058
+      },
+      {
+        "text": "Wi-Fi ile çalışan bir kapı zili yaptığını söyledi.",
+        "warnings": [],
+        "confidence": 0.9062019905816143
+      },
+      {
+        "text": "Kısa süre sonra çevik kuvvet ekipmanları giyen görevliler avlaya girdi ve hükümlüleri biber gazıyla etkisiz hale getirdi.",
+        "warnings": [],
+        "confidence": 0.9757976248135588
+      },
+      {
+        "text": "Hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer radarı tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır.",
+        "warnings": [],
+        "confidence": 0.9950160801408009
+      },
+      {
+        "text": "Yerel merciler, tesisin etrafında oturanları, kapalı mekanlarda durmaları, klimaları kapamaları ve çeşme suyu içmemeleri konusunda ikaz ediyor.",
+        "warnings": [],
+        "confidence": 0.9731758387680509
+      },
+      {
+        "text": "Sonuç olarak ağaçtan yapılmış tekerleklerin yerini demir tekerlekler aldı. 1767'de tamamen demirden yapılma ilk raylar kullanıma sokuldu.",
+        "warnings": [],
+        "confidence": 0.9821544460851559
+      },
+      {
+        "text": "Point Marlon ve Fairmont arasındaki arazi sık sık tenha geri kalmış bölgelerden geçen Buffalo-Pittsburgh otoyolunun en zorlu sürüş koşullarını sunuyor.",
+        "warnings": [],
+        "confidence": 0.9829548393470976
+      },
+      {
+        "text": "Bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktır. Bu yöntem aslında çoğu bilimsel araştırmaya yön gösterir.",
+        "warnings": [],
+        "confidence": 0.9938945377083909
+      },
+      {
+        "text": "Ürünlerimizin %80'lik bir bölümü Orta Amerika ülkelerindeki oranlar üzerinden vergilendirildi.",
+        "warnings": [],
+        "confidence": 0.9985303224556829
+      },
+      {
+        "text": "Fakat ormanlar sadece bankrobot atıkları değildir, ganj ovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içirirler.",
+        "warnings": [],
+        "confidence": 0.9214538251955969
+      }
+    ]
+  },
+  "wrong": {
+    "clips": 50,
+    "clips_with_warning": 7,
+    "median_confidence": 0.60389404056633,
+    "outputs": [
+      {
+        "text": "Büyük bulvarlar, çeşitli buda kısımları ve modern ticaret galerileri, tradisyonel dakikaya, kırmızı ve kırmızı dakikaya, 18. yüzyılların ve eski meçhutlar ve kristallar arasında çalışıyor. Ancak şehirde, Turkiye'nin tradisyonel halkı olduğu için daha çok merkez-yolcayelere ve Avrupa'ya dönüştüğü atmosferi var.",
+        "warnings": [],
+        "confidence": 0.5609162391879232
+      },
+      {
+        "text": "Herhangi bir koruyucu veya ihtiyaç var ise, ilk önce otel ve sonra otelde geçin.",
+        "warnings": [],
+        "confidence": 0.5491767663527898
+      },
+      {
+        "text": "Yılın sonu planlayan insanların, yol ve öğrenim opsiyesi daha çok popüler bir şekilde seyahat etmekte.",
+        "warnings": [],
+        "confidence": 0.5344742894574591
+      },
+      {
+        "text": "Amerikalı Başkan George W. Bush bu açıklamayla mutlu oldu.",
+        "warnings": [],
+        "confidence": 0.7172385908021943
+      },
+      {
+        "text": "İspanya, 3 yüzyıldan sonraki kolonizasyonun başlangıcını verdi.",
+        "warnings": [],
+        "confidence": 0.7520251078323651
+      },
+      {
+        "text": "Pasiyen Nigeria'da Ebola virüsü bazı durumları belirtti.",
+        "warnings": [],
+        "confidence": 0.585334033158384
+      },
+      {
+        "text": "İzlediğiniz için teşekkürler.",
+        "warnings": [
+          "too_few_words"
+        ],
+        "confidence": 0.8396476828195633
+      },
+      {
+        "text": "Polis, fotoğrafçıya patlamış bir otobüsün yönetmeninin en azından sözler duyulmaz.",
+        "warnings": [],
+        "confidence": 0.49051369631265745
+      },
+      {
+        "text": "Arktika'ya zimden geçirirsen, polarlı bir gece yaşar, sunağın hırsızlığı yüzeyden çıkarmış olur.",
+        "warnings": [],
+        "confidence": 0.5492705062998958
+      },
+      {
+        "text": "Arkadaşımın kızı kaybetti, ve iki insanın çerçevesinde insanları çözecek ve çözecek insanları çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek insanların çözecek",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.8426847763474008
+      },
+      {
+        "text": "Hebraik ailesinin hayatı en çok uçuşta.",
+        "warnings": [],
+        "confidence": 0.5120624653798873
+      },
+      {
+        "text": "Kontinenti'nin uzaklığı, sakinler orada geçemezler. Bu yüzden çakal, Galapagos'un yaşayan en önemli yaratıcısı oldu.",
+        "warnings": [],
+        "confidence": 0.5252321322852509
+      },
+      {
+        "text": "Naukovci uvazzavzajı ocelotu izledi ve ziyaret etmeye başladı.",
+        "warnings": [],
+        "confidence": 0.5023024883974145
+      },
+      {
+        "text": "Telefon satelitli genellikle telefonun komorları telefonu zayıfıdır. Çünkü dışarı çıkmanız ve satelitin iyi görüntüsü almak için birleşmek zorundasınız.",
+        "warnings": [],
+        "confidence": 0.6541283151774374
+      },
+      {
+        "text": "Telefon satelitlerinin genellikle telefonun telefonu konaklanması nedeniyle, dışarı çıkmanız ve satelitlerin iyi görüntüsü almak için bir araya çıkmanız gerekir.",
+        "warnings": [],
+        "confidence": 0.6264608114994253
+      },
+      {
+        "text": "Gözlerinin çılgınca, geceye göre görülen ve çıplak bir şekilde hareket eden, onları ölüme, çevreye giden ve onları kazanmaya başlayan,",
+        "warnings": [],
+        "confidence": 0.4645195470502822
+      },
+      {
+        "text": "Arley Velasquez Meksika'da 15. süreçte süper gigantik kategoride kadın yaşamıştı. Adam Hall New Zealand'da 9. süreçte süper gigantik kategoride kadın yaşamıştı.",
+        "warnings": [],
+        "confidence": 0.7339725154286937
+      },
+      {
+        "text": "Olimpiyatın goldü, 100 metre ve 200 metre solunum stresi ve 3 ştafetinde Cumhuriyet Halkı'nın İngilizce'nin şahitliğiyle başladı. Ama formuna sorumlu olmadığı için, umutluydukları verilerden gelen sorulara sahip oldu.",
+        "warnings": [],
+        "confidence": 0.5194142321140274
+      },
+      {
+        "text": "Portugalsklar onları zayıfladı ve yeniden Kasabrank'ı kastetti ama 1755'ten sonra yerlerinin çözüleceğini verildi.",
+        "warnings": [],
+        "confidence": 0.5840507311228557
+      },
+      {
+        "text": "Satellite teknoloji, radar teknoloji ve eski generasyon teknoloji ile, avcılık hareketi kontrolörlerine daha fazla preziz yaratıcı ve pilotlara daha detaylı biletler verir.",
+        "warnings": [],
+        "confidence": 0.6517616366807587
+      },
+      {
+        "text": "Mayorka'da, aynı zamanda da İçin, köşeler, et ve et, özellikle köpeğin, ya da zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zeytinyaşlısı, zey",
+        "warnings": [
+          "repetition"
+        ],
+        "confidence": 0.843428356696211
+      },
+      {
+        "text": "Hong Kong'daki bir halkın, Manila'daki Filipin şehrinin, pasajerleri alsak da kurulduğu Filipin polislerinden Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halkı Filipin halk",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.8522945333282214
+      },
+      {
+        "text": "İrak'ın şu anda yapılan herhangi bir iş, İsrail'in bu savaşın ilişkilerini, büyüyen silah ve haosun endişesiyle karşılaştırdığı bir şeyin garantisi vermeyecek.",
+        "warnings": [],
+        "confidence": 0.5623108152134705
+      },
+      {
+        "text": "Hizbaniyat, 3. yüzyılda başladı.",
+        "warnings": [],
+        "confidence": 0.5739424168454319
+      },
+      {
+        "text": "Çocukların başlangıçta planladığı bir süre içinde, gezici ve öğrenciler için popüler bir şeyin daha fazla popüler olduğunu düşünüyorlar.",
+        "warnings": [],
+        "confidence": 0.46221242834755
+      },
+      {
+        "text": "Yıldızlı kıyafetçiler Maciej Kremzsel, Polya'nın renkleri ve onun yöneticisi Anna Ogarzynska, Super Gigant'e 13. yer almıştı. Yongseorg Park Kore'nin güneyi Super Gigant'e 24. yer almıştı.",
+        "warnings": [],
+        "confidence": 0.6095818259575666
+      },
+      {
+        "text": "Miller'ın yorumladığı bir şey, Mika'nın konuştuğu zaman çok şey söyledi. Aslında ne dediğimi duymadım çünkü hazırydım.",
+        "warnings": [],
+        "confidence": 0.6880863896430511
+      },
+      {
+        "text": "Sonra, Badr Şan'ı şarkı söyleyerek Lag Kasing'i başlattı.",
+        "warnings": [],
+        "confidence": 0.55091606717916
+      },
+      {
+        "text": "Bu sezon ilk durumlarında hizmeti sonuçlandırdı.",
+        "warnings": [],
+        "confidence": 0.5096134408590131
+      },
+      {
+        "text": "Timbuktu'nun ulaşılması, çok egzotik ve uzak ülkeler için bir metafor oldu.",
+        "warnings": [],
+        "confidence": 0.7005464091545023
+      },
+      {
+        "text": "Dr. Moll'un adı, bazı paciyenler virüsü hastalığa alışverişi yapabilirdi, en azından iki kişi hastalık koruma işçileriydi.",
+        "warnings": [],
+        "confidence": 0.6216525575949268
+      },
+      {
+        "text": "İspanya, kolonizasyonun başlangıcını 3 yıllık bir süreliğine getirdi.",
+        "warnings": [],
+        "confidence": 0.7300578096728723
+      },
+      {
+        "text": "Araplar da İslam'ı bu yüzyıllarda ve meyotça kumarlarında ve meyotça kumarlarında getirmişti.",
+        "warnings": [],
+        "confidence": 0.5982062551750933
+      },
+      {
+        "text": "Japonya'nın en büyük isim Honsyu'nun yaklaşık 7000 isim var. Bu, dünyanın en büyük isimlerinden birini yediğinden biridir.",
+        "warnings": [],
+        "confidence": 0.6311505825924106
+      },
+      {
+        "text": "Sütlondaki sütlalık, vakasyon için iyi bir fikir olabilir.",
+        "warnings": [],
+        "confidence": 0.5358327101064297
+      },
+      {
+        "text": "Çiçeklerle ve çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken çiçeklerle yürürken",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.9148246661307516
+      },
+      {
+        "text": "Benim sanırım bu, kesinlikle yanlış değildi.",
+        "warnings": [],
+        "confidence": 0.5345150068639909
+      },
+      {
+        "text": "Kendi ve öteki 40 kişi, kendi amacıyla geri dönüşülecek.",
+        "warnings": [],
+        "confidence": 0.4808988845712899
+      },
+      {
+        "text": "Sonunda 21-20'e bir noktayı kazandılar ve aynı zamanda 15'i All Blacks'ın başarısızlığını kırdılar.",
+        "warnings": [],
+        "confidence": 0.6732413436551458
+      },
+      {
+        "text": "Diyenlerden, bu saldırıların tüm gece polislerinin Pişkek'in yerlerinde kalanları belirleyen haberler.",
+        "warnings": [],
+        "confidence": 0.5063660222791915
+      },
+      {
+        "text": "Bence bu, kesinlikle yanlış değildi.",
+        "warnings": [],
+        "confidence": 0.6147806645617012
+      },
+      {
+        "text": "Rzecznik Bush'a Gordon John Rowe okreştiği przyrzeczenie Korei Północnej, birikim krogem w strony wiarygodnej denukleeralizacyi Półwyspu Korelańskiego.",
+        "warnings": [],
+        "confidence": 0.6730501246507953
+      },
+      {
+        "text": "Sadece 18 medali günlük, birçok ülke medal podiyumuna ulaşamadı.",
+        "warnings": [],
+        "confidence": 0.6795104879180752
+      },
+      {
+        "text": "Kurs, genellikle tüm bu konuları, daha çok detaylı ve pratik olarak iletişimde.",
+        "warnings": [],
+        "confidence": 0.6715502740628458
+      },
+      {
+        "text": "Blogger başarılı çalışmaya başlıyor, tekstleri iyileştirmek ve kritikleri elenir. Çünkü öğrenciler en çok öneriler veriyor.",
+        "warnings": [],
+        "confidence": 0.6378337071644697
+      },
+      {
+        "text": "Neokopsi, kolizyonun neden olduğu bu bünyenin büyük olduğunu söylüyor.",
+        "warnings": [],
+        "confidence": 0.5452013470207484
+      },
+      {
+        "text": "Raport, zazıçlanan apel ve açık bir debata ve politikalarla ilgili bir konsensüsü yakınında.",
+        "warnings": [],
+        "confidence": 0.47227438147705725
+      },
+      {
+        "text": "Yılın dışı kursunda çoğunlukla, ailelerin daha iyi bir eğitim ve öğretim şansı artırmasını önemli bir şekilde artırır.",
+        "warnings": [],
+        "confidence": 0.49242657053815125
+      },
+      {
+        "text": "İlk gizli yürüyüşlerinizde, insanların sizi bir nevi ısrar ve anlaşılışla tanımlandı. Gizliliğe, yürüyen bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülkede olan bir ülk",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.8422965948991762
+      },
+      {
+        "text": "Polis, vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücutta vücut",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.9384899332721566
+      }
+    ]
+  },
+  "lower_confidence_share": 0.9968,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

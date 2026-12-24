@@ -1,0 +1,71 @@
+{
+  "config": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "not supported"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "ymoslem/MediaSpeech",
+      "revision": "4008a968760f2187b0c5b2b2db965f1283433059"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "ctranslate2",
+    "max_seconds": 30,
+    "condition": "room-noise-10",
+    "voice_detection": false,
+    "word_replacements": null
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  },
+  "elapsed_seconds": 291.1142984979997,
+  "metrics": {
+    "num_utterances": 419,
+    "audio_hours": 1.6758611111111112,
+    "wer": 0.1769045709703288,
+    "cer": 0.0960341055702025,
+    "words": {
+      "hits": 10560,
+      "substitutions": 1182,
+      "deletions": 728,
+      "insertions": 296,
+      "reference_length": 12470
+    },
+    "chars": {
+      "hits": 82724,
+      "substitutions": 1602,
+      "deletions": 4809,
+      "insertions": 2149,
+      "reference_length": 89135
+    },
+    "empty_hypotheses": 0,
+    "long_form_utterances": 0
+  }
+}

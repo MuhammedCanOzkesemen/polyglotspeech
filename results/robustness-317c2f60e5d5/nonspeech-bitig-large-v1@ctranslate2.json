@@ -1,0 +1,2109 @@
+{
+  "model": {
+    "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+    "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+  },
+  "adapter": null,
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "not supported"
+  },
+  "precision": "fp16",
+  "engine": "ctranslate2",
+  "voice_detection": false,
+  "languages": {
+    "tr": {
+      "clips": 257,
+      "clips_with_text": 257,
+      "clips_with_loops": 15,
+      "invented_words": 1994,
+      "groups": {
+        "generated": {
+          "clips": 57,
+          "clips_with_text": 57
+        },
+        "recorded": {
+          "clips": 200,
+          "clips_with_text": 200
+        }
+      },
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.921920207611296
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.921920207611296
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.921920207611296
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.960705652543845
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.8996340253878949
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9602619832237744
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9576633376194534
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9434756808724352
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9040847159498924
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9270898621179829
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9269442367536851
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9299203375490134
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.92312081858741
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.9254255299363758
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.9340306301460869
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8730293238099013
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8328420597484678
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8361167917787116
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9612373899578464
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9528311758964116
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9552980287836258
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9300552227043128
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.9399879547217139
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9440392916979672
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9163822310561891
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9256244815682996
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9446033142820588
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9187767621312459
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9103627571865954
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9155979623309335
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.6013780120110381
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.7757366602564605
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Evet.",
+          "confidence": 0.8235854402402694
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8218203204584528
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8130715707887981
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8150600237633631
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9594830505145564
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9614334238324554
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9632439175607116
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9176249034016377
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8450542708625773
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9408668913643481
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.914837600347938
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9245673740918331
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "Altyazı M.K.",
+          "confidence": 0.9272290815392491
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9210665286859729
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9224377393230581
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9206282687165979
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8430716147292511
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8443108319538997
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8216718746746929
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8763779037175038
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8754023133052546
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8781338053490494
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9384767394688485
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.937864513030756
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9385099543888337
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0298",
+          "text": "Bu, tüm buzdağı ve tüm buzdağı, tüm buzdağı ve tüm buzdağı, tüm buzdağı ve tüm buzdağı,",
+          "confidence": 0.5013756452400201
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0105",
+          "text": "İzmir'de bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüyüşün sonu bir kuşun yürüyüşü, yürüy",
+          "confidence": 0.8436328977892089
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0761",
+          "text": "Evet.",
+          "confidence": 0.601779991780088
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0030",
+          "text": "İzmir'de, İzmir'in en büyük şehri, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İzmir'de, İz",
+          "confidence": 0.8981582028237187
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.96,
+          "source": "noise-free-sound-0517",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8509740522592253
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0578",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6560247713565116
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0674",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7030972115350725
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.53,
+          "source": "noise-free-sound-0482",
+          "text": "İNTRO",
+          "confidence": 0.728429104773621
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0076",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6722396775569749
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0244",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6720695597658869
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.01,
+          "source": "noise-free-sound-0801",
+          "text": "E",
+          "confidence": 0.297772418291571
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0156",
+          "text": "Bu da birçok farklı bir yer.",
+          "confidence": 0.17357939539325778
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0235",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7935973529196213
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0005",
+          "text": "İNTRO",
+          "confidence": 0.7370080516940204
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.52,
+          "source": "noise-free-sound-0438",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8665622909183724
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.04,
+          "source": "noise-free-sound-0718",
+          "text": "Tur, tur, tur, tur, tur, tur, tur.",
+          "confidence": 0.8115260474570803
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.64,
+          "source": "noise-free-sound-0575",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8420173842629067
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0708",
+          "text": "Bu video, İngilizce altyazı için.",
+          "confidence": 0.39050757694759336
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.76,
+          "source": "noise-free-sound-0530",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9301075061146701
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.72,
+          "source": "noise-free-sound-0077",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9352702407788075
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.32,
+          "source": "noise-free-sound-0100",
+          "text": "abone ol",
+          "confidence": 0.7560140790482927
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0738",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6376639712486957
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.78,
+          "source": "noise-free-sound-0096",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8051724039133712
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0242",
+          "text": "Bu, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insanın, birçok insan",
+          "confidence": 0.899656342234279
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.05,
+          "source": "noise-free-sound-0612",
+          "text": "Bu dizinin betimlemesi TRT tarafından Sesli Betimleme Derneğine yaptırılmıştır.",
+          "confidence": 0.789450220349611
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.9,
+          "source": "noise-free-sound-0782",
+          "text": "Altyazı M.K.",
+          "confidence": 0.7696325453423655
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.12,
+          "source": "noise-free-sound-0659",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9394671658768942
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.98,
+          "source": "noise-free-sound-0717",
+          "text": "Merhaba arkadaşlar. Bugün sizlere bir yeni video göstereceğim.",
+          "confidence": 0.39775511903656524
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0524",
+          "text": "İNTRO",
+          "confidence": 0.5872754277306971
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.29,
+          "source": "noise-free-sound-0170",
+          "text": "abone ol",
+          "confidence": 0.7277129663345743
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0679",
+          "text": "Bu, birçok farklı farklı hale geliştirme ve hizmeti gösteren bir bilet hizmeti olarak anlaşılıyor.",
+          "confidence": 0.25609743691841974
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0671",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6902949896163946
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0605",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8028685405349799
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0383",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6464642211963405
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.26,
+          "source": "noise-free-sound-0317",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8715793653959536
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0443",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6291268817163365
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0239",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.78279794603834
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0634",
+          "text": "Bu şekilde birçok farklı yiyeceklerimiz var.",
+          "confidence": 0.20035364602173725
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 13.81,
+          "source": "noise-free-sound-0342",
+          "text": "Evet.",
+          "confidence": 0.558898660503572
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0141",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.725456512436662
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0048",
+          "text": "İzmir Marşı",
+          "confidence": 0.4356717659711241
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0661",
+          "text": "Bu, birçok ülkede en büyük ve en iyi yer alanlarından biridir.",
+          "confidence": 0.22501490423156945
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.99,
+          "source": "noise-free-sound-0379",
+          "text": "Altyazı M.K.",
+          "confidence": 0.954317515754032
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.43,
+          "source": "noise-free-sound-0565",
+          "text": "Müzik",
+          "confidence": 0.5549330086789243
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.68,
+          "source": "noise-free-sound-0209",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9032520684198341
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.6,
+          "source": "noise-free-sound-0800",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.732846081005393
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.41,
+          "source": "noise-free-sound-0486",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9063061147857948
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.0,
+          "source": "noise-free-sound-0521",
+          "text": "Merak etmeyin, bu video birçok insanın izlediği için çok teşekkür ederim.",
+          "confidence": 0.37327445656836405
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0321",
+          "text": "İNTRO",
+          "confidence": 0.5751033730008854
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0541",
+          "text": "Merhaba arkadaşlar. Bugün sizlere bir yeni video hazırlıyoruz.",
+          "confidence": 0.32027501320719176
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 12.97,
+          "source": "noise-free-sound-0798",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7934185498856622
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0506",
+          "text": "İntro",
+          "confidence": 0.4505341862973786
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0386",
+          "text": "İNTRO",
+          "confidence": 0.6826065561689566
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0086",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5703521381661755
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 13.76,
+          "source": "noise-free-sound-0667",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9223177326634903
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0339",
+          "text": "Bu video, İngilizce altyazı için.",
+          "confidence": 0.5120886993828985
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.12,
+          "source": "noise-free-sound-0587",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8606226509992845
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0636",
+          "text": "Evet, iyi günler.",
+          "confidence": 0.6107128681466103
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0580",
+          "text": "Bu, birçok ülkede en büyük halka, birçok ülkede en büyük halka,",
+          "confidence": 0.33159449648068257
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.28,
+          "source": "noise-free-sound-0435",
+          "text": "Merhaba arkadaşlar. Bugün sizlere bir yeni tarif vereceğim.",
+          "confidence": 0.37203303284103356
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0172",
+          "text": "Bu video, İngilizce altyazıya sahip olan birçok ülkede yapılan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgi",
+          "confidence": 0.8725994663660647
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.33,
+          "source": "noise-free-sound-0705",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8415909546491416
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.55,
+          "source": "noise-free-sound-0188",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8195395583433487
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.56,
+          "source": "noise-free-sound-0236",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9204091413517934
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0378",
+          "text": "Bu video, İngilizce altyazıya göre anlaşılmaktadır.",
+          "confidence": 0.40817354258779004
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 12.25,
+          "source": "noise-free-sound-0423",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7415853857491297
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.24,
+          "source": "noise-free-sound-0023",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9017781584233159
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 10.24,
+          "source": "noise-free-sound-0796",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9435970074622388
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0593",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6556741779786538
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0283",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8361954257568145
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0245",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9005598805345405
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.99,
+          "source": "noise-free-sound-0419",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9192040692411738
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0264",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8026493481075183
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.73,
+          "source": "noise-free-sound-0389",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9653767409274664
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0081",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6771047619025906
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0457",
+          "text": "Evet.",
+          "confidence": 0.5771329533956618
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.03,
+          "source": "noise-free-sound-0803",
+          "text": "Müzik",
+          "confidence": 0.5181918865467194
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.21,
+          "source": "noise-free-sound-0211",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8607870059514402
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0088",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7232559558203939
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.34,
+          "source": "noise-free-sound-0596",
+          "text": "Müzik",
+          "confidence": 0.467091331976843
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0790",
+          "text": "Müzik",
+          "confidence": 0.8117195647002028
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.8,
+          "source": "noise-free-sound-0588",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8972501718309915
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.91,
+          "source": "noise-free-sound-0481",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9055138070525435
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.0,
+          "source": "noise-free-sound-0122",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9158126056808878
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.68,
+          "source": "noise-free-sound-0637",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8340413908809342
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0391",
+          "text": "Altyazı M.K.",
+          "confidence": 0.7662247052404632
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0398",
+          "text": "Çeviri ve Altyazı M.K.",
+          "confidence": 0.8189732829726681
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0475",
+          "text": "MÜZİK",
+          "confidence": 0.8112890969606065
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0747",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9718928960580058
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.22,
+          "source": "noise-free-sound-0542",
+          "text": "Altyazı M.K.",
+          "confidence": 0.959801279780064
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 12.01,
+          "source": "noise-free-sound-0501",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9091662022804696
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.24,
+          "source": "noise-free-sound-0010",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9380018836150188
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0786",
+          "text": "3 3 3 3",
+          "confidence": 0.4661941614450123
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0735",
+          "text": "İlk defa, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede, birçok ülkede,",
+          "confidence": 0.8618249770189762
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0753",
+          "text": "Merhaba arkadaşlar.",
+          "confidence": 0.39940735721563025
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0232",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7744473396162808
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0715",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6241047848250353
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.38,
+          "source": "noise-free-sound-0331",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8847878589201668
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.05,
+          "source": "noise-free-sound-0061",
+          "text": "İNTRO",
+          "confidence": 0.6629129409864489
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.09,
+          "source": "noise-free-sound-0207",
+          "text": "abone ol",
+          "confidence": 0.7618765521663298
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0704",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7578037260525284
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 12.51,
+          "source": "noise-free-sound-0779",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9118697211544075
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 8.26,
+          "source": "noise-free-sound-0214",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8774985480698816
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.13,
+          "source": "noise-free-sound-0190",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.728740147598721
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.7,
+          "source": "noise-free-sound-0307",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8813662830440683
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0173",
+          "text": "İNTRO",
+          "confidence": 0.5237701820819715
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0404",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6589741646763686
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.77,
+          "source": "noise-free-sound-0107",
+          "text": "Evet",
+          "confidence": 0.18345226505844692
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0431",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6021288469232937
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.0,
+          "source": "noise-free-sound-0257",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7060418601143948
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.39,
+          "source": "noise-free-sound-0205",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7682694631101386
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.06,
+          "source": "noise-free-sound-0091",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9232754563959372
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0702",
+          "text": "Bu video, İngilizce altyazı için.",
+          "confidence": 0.39720772341330685
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.42,
+          "source": "noise-free-sound-0755",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7231196696272185
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0778",
+          "text": "Evet.",
+          "confidence": 0.7108395137250794
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0015",
+          "text": "İNTRO",
+          "confidence": 0.5422171672185288
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0000",
+          "text": "Bu video, Türkiye'nin en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün en büyük tümtürünün",
+          "confidence": 0.9220940049120226
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0459",
+          "text": "Bu videoyu izlediğiniz için teşekkür ederim.",
+          "confidence": 0.7323687395327874
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.3,
+          "source": "noise-free-sound-0672",
+          "text": "Merhaba arkadaşlar. Bugün sizlere bir yeni video göstereceğim.",
+          "confidence": 0.40037593521511167
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0451",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6325026609907517
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0556",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6074796405352434
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0144",
+          "text": "Bu video, Türkçe altyazıya sahip olan birçok ülkede yapılan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sahip olan bir bilgiye sah",
+          "confidence": 0.8788951241775782
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.8,
+          "source": "noise-free-sound-0396",
+          "text": "Müzik",
+          "confidence": 0.5384945707639405
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0614",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9765981729478397
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 8.39,
+          "source": "noise-free-sound-0009",
+          "text": "abone ol",
+          "confidence": 0.7801674758097938
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0497",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7601792074341369
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0226",
+          "text": "Hımm. Hımm. Hımm.",
+          "confidence": 0.7511270005733582
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.39,
+          "source": "noise-free-sound-0071",
+          "text": "Çeviri ve Altyazı M.K.",
+          "confidence": 0.7435532805194649
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0177",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.742921543876517
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0024",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8384396534902399
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0302",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7548081397766336
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0454",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6530065339222633
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0706",
+          "text": "Bu video, İngilizce altyazıya sahip olan birçok ülkeden dolayı çok farklı bir ülkeye sahip olan bir ülke.",
+          "confidence": 0.4492882440715064
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.89,
+          "source": "noise-free-sound-0360",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7762166021839791
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.05,
+          "source": "noise-free-sound-0773",
+          "text": "Altyazı M.K.",
+          "confidence": 0.8964680845337993
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 10.07,
+          "source": "noise-free-sound-0691",
+          "text": "abone ol",
+          "confidence": 0.78484096615916
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0445",
+          "text": "Bu video, İngilizce altyazı ve Altyazı M.K.",
+          "confidence": 0.5565622722892989
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.2,
+          "source": "noise-free-sound-0559",
+          "text": "Tebrik ederim.",
+          "confidence": 0.8119162220720557
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 5.09,
+          "source": "noise-free-sound-0376",
+          "text": "Müzik",
+          "confidence": 0.658677554838265
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0477",
+          "text": "Müzik",
+          "confidence": 0.5092351536799488
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0341",
+          "text": "İntro",
+          "confidence": 0.5006935624416123
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0372",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6317087625483186
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.18,
+          "source": "noise-free-sound-0610",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9742649669781286
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0344",
+          "text": "Altyazı M.K.",
+          "confidence": 0.9512810283597732
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0021",
+          "text": "Bu video, İngilizce altyazı için.",
+          "confidence": 0.41737834032759397
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.85,
+          "source": "noise-free-sound-0789",
+          "text": "Altyazı M.K.",
+          "confidence": 0.7915200721484116
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0723",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7133097166650719
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.03,
+          "source": "noise-free-sound-0493",
+          "text": "Müzik",
+          "confidence": 0.6942034301752495
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0384",
+          "text": "Kırk beş gün sonra, kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru kuru k",
+          "confidence": 0.8826210494740433
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.74,
+          "source": "noise-free-sound-0320",
+          "text": "Altyazı M.K.",
+          "confidence": 0.861175281528457
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_2",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9042305161722123
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_3",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7589347287817843
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_3",
+          "text": "Bu, birçok farklı farklı hale geliştirir ve farklı farklı farklı hale geliştirir.",
+          "confidence": 0.3145544603467179
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_8",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5854151997137437
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_8",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8046256498342337
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_1",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5882085513595026
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_1",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7045743094360594
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_7",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5838091633807999
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_1",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5784068589738035
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_10",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5742491083032
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_10",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.786104221726337
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_7",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6983354107322733
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_10",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5805222612085494
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_8",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6560331121932544
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_7",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7378414215943412
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_10",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5789957866881116
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_6",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7074488026922381
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_2",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.921466019890614
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_6",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5707047522354373
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_3",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5783701779545307
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom2_6",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8939793851673725
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_4",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7367298781308039
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_9",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6597350732919602
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_8",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6365769404971546
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_4",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7824197475045044
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_4",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5813446026904322
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_6",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8507850472698291
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_9",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5581545945808793
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_5",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7773305912747915
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_6",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.759602950935235
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_2",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7628052843992114
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_10",
+          "text": "Bu, birçok ülkede en iyi ve en iyi hale geliştirme yeri olarak tanımlanır.",
+          "confidence": 0.3050888528661971
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_1",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7638534757177418
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_2",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.570355351198725
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_9",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6715011963251311
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_9",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.6153729092916207
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_8",
+          "text": "Bu kısımları en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en azından en",
+          "confidence": 0.6280595561301107
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_8",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7627903282623657
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_5",
+          "text": "İzmir'de, İzmir'in en büyük şehri olan İzmir'de, İzmir'in en büyük şehri olan İzmir'de,",
+          "confidence": 0.5804809622964038
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_9",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.9200877025210445
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_2",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7589231258275247
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_5",
+          "text": "İzmir'in en büyük şehri, İzmir'in en büyük şehri, İzmir'in en büyük şehri,",
+          "confidence": 0.6023549938053111
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_6",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7602937444183864
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom2_4",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7705085555849076
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_2",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.8248394972428962
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_7",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.674486482584843
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_6",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.6856257963639472
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_10",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.660833583972901
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_1",
+          "text": "İzlediğiniz için teşekkür ederim.",
+          "confidence": 0.7314722630920437
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_5",
+          "text": "Bu video, birçok farklı farklı hale geliştirme ve bilgiye sahip olan öğrencilerin, öğrencilerin ve öğrencilerin arasındaki bilgiye sahip olan öğrencilerin,",
+          "confidence": 0.42677776490724234
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

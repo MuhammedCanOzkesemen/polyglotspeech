@@ -1,0 +1,108 @@
+{
+  "verdict": "loss shown",
+  "max_loss": 0.02,
+  "decided_on": "capped WER",
+  "difference": {
+    "estimate": 0.0907189802828122,
+    "interval_95": [
+      0.0766796032439283,
+      0.1051755505982551
+    ],
+    "interval_99": [
+      0.07211710839143243,
+      0.10942630996789558
+    ]
+  },
+  "difference_without_digits": {
+    "estimate": 0.08951460390838412,
+    "interval_95": [
+      0.0749892435907319,
+      0.10440361658544924
+    ],
+    "interval_99": [
+      0.07076607381090283,
+      0.10853131572853866
+    ]
+  },
+  "utterances_with_digits": 38,
+  "more_loops": -0.005,
+  "baseline": {
+    "utterances": 1000,
+    "reference_words": 10042,
+    "wer": 0.21997610037841067,
+    "capped_wer": 0.19288986257717586,
+    "substitutions_rate": 0.0974905397331209,
+    "deletions_rate": 0.05596494722166899,
+    "insertions_rate": 0.0665206134236208,
+    "empty": 5,
+    "loops": 8,
+    "beginnings_lost": 6
+  },
+  "candidate": {
+    "utterances": 1000,
+    "reference_words": 10042,
+    "wer": 0.3103963353913563,
+    "capped_wer": 0.28360884285998805,
+    "substitutions_rate": 0.12238597888866759,
+    "deletions_rate": 0.11372236606253734,
+    "insertions_rate": 0.07428799044015136,
+    "empty": 2,
+    "loops": 3,
+    "beginnings_lost": 13
+  },
+  "versions": {
+    "cohere-transcribe-2@transformers": {
+      "baseline": {
+        "utterances": 1000,
+        "reference_words": 10042,
+        "wer": 0.21997610037841067,
+        "capped_wer": 0.19288986257717586,
+        "substitutions_rate": 0.0974905397331209,
+        "deletions_rate": 0.05596494722166899,
+        "insertions_rate": 0.0665206134236208,
+        "empty": 5,
+        "loops": 8,
+        "beginnings_lost": 6
+      },
+      "candidate": {
+        "utterances": 1000,
+        "reference_words": 10042,
+        "wer": 0.3103963353913563,
+        "capped_wer": 0.28360884285998805,
+        "substitutions_rate": 0.12238597888866759,
+        "deletions_rate": 0.11372236606253734,
+        "insertions_rate": 0.07428799044015136,
+        "empty": 2,
+        "loops": 3,
+        "beginnings_lost": 13
+      }
+    }
+  },
+  "groups": {},
+  "under_one_second": {
+    "baseline": {
+      "utterances": 200,
+      "reference_words": 310,
+      "wer": 0.6967741935483871,
+      "capped_wer": 0.5225806451612903,
+      "substitutions_rate": 0.3709677419354839,
+      "deletions_rate": 0.13225806451612904,
+      "insertions_rate": 0.1935483870967742,
+      "empty": 10,
+      "loops": 0,
+      "beginnings_lost": 0
+    },
+    "candidate": {
+      "utterances": 200,
+      "reference_words": 310,
+      "wer": 0.9451612903225807,
+      "capped_wer": 0.6096774193548387,
+      "substitutions_rate": 0.5,
+      "deletions_rate": 0.09032258064516129,
+      "insertions_rate": 0.3548387096774194,
+      "empty": 2,
+      "loops": 2,
+      "beginnings_lost": 0
+    }
+  }
+}

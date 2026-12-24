@@ -1,0 +1,23 @@
+{
+  "runs": [
+    "/kaggle/working/robustness-report/edacc/cohere-transcribe-2@transformers"
+  ],
+  "conclusion": "useful",
+  "threshold": 0.8954483866691589,
+  "bad_texts": {
+    "texts": 80,
+    "checks": 0.05,
+    "with_confidence": 0.55
+  },
+  "good_texts": {
+    "texts": 418,
+    "checks": 0.07655502392344497,
+    "with_confidence": 0.13875598086124402
+  },
+  "extra_found": 0.5,
+  "extra_found_interval_95": [
+    0.4027777777777778,
+    0.5949442435201927
+  ],
+  "false_alarms_added": 0.06220095693779905
+}
