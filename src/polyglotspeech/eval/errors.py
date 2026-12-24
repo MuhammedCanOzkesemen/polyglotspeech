@@ -140,6 +140,16 @@ def substituted_pairs(reference: str, hypothesis: str) -> list[tuple[str, str]]:
     return pairs
 
 
+def leading_words_lost(reference: str, hypothesis: str) -> int:
+    """How many words are missing before the first word that was recognised at all.
+
+    Whisper can leave out the beginning of a recording and continue fluently, which no other
+    check notices.
+    """
+    first = next(iter(jiwer.process_words(reference, hypothesis).alignments[0]), None)
+    return first.ref_end_idx if first and first.type == "delete" else 0
+
+
 def _pair_rows(pairs: Counter[tuple[str, str]], limit: int) -> list[dict[str, Any]]:
     ordered = sorted(pairs.items(), key=lambda item: (-item[1], item[0]))
     return [
