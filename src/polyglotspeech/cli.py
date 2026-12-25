@@ -157,7 +157,7 @@ class Choice:
 
 
 # The names in polyglotspeech.eval.conditions, which is imported only when needed.
-_CONDITIONS = ("clean", "noise-10", "noise-5", "noise-0", "room", "room-noise-10")
+_CONDITIONS = ("clean", "noise-10", "noise-5", "noise-0", "room", "room-noise-10", "waiting")
 
 
 def _positive_int(value: str) -> int:
@@ -342,11 +342,7 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="record how sure the model was of every text, if its engine reports it",
     )
-    evaluation.add_argument(
-        "--voice-detection",
-        action="store_true",
-        help="give the model only the detected speech, as the pipeline does (needs [asr])",
-    )
+    _add_voice_detection(evaluation)
     evaluation.add_argument(
         "--babble-snr",
         type=float,
@@ -443,11 +439,7 @@ def _build_parser() -> argparse.ArgumentParser:
     nonspeech.add_argument(
         "--recorded", action="store_true", help="add 200 recorded noises and rooms"
     )
-    nonspeech.add_argument(
-        "--voice-detection",
-        action="store_true",
-        help="give the model only the detected speech, as the pipeline does",
-    )
+    _add_voice_detection(nonspeech)
     _add_model_options(nonspeech)
 
     memory = commands.add_parser(
@@ -715,10 +707,31 @@ def _train(args: argparse.Namespace) -> int:
     return _run_training(config, args.output_dir, args.stop_after_step)
 
 
-def _speech_only(recognizer: Recognizer) -> Recognizer:
-    from polyglotspeech.pipeline import SileroDetector, SpeechOnly
+def _speech_only(recognizer: Recognizer, mode: str) -> Recognizer:
+    from polyglotspeech.pipeline import (
+        DETECTION_SETTINGS,
+        DetectionMode,
+        SileroDetector,
+        SpeechOnly,
+    )
 
-    return SpeechOnly(recognizer, SileroDetector.load())
+    return SpeechOnly(recognizer, SileroDetector.load(DETECTION_SETTINGS[DetectionMode(mode)]))
+
+
+def _add_voice_detection(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--voice-detection",
+        action="store_true",
+        help="look for speech before the model hears a recording, as the pipeline does "
+        "(needs [asr])",
+    )
+    parser.add_argument(
+        "--detection-mode",
+        choices=("trim", "leveled", "gate"),
+        default="trim",
+        help="trim: only detected speech reaches the model, leveled: the same, but the detector "
+        "hears every recording equally loud, gate: a recording with speech stays whole",
+    )
 
 
 def _in_conditions(
@@ -799,11 +812,12 @@ def _evaluate(args: argparse.Namespace) -> int:
         engine=args.engine,
         max_seconds=args.max_seconds,
         voice_detection=args.voice_detection,
+        detection_mode=args.detection_mode if args.voice_detection else None,
         word_replacements=extra.word_replacements if extra else None,
     )
     recognizer: Recognizer | None = None
     if args.voice_detection:
-        recognizer = _speech_only(transcriber)
+        recognizer = _speech_only(transcriber, args.detection_mode)
     elif args.confidence:
         recognizer = transcriber
     samples: Iterable[Sample]
@@ -1249,7 +1263,9 @@ def _nonspeech(args: argparse.Namespace) -> int:
     clips = non_speech_clips()
     if args.recorded:
         clips += recorded_clips(load_acoustics())
-    recognizer = _speech_only(transcriber) if args.voice_detection else transcriber
+    recognizer: Recognizer = transcriber
+    if args.voice_detection:
+        recognizer = _speech_only(transcriber, args.detection_mode)
     languages = {
         lang.value: transcribe_non_speech(recognizer, clips, lang)
         for lang in _supported_languages(args.model)
@@ -1262,6 +1278,7 @@ def _nonspeech(args: argparse.Namespace) -> int:
         "precision": transcriber.precision,
         "engine": args.engine,
         "voice_detection": args.voice_detection,
+        "detection_mode": args.detection_mode if args.voice_detection else None,
         "languages": languages,
         "environment": environment_info(device, _device_name(device)),
     }

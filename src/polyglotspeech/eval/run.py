@@ -124,6 +124,7 @@ class RunConfig:
     max_seconds: int | None = None  # longer utterances were left out
     condition: str | None = None  # noise and room added to the audio, if any
     voice_detection: bool = False  # the model received only the detected speech
+    detection_mode: str | None = None  # what the voice detection hears and removes
     word_replacements: Mapping[str, str] | None = None  # applied to both texts before scoring
 
 
@@ -260,6 +261,7 @@ def _config_dict(config: RunConfig) -> dict[str, Any]:
         "max_seconds": config.max_seconds,
         "condition": config.condition,
         "voice_detection": config.voice_detection,
+        "detection_mode": config.detection_mode,
         "word_replacements": dict(config.word_replacements) if config.word_replacements else None,
     }
 

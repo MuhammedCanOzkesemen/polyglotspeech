@@ -1,0 +1,72 @@
+{
+  "config": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "handy-computer/cohere-transcribe-2.0-gguf",
+      "revision": "c5ee570b152bafdede71a08da15a10526d889209"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "by the engine"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transcribe.cpp",
+    "max_seconds": 30,
+    "condition": "room-noise-10",
+    "voice_detection": true,
+    "detection_mode": "gate",
+    "word_replacements": null
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "c2c62e05319a2701c9a832147fb71922c9a495b9"
+  },
+  "elapsed_seconds": 101.36138523399995,
+  "metrics": {
+    "num_utterances": 393,
+    "audio_hours": 1.0370666666666666,
+    "wer": 0.04876558298704473,
+    "cer": 0.02377334138268418,
+    "words": {
+      "hits": 7824,
+      "substitutions": 289,
+      "deletions": 69,
+      "insertions": 41,
+      "reference_length": 8182
+    },
+    "chars": {
+      "hits": 47169,
+      "substitutions": 366,
+      "deletions": 502,
+      "insertions": 274,
+      "reference_length": 48037
+    },
+    "empty_hypotheses": 0,
+    "long_form_utterances": 0
+  }
+}

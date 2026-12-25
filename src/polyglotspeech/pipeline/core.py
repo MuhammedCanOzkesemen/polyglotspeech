@@ -15,7 +15,7 @@ from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Recognizer
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.audio import DEFAULT_LIMITS, AudioLimits, read_recording
 from polyglotspeech.pipeline.checks import OutputWarning, check_output
-from polyglotspeech.pipeline.speech import SpeechDetector, join_segments
+from polyglotspeech.pipeline.speech import SpeechDetector, find_speech
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,7 +74,7 @@ class SpeechPipeline:
         with stage("read"):
             audio = read_recording(recording, self._limits)
         with stage("detect_speech"):
-            pieces = join_segments(self._detector.detect(audio), self._detector.settings)
+            pieces = find_speech(self._detector, audio)
         hypotheses: list[Hypothesis] = []
         with stage("transcribe"):
             if pieces:
@@ -113,7 +113,7 @@ class SpeechOnly:
         self, audios: Sequence[npt.NDArray[np.float32]], language: Language
     ) -> list[Hypothesis]:
         """Transcribe a batch. A recording without speech has an empty text."""
-        pieces = [join_segments(self._detector.detect(a), self._detector.settings) for a in audios]
+        pieces = [find_speech(self._detector, audio) for audio in audios]
         clips = [
             audio[piece.start : piece.end]
             for audio, found in zip(audios, pieces, strict=True)

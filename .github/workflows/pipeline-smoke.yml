@@ -140,13 +140,13 @@ jobs:
         run: >-
           uv run --no-sync python -m polyglotspeech eval
           --lang en --split validation --dataset ami-table --limit 4 --confidence
-          --voice-detection --output-dir report/ami
+          --voice-detection --detection-mode gate --output-dir report/ami
 
       - name: Transcribe the same speech clean, with noise and in a room
         run: >-
           uv run --no-sync python -m polyglotspeech eval
           --lang pl --split validation --limit 4 --confidence
-          --condition clean noise-0 room-noise-10 --output-dir report/pl
+          --condition clean room-noise-10 waiting --output-dir report/pl
 
       - name: Detect the language
         run: >-
@@ -156,4 +156,4 @@ jobs:
       - name: Look for invented text through the pipeline
         run: >-
           uv run --no-sync python -m polyglotspeech nonspeech
-          --recorded --voice-detection --output report/nonspeech.json
+          --recorded --voice-detection --detection-mode leveled --output report/nonspeech.json

@@ -1,0 +1,223 @@
+{
+ "nobody speaks": {
+  "recordings": 257,
+  "settings": [
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "passed": [
+     0,
+     4
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "passed": [
+     0,
+     4
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "passed": [
+     0,
+     4
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "passed": [
+     0,
+     15
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "passed": [
+     0,
+     15
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "passed": [
+     0,
+     15
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "passed": [
+     0,
+     47
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "passed": [
+     0,
+     47
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "passed": [
+     0,
+     47
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "passed": [
+     27,
+     126
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "passed": [
+     27,
+     126
+    ]
+   },
+   {
+    "level_dbfs": null,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "passed": [
+     27,
+     126
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.3,
+    "passed": [
+     0,
+     4
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 0.6,
+    "passed": [
+     0,
+     4
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.5,
+    "padding": 1.0,
+    "passed": [
+     0,
+     4
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.3,
+    "passed": [
+     0,
+     15
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 0.6,
+    "passed": [
+     0,
+     15
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.35,
+    "padding": 1.0,
+    "passed": [
+     0,
+     15
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.3,
+    "passed": [
+     1,
+     50
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 0.6,
+    "passed": [
+     1,
+     50
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.2,
+    "padding": 1.0,
+    "passed": [
+     1,
+     50
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.3,
+    "passed": [
+     19,
+     125
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 0.6,
+    "passed": [
+     19,
+     125
+    ]
+   },
+   {
+    "level_dbfs": -20.0,
+    "threshold": 0.1,
+    "padding": 1.0,
+    "passed": [
+     19,
+     125
+    ]
+   }
+  ]
+ }
+}

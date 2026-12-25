@@ -24,6 +24,7 @@ from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import Segment, SileroDetector, SpeechSettings
+from polyglotspeech.pipeline.speech import DEFAULT_SETTINGS
 from tests.conftest import FleursParquetFactory
 from tests.fakes import ScriptedTranscriber
 
@@ -756,7 +757,8 @@ def test_mediaspeech_is_only_for_turkish(
 
 
 class _AllSpeech:
-    settings = SpeechSettings()
+    def __init__(self, settings: SpeechSettings = DEFAULT_SETTINGS) -> None:
+        self.settings = settings
 
     def detect(self, audio: Any) -> list[Segment]:
         return [Segment(0, audio.size)]
@@ -865,11 +867,14 @@ def test_eval_writes_one_run_per_condition(
     assert cli.main(argv) == cli.EXIT_USAGE_ERROR
 
 
+@pytest.mark.parametrize("mode", ["trim", "leveled", "gate"])
 def test_eval_with_voice_detection(
-    system_models: dict[tuple[str, str], ScriptedTranscriber], tmp_path: Path
+    system_models: dict[tuple[str, str], ScriptedTranscriber], tmp_path: Path, mode: str
 ) -> None:
-    assert cli.main([*_eval_argv(tmp_path), "--voice-detection"]) == cli.EXIT_OK
-    assert _config(tmp_path / "r")["voice_detection"] is True
+    argv = [*_eval_argv(tmp_path), "--voice-detection", "--detection-mode", mode]
+    assert cli.main(argv) == cli.EXIT_OK
+    config = _config(tmp_path / "r")
+    assert (config["voice_detection"], config["detection_mode"]) == (True, mode)
 
 
 def test_conversations_are_scored_without_hesitations(
