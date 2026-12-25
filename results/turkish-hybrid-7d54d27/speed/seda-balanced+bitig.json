@@ -1,0 +1,19 @@
+{
+  "system": "seda-balanced+bitig",
+  "loading": 9.5,
+  "short": {
+    "median": 11.15,
+    "longest": 11.75
+  },
+  "3 to 6 s": {
+    "median": 12.0,
+    "longest": 12.74
+  },
+  "10 to 20 s": {
+    "median": 14.66,
+    "longest": 15.23
+  },
+  "a rejected sound": 0.11,
+  "peak_gb": 3.81,
+  "before_loading_gb": 0.48
+}

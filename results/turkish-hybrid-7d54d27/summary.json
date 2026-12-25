@@ -1,0 +1,876 @@
+{
+  "clips": 1030,
+  "systems": {
+    "bitig": {
+      "phone": {
+        "clips": 346,
+        "wer": 16.35,
+        "cer": 7.51,
+        "wer_minus_today": [
+          -1.34,
+          0.2
+        ],
+        "exact": 131,
+        "empty": 0
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 28.47,
+        "cer": 14.14,
+        "wer_minus_today": [
+          -2.38,
+          0.53
+        ],
+        "exact": 9,
+        "empty": 0
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 9.89,
+        "cer": 2.43,
+        "wer_minus_today": [
+          -0.64,
+          1.25
+        ],
+        "exact": 234,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 35.53,
+        "cer": 19.33,
+        "wer_minus_today": [
+          -8.1,
+          -1.1
+        ],
+        "exact": 53,
+        "empty": 0
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 29.7,
+        "cer": 18.22,
+        "wer_minus_today": [
+          -10.14,
+          -4.27
+        ],
+        "exact": 46,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 150,
+        "words": 481
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 78,
+        "words": 157
+      }
+    },
+    "turbo": {
+      "phone": {
+        "clips": 346,
+        "wer": 17.86,
+        "cer": 7.93,
+        "wer_minus_today": [
+          -0.49,
+          2.3
+        ],
+        "exact": 110,
+        "empty": 0
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 31.02,
+        "cer": 15.57,
+        "wer_minus_today": [
+          -2.75,
+          6.33
+        ],
+        "exact": 4,
+        "empty": 0
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 10.37,
+        "cer": 2.13,
+        "wer_minus_today": [
+          -0.51,
+          1.97
+        ],
+        "exact": 234,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 29.44,
+        "cer": 16.44,
+        "wer_minus_today": [
+          -19.5,
+          -2.7
+        ],
+        "exact": 60,
+        "empty": 0
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 40.08,
+        "cer": 24.84,
+        "wer_minus_today": [
+          -4.72,
+          16.45
+        ],
+        "exact": 26,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 150,
+        "words": 1316
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 78,
+        "words": 91
+      }
+    },
+    "bitig-fp32": {
+      "phone": {
+        "clips": 346,
+        "wer": 16.93,
+        "cer": 8.27,
+        "wer_minus_today": [
+          0.0,
+          0.0
+        ],
+        "exact": 129,
+        "empty": 0
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 29.46,
+        "cer": 15.37,
+        "wer_minus_today": [
+          0.0,
+          0.0
+        ],
+        "exact": 8,
+        "empty": 0
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 9.65,
+        "cer": 2.14,
+        "wer_minus_today": [
+          0.0,
+          0.0
+        ],
+        "exact": 237,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 40.1,
+        "cer": 21.68,
+        "wer_minus_today": [
+          0.0,
+          0.0
+        ],
+        "exact": 50,
+        "empty": 0
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 36.68,
+        "cer": 23.84,
+        "wer_minus_today": [
+          0.0,
+          0.0
+        ],
+        "exact": 22,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 150,
+        "words": 506
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 78,
+        "words": 142
+      }
+    },
+    "kulak": {
+      "phone": {
+        "clips": 346,
+        "wer": 25.95,
+        "cer": 12.43,
+        "wer_minus_today": [
+          6.66,
+          11.39
+        ],
+        "exact": 83,
+        "empty": 10
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 44.33,
+        "cer": 23.77,
+        "wer_minus_today": [
+          9.8,
+          20.68
+        ],
+        "exact": 6,
+        "empty": 4
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 15.44,
+        "cer": 3.9,
+        "wer_minus_today": [
+          4.07,
+          7.59
+        ],
+        "exact": 185,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 36.55,
+        "cer": 23.49,
+        "wer_minus_today": [
+          -15.43,
+          7.73
+        ],
+        "exact": 50,
+        "empty": 8
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 24.76,
+        "cer": 12.36,
+        "wer_minus_today": [
+          -16.92,
+          -7.63
+        ],
+        "exact": 52,
+        "empty": 1
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 44,
+        "words": 57
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 38,
+        "words": 43
+      }
+    },
+    "kulak-loud": {
+      "phone": {
+        "clips": 346,
+        "wer": 26.82,
+        "cer": 12.91,
+        "wer_minus_today": [
+          7.6,
+          12.29
+        ],
+        "exact": 83,
+        "empty": 7
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 45.61,
+        "cer": 24.03,
+        "wer_minus_today": [
+          9.84,
+          23.48
+        ],
+        "exact": 5,
+        "empty": 1
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 15.55,
+        "cer": 3.93,
+        "wer_minus_today": [
+          4.46,
+          7.45
+        ],
+        "exact": 184,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 36.04,
+        "cer": 22.4,
+        "wer_minus_today": [
+          -13.47,
+          5.39
+        ],
+        "exact": 50,
+        "empty": 7
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 28.44,
+        "cer": 14.06,
+        "wer_minus_today": [
+          -13.79,
+          -3.68
+        ],
+        "exact": 46,
+        "empty": 1
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 47,
+        "words": 61
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 40,
+        "words": 44
+      }
+    },
+    "seda-balanced": {
+      "phone": {
+        "clips": 346,
+        "wer": 25.34,
+        "cer": 13.27,
+        "wer_minus_today": [
+          6.42,
+          10.36
+        ],
+        "exact": 102,
+        "empty": 5
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 42.49,
+        "cer": 25.07,
+        "wer_minus_today": [
+          8.33,
+          17.68
+        ],
+        "exact": 7,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 14.12,
+        "cer": 4.25,
+        "wer_minus_today": [
+          2.6,
+          6.37
+        ],
+        "exact": 201,
+        "empty": 1
+      },
+      "short": {
+        "clips": 98,
+        "wer": 26.9,
+        "cer": 18.97,
+        "wer_minus_today": [
+          -24.31,
+          -2.09
+        ],
+        "exact": 60,
+        "empty": 4
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 25.15,
+        "cer": 13.64,
+        "wer_minus_today": [
+          -17.24,
+          -6.44
+        ],
+        "exact": 61,
+        "empty": 2
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 16,
+        "words": 20
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 8,
+        "words": 8
+      }
+    },
+    "seda-final": {
+      "phone": {
+        "clips": 346,
+        "wer": 23.63,
+        "cer": 12.05,
+        "wer_minus_today": [
+          4.67,
+          8.76
+        ],
+        "exact": 109,
+        "empty": 2
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 41.64,
+        "cer": 24.76,
+        "wer_minus_today": [
+          7.69,
+          16.73
+        ],
+        "exact": 7,
+        "empty": 0
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 12.63,
+        "cer": 3.14,
+        "wer_minus_today": [
+          1.25,
+          4.94
+        ],
+        "exact": 212,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 27.41,
+        "cer": 17.62,
+        "wer_minus_today": [
+          -24.29,
+          0.0
+        ],
+        "exact": 59,
+        "empty": 2
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 22.79,
+        "cer": 11.68,
+        "wer_minus_today": [
+          -19.58,
+          -8.68
+        ],
+        "exact": 68,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 23,
+        "words": 32
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 10,
+        "words": 10
+      }
+    },
+    "bitig + seda-balanced": {
+      "phone": {
+        "clips": 346,
+        "wer": 16.35,
+        "cer": 7.53,
+        "wer_minus_today": [
+          -1.34,
+          0.2
+        ],
+        "exact": 131,
+        "empty": 4
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 28.47,
+        "cer": 14.2,
+        "wer_minus_today": [
+          -2.38,
+          0.53
+        ],
+        "exact": 9,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 9.89,
+        "cer": 2.43,
+        "wer_minus_today": [
+          -0.64,
+          1.25
+        ],
+        "exact": 234,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 35.53,
+        "cer": 19.69,
+        "wer_minus_today": [
+          -8.1,
+          -1.1
+        ],
+        "exact": 53,
+        "empty": 4
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 29.7,
+        "cer": 18.22,
+        "wer_minus_today": [
+          -10.14,
+          -4.27
+        ],
+        "exact": 46,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 80,
+        "words": 332
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 8,
+        "words": 8
+      }
+    },
+    "bitig + kulak": {
+      "phone": {
+        "clips": 346,
+        "wer": 16.47,
+        "cer": 7.73,
+        "wer_minus_today": [
+          -1.24,
+          0.33
+        ],
+        "exact": 129,
+        "empty": 8
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 28.47,
+        "cer": 14.27,
+        "wer_minus_today": [
+          -2.38,
+          0.53
+        ],
+        "exact": 9,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 9.89,
+        "cer": 2.43,
+        "wer_minus_today": [
+          -0.64,
+          1.25
+        ],
+        "exact": 234,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 37.56,
+        "cer": 23.58,
+        "wer_minus_today": [
+          -6.81,
+          1.82
+        ],
+        "exact": 51,
+        "empty": 8
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 29.7,
+        "cer": 18.22,
+        "wer_minus_today": [
+          -10.14,
+          -4.27
+        ],
+        "exact": 46,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 110,
+        "words": 385
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 38,
+        "words": 61
+      }
+    },
+    "bitig + seda-balanced always": {
+      "phone": {
+        "clips": 346,
+        "wer": 16.35,
+        "cer": 7.56,
+        "wer_minus_today": [
+          -1.34,
+          0.2
+        ],
+        "exact": 131,
+        "empty": 5
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 28.47,
+        "cer": 14.2,
+        "wer_minus_today": [
+          -2.38,
+          0.53
+        ],
+        "exact": 9,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 10.01,
+        "cer": 2.52,
+        "wer_minus_today": [
+          -0.54,
+          1.4
+        ],
+        "exact": 233,
+        "empty": 1
+      },
+      "short": {
+        "clips": 98,
+        "wer": 35.53,
+        "cer": 19.69,
+        "wer_minus_today": [
+          -8.1,
+          -1.1
+        ],
+        "exact": 53,
+        "empty": 4
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 29.9,
+        "cer": 18.36,
+        "wer_minus_today": [
+          -9.94,
+          -4.1
+        ],
+        "exact": 45,
+        "empty": 2
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 16,
+        "words": 26
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 8,
+        "words": 8
+      }
+    },
+    "turbo + seda-balanced": {
+      "phone": {
+        "clips": 346,
+        "wer": 17.86,
+        "cer": 7.97,
+        "wer_minus_today": [
+          -0.49,
+          2.3
+        ],
+        "exact": 110,
+        "empty": 4
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 31.02,
+        "cer": 15.68,
+        "wer_minus_today": [
+          -2.75,
+          6.33
+        ],
+        "exact": 4,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 10.37,
+        "cer": 2.13,
+        "wer_minus_today": [
+          -0.51,
+          1.97
+        ],
+        "exact": 234,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 29.44,
+        "cer": 17.07,
+        "wer_minus_today": [
+          -19.5,
+          -2.7
+        ],
+        "exact": 60,
+        "empty": 4
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 40.08,
+        "cer": 24.84,
+        "wer_minus_today": [
+          -4.72,
+          16.45
+        ],
+        "exact": 26,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 80,
+        "words": 1235
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 8,
+        "words": 10
+      }
+    },
+    "turbo + kulak": {
+      "phone": {
+        "clips": 346,
+        "wer": 18.01,
+        "cer": 8.2,
+        "wer_minus_today": [
+          -0.33,
+          2.44
+        ],
+        "exact": 108,
+        "empty": 8
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 31.02,
+        "cer": 15.74,
+        "wer_minus_today": [
+          -2.75,
+          6.33
+        ],
+        "exact": 4,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 10.37,
+        "cer": 2.13,
+        "wer_minus_today": [
+          -0.51,
+          1.97
+        ],
+        "exact": 234,
+        "empty": 0
+      },
+      "short": {
+        "clips": 98,
+        "wer": 31.98,
+        "cer": 21.68,
+        "wer_minus_today": [
+          -17.62,
+          0.55
+        ],
+        "exact": 58,
+        "empty": 8
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 40.08,
+        "cer": 24.84,
+        "wer_minus_today": [
+          -4.72,
+          16.45
+        ],
+        "exact": 26,
+        "empty": 0
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 110,
+        "words": 1268
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 38,
+        "words": 43
+      }
+    },
+    "turbo + seda-balanced always": {
+      "phone": {
+        "clips": 346,
+        "wer": 17.86,
+        "cer": 8.01,
+        "wer_minus_today": [
+          -0.49,
+          2.3
+        ],
+        "exact": 110,
+        "empty": 5
+      },
+      "phone, difficult": {
+        "clips": 65,
+        "wer": 31.02,
+        "cer": 15.68,
+        "wer_minus_today": [
+          -2.75,
+          6.33
+        ],
+        "exact": 4,
+        "empty": 2
+      },
+      "commands": {
+        "clips": 333,
+        "wer": 10.49,
+        "cer": 2.22,
+        "wer_minus_today": [
+          -0.36,
+          2.04
+        ],
+        "exact": 233,
+        "empty": 1
+      },
+      "short": {
+        "clips": 98,
+        "wer": 29.44,
+        "cer": 17.07,
+        "wer_minus_today": [
+          -19.5,
+          -2.7
+        ],
+        "exact": 60,
+        "empty": 4
+      },
+      "with numbers": {
+        "clips": 201,
+        "wer": 40.53,
+        "cer": 25.06,
+        "wer_minus_today": [
+          -4.24,
+          17.07
+        ],
+        "exact": 25,
+        "empty": 2
+      },
+      "sounds": {
+        "clips": 150,
+        "with_text": 16,
+        "words": 241
+      },
+      "short sounds": {
+        "clips": 78,
+        "with_text": 8,
+        "words": 10
+      }
+    }
+  }
+}

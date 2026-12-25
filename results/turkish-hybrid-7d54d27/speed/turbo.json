@@ -1,0 +1,18 @@
+{
+  "system": "turbo",
+  "loading": 10.7,
+  "short": {
+    "median": 10.37,
+    "longest": 10.92
+  },
+  "3 to 6 s": {
+    "median": 10.61,
+    "longest": 11.18
+  },
+  "10 to 20 s": {
+    "median": 11.1,
+    "longest": 11.58
+  },
+  "peak_gb": 1.9,
+  "before_loading_gb": 0.48
+}

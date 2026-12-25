@@ -1,0 +1,18 @@
+{
+  "system": "seda-balanced",
+  "loading": 3.4,
+  "short": {
+    "median": 0.13,
+    "longest": 0.15
+  },
+  "3 to 6 s": {
+    "median": 0.28,
+    "longest": 0.3
+  },
+  "10 to 20 s": {
+    "median": 0.71,
+    "longest": 0.91
+  },
+  "peak_gb": 0.69,
+  "before_loading_gb": 0.51
+}

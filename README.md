@@ -270,6 +270,7 @@ blocked, while `python -m <tool>` runs the same code.
 - [docs/short-answers.md](docs/short-answers.md) — why short answers disappeared, and the rule that keeps them
 - [docs/silence.md](docs/silence.md) — why silence or typing became words, and the rule against it
 - [docs/turkish-latency.md](docs/turkish-latency.md) — why Turkish is slow without a GPU, and what would make it fast
+- [docs/turkish-hybrid.md](docs/turkish-hybrid.md) — an optional Turkish route with less invented text, measured on independent recordings
 - [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
 - [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository

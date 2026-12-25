@@ -1,0 +1,18 @@
+{
+  "system": "bitig-fp32",
+  "loading": 8.1,
+  "short": {
+    "median": 17.38,
+    "longest": 17.66
+  },
+  "3 to 6 s": {
+    "median": 18.43,
+    "longest": 20.37
+  },
+  "10 to 20 s": {
+    "median": 22.56,
+    "longest": 23.9
+  },
+  "peak_gb": 8.15,
+  "before_loading_gb": 0.48
+}
