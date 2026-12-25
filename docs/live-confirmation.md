@@ -10,7 +10,7 @@ In the [first measurement](live-preview-result.md), an attempt every 2 s met eve
 
 | | |
 |---|---|
-| Setting | Cohere, one attempt every 2 s, only after the speech detector found somebody. **No other interval is printed or judged** |
+| Setting | Cohere, one attempt every 2 s, only after the speech detector found somebody. **No other interval is judged**, although the table of the comparison contains them |
 | Limits | the ones of the [plan](live-preview.md), section 3, unchanged: [`failed_limits`](../src/polyglotspeech/eval/live.py) |
 | What decides | all 400 recordings of the six known sets together, as in the first measurement |
 | Yes | no limit is missed. The setting becomes the confirmed candidate for an option that is off by default. Connecting it is a separate decision of the owner |
