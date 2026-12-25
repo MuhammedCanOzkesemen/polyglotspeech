@@ -149,8 +149,13 @@ def silent_rooms(library: AcousticLibrary) -> Iterator[Clip]:
                 yield Clip(f"{name} {level:g}", number, recorded(audio))
 
 
-def everyday_sounds() -> Iterator[tuple[str, Audio]]:
-    """Sounds that a person makes in front of a microphone without speaking."""
+def everyday_sounds(
+    per_sound: int = PER_SOUND, unused: bool = False
+) -> Iterator[tuple[str, Audio]]:
+    """Sounds that a person makes in front of a microphone without speaking.
+
+    ``unused`` leaves out everything that this study takes, for tests of what was chosen here.
+    """
     limits = AudioLimits(max_seconds=60)
     repository, revision = FSD50K
 
@@ -160,14 +165,21 @@ def everyday_sounds() -> Iterator[tuple[str, Audio]]:
     info = json.loads(Path(fetch("metadata/eval_clips_info_FSD50K.json")).read_text("utf-8"))
     with Path(fetch("labels/eval.csv")).open(encoding="utf-8") as file:
         rows = [(row["fname"], row["labels"].split(",")) for row in csv.DictReader(file)]
+    rows = [
+        (name, labels)
+        for name, labels in rows
+        if any(licence in info[name]["license"] for licence in FREE_LICENCES)
+        and not any(voice in label for voice in VOICES for label in labels)
+    ]
     used: set[str] = set()
+    if unused:
+        for sound in SOUNDS:
+            names = [name for name, labels in rows if sound in labels and name not in used]
+            used.update(names[: PER_SOUND + 10])  # a few of them could not be decoded
     for sound in SOUNDS:
         count = 0
         for name, labels in rows:
-            free = any(licence in info[name]["license"] for licence in FREE_LICENCES)
-            if count == PER_SOUND or sound not in labels or name in used or not free:
-                continue
-            if any(voice in label for voice in VOICES for label in labels):
+            if count == per_sound or sound not in labels or name in used:
                 continue
             used.add(name)
             try:
@@ -181,11 +193,12 @@ def everyday_sounds() -> Iterator[tuple[str, Audio]]:
     path = hf_hub_download(
         repository, "data/val-00000-of-00001.parquet", repo_type="dataset", revision=revision
     )
+    first = PER_SOUND if unused else 0
     counts: dict[str, int] = {}
     for batch in pq.ParquetFile(path).iter_batches(32, columns=["audio", "answer"]):
         for row in batch.to_pylist():
             counts[row["answer"]] = counts.get(row["answer"], 0) + 1
-            if counts[row["answer"]] <= PER_SOUND:
+            if first < counts[row["answer"]] <= first + per_sound:
                 yield f"person: {row['answer']}", read_recording(row["audio"]["bytes"], limits)
 
 

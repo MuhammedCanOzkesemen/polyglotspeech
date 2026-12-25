@@ -1,0 +1,18 @@
+{
+  "system": "kulak",
+  "loading": 1.7,
+  "short": {
+    "median": 0.02,
+    "longest": 0.03
+  },
+  "3 to 6 s": {
+    "median": 0.07,
+    "longest": 0.09
+  },
+  "10 to 20 s": {
+    "median": 0.19,
+    "longest": 0.23
+  },
+  "peak_gb": 0.71,
+  "before_loading_gb": 0.48
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install and start the product on a Linux machine, for example in a GitHub codespace:
 #
-#   bash scripts/trial.sh pl        one or more of: pl en tr
+#   bash scripts/trial.sh pl        one or more of: pl en tr, or tr-hybrid instead of tr
 #
 # Polish and English share one model (4 GB to download). Turkish has its own (3 GB). Start one of the
 # two at a time on a machine with 16 GB. The page listens only on this machine. In a codespace, open
@@ -11,13 +11,15 @@ cd "$(dirname "$0")/.."
 
 UV_VERSION=0.14.0
 [ "$(uname -s)" = Linux ] || { echo "This script is for Linux, not for this computer."; exit 1; }
-[ $# -gt 0 ] || { echo "Usage: bash scripts/trial.sh LANGUAGE ...   (pl, en, tr)"; exit 2; }
+[ $# -gt 0 ] || { echo "Usage: bash scripts/trial.sh LANGUAGE ...   (pl, en, tr, tr-hybrid)"; exit 2; }
 routes=()
 for language in "$@"; do
   case "$language" in
     pl | en) routes+=(--route "$language=cohere-transcribe-2") ;;
+    # The same model in 8 bits, and a small model that rejects sounds without words.
+    tr-hybrid) routes+=(--route "tr=bitig-large-v1@ctranslate2:int8" --gate "tr=seda-v0.2") ;;
     tr) routes+=(--route "tr=bitig-large-v1@ctranslate2") ;;
-    *) echo "Unknown language: $language (use pl, en or tr)"; exit 2 ;;
+    *) echo "Unknown language: $language (use pl, en, tr or tr-hybrid)"; exit 2 ;;
   esac
 done
 

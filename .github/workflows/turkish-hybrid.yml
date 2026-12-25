@@ -1,0 +1,149 @@
+# Bitig in 8 bits with a small model in front of it, and each of them alone, on independent data.
+# Public data and no training.
+name: Turkish hybrid study
+
+on:
+  workflow_dispatch:
+  # Not on every push: it takes an hour on many machines.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths:
+      - "scripts/turkish_hybrid_study.py"
+      - ".github/workflows/turkish-hybrid.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turkish-hybrid-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        part:
+          - bitig-fp32 speech 0 8
+          - bitig-fp32 speech 1 8
+          - bitig-fp32 speech 2 8
+          - bitig-fp32 speech 3 8
+          - bitig-fp32 speech 4 8
+          - bitig-fp32 speech 5 8
+          - bitig-fp32 speech 6 8
+          - bitig-fp32 speech 7 8
+          - bitig-fp32 sounds 0 1
+          - bitig speech 0 4
+          - bitig speech 1 4
+          - bitig speech 2 4
+          - bitig speech 3 4
+          - bitig sounds 0 1
+          - turbo speech 0 4
+          - turbo speech 1 4
+          - turbo speech 2 4
+          - turbo speech 3 4
+          - turbo sounds 0 1
+          - seda-balanced speech 0 1
+          - seda-balanced sounds 0 1
+          - seda-final speech 0 1
+          - seda-final sounds 0 1
+          - kulak speech 0 1
+          - kulak sounds 0 1
+          - kulak-loud speech 0 1
+          - kulak-loud sounds 0 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Write the texts
+        id: write
+        run: |
+          file="$(echo '${{ matrix.part }}' | sed 's/ /./; s/ /-/g').jsonl"
+          echo "name=${file%.jsonl}" >> "$GITHUB_OUTPUT"
+          uv run --no-sync python scripts/turkish_hybrid_study.py texts ${{ matrix.part }} "report/$file"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texts-${{ steps.write.outputs.name }}
+          path: report
+          retention-days: 14
+
+  compare:
+    needs: texts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texts-*
+          path: texts
+
+      - name: Compare
+        run: uv run --no-sync python scripts/turkish_hybrid_study.py compare texts report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: turkish-hybrid-summary
+          path: report
+
+  # Times of different machines cannot be compared, so one machine runs everything.
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Measure time and memory
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)"
+          for system in seda-balanced seda-final kulak bitig bitig-fp32 turbo seda-balanced+bitig seda-balanced+turbo; do
+            uv run --no-sync python scripts/turkish_hybrid_study.py speed "$system" "report/$system.json"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: turkish-hybrid-speed
+          path: report

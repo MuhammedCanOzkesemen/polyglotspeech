@@ -139,6 +139,36 @@ def test_a_clear_answer_is_transcribed_once() -> None:
     assert len(transcriber.batches) == 1
 
 
+def _gated(
+    seconds: float, heard: str, language: Language = TR
+) -> tuple[Transcription, RecordingTranscriber, RecordingTranscriber]:
+    detector = FixedDetector((1, 1 + seconds))
+    detector.settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    large, small = RecordingTranscriber(["Devam edecek."]), RecordingTranscriber([heard])
+    pipeline = SpeechPipeline(large, detector, gates={TR: small})
+    return pipeline.transcribe(encode_wav(4.0), language), large, small
+
+
+@pytest.mark.parametrize("heard", ["", " . "])
+def test_the_large_model_never_hears_a_short_sound_without_words(heard: str) -> None:
+    result, large, small = _gated(0.8, heard)
+    assert (result.text, result.warnings) == ("", (OutputWarning.UNCONFIRMED,))
+    assert (result.speech_found, result.confidence) == (True, None)
+    assert small.seconds == (0.8,)
+    assert large.batches == []
+
+
+def test_the_large_model_writes_the_text_if_the_small_one_hears_words() -> None:
+    result, large, _ = _gated(0.8, "evet")
+    assert (result.text, result.warnings) == ("Devam edecek.", (OutputWarning.SHORT_SPEECH,))
+    assert len(large.batches) == 1
+
+
+def test_sentences_and_other_languages_do_not_ask_the_small_model() -> None:
+    assert _gated(2.0, "")[2].batches == []
+    assert _gated(0.8, "", EN)[2].batches == []
+
+
 def test_batches_are_reduced_to_speech_and_joined_again() -> None:
     transcriber = RecordingTranscriber(["Dzień", "dobry.", "Do", "widzenia."])
     model = SpeechOnly(transcriber, FixedDetector((1, 3), (8, 9.5)))

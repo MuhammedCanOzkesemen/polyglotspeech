@@ -1,0 +1,19 @@
+{
+  "system": "seda-balanced+turbo",
+  "loading": 5.2,
+  "short": {
+    "median": 10.57,
+    "longest": 10.9
+  },
+  "3 to 6 s": {
+    "median": 11.01,
+    "longest": 11.42
+  },
+  "10 to 20 s": {
+    "median": 11.55,
+    "longest": 11.82
+  },
+  "a rejected sound": 0.12,
+  "peak_gb": 1.98,
+  "before_loading_gb": 0.48
+}

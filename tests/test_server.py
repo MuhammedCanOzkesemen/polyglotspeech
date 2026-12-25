@@ -173,11 +173,41 @@ def test_the_command_serves_the_models_of_the_route(
         served.append(server)
         raise KeyboardInterrupt
 
-    monkeypatch.setattr(cli, "_load_transcriber", lambda *_: ScriptedTranscriber([]))
+    precisions: list[str | None] = []
+
+    def load(*options: Any) -> ScriptedTranscriber:
+        precisions.append(options[3])
+        return ScriptedTranscriber([])
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
     monkeypatch.setattr(SileroDetector, "load", lambda settings: _Detector())
     monkeypatch.setattr(TranscriptionServer, "serve_forever", interrupt)
 
-    assert cli.main(["serve", "--route", "tr=large-v3", "--port", "0"]) == cli.EXIT_OK
+    gates: list[str] = []
+    monkeypatch.setattr(cli, "load_small", lambda name: gates.append(name))
+
+    argv = ["serve", "--route", "tr=large-v3@ctranslate2:int8", "--gate", "tr=seda-v0.2"]
+    assert cli.main([*argv, "--port", "0"]) == cli.EXIT_OK
+    assert gates == ["seda-v0.2"]
+    assert precisions == ["int8"]
     assert served[0].languages == (Language.TURKISH,)
     assert served[0].server_address[0] == "127.0.0.1"
     assert "Ready: http://127.0.0.1:" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--route", "tr=large-v3@ctranslate2:fp16"],
+        ["--route", "tr=large-v3@transcribe.cpp:int8"],
+        ["--route", "tr=large-v3", "--gate", "pl=seda-v0.2"],
+        ["--route", "tr=large-v3", "--gate", "tr=large-v3"],
+    ],
+)
+def test_the_command_refuses_unknown_precisions_and_gates(options: list[str]) -> None:
+    with pytest.raises(SystemExit):
+        cli.main(["serve", *options])
+
+
+def test_a_choice_is_named_as_on_the_command_line() -> None:
+    assert str(cli.Choice("large-v3", "ctranslate2", "int8")) == "large-v3@ctranslate2:int8"

@@ -1,0 +1,18 @@
+{
+  "system": "bitig",
+  "loading": 20.3,
+  "short": {
+    "median": 11.11,
+    "longest": 11.74
+  },
+  "3 to 6 s": {
+    "median": 11.97,
+    "longest": 13.28
+  },
+  "10 to 20 s": {
+    "median": 14.49,
+    "longest": 15.65
+  },
+  "peak_gb": 4.79,
+  "before_loading_gb": 0.48
+}
