@@ -14,6 +14,21 @@ browser, 48 kHz blocks -> [1] RingBuffer -> [2] Resampler to 16 kHz -> [3] LogMe
 | 2. `Resampler` | designed | 44.1 or 48 kHz to 16 kHz with a polyphase low-pass filter that keeps its state between blocks |
 | 3. `LogMel` | designed | pre-emphasis 0.97, Hann window of 400 samples, FFT of 512, 128 mel bands every 160 samples, as Nemotron expects |
 
+## First result: C++ is not needed for this part alone
+
+One block of a microphone (128 samples) every 2.7 ms, four cores, median of three runs, in microseconds ([all values](../results/ring-buffer/report.json)):
+
+| | Python | C++ |
+|---|---:|---:|
+| Hand over a block, median | 2.9 | 1.5 |
+| The same while matrices and Python code run in other threads, median | 3.2 | 1.4 |
+| The same, 99.9% of the calls are faster than | 14.9 | 12.8 |
+| From the moment the block was due, busy, 99% | 8,101 | 8,670 |
+
+- C++ is twice as fast, but 1.5 of 2,667 microseconds decide nothing. Neither version lost a sample.
+- **The wait is caused by other Python threads and is the same for both.** It disappears only if the thread that receives the sound never needs Python. In our web page the sound arrives through Python in any case.
+- So the buffer is the proof that build, binding, sanitizers and shared tests work. The next parts are written only if the measurement of live text shows that resampling and features take a relevant share of the time.
+
 ## Rules
 
 - **The Python class defines the behaviour.** Every part has a version in `pipeline/live_audio.py`, and both pass the same tests (`tests/test_live_audio.py`). The product runs without a compiler.
