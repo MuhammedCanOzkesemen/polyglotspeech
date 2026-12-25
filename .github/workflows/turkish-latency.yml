@@ -1,0 +1,67 @@
+# Why Turkish is slow without a GPU, and what C++ engines and a small streaming model would change.
+# Public data and no training.
+name: Turkish latency study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/turkish_latency_study.py"
+      - ".github/workflows/turkish-latency.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turkish-latency-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  latency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [bitig-fp32-30, bitig-int8-30, bitig-fp32-fit, bitig-int8-fit, cpp-q8_0-30, cpp-q8_0-fit, cpp-q5_0-fit]
+        sentences: [40]
+        include:
+          - { variant: seda-fast, sentences: 400 }
+          - { variant: seda-balanced, sentences: 400 }
+          - { variant: seda-final, sentences: 400 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      # sherpa-onnx (Apache 2.0) is only measured here and is not a dependency.
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt sherpa-onnx==2.0.4
+
+      - name: Build whisper.cpp
+        if: startsWith(matrix.variant, 'cpp')
+        run: |
+          git clone --quiet --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp ../whisper.cpp
+          cmake -S ../whisper.cpp -B ../whisper.cpp/build -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build ../whisper.cpp/build --target whisper-cli -j 4 > /dev/null
+          echo "WHISPER_CLI=$(realpath ../whisper.cpp/build/bin/whisper-cli)" >> "$GITHUB_ENV"
+
+      - name: Measure
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread"
+          uv run --no-sync python scripts/turkish_latency_study.py ${{ matrix.variant }} report/report.jsonl ${{ matrix.sentences }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: turkish-latency-${{ matrix.variant }}
+          path: report
