@@ -11,8 +11,8 @@ Every clip is transcribed twice, whatever its probability, so every limit can be
 4.0), a transducer that may write nothing.
 
 ``tag`` asks a classifier of sounds instead: CED (Apache 2.0) gives probabilities for the 527
-classes of AudioSet, among them speech, cough and typing. It knows no language. Its limit is chosen on the
-words and sounds of the earlier study ("choose") and confirmed on the others ("check").
+classes of AudioSet, among them speech, cough and typing. It knows no language. Its limit is
+chosen on the words and sounds of the earlier study ("choose") and confirmed on others ("check").
 
     python scripts/microphone_study.py texts pl|en MICROPHONE REPORT.jsonl
     python scripts/microphone_study.py gate pl|en MICROPHONE,... REPORT.jsonl
@@ -278,6 +278,8 @@ def tag(size: str, code: str, microphones: list[str], output: Path) -> None:
 
     def classes(audio: Audio) -> dict[str, float]:
         stream = tagger.create_stream()
+        # Shorter clips than one patch of the network are an error.
+        audio = np.pad(audio, (0, max(0, RATE // 4 - audio.size)))
         stream.accept_waveform(RATE, audio)
         return {e.name: round(e.prob, 4) for e in tagger.compute(stream) if e.prob >= 0.001}
 

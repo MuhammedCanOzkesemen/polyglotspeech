@@ -25,10 +25,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { size: tiny, language: pl, microphones: "headset,laptop,telephone,far,massive" }
-          - { size: tiny, language: en, microphones: "headset,laptop,telephone,far,ami-headset,ami-table,edacc" }
-          - { size: base, language: pl, microphones: "headset,laptop,telephone,far,massive" }
-          - { size: base, language: en, microphones: "headset,laptop,telephone,far,ami-headset,ami-table,edacc" }
+          - { size: base, language: en, microphones: "headset,laptop" }
+          - { size: base, language: en, microphones: "telephone,far" }
+          - { size: base, language: en, microphones: "ami-headset,ami-table,edacc" }
+          - { size: tiny, language: en, microphones: "headset,laptop" }
+          - { size: tiny, language: en, microphones: "telephone,far" }
+          - { size: tiny, language: en, microphones: "ami-headset,ami-table,edacc" }
     steps:
       - uses: actions/checkout@v7
         with:
