@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
@@ -15,7 +15,13 @@ from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Recognizer
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.audio import DEFAULT_LIMITS, AudioLimits, read_recording
 from polyglotspeech.pipeline.checks import OutputWarning, check_output
-from polyglotspeech.pipeline.speech import Piece, SpeechDetector, find_speech, needs_confirmation
+from polyglotspeech.pipeline.speech import (
+    Piece,
+    SpeechDetector,
+    find_speech,
+    is_short,
+    needs_confirmation,
+)
 from polyglotspeech.text import normalize
 
 
@@ -53,10 +59,13 @@ class SpeechPipeline:
         recognizer: Recognizer,
         detector: SpeechDetector,
         limits: AudioLimits = DEFAULT_LIMITS,
+        gates: Mapping[Language, Recognizer] | None = None,
     ) -> None:
+        """``gates`` are small models by language. They decide whether short speech has words."""
         self._recognizer = recognizer
         self._detector = detector
         self._limits = limits
+        self._gates = dict(gates or {})
 
     def transcribe(self, recording: bytes, language: Language) -> Transcription:
         """Transcribe an encoded recording. Without speech the model is not called.
@@ -79,22 +88,26 @@ class SpeechPipeline:
         hypotheses: list[Hypothesis] = []
         confirmed = True
         with stage("transcribe"):
-            if pieces:
-                clips = [audio[piece.start : piece.end] for piece in pieces]
+            clips = [audio[piece.start : piece.end] for piece in pieces]
+            if pieces and not self._has_words(clips, pieces, language):
+                confirmed = False
+            elif pieces:
                 hypotheses = self._recognizer.recognize(clips, language)
                 if needs_confirmation(pieces, self._detector.settings, language):
                     confirmed = self._confirm(hypotheses, audio, pieces, language)
         with stage("check"):
+            if not confirmed:
+                hypotheses = []
             found = {
                 warning
-                for piece, hypothesis in zip(pieces, hypotheses, strict=True)
+                for piece, hypothesis in zip(pieces, hypotheses, strict=confirmed)
                 for warning in check_output(hypothesis.text, piece.speech_seconds, language)
             }
             speech_seconds = sum(piece.speech_seconds for piece in pieces)
-            if pieces and speech_seconds < self._detector.settings.short_seconds:
+            if is_short(pieces, self._detector.settings):
                 found.add(OutputWarning.SHORT_SPEECH)
             if not confirmed:
-                hypotheses, found = [], {OutputWarning.UNCONFIRMED}
+                found = {OutputWarning.UNCONFIRMED}
         joined = join_hypotheses(hypotheses)
         return Transcription(
             text=joined.text,
@@ -106,6 +119,16 @@ class SpeechPipeline:
             stage_seconds=stages,
             confidence=joined.confidence,
         )
+
+    def _has_words(
+        self, clips: list[npt.NDArray[np.float32]], pieces: Sequence[Piece], language: Language
+    ) -> bool:
+        """What the small model of the language hears in short speech. Without one, yes."""
+        gate = self._gates.get(language)
+        if gate is None or not is_short(pieces, self._detector.settings):
+            return True
+        heard = join_hypotheses(gate.recognize(clips, language)).text
+        return bool(normalize(heard, language))
 
     def _confirm(
         self,

@@ -28,7 +28,7 @@ class OutputWarning(StrEnum):
     TOO_MANY_WORDS = "too_many_words"  # text may be invented
     OTHER_ALPHABET = "other_alphabet"  # the wrong language may be selected
     SHORT_SPEECH = "short_speech"  # one word can be a noise, or the opposite of what was said
-    # A second transcription of a short, unclear sound was different, so its text is withheld.
+    # A short sound without clear words: a second look or a small model did not confirm the text.
     UNCONFIRMED = "unconfirmed"
 
 

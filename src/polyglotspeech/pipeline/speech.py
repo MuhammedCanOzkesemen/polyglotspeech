@@ -175,13 +175,16 @@ def find_speech(detector: SpeechDetector, audio: npt.NDArray[np.float32]) -> lis
     return pieces
 
 
+def is_short(pieces: Sequence[Piece], settings: SpeechSettings) -> bool:
+    """Whether there is speech, but no more than an answer of one or two words."""
+    return bool(pieces) and sum(piece.speech_seconds for piece in pieces) < settings.short_seconds
+
+
 def needs_confirmation(
     pieces: Sequence[Piece], settings: SpeechSettings, language: Language
 ) -> bool:
     """Whether the speech is so short and unclear that it may be a breath or a key."""
-    if not pieces or language not in settings.confirm_languages:
-        return False
-    if sum(piece.speech_seconds for piece in pieces) >= settings.short_seconds:
+    if language not in settings.confirm_languages or not is_short(pieces, settings):
         return False
     return max(piece.probability for piece in pieces) < settings.confirm_below
 
