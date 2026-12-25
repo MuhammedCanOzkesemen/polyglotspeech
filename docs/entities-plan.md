@@ -17,8 +17,8 @@ sound -> speech detection -> recogniser -> checks -> text shown to the user     
 ```python
 @dataclass(frozen=True, slots=True)
 class Entity:
-    kind: str     # person, place, organisation, date, time
-    start: int    # characters in the unchanged text
+    kind: str  # person, place, organisation, date, time
+    start: int  # characters in the unchanged text
     end: int
     score: float
 
