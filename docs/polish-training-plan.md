@@ -6,7 +6,11 @@ Status: **data chosen, nothing trained.** Every run on a GPU needs the owner's a
 
 The model for live text, [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), makes about twice as many errors in Polish as in English according to its card. The final text comes from Cohere, which has little left to gain in clean Polish, and does not change.
 
-**First the measurement, then the training.** The study of live text (branch `feat/streaming-study`) shows where the model is weak on our own data. If it is already good enough for a preview, the honest result is "no training needed".
+**The measurement came first** (pull request #29, 400 Polish recordings, 560 ms): 21.7% wrong words against 4.4% with the reference, commands of one to three words 31.9% against 13.7%.
+
+- The gap is real, so there is something to learn.
+- It is also so large that training cannot close it: 10% fewer errors would mean about 19.5%. **The result would be a better preview and a clean experiment, not a better final text.**
+- My recommendation is therefore to measure the simpler way first: Cohere itself, run again every second while somebody speaks. If that works on a free T4, this training is not needed for the product.
 
 ## 2. The data
 
