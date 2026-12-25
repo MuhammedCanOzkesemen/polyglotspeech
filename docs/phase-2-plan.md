@@ -27,6 +27,8 @@ somebody speaks. That is our conclusion, not a requirement.
 **Fine-tuning belongs on the streaming model, so both goals share one model.**
 
 - Our final model has little left to gain in clean Polish: Cohere makes 2.76% errors on FLEURS validation. LoRA on it would repeat the situation of E1.
+- Its known weakness is **single Polish words**: 150 of 280 right with simulated microphones, 99 of 120 on real recordings (pull request #27). These words belong in every
+  measurement below, because an assistant hears mostly short commands.
 - [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) (600 M parameters, licence OpenMDW 1.1, commercial use allowed)
   has a real weakness exactly there. Its card reports, on FLEURS *test*:
 
@@ -73,7 +75,7 @@ it moved too far. It had seen 1,446 different sentences of one type.
 | Learning rate | 3e-4 | at most a tenth of it |
 | Strength | alpha / r = 2 | at most 0.5, or averaging with the original weights, fixed beforehand |
 | Choice of the checkpoint | WER of the domain of the training | mean over the domains; a loss in one domain stops the run |
-| Success | better on FLEURS and not worse on MLS | better on two domains, not worse on the third **that training never saw**, and English not worse |
+| Success | better on FLEURS and not worse on MLS | better on two domains, not worse on the third **that training never saw**; English and short words not worse |
 
 - **The third domain is needed.** The model card names MLS, FLEURS, VoxPopuli and Common Voice as training data of the original model. Its results on these sets
   may be too good, so the decision needs other speech. Speech-MASSIVE (CC BY-NC-SA, evaluation only) is one candidate.
