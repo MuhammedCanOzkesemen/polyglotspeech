@@ -6,7 +6,7 @@ PolyglotSpeech finds the speech in a recording, transcribes it with Whisper and 
 text looks wrong. Every result is measured on held-out data. Language analysis (named entities,
 word classes, keywords) is planned for after the first complete version.
 
-> **Status:** work in progress (day 5). Sections marked *pending* are filled in only
+> **Status:** work in progress; [current state and next steps](docs/quality-roadmap.md). Sections marked *pending* are filled in only
 > when the corresponding result has actually been measured.
 
 ## Results
@@ -244,7 +244,8 @@ blocked, while `python -m <tool>` runs the same code.
 ## Project documents
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design, data flow, evaluation and security decisions
-- [docs/quality-roadmap.md](docs/quality-roadmap.md) — proposed targets, models and experiments
+- [docs/quality-roadmap.md](docs/quality-roadmap.md) — current state, next steps, and the plan they came from
+- [docs/codespaces-plan.md](docs/codespaces-plan.md) — plan for trying the product by voice, free and private
 - [docs/model-comparison-plan.md](docs/model-comparison-plan.md) — how the base model is chosen
 - [docs/engine-comparison.md](docs/engine-comparison.md) — engines, waiting time and the Turkish model
 - [docs/robustness-plan.md](docs/robustness-plan.md) — tests in difficult conditions and their rules
