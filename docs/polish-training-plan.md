@@ -1,6 +1,6 @@
 # Polish fine-tuning of the streaming model: data and plan
 
-Status: **data chosen, nothing trained.** Every run on a GPU needs the owner's approval first.
+Status: **postponed on 25 December 2026, still a goal.** The data are chosen and nothing is trained. The preview with Cohere is measured first (pull request #33). Every run on a GPU needs the owner's approval.
 
 ## 1. Why, and why not
 
@@ -10,7 +10,7 @@ The model for live text, [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvi
 
 - The gap is real, so there is something to learn.
 - It is also so large that training cannot close it: 10% fewer errors would mean about 19.5%. **The result would be a better preview and a clean experiment, not a better final text.**
-- My recommendation is therefore to measure the simpler way first: Cohere itself, run again every second while somebody speaks. If that works on a free T4, this training is not needed for the product.
+- My recommendation is therefore to measure the simpler way first: Cohere itself, run again every second while somebody speaks. If that works on a free T4, the product does not need this training for live text. It stays a goal of the project for its own sake: a Polish fine-tuning that holds on unknown speakers, which E1 did not reach. The target (streaming model, or the short words of the reference) is then chosen again.
 
 ## 2. The data
 
