@@ -1,7 +1,8 @@
 """Why is Turkish slow without a GPU, and what would make it fast without more invented text?
 
-In the voice trial, one Turkish recording took 17 to 21 s and typing became "Altyazı M.K.". Whisper
-always computes a window of 30 s, also for one word. This script measures, on one processor:
+In the voice trial, one Turkish recording took 17 to 21 s and typing became the name of a subtitle
+maker. Whisper always computes a window of 30 s, also for one word. This script measures, on a
+processor:
 
 - ``bitig-…``: the model of the product in CTranslate2, in 32 or 8 bits, with the whole window
   (``30``) or only as much as the recording needs (``fit``)
@@ -168,7 +169,7 @@ def whisper_cpp(form: str, window: str) -> Callable[[Audio], Result]:
         context = math.ceil(window_seconds(audio, window) * 50)
         command = [program, "-m", path, "-f", str(wav), "-l", "tr", "-t", str(THREADS)]
         command += ["-bs", "1", "-bo", "1", "-nf", "-nt", "-ac", str(context)]
-        done = subprocess.run(command, capture_output=True, check=True)
+        done = subprocess.run(command, capture_output=True, check=True)  # noqa: S603
         log = done.stderr.decode("utf-8", "replace")
         times = {n: float(v) / 1000 for n, v in re.findall(r"(\w+) time =\s+([\d.]+) ms", log)}
         return {
