@@ -90,7 +90,7 @@ def client(transcriber: ScriptedTranscriber, detector: _Detector) -> Iterator[_C
 
 
 def test_the_page_and_its_files_are_served_with_a_strict_policy(client: _Client) -> None:
-    for path, part in (("/", "<main>"), ("/app.js", "getUserMedia"), ("/texts.js", "TEXTS")):
+    for path, part in (("/", "<main id="), ("/app.js", "getUserMedia"), ("/texts.js", "TEXTS")):
         status, content, headers = client.ask("GET", path)
         assert status == 200
         assert part in content
@@ -421,9 +421,13 @@ def test_the_command_loads_the_tagger_only_on_request(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     served: list[TranscriptionServer] = []
+
+    def serve(server: TranscriptionServer) -> None:
+        served.append(server)
+
     monkeypatch.setattr(cli, "_load_transcriber", lambda *_: ScriptedTranscriber([]))
     monkeypatch.setattr(SileroDetector, "load", lambda _: _Detector())
-    monkeypatch.setattr(TranscriptionServer, "serve_forever", served.append)
+    monkeypatch.setattr(TranscriptionServer, "serve_forever", serve)
     monkeypatch.setitem(sys.modules, "gliner2", None)  # not installed
     argv = ["serve", "--route", "pl=large-v3", "--port", "0"]
     assert cli.main(argv) == cli.EXIT_OK

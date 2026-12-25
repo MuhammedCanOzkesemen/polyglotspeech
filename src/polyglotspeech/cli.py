@@ -1358,6 +1358,7 @@ def _codespace_hosts(port: int) -> list[str]:
 
 
 def _serve(args: argparse.Namespace) -> int:
+    from polyglotspeech.entities import ACCEPTED_LANGUAGES, GlinerTagger
     from polyglotspeech.pipeline import (
         DETECTION_SETTINGS,
         DetectionMode,
@@ -1365,7 +1366,6 @@ def _serve(args: argparse.Namespace) -> int:
         SoundCheck,
         SpeechPipeline,
     )
-    from polyglotspeech.entities import ACCEPTED_LANGUAGES, GlinerTagger
     from polyglotspeech.web.server import LOCAL_HOSTS, TranscriptionServer
 
     route = _usable_route(args)

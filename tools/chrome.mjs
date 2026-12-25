@@ -9,7 +9,7 @@ export async function startChrome(path, flags) {
   const chrome = spawn(path, ["--headless=new", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "--no-first-run", ...flags]);
   const endpoint = await new Promise((done, failed) => {
     let text = "";
-    setTimeout(() => failed(new Error(`Chrome did not start: ${text}`)), 20_000).unref();
+    setTimeout(() => failed(new Error(`Chrome did not start: ${text}`)), 60_000).unref();
     chrome.on("error", failed);
     chrome.stderr.on("data", (data) => { text += data; const found = /ws:\/\/\S+/.exec(text); if (found) done(found[0]); });
   });
