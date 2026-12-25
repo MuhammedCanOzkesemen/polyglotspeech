@@ -17,6 +17,7 @@ chosen on the words and sounds of the earlier study ("choose") and confirmed on 
     python scripts/microphone_study.py texts pl|en MICROPHONE REPORT.jsonl
     python scripts/microphone_study.py gate pl|en MICROPHONE,... REPORT.jsonl
     python scripts/microphone_study.py tag tiny|small|base pl|en MICROPHONE,... REPORT.jsonl
+    python scripts/microphone_study.py fit FOLDER
     python scripts/microphone_study.py compare FOLDER SUMMARY.json
 """
 
@@ -64,6 +65,7 @@ from polyglotspeech.eval.conditions import add_room
 from polyglotspeech.eval.robustness import Audio
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.audio import AudioLimits, read_recording, resample
+from polyglotspeech.pipeline.soundcheck import features
 from polyglotspeech.pipeline.speech import (
     DETECTION_SETTINGS,
     DetectionMode,
@@ -94,6 +96,7 @@ CED = {
         "6c64f5ae637788ad51e138fdaaa4a49686b4eb91",
     ),
 }
+KEEP = 0.98  # of the short words that the detector hears, before any other loss
 LEVEL = -20.0  # dBFS: the classifier hears every clip equally loud, as the detector does
 # Level of the speech in dBFS, and how far the room is below it in dB.
 SIMULATED = {"headset": (-30, 30), "laptop": (-42, 20), "telephone": (-30, 20), "far": (-45, 12)}
@@ -325,6 +328,33 @@ def tag(size: str, code: str, microphones: list[str], output: Path) -> None:
     output.write_text("".join(lines), encoding="utf-8")
 
 
+def fit(folder: Path) -> None:
+    """Weights and limit of the sound check, from the clips to choose with, in both languages."""
+    rows = [
+        json.loads(line)
+        for path in sorted(folder.rglob("*.jsonl"))
+        for line in path.read_text("utf-8").splitlines()
+    ]
+    rows = [row for row in rows if row["set"] == "choose"]
+    found = np.array([features(r["probability"], r["alone"], r["around"]) for r in rows])
+    word = np.array([row["kind"] == "word" for row in rows])
+    # Words and sounds count the same, so the constant does not depend on how many there are.
+    share = np.where(word, 0.5 / word.sum(), 0.5 / (~word).sum())
+    mean, scale = found.mean(axis=0), found.std(axis=0)
+    inputs = np.column_stack([(found - mean) / scale, np.ones(len(rows))])
+    weights = np.zeros(inputs.shape[1])
+    for _ in range(5000):
+        error = 1 / (1 + np.exp(-inputs @ weights)) - word
+        weights -= inputs.T @ (share * error) + 0.001 * np.append(weights[:-1], 0)
+    plain = weights[:-1] / scale
+    constant = weights[-1] - float(plain @ mean)
+    scores = found @ plain + constant
+    limit = float(np.quantile(scores[word], 1 - KEEP))
+    print(f"FIT {word.sum()} words, {(~word).sum()} sounds")
+    print("FIT weights", plain.round(4).tolist(), "constant", round(constant, 4))
+    print(f"FIT limit {limit:.4f}, sounds above it {np.mean(scores[~word] >= limit):.3f}")
+
+
 def texts(code: str, microphone: str, output: Path) -> None:
     language = Language(code)
     passed, kept = short_clips(language, microphone)
@@ -402,6 +432,8 @@ def main() -> int:
         texts(rest[0], rest[1], Path(rest[2]))
     elif task == "gate":
         gate(rest[0], rest[1].split(","), Path(rest[2]))
+    elif task == "fit":
+        fit(Path(rest[0]))
     elif task == "tag":
         tag(rest[0], rest[1], rest[2].split(","), Path(rest[3]))
     else:

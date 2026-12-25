@@ -5,7 +5,7 @@ name: Speech gate study
 on:
   workflow_dispatch:
   pull_request:
-    types: [opened, reopened, ready_for_review, synchronize]
+    types: [opened, reopened, ready_for_review]
     paths:
       - "scripts/microphone_study.py"
       - ".github/workflows/speech-gate.yml"

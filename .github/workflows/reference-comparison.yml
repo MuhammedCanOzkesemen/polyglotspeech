@@ -1,0 +1,94 @@
+# The system of the voice trial, the second look and the sound check on the same new recordings.
+# Public data and no training.
+name: Reference comparison
+
+on:
+  workflow_dispatch:
+  # Not on every push: it takes half an hour on many machines.
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    paths:
+      - "scripts/reference_comparison.py"
+      - ".github/workflows/reference-comparison.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reference-comparison-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+        microphone: [headset, laptop, telephone, far, sentences]
+        include:
+          - { language: pl, microphone: massive }
+          - { language: en, microphone: ami-headset }
+          - { language: en, microphone: ami-table }
+          - { language: en, microphone: edacc }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Transcribe with every system
+        run: >-
+          uv run --no-sync python scripts/reference_comparison.py run ${{ matrix.language }} ${{ matrix.microphone }}
+          report/${{ matrix.language }}-${{ matrix.microphone }}.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: reference-${{ matrix.language }}-${{ matrix.microphone }}
+          path: report
+
+  compare:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Repeat the choice of the weights
+        run: uv run --no-sync python scripts/microphone_study.py fit results/sound-check-choice
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: reference-*
+          path: rows
+
+      - name: Compare
+        run: uv run --no-sync python scripts/reference_comparison.py compare rows report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: summary
+          path: report
