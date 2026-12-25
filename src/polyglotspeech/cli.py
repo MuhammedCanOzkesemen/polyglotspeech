@@ -38,12 +38,14 @@ from polyglotspeech.asr.engines import (
     CTRANSLATE2,
     ENGINE_FILES,
     ENGINES,
+    INT8,
     TRANSFORMERS,
     CTranslate2Transcriber,
     has_files,
     load_engine,
 )
 from polyglotspeech.asr.router import LanguageRouter
+from polyglotspeech.asr.small import SMALL_MODELS, load_small
 from polyglotspeech.asr.whisper import (
     ADAPTER_SUBFOLDER,
     FP16,
@@ -148,13 +150,15 @@ class Choice:
 
     name: str
     engine: str = TRANSFORMERS
+    precision: str | None = None  # None: the default of the device
 
     @property
     def model(self) -> ModelSpec:
         return MODELS[self.name]
 
     def __str__(self) -> str:
-        return self.name if self.engine == TRANSFORMERS else f"{self.name}@{self.engine}"
+        engine = "" if self.engine == TRANSFORMERS else f"@{self.engine}"
+        return self.name + engine + (f":{self.precision}" if self.precision else "")
 
 
 # The names in polyglotspeech.pipeline.speech, which is imported only when needed.
@@ -213,13 +217,24 @@ def _route(value: str) -> tuple[Language, Choice]:
     code, _, choice = value.partition("=")
     language = parse_language(code)
     model, _, engine = choice.partition("@")
+    engine, _, precision = engine.partition(":")
     if model not in MODELS:
         raise argparse.ArgumentTypeError(f"unknown model {model!r}, expected {', '.join(MODELS)}")
     if engine and engine not in ENGINES:
         raise argparse.ArgumentTypeError(
             f"unknown engine {engine!r}, expected {', '.join(ENGINES)}"
         )
-    return language, Choice(model, engine or TRANSFORMERS)
+    if precision and (engine, precision) != (CTRANSLATE2, INT8):
+        raise argparse.ArgumentTypeError(f"only '@{CTRANSLATE2}:{INT8}' names a precision")
+    return language, Choice(model, engine or TRANSFORMERS, precision or None)
+
+
+def _gate(value: str) -> tuple[Language, str]:
+    code, _, name = value.partition("=")
+    language = parse_language(code)
+    if name not in SMALL_MODELS or language is not Language.TURKISH:
+        raise argparse.ArgumentTypeError(f"expected tr= and one of {', '.join(SMALL_MODELS)}")
+    return language, name
 
 
 def _add_model_options(parser: argparse.ArgumentParser) -> None:
@@ -271,7 +286,7 @@ def _add_models(parser: argparse.ArgumentParser) -> None:
         type=_route,
         action="append",
         required=True,
-        metavar="LANG=MODEL[@ENGINE]",
+        metavar="LANG=MODEL[@ENGINE[:int8]]",
         help="the model that transcribes a language; repeat it for every language",
     )
     parser.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
@@ -514,6 +529,14 @@ def _build_parser() -> argparse.ArgumentParser:
         "serve", help="a page with a microphone button on this computer (needs [asr])"
     )
     _add_models(serve)
+    serve.add_argument(
+        "--gate",
+        type=_gate,
+        action="append",
+        default=[],
+        metavar="tr=SMALL_MODEL",
+        help="a small model that decides whether a short sound contains words at all",
+    )
     serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
     serve.add_argument("--port", type=int, default=8000)
 
@@ -575,6 +598,10 @@ def _load_transcriber(
     return WhisperTranscriber.from_pretrained(
         model, device=device, adapter=adapter, precision=precision
     )
+
+
+def _load_choice(device: str | None, choice: Choice) -> Transcriber:
+    return _load_transcriber(device, None, choice.model, choice.precision, choice.engine)
 
 
 def _supported_languages(model: str) -> tuple[Language, ...]:
@@ -1144,7 +1171,7 @@ def _memory(args: argparse.Namespace) -> int:
 
     # Every model stays loaded, as in a running service.
     models = {
-        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        choice: _load_choice(args.device, choice)
         for choice in dict.fromkeys(route.values())
     }
     device = next(iter(models.values())).device
@@ -1201,7 +1228,7 @@ def _system(args: argparse.Namespace) -> int:
     models = {}
     for choice in dict.fromkeys(route.values()):
         started = time.perf_counter()
-        models[choice] = _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        models[choice] = _load_choice(args.device, choice)
         load_seconds[str(choice)] = time.perf_counter() - started
     started = time.perf_counter()
     detector = SileroDetector.load()
@@ -1258,7 +1285,7 @@ def _wrong_language(args: argparse.Namespace) -> int:
         return [Request.from_audio(sample.audio, language).recording for sample in samples]
 
     right, wrong = recordings(selected), recordings(args.spoken)
-    transcriber = _load_transcriber(args.device, None, choice.model, None, choice.engine)
+    transcriber = _load_choice(args.device, choice)
     pipeline = SpeechPipeline(transcriber, SileroDetector.load())
     result = wrong_language_report(pipeline, selected, right, wrong)
     device = transcriber.device
@@ -1296,7 +1323,7 @@ def _microphone(args: argparse.Namespace) -> int:
         print("error: no --route for the languages of the recordings", file=sys.stderr)
         return EXIT_USAGE_ERROR
     models = {
-        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        choice: _load_choice(args.device, choice)
         for choice in dict.fromkeys(route.values())
     }
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
@@ -1335,12 +1362,14 @@ def _serve(args: argparse.Namespace) -> int:
     if route is None:
         return EXIT_USAGE_ERROR
     models = {
-        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        choice: _load_choice(args.device, choice)
         for choice in dict.fromkeys(route.values())
     }
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
     detector = SileroDetector.load(DETECTION_SETTINGS[DetectionMode.ANSWERS])
-    pipeline = SpeechPipeline(router, detector)
+    # The router lets one request at a time use a model.
+    gates = {language: LanguageRouter({language: load_small(name)}) for language, name in args.gate}
+    pipeline = SpeechPipeline(router, detector, gates=gates)
     with TranscriptionServer((args.host, args.port), pipeline, list(route)) as server:
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:
