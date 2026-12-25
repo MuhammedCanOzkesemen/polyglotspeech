@@ -66,3 +66,16 @@ def test_the_decision_follows_from_the_stored_classes() -> None:
     assert (against, in_favour) == (49, 60)
     assert against < total / 2 < in_favour
     assert all(set(place) <= {"command", "class", "or", "words"} for place in places)
+
+
+def test_neither_repair_met_the_rule_that_was_fixed_before() -> None:
+    folder = Path(__file__).resolve().parents[1] / "results" / "short-commands-confirmation-9c9a8eb"
+    result = json.loads((folder / "summary.json").read_text("utf-8"))
+    speech, sounds = result["sets"]["deciding"], result["sets"]["sounds"]
+    for name in ("loudness", "retry", "both"):
+        assert result["verdicts"][name]["answer"] == "rejected"
+        assert speech[name]["difference_in_right_percent"][0] <= 0  # no benefit was shown
+        assert speech[name]["right"] == speech["reference"]["right"] + (
+            speech[name]["won"] - speech[name]["lost"]
+        )
+        assert sounds[name]["with_text"] > sounds["reference"]["with_text"]

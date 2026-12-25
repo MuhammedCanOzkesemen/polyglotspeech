@@ -2,6 +2,8 @@
 
 Measured on 25 December 2026 on GitHub Actions, commit `58ef316`. No training, no test split. The product is not changed. Method, classes and rule were fixed before: [short-commands.md](short-commands.md). [Numbers and classes](../results/short-commands-58ef316), without texts.
 
+> **Later on the same day:** the two repairs of section 3 were [measured on 1,859 other recordings](short-commands-confirmation.md) and **not confirmed**. The text below is kept as it was written before.
+
 ## 1. Answer
 
 1. **The product writes 281 of 360 commands exactly right (78%).** 112 of 901 words are wrong: 12.4% (95%: 9.6 to 15.5).
