@@ -174,9 +174,7 @@ def measure(row: Row, final: Row, wait: float = 0.0, gate: bool = True) -> Row:
     during = [state for state in shown if state.at <= end] or shown[:1]
     first, first_fixed = first_time(shown), first_time(shown, fixed=True)
     right = [
-        state.at
-        for state in shown
-        if state.words and last_text and state.words[0] == last_text[0]
+        state.at for state in shown if state.words and last_text and state.words[0] == last_text[0]
     ]
     fixed = shown[-1].words[: shown[-1].fixed] if shown else ()
     own = row.get("own_text")  # the streaming model alone, as in scripts/streaming_study.py
