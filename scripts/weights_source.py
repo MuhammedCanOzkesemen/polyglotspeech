@@ -48,7 +48,14 @@ def main() -> int:
     total = sum(values.size for values in published.values())
     print(f"32 bits: {len(found)} of {len(published)} tensors equal, {size / total:.4%} of values")
     for name in sorted(set(published) - set(found)):
-        print("  without an equal:", name, published[name].shape)
+        values = published[name]
+        print("  without an equal:", name, values.shape)
+        # The table of positions grows with the longest sound that the converted file accepts.
+        for other, candidate in ours.items():
+            if candidate.ndim == values.ndim and candidate.shape[:-1] == values.shape[:-1]:
+                shared = min(candidate.shape[-1], values.shape[-1])
+                far = np.abs(candidate[..., :shared] - values[..., :shared]).max()
+                print("    like", other, candidate.shape, f"largest difference {far:.6f}")
 
     small = tensors("model.int8.onnx")
     equal = rounded = 0
@@ -61,6 +68,8 @@ def main() -> int:
             continue
         scale, zero = small[f"{name}_scale"], small[f"{name}_zero_point"].astype(np.int32)
         restored = (small[f"{name}_quantized"].astype(np.int32) - zero) * scale
+        if restored.shape != values.shape:
+            restored = restored.T
         rounded += bool(np.abs(restored - values).max() <= 0.51 * np.max(scale))
     print(f"8 bits: {equal} tensors equal, {rounded} equal after rounding")
     return 0 if found and size / total > 0.99 else 1
