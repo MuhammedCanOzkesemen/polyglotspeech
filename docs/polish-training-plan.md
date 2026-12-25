@@ -32,7 +32,7 @@ Chosen by [polish_training_data.py](../scripts/polish_training_data.py) from tex
 
 **What the data cannot do.** (1) MLS has few voices: only its text and sound are varied. (2) FLEURS publishes no speakers for Polish, so a voice could be in its training and validation part. FLEURS therefore decides nothing. (3) **Single words are missing**, although they are the known weakness. Common Voice has them (CC0), but the download now needs an account at Mozilla. That is the owner's decision; without it, short phrases are cut at pauses that the voice detection finds.
 
-(4) MLS dev is no independent domain here: four of its books also have chapters in the training part, read by other people.
+(4) MLS dev is no independent domain here: three of its four books are also in the training part of MLS, read by other people. No text is shared.
 
 ## 3. What is different from E1
 
