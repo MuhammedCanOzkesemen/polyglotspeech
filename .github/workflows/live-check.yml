@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "scripts/live_study.py"
+      - "scripts/new_recordings.py"
       - "src/polyglotspeech/eval/live.py"
       - ".github/workflows/live-check.yml"
 
@@ -52,3 +53,30 @@ jobs:
         with:
           name: live-check-${{ matrix.language }}
           path: report/summary.json
+
+  confirmation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Print what the new recordings are
+        run: uv run --no-sync python scripts/new_recordings.py
+
+      - name: Measure two of them and compare
+        run: |
+          for system in cohere 560; do
+            uv run --no-sync python scripts/live_study.py run pl "$system" \
+              "report/pl-$system.jsonl" --new --limit 2
+          done
+          uv run --no-sync python scripts/live_study.py compare report report/summary.json

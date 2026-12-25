@@ -4,7 +4,7 @@ Cohere hears the recording from the beginning again and again. Nemotron reads it
 Both get the recordings of scripts/streaming_study.py. The final text always comes from Cohere and
 is the one of today. Public validation data, no training. Plan and limits: docs/live-preview.md.
 
-    python scripts/live_study.py run pl|en cohere|320|560|1120 REPORT.jsonl [--limit N]
+    python scripts/live_study.py run pl|en cohere|320|560|1120 REPORT.jsonl [--limit N] [--new]
     python scripts/live_study.py compare FOLDER SUMMARY.json
 """
 
@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from new_recordings import PARLIAMENT, new_recordings
 from streaming_study import RATE, Audio, interval, processor_name, recordings, timing
 
 from polyglotspeech.asr.cohere import COHERE_MODELS
@@ -47,6 +48,7 @@ from polyglotspeech.text import normalize
 COHERE = "cohere"
 INTERVALS = (0.5, 1.0, 2.0)
 MAIN_INTERVAL = 1.0  # the one that the limits in docs/live-preview.md are about
+LITTLE_SILENCE = 0.3  # seconds before the first word, see docs/live-confirmation.md
 Row = dict[str, Any]
 
 
@@ -96,7 +98,7 @@ def nemotron_reader(language: Language, delay: int, device: str) -> Callable[[Au
     return read
 
 
-def run(code: str, system: str, output: Path, limit: int | None) -> None:
+def run(code: str, system: str, output: Path, limit: int | None, new: bool = False) -> None:
     import torch
 
     language, device = Language(code), "cuda" if torch.cuda.is_available() else "cpu"
@@ -107,7 +109,8 @@ def run(code: str, system: str, output: Path, limit: int | None) -> None:
         read = nemotron_reader(language, int(system), device)
     loading = time.perf_counter() - begin
     rows: list[Row] = []
-    for number, (name, speaker, said, audio) in enumerate(islice(recordings(language), limit)):
+    source = new_recordings() if new else recordings(language)
+    for number, (name, speaker, said, audio) in enumerate(islice(source, limit)):
         if number == 0:
             read(audio)  # the first call is slower
         reference = normalize(said, language)
@@ -130,6 +133,7 @@ def run(code: str, system: str, output: Path, limit: int | None) -> None:
         "torch": torch.__version__,
         "commit": installed_commit(),
         "limit": limit,
+        "new": new,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     part = output.with_suffix(".part")
@@ -265,7 +269,12 @@ def compare(folder: Path, output: Path) -> None:
             for number, row in found.items():
                 length = "up to 5 s" if row["duration"] <= 5 else "5 to 10 s"
                 length = "over 10 s" if row["duration"] > 10 else length
-                for group in ("all", row["set"], length):
+                members = [row["set"]]
+                if row["set"] != PARLIAMENT:  # reported alone
+                    members += ["all", length]
+                    if row["onset"] < LITTLE_SILENCE:
+                        members.append("little silence")
+                for group in members:
                     groups[group].append(measured[number])
             for group, part in groups.items():
                 result: Row = {"language": language, "system": system, "set": group}
@@ -291,12 +300,15 @@ def main() -> int:
     one.add_argument("system", choices=[COHERE, *map(str, DELAYS)])
     one.add_argument("output", type=Path)
     one.add_argument("--limit", type=int)
+    one.add_argument("--new", action="store_true", help="recordings of the confirmation, Polish")
     both = tasks.add_parser("compare")
     both.add_argument("folder", type=Path)
     both.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.task == "run":
-        run(args.language, args.system, args.output, args.limit)
+        if args.new and args.language != "pl":
+            parser.error("the confirmation is Polish")
+        run(args.language, args.system, args.output, args.limit, args.new)
     else:
         compare(args.folder, args.output)
     return 0

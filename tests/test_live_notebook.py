@@ -44,6 +44,8 @@ def study(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
 class Player:
     """Answers the commands with recordings of 14 words in 7 seconds."""
 
+    counts = {"pl": 400, "en": 280}  # noqa: RUF012 - replaced by the rehearsal of the confirmation
+
     def __init__(self, study: ModuleType, seconds: float = 0.3, broken: str | None = None) -> None:
         self.study = study
         self.seconds = seconds  # that Cohere needs for one attempt
@@ -55,11 +57,12 @@ class Player:
         if arguments[0] == "compare":
             self.study.compare(Path(arguments[1]), Path(arguments[2]))
             return
-        _, language, system, output, *limit = arguments
+        _, language, system, output, *options = arguments
+        limit = "--limit" in options
         self.played.append((language, system))
         if self.broken == f"{language}-{system}" and not limit:
             raise subprocess.CalledProcessError(1, arguments)
-        count = 2 if limit else {"pl": 400, "en": 280}[language]
+        count = 2 if limit else self.counts[language]
         wrong = round(known[language][system] / 100 * count * len(SAID))
         machine = {"device": "Tesla T4", "precision": "fp16", "commit": self.commit}
         lines = []
@@ -86,10 +89,12 @@ class Player:
         return {"states": states, "blocks": [0.05] * 14, "own_text": " ".join(words)}
 
 
-def _run(player: Player, monkeypatch: pytest.MonkeyPatch, folder: Path) -> dict[str, Any]:
+def _run(
+    player: Player, monkeypatch: pytest.MonkeyPatch, folder: Path, name: str = "live_preview"
+) -> dict[str, Any]:
     """Execute every code cell in order and return what the notebook proposes."""
     folder.mkdir(exist_ok=True)
-    notebook = json.loads((ROOT / "notebooks" / "live_preview.ipynb").read_text("utf-8"))
+    notebook = json.loads((ROOT / "notebooks" / f"{name}.ipynb").read_text("utf-8"))
     cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
     pinned = re.search(r'^COMMIT = "([0-9a-f]{40})"$', cells[0], re.MULTILINE)
     assert pinned is not None
@@ -106,7 +111,7 @@ def _run(player: Player, monkeypatch: pytest.MonkeyPatch, folder: Path) -> dict[
     for number, source in enumerate(cells):
         exec(compile(source, f"cell {number}", "exec"), variables)  # noqa: S102 - our own code
     result: dict[str, Any] = json.loads(
-        (folder / "live-preview-report" / "proposal.json").read_text("utf-8")
+        (folder / f"{name.replace('_', '-')}-report" / "proposal.json").read_text("utf-8")
     )
     return result
 
