@@ -1,0 +1,57 @@
+# Why a silent recording becomes a word, and what a rule against it would cost in short answers.
+# Public data, no training, and a CPU is enough.
+name: Silence study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/silence_study.py"
+      - ".github/workflows/silence.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: silence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [signals rooms, signals pl, signals tr, signals en, signals ami-table, signals edacc, texts pl, texts tr, texts en]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        if: startsWith(matrix.task, 'texts')
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Run the study
+        run: >-
+          uv run --no-sync python scripts/silence_study.py ${{ matrix.task }} report/report.jsonl
+
+      - name: Name the report
+        id: name
+        run: echo "name=$(echo '${{ matrix.task }} ${{ strategy.job-index }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: silence-${{ steps.name.outputs.name }}
+          path: report
