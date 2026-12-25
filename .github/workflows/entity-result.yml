@@ -1,0 +1,89 @@
+# The one measurement on the second half of the speakers (docs/entities-plan.md, section 6). Public
+# validation data and no training. Transcripts stay in short-lived artifacts.
+name: Entity result
+
+on:
+  workflow_dispatch:
+  # A pull request compares all of its changes, so the measurement itself needs the label.
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: entity-result-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transcribe:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'measure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Transcribe a quarter of the second half
+        run: >
+          uv run --no-sync python scripts/entity_study.py transcribe ${{ matrix.language }}
+          ${{ matrix.part }} 4 "transcripts/${{ matrix.language }}-${{ matrix.part }}.jsonl"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: transcripts-${{ matrix.language }}-${{ matrix.part }}
+          path: transcripts
+          retention-days: 3
+
+  report:
+    needs: transcribe
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: |
+          uv sync --locked --extra asr --no-dev
+          uv pip install --requirement requirements/entities.txt
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: transcripts-${{ matrix.language }}-*
+          path: transcripts
+          merge-multiple: true
+
+      - name: Compare with the marks of people
+        run: >
+          uv run --no-sync python scripts/entity_study.py report ${{ matrix.language }}
+          results/entity-choice transcripts "result/${{ matrix.language }}.json"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: result-${{ matrix.language }}
+          path: result

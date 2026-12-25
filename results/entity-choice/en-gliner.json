@@ -1,0 +1,722 @@
+{
+ "language": "en",
+ "model": "gliner",
+ "best": {
+  "setting": {
+   "labels": "described",
+   "threshold": 0.8
+  },
+  "main": {
+   "precision": 0.704,
+   "recall": 0.794,
+   "f1": 0.746,
+   "marked": 287
+  },
+  "person": {
+   "precision": 0.47,
+   "recall": 0.839,
+   "f1": 0.603,
+   "marked": 56
+  },
+  "place": {
+   "precision": 0.844,
+   "recall": 0.833,
+   "f1": 0.839,
+   "marked": 78
+  },
+  "date": {
+   "precision": 0.789,
+   "recall": 0.758,
+   "f1": 0.773,
+   "marked": 153
+  },
+  "time": {
+   "precision": 0.736,
+   "recall": 0.6,
+   "f1": 0.661,
+   "marked": 65
+  },
+  "organisation": {
+   "precision": 0.55,
+   "recall": 0.478,
+   "f1": 0.512,
+   "marked": 23
+  }
+ },
+ "all": [
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.2
+   },
+   "main": {
+    "precision": 0.494,
+    "recall": 0.801,
+    "f1": 0.611,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.31,
+    "recall": 0.857,
+    "f1": 0.455,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.489,
+    "recall": 0.821,
+    "f1": 0.612,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.656,
+    "recall": 0.771,
+    "f1": 0.709,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.519,
+    "recall": 0.646,
+    "f1": 0.575,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.32,
+    "recall": 0.696,
+    "f1": 0.438,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.3
+   },
+   "main": {
+    "precision": 0.53,
+    "recall": 0.801,
+    "f1": 0.638,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.358,
+    "recall": 0.857,
+    "f1": 0.505,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.516,
+    "recall": 0.821,
+    "f1": 0.634,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.67,
+    "recall": 0.771,
+    "f1": 0.717,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.568,
+    "recall": 0.646,
+    "f1": 0.604,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.364,
+    "recall": 0.696,
+    "f1": 0.478,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.4
+   },
+   "main": {
+    "precision": 0.564,
+    "recall": 0.798,
+    "f1": 0.661,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.392,
+    "recall": 0.839,
+    "f1": 0.534,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.552,
+    "recall": 0.821,
+    "f1": 0.66,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.694,
+    "recall": 0.771,
+    "f1": 0.731,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.6,
+    "recall": 0.646,
+    "f1": 0.622,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.357,
+    "recall": 0.652,
+    "f1": 0.462,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.5
+   },
+   "main": {
+    "precision": 0.592,
+    "recall": 0.794,
+    "f1": 0.679,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.423,
+    "recall": 0.839,
+    "f1": 0.563,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.583,
+    "recall": 0.808,
+    "f1": 0.677,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.711,
+    "recall": 0.771,
+    "f1": 0.74,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.631,
+    "recall": 0.631,
+    "f1": 0.631,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.375,
+    "recall": 0.652,
+    "f1": 0.476,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.6
+   },
+   "main": {
+    "precision": 0.62,
+    "recall": 0.794,
+    "f1": 0.696,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.448,
+    "recall": 0.839,
+    "f1": 0.584,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.612,
+    "recall": 0.808,
+    "f1": 0.696,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.738,
+    "recall": 0.771,
+    "f1": 0.754,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.641,
+    "recall": 0.631,
+    "f1": 0.636,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.375,
+    "recall": 0.652,
+    "f1": 0.476,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.7
+   },
+   "main": {
+    "precision": 0.644,
+    "recall": 0.794,
+    "f1": 0.711,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.461,
+    "recall": 0.839,
+    "f1": 0.595,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.649,
+    "recall": 0.808,
+    "f1": 0.72,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.761,
+    "recall": 0.771,
+    "f1": 0.766,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.709,
+    "recall": 0.6,
+    "f1": 0.65,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.359,
+    "recall": 0.609,
+    "f1": 0.452,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.8
+   },
+   "main": {
+    "precision": 0.669,
+    "recall": 0.774,
+    "f1": 0.717,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.464,
+    "recall": 0.804,
+    "f1": 0.588,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.685,
+    "recall": 0.782,
+    "f1": 0.731,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.795,
+    "recall": 0.758,
+    "f1": 0.776,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.68,
+    "recall": 0.523,
+    "f1": 0.591,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.378,
+    "recall": 0.609,
+    "f1": 0.467,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "english",
+    "threshold": 0.9
+   },
+   "main": {
+    "precision": 0.736,
+    "recall": 0.749,
+    "f1": 0.743,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.506,
+    "recall": 0.804,
+    "f1": 0.621,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.855,
+    "recall": 0.756,
+    "f1": 0.803,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.828,
+    "recall": 0.725,
+    "f1": 0.774,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.75,
+    "recall": 0.508,
+    "f1": 0.606,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.5,
+    "recall": 0.565,
+    "f1": 0.531,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.2
+   },
+   "main": {
+    "precision": 0.515,
+    "recall": 0.815,
+    "f1": 0.632,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.316,
+    "recall": 0.857,
+    "f1": 0.462,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.5,
+    "recall": 0.846,
+    "f1": 0.629,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.706,
+    "recall": 0.784,
+    "f1": 0.743,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.483,
+    "recall": 0.662,
+    "f1": 0.558,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.395,
+    "recall": 0.652,
+    "f1": 0.492,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.3
+   },
+   "main": {
+    "precision": 0.564,
+    "recall": 0.815,
+    "f1": 0.667,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.375,
+    "recall": 0.857,
+    "f1": 0.522,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.55,
+    "recall": 0.846,
+    "f1": 0.667,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.719,
+    "recall": 0.784,
+    "f1": 0.75,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.531,
+    "recall": 0.662,
+    "f1": 0.589,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.4,
+    "recall": 0.609,
+    "f1": 0.483,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.4
+   },
+   "main": {
+    "precision": 0.584,
+    "recall": 0.815,
+    "f1": 0.68,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.41,
+    "recall": 0.857,
+    "f1": 0.555,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.564,
+    "recall": 0.846,
+    "f1": 0.677,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.719,
+    "recall": 0.784,
+    "f1": 0.75,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.566,
+    "recall": 0.662,
+    "f1": 0.61,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.394,
+    "recall": 0.565,
+    "f1": 0.464,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.5
+   },
+   "main": {
+    "precision": 0.606,
+    "recall": 0.815,
+    "f1": 0.695,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.436,
+    "recall": 0.857,
+    "f1": 0.578,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.589,
+    "recall": 0.846,
+    "f1": 0.695,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.732,
+    "recall": 0.784,
+    "f1": 0.757,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.583,
+    "recall": 0.646,
+    "f1": 0.613,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.433,
+    "recall": 0.565,
+    "f1": 0.491,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.6
+   },
+   "main": {
+    "precision": 0.626,
+    "recall": 0.812,
+    "f1": 0.707,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.443,
+    "recall": 0.839,
+    "f1": 0.58,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.641,
+    "recall": 0.846,
+    "f1": 0.729,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.736,
+    "recall": 0.784,
+    "f1": 0.759,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.612,
+    "recall": 0.631,
+    "f1": 0.621,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.481,
+    "recall": 0.565,
+    "f1": 0.52,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.7
+   },
+   "main": {
+    "precision": 0.662,
+    "recall": 0.805,
+    "f1": 0.726,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.461,
+    "recall": 0.839,
+    "f1": 0.595,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.717,
+    "recall": 0.846,
+    "f1": 0.776,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.761,
+    "recall": 0.771,
+    "f1": 0.766,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.651,
+    "recall": 0.631,
+    "f1": 0.641,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.522,
+    "recall": 0.522,
+    "f1": 0.522,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.8
+   },
+   "main": {
+    "precision": 0.704,
+    "recall": 0.794,
+    "f1": 0.746,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.47,
+    "recall": 0.839,
+    "f1": 0.603,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.844,
+    "recall": 0.833,
+    "f1": 0.839,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.789,
+    "recall": 0.758,
+    "f1": 0.773,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.736,
+    "recall": 0.6,
+    "f1": 0.661,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.55,
+    "recall": 0.478,
+    "f1": 0.512,
+    "marked": 23
+   }
+  },
+  {
+   "setting": {
+    "labels": "described",
+    "threshold": 0.9
+   },
+   "main": {
+    "precision": 0.744,
+    "recall": 0.728,
+    "f1": 0.736,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.484,
+    "recall": 0.804,
+    "f1": 0.604,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.906,
+    "recall": 0.744,
+    "f1": 0.817,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.855,
+    "recall": 0.693,
+    "f1": 0.765,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.756,
+    "recall": 0.523,
+    "f1": 0.618,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.714,
+    "recall": 0.435,
+    "f1": 0.541,
+    "marked": 23
+   }
+  }
+ ],
+ "sentences": 882,
+ "seconds": 279.8
+}

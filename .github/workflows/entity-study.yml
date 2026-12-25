@@ -1,0 +1,96 @@
+# Chooses labels and thresholds of the taggers on the first half of the speakers, and tries the
+# whole measurement on a few of their recordings. The second half is not read here.
+name: Entity study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/entity_study.py"
+      - "src/polyglotspeech/entities.py"
+      - "requirements/entities.txt"
+      - ".github/workflows/entity-study.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: entity-study-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: pl, model: words }
+          - { language: pl, model: herbert }
+          - { language: pl, model: gliner }
+          - { language: en, model: words }
+          - { language: en, model: bert }
+          - { language: en, model: gliner }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the tagger
+        if: matrix.model == 'gliner'
+        run: uv pip install --requirement requirements/entities.txt
+
+      - name: Choose on the first half of the speakers
+        run: >
+          uv run --no-sync python scripts/entity_study.py choose ${{ matrix.language }}
+          ${{ matrix.model }} "choice/${{ matrix.language }}-${{ matrix.model }}.json"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: choice-${{ matrix.language }}-${{ matrix.model }}
+          path: choice
+
+  try:
+    needs: choose
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: |
+          uv sync --locked --extra asr --no-dev
+          uv pip install --requirement requirements/entities.txt
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: choice-${{ matrix.language }}-*
+          path: choices
+          merge-multiple: true
+
+      - name: Transcribe a few recordings and report
+        run: |
+          uv run --no-sync python scripts/entity_study.py transcribe ${{ matrix.language }} 0 1 \
+            "transcripts/${{ matrix.language }}-0.jsonl" --trial 20
+          uv run --no-sync python scripts/entity_study.py report ${{ matrix.language }} \
+            choices transcripts result/trial.json --trial
