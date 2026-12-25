@@ -49,7 +49,12 @@ def test_the_longest_piece_is_heard_alone_and_with_its_surroundings() -> None:
 
 def test_very_short_sounds_are_filled_up_for_the_network() -> None:
     heard: list[int] = []
-    SoundCheck(lambda audio: heard.append(audio.size) or {}).classes(_audio(0.1))
+
+    def classify(audio: Audio) -> dict[str, float]:
+        heard.append(audio.size)
+        return {}
+
+    SoundCheck(classify).classes(_audio(0.1))
     assert heard == [RATE // 4]
 
 

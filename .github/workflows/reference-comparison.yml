@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   # Not on every push: it takes half an hour on many machines.
   pull_request:
-    types: [opened, reopened, ready_for_review, synchronize]
+    types: [opened, reopened, ready_for_review]
     paths:
       - "scripts/reference_comparison.py"
       - ".github/workflows/reference-comparison.yml"
