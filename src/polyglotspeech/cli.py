@@ -23,7 +23,10 @@ import argparse
 import heapq
 import json
 import logging
+import os
 import re
+import signal
+import socket
 import sys
 import time
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
@@ -524,6 +527,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
     serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument(
+        "--allow-host",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="name under which the page may be opened, besides localhost; can be repeated",
+    )
 
     training = commands.add_parser(
         "train",
@@ -1330,6 +1340,13 @@ def _microphone(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _codespace_hosts(port: int) -> list[str]:
+    """The private address that GitHub gives to a port of a codespace."""
+    name = os.environ.get("CODESPACE_NAME")
+    domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
+    return [f"{name}-{port}.{domain}"] if name and domain else []
+
+
 def _serve(args: argparse.Namespace) -> int:
     from polyglotspeech.pipeline import (
         DETECTION_SETTINGS,
@@ -1338,15 +1355,31 @@ def _serve(args: argparse.Namespace) -> int:
         SoundCheck,
         SpeechPipeline,
     )
-    from polyglotspeech.web.server import TranscriptionServer
+    from polyglotspeech.web.server import LOCAL_HOSTS, TranscriptionServer
 
     route = _usable_route(args)
     if route is None:
         return EXIT_USAGE_ERROR
-    models = {
-        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
-        for choice in dict.fromkeys(route.values())
-    }
+    address = (args.host, args.port)
+    try:
+        socket.create_server(address).close()  # before some minutes of loading
+    except OSError as error:
+        print(f"error: cannot listen on {args.host}:{args.port}: {error.strerror}", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if args.host not in LOCAL_HOSTS:
+        print(
+            "warning: others can reach this address. The product has no login and no encryption.",
+            file=sys.stderr,
+        )
+    try:
+        models = {
+            choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+            for choice in dict.fromkeys(route.values())
+        }
+    except (OSError, ImportError) as error:
+        print(f"error: a model cannot be loaded: {error}", file=sys.stderr)
+        print("The first start needs the internet and about 10 GB of disk.", file=sys.stderr)
+        return EXIT_DATA_ERROR
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
     settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
     sound_check = None
@@ -1356,8 +1389,9 @@ def _serve(args: argparse.Namespace) -> int:
     detector = SileroDetector.load(settings)
     pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
     names = {language: choice.model.repo_id for language, choice in route.items()}
-    address = (args.host, args.port)
-    with TranscriptionServer(address, pipeline, list(route), models=names) as server:
+    hosts = [*args.allow_host, *_codespace_hosts(args.port)]
+    with TranscriptionServer(address, pipeline, list(route), models=names, hosts=hosts) as server:
+        signal.signal(signal.SIGTERM, signal.default_int_handler)  # what a container sends
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:
             server.serve_forever()
