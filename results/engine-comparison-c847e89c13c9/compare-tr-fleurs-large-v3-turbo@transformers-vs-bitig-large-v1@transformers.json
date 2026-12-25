@@ -1,0 +1,615 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "environment_differences": {},
+  "long_audio_difference": null,
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.059008509064002956,
+      "low": 0.046609991054349584,
+      "high": 0.07223231448539677
+    },
+    "candidate": {
+      "estimate": 0.07639659637439881,
+      "low": 0.05984759753825788,
+      "high": 0.09492032337703216
+    },
+    "difference": {
+      "estimate": 0.017388087310395855,
+      "low": 0.007750187779522247,
+      "high": 0.02776257879045336
+    },
+    "relative_change": {
+      "estimate": 0.2946708463949843,
+      "low": 0.13201287128712877,
+      "high": 0.4800030581039755
+    },
+    "conclusion": "worse",
+    "clusters": 144,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.01709739585907002,
+      "low": 0.012529127198009157,
+      "high": 0.02241458933878989
+    },
+    "candidate": {
+      "estimate": 0.022261204724020357,
+      "low": 0.015831065990021227,
+      "high": 0.029591362490636642
+    },
+    "difference": {
+      "estimate": 0.0051638088649503385,
+      "low": -5.1515610921304746e-05,
+      "high": 0.011153424597654673
+    },
+    "relative_change": {
+      "estimate": 0.30202312138728327,
+      "low": -0.003114239116699079,
+      "high": 0.7245874784523043
+    },
+    "conclusion": "inconclusive",
+    "clusters": 144,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.059008509064002956,
+      "cer": 0.01709739585907002,
+      "substitution_rate": 0.04458009618941916,
+      "deletion_rate": 0.008509064002959674,
+      "insertion_rate": 0.0059193488716241215,
+      "substitution_categories": {
+        "number": 28,
+        "diacritics": 13,
+        "ending": 32,
+        "similar": 103,
+        "other": 65
+      },
+      "word_boundary_errors": 34,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "artırabilir",
+          "hypothesis": "arttırabilir",
+          "count": 3
+        },
+        {
+          "reference": "aucklandın",
+          "hypothesis": "aucklandun",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "g",
+          "hypothesis": "gyi",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "kuzey",
+          "hypothesis": "kuzeydoğusunda",
+          "count": 3
+        },
+        {
+          "reference": "manta",
+          "hypothesis": "mantadır",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "ortadoğuya",
+          "hypothesis": "doğuya",
+          "count": 3
+        },
+        {
+          "reference": "vadide",
+          "hypothesis": "vadede",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yi",
+          "hypothesis": "13",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yurtdışına",
+          "hypothesis": "dışına",
+          "count": 3
+        },
+        {
+          "reference": "yüzyüze",
+          "hypothesis": "yüze",
+          "count": 3
+        },
+        {
+          "reference": "zimbabve",
+          "hypothesis": "zimbabwe",
+          "count": 3
+        },
+        {
+          "reference": "1",
+          "hypothesis": "birinci",
+          "count": 2
+        },
+        {
+          "reference": "1000",
+          "hypothesis": "bininci",
+          "count": 2
+        },
+        {
+          "reference": "7",
+          "hypothesis": "yedinci",
+          "count": 2
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 2
+        },
+        {
+          "reference": "ayriyeten",
+          "hypothesis": "ayrıca",
+          "count": 2
+        },
+        {
+          "reference": "bhajan",
+          "hypothesis": "bajan",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.07639659637439881,
+      "cer": 0.022261204724020357,
+      "substitution_rate": 0.059378468368479466,
+      "deletion_rate": 0.008509064002959674,
+      "insertion_rate": 0.008509064002959674,
+      "substitution_categories": {
+        "number": 55,
+        "diacritics": 11,
+        "ending": 32,
+        "similar": 127,
+        "other": 96
+      },
+      "word_boundary_errors": 29,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 12
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 6
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "metre",
+          "count": 3
+        },
+        {
+          "reference": "amerika",
+          "hypothesis": "abdde",
+          "count": 3
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "beşinci",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "birleşik",
+          "hypothesis": "orta",
+          "count": 3
+        },
+        {
+          "reference": "cezai",
+          "hypothesis": "cezayı",
+          "count": 3
+        },
+        {
+          "reference": "dökümanların",
+          "hypothesis": "dokümanların",
+          "count": 3
+        },
+        {
+          "reference": "eyerden",
+          "hypothesis": "eğerden",
+          "count": 3
+        },
+        {
+          "reference": "eyerler",
+          "hypothesis": "eğerler",
+          "count": 3
+        },
+        {
+          "reference": "eyerleri",
+          "hypothesis": "eğerleri",
+          "count": 3
+        },
+        {
+          "reference": "hükumet",
+          "hypothesis": "hükümet",
+          "count": 3
+        },
+        {
+          "reference": "içerirler",
+          "hypothesis": "içirirler",
+          "count": 3
+        },
+        {
+          "reference": "krezel",
+          "hypothesis": "kresel",
+          "count": 3
+        },
+        {
+          "reference": "kuzey",
+          "hypothesis": "kuzeydoğusunda",
+          "count": 3
+        },
+        {
+          "reference": "maciej",
+          "hypothesis": "masiej",
+          "count": 3
+        },
+        {
+          "reference": "ogarzynska",
+          "hypothesis": "ogarzinska",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "shyama",
+          "hypothesis": "şiyama",
+          "count": 3
+        },
+        {
+          "reference": "wifi",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 43,
+          "reference_words": 417,
+          "baseline_wer": 0.05995203836930456,
+          "candidate_wer": 0.08393285371702638
+        },
+        "8-15 s": {
+          "utterances": 224,
+          "reference_words": 3389,
+          "baseline_wer": 0.05252286810268516,
+          "candidate_wer": 0.06816169961640602
+        },
+        "over 15 s": {
+          "utterances": 70,
+          "reference_words": 1600,
+          "baseline_wer": 0.0725,
+          "candidate_wer": 0.091875
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 44,
+          "reference_words": 863,
+          "baseline_wer": 0.08690614136732329,
+          "candidate_wer": 0.08458864426419467
+        },
+        "without digits": {
+          "utterances": 293,
+          "reference_words": 4543,
+          "baseline_wer": 0.05370900286154524,
+          "candidate_wer": 0.07484041382346467
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 39,
+      "utterances_worse": 89,
+      "utterances_unchanged": 209,
+      "largest_improvements": [
+        {
+          "row_index": 17,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "mallorca mutfağı akdenizdeki benzer bölgelerde olduğu gibi ekmek sebze ve ete özellikle domuz etine dayalıdır ve bütün yemeklerde zeytinyağı kullanır",
+          "baseline": "mallorca mutfağı akdenizdeki benzer bölgelerde olduğu gibi ekmek sebze ve ete dayalıdır ve bütün yemeklerde zeytinyağı kullanır",
+          "candidate": "mallorca mutfağı akdenizdeki benzer bölgelerde olduğu gibi ekmek sebze ve ete özellikle domuz etine dayalıdır ve bütün yemeklerde zeytinyağı kullanır"
+        },
+        {
+          "row_index": 65,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "mallorca mutfağı akdenizdeki benzer bölgelerde olduğu gibi ekmek sebze ve ete özellikle domuz etine dayalıdır ve bütün yemeklerde zeytinyağı kullanır",
+          "baseline": "mallorca mutfağı akdenizdeki benzer bölgelerde olduğu gibi ekmek sebze ve ete dayalıdır ve bütün yemeklerde zeytinyağı kullanılır",
+          "candidate": "mallorca mutfağı akdenizdeki benzer bölgelerde olduğu gibi ekmek sebze ve ete özellikle domuz etine dayalıdır ve bütün yemeklerde zeytinyağı kullanılır"
+        },
+        {
+          "row_index": 130,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "tuzlu su timsahları okyanusta sürekli yaşamazlar birincil yaşam alanları rockhamptonın kuzeyindeki ırmak haliçleridir",
+          "baseline": "tuzlu su timsahları okyanusta sürekli yaşamazlar birincil yaşam alanları rockhamptonun kuzeyindeki ırma kaliçleridir",
+          "candidate": "tuzlu su timsahları okyanusta sürekli yaşamazlar birincil yaşam alanları rockhamptonın kuzeyindeki ırmak haliçleridir"
+        },
+        {
+          "row_index": 209,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "vergi kanunlarını ve eyaletler arası tariflere geçersiz kılma yetkisi de yoktu",
+          "baseline": "vergi kanunlarını ve eyaletlerarası tarifleri geçersiz kılma yetkisi de yoktu",
+          "candidate": "vergi kanunlarını ve eyaletler arası tariflere geçersiz kılma yetkisi de yoktu"
+        },
+        {
+          "row_index": 1,
+          "baseline_errors": 2,
+          "candidate_errors": 0,
+          "reference": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor",
+          "baseline": "japonlar en büyük honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük yedinci adası yapıyor",
+          "candidate": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor"
+        },
+        {
+          "row_index": 21,
+          "baseline_errors": 2,
+          "candidate_errors": 0,
+          "reference": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor",
+          "baseline": "japonlar en büyük honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük yedinci adası yapıyor",
+          "candidate": "japonlar en büyüğü honshu olan 7000 civarında adaya sahiptir ki bu durum japonyayı yeryüzünün en büyük 7 adası yapıyor"
+        },
+        {
+          "row_index": 90,
+          "baseline_errors": 2,
+          "candidate_errors": 0,
+          "reference": "bir organizasyonun yenilikçi olabilmesi için liderliğin bilgi paylaşımı ve şirket içi eğitimleri teşvik etmenin yanı sıra bir inovasyon kültürü de yaratması gerekir",
+          "baseline": "bir organizasyonun yenilikçi olabilmesi için liderliğin bilgi paylaşımı ve şirket içi eğitimleri teşvik etmenin yanı sıra bir inovasyon kültürde yaratması gerekir",
+          "candidate": "bir organizasyonun yenilikçi olabilmesi için liderliğin bilgi paylaşımı ve şirket içi eğitimleri teşvik etmenin yanı sıra bir inovasyon kültürü de yaratması gerekir"
+        },
+        {
+          "row_index": 166,
+          "baseline_errors": 4,
+          "candidate_errors": 2,
+          "reference": "meksikadan arly velasquez erkekler oturuşlu super gyi 15 sırada bitirdi yeni zelandalı adam hall ise erkekler ayakta super gyi 9 sırada bitirdi",
+          "baseline": "meksikadan arly velasquez erkekler oturuşlu süper giyi 15 sırada bitirdi yeni zelandalı adam hall ise erkekler ayakta süper giyi 9 sırada bitirdi",
+          "candidate": "meksikadan arli velazquez erkekler oturuşlu super gyi 15 sırada bitirdi yeni zelandalı adam hall ise erkekler ayakta super gyi 9 sırada bitirdi"
+        },
+        {
+          "row_index": 257,
+          "baseline_errors": 2,
+          "candidate_errors": 0,
+          "reference": "park 19500 km2lik alanı içerir ve her biri farklı bir vahşi hayata destek veren farklı 14 ekobölgeye ayrılmıştır",
+          "baseline": "park 19500 km2lik alanı içerir ve her biri farklı bir vahşi hayata destek veren farklı 14 eko bölgeye ayrılmıştır",
+          "candidate": "park 19500 km2lik alanı içerir ve her biri farklı bir vahşi hayata destek veren farklı 14 ekobölgeye ayrılmıştır"
+        },
+        {
+          "row_index": 317,
+          "baseline_errors": 5,
+          "candidate_errors": 3,
+          "reference": "fakat ormanlar sadece mangrov bataklıkları değildir ganj ovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içerirler",
+          "baseline": "fakat ormanlar sadece mangrove bataklıkları değildir gangeovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarında içerirler",
+          "candidate": "fakat ormanlar sadece mangrove bataklıkları değildir ganju ovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içirirler"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 219,
+          "baseline_errors": 8,
+          "candidate_errors": 15,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engelli kayakçısı maciej kresel ve rehber anna ogarzynska super gyi 13 olarak bitirdi güney koreli jong seok park super g erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı masiej kresel ve redber anna ogarzinska superjiyi 13 olarak bitirdi güney koreli jongsour park superji erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 187,
+          "baseline_errors": 0,
+          "candidate_errors": 5,
+          "reference": "bazı eyerler özellikle de ingiliz eyerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur",
+          "baseline": "bazı eyerler özellikle de ingiliz eyerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur",
+          "candidate": "bazı eğerler özellikle de ingiliz eğerleri düşmekte olan bir binicinin geriye çekmesi ile üzengi derisinin eğerden düşmesine izin veren güvenlik çubukları bulunur"
+        },
+        {
+          "row_index": 250,
+          "baseline_errors": 8,
+          "candidate_errors": 13,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzinska super gyi 13 olarak bitirdi güney koreli jong seok park super g erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı masiej kresel ve rehber anna ogarzinska süperciyi 13 olarak bitirdi güney koreli jong seor park süperci erkekler oturan kategorisini 24 olarak bitirdi"
+        },
+        {
+          "row_index": 110,
+          "baseline_errors": 1,
+          "candidate_errors": 5,
+          "reference": "anakaraya olan uzaklıktan dolayı memeliler yolculuğa çıkamadılar bu da dev kaplumbağayı galapagosta otlayan ana hayvan haline getirdi",
+          "baseline": "anakoraya olan uzaklıktan dolayı memeliler yolculuğa çıkamadılar bu da dev kaplumbağayı galapagosta otlayan ana hayvan haline getirdi",
+          "candidate": "ana korea olan uzaklıktan dolayı memeliler yolculuğa çıkılmadılar bu da dev kaplumbağayı galapagos da otlayan ana hayvan haline getirdi"
+        },
+        {
+          "row_index": 4,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "bazı eyerler özellikle de ingiliz eyerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur",
+          "baseline": "bazı eyerler özellikle de ingiliz eyerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur",
+          "candidate": "bazı eğerler özellikle de ingiliz eğerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eğerden düşmesine izin veren güvenlik çubukları bulunur"
+        },
+        {
+          "row_index": 113,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "amazon altı mile varan genişliğiyle aynı zamanda dünya üzerindeki en geniş nehirdir",
+          "baseline": "amazon 6 milya varan genişliğiyle aynı zamanda dünya üzerindeki en geniş nehirdir",
+          "candidate": "amazon 6 milyon barakın genişliği ile aynı zamanda dünya üzerindeki en geniş nehirdir"
+        },
+        {
+          "row_index": 203,
+          "baseline_errors": 5,
+          "candidate_errors": 8,
+          "reference": "baba shyama 108 tabak chhappan bhog hinduizm inancında tanrıya ikram edilen tatlı meyve kuruyemiş yemek vb oluşan 56 farklı yiyecek sunuldu",
+          "baseline": "baba shiyama 108 tabak shabban bog hinduizm inancında tanrıya ikram edilen tatlı meyve kuru yemiş yemek vb oluşan 56 farklı yiyecek sunuldu",
+          "candidate": "baba şiyama 108 tabak şap bam bog hinduizm inancında tanrıya ikram edilen tatlı meyve kur yemiş yemek ve benzeri oluşan 56 farklı yiyecek sunuldu"
+        },
+        {
+          "row_index": 207,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "bazı eyerler özellikle de ingiliz eyerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur",
+          "baseline": "bazı eyerler özellikle de ingiliz eyerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur",
+          "candidate": "bazı eğerler özellikle de ingiliz eğerleri düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eğerden düşmesine izin veren güvenlik çubukları bulunur"
+        },
+        {
+          "row_index": 211,
+          "baseline_errors": 1,
+          "candidate_errors": 4,
+          "reference": "israil anlaşmanın imzalanmasının ardından on yıl boyunca vadide askerlerin bulunmasını talep ederken filistin bu koşulun yalnızca beş yılla sınırlandırılmasını kabul ediyor",
+          "baseline": "israil anlaşmanın imzalanmasının ardından on yıl boyunca vadede askerlerin bulunmasını talep ederken filistin bu koşulun yalnızca beş yılla sınırlandırılmasını kabul ediyor",
+          "candidate": "israil anlaşmanın imzalanmasının ardından 10 yıl boyunca vadede askerlerin bulunmasını talep ederken filistin bu koşunun yalnızca 5 yılla sınırlandırılmasını kabul ediyor"
+        },
+        {
+          "row_index": 232,
+          "baseline_errors": 8,
+          "candidate_errors": 11,
+          "reference": "polonya erkekler görme engelli kayakçısı maciej krezel ve rehber anna ogarzynska super g yi on üçüncü olarak bitirdi güney koreli jong seork park super g erkekler oturan kategorisini yirmi dördüncü olarak bitirdi",
+          "baseline": "polonya erkekler görme engelli kayakçısı maciej kresel ve rehber anna ogarzynska super gyi 13 olarak bitirdi güney koreli jong seoul park super g erkekler oturan kategorisini 24 olarak bitirdi",
+          "candidate": "polonya erkekler görme engelli kayakçısı masiej kresel ve rehber anna ogarzinska super jyi 13 olarak bitirdi güney koreli jong sour park super j erkekler oturan kategorisini 24 olarak bitirdi"
+        }
+      ]
+    }
+  }
+}

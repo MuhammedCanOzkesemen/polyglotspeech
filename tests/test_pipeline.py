@@ -123,7 +123,11 @@ def loaded_models(monkeypatch: pytest.MonkeyPatch) -> list[ModelSpec]:
     requested: list[ModelSpec] = []
 
     def load(
-        device: str | None, adapter: AdapterSpec | None, model: ModelSpec, precision: str | None
+        device: str | None,
+        adapter: AdapterSpec | None,
+        model: ModelSpec,
+        precision: str | None,
+        engine: str,
     ) -> ScriptedTranscriber:
         requested.append(model)
         return ScriptedTranscriber(["Ne, ne, ne, ne?"])

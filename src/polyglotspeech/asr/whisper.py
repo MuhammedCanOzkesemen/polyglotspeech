@@ -22,6 +22,7 @@ from typing import Any, Protocol
 import numpy as np
 import numpy.typing as npt
 
+from polyglotspeech.asr.confidence import ConfidenceRecorder, Hypothesis
 from polyglotspeech.languages import Language, get_spec
 
 WHISPER_SAMPLE_RATE = 16_000
@@ -76,7 +77,7 @@ class AdapterSpec:
 
 
 BASELINE_MODEL = ModelSpec("openai/whisper-small", "973afd24965f72e36ca33b3055d56a652f456b4d")
-# Multilingual Whisper models by short name. Licences: Apache 2.0, large-v3-turbo MIT.
+# Whisper models by short name. Licences: Apache 2.0, large-v3-turbo MIT.
 WHISPER_MODELS = {
     "small": BASELINE_MODEL,
     "medium": ModelSpec("openai/whisper-medium", "abdf7c39ab9d0397620ccaea8974cc764cd0953e"),
@@ -84,7 +85,13 @@ WHISPER_MODELS = {
     "large-v3-turbo": ModelSpec(
         "openai/whisper-large-v3-turbo", "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
     ),
+    # large-v3 trained further on Turkish by turkish-sa-asr; Apache 2.0 with a NOTICE file.
+    "bitig-large-v1": ModelSpec(
+        "turkish-sa-asr/bitig-large-v1.0", "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    ),
 }
+# Whisper models that are meant for one language only.
+MODEL_LANGUAGES = {"bitig-large-v1": (Language.TURKISH,)}
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,8 +108,16 @@ class DecodingConfig:
     long_form: str = "sequential"
 
 
-class Transcriber(Protocol):
-    """Anything that turns 16 kHz mono waveforms into text."""
+class Recognizer(Protocol):
+    """Anything that turns 16 kHz mono waveforms into text with a confidence."""
+
+    def recognize(
+        self, audios: Sequence[npt.NDArray[np.float32]], language: Language
+    ) -> list[Hypothesis]: ...
+
+
+class Transcriber(Recognizer, Protocol):
+    """One loaded model with the settings that determine its results."""
 
     @property
     def model(self) -> ModelSpec: ...
@@ -123,7 +138,14 @@ class Transcriber(Protocol):
 
 FP16 = "fp16"
 FP32 = "fp32"
-_DTYPES = {FP16: "float16", FP32: "float32"}  # names of the PyTorch types
+DTYPE_NAMES = {FP16: "float16", FP32: "float32"}  # names of the PyTorch types
+
+
+def default_device() -> str:
+    """The GPU if there is one."""
+    import torch  # optional dependency, imported on use
+
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def default_precision(device: str) -> str:
@@ -135,13 +157,13 @@ def resolve_dtype(precision: str | None, device: str) -> Any:
     """The PyTorch type for a precision, or for the device's default precision."""
     import torch  # optional dependency, imported on use
 
-    return getattr(torch, _DTYPES[precision or default_precision(device)])
+    return getattr(torch, DTYPE_NAMES[precision or default_precision(device)])
 
 
 def precision_of(model: Any) -> str:
     """The precision a loaded model really has, for the run record."""
     dtype = str(model.dtype).removeprefix("torch.")
-    return next((name for name, value in _DTYPES.items() if value == dtype), dtype)
+    return next((name for name, value in DTYPE_NAMES.items() if value == dtype), dtype)
 
 
 def is_long_form(audio: npt.NDArray[np.float32]) -> bool:
@@ -253,7 +275,7 @@ class WhisperTranscriber:
                 raise ValueError(
                     f"{adapter.label} was trained on {trained_on.label}, not on {spec.label}"
                 )
-        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        device = device or default_device()
         dtype = resolve_dtype(precision, device)
         processor = WhisperProcessor.from_pretrained(
             spec.repo_id, revision=spec.revision, trust_remote_code=False
@@ -298,21 +320,45 @@ class WhisperTranscriber:
         Utterances over 30 s are decoded separately with the long-form algorithm; the
         results are returned in the input order.
         """
+        return [h.text for h in self._run(audios, language, with_confidence=False)]
+
+    def recognize(
+        self, audios: Sequence[npt.NDArray[np.float32]], language: Language
+    ) -> list[Hypothesis]:
+        """Like :meth:`transcribe`, with a confidence for every text of at most 30 s."""
+        return self._run(audios, language, with_confidence=True)
+
+    def _run(
+        self,
+        audios: Sequence[npt.NDArray[np.float32]],
+        language: Language,
+        with_confidence: bool,
+    ) -> list[Hypothesis]:
         for audio in audios:
             validate_audio(audio)
 
-        texts: list[str] = [""] * len(audios)
+        results = [Hypothesis("")] * len(audios)
         for long_form in (False, True):
             indices = [i for i, audio in enumerate(audios) if is_long_form(audio) == long_form]
             if not indices:
                 continue
-            group = self._generate([audios[i] for i in indices], language, long_form)
-            for index, text in zip(indices, group, strict=True):
-                texts[index] = text
-        return texts
+            recorder = None
+            if with_confidence and not long_form:
+                recorder = ConfidenceRecorder(self._model.generation_config.eos_token_id)
+            group = self._generate([audios[i] for i in indices], language, long_form, recorder)
+            confidences: Sequence[float | None] = (
+                recorder.confidences() if recorder else [None] * len(group)
+            )
+            for index, text, confidence in zip(indices, group, confidences, strict=True):
+                results[index] = Hypothesis(text, confidence)
+        return results
 
     def _generate(
-        self, audios: list[npt.NDArray[np.float32]], language: Language, long_form: bool
+        self,
+        audios: list[npt.NDArray[np.float32]],
+        language: Language,
+        long_form: bool,
+        recorder: ConfidenceRecorder | None,
     ) -> list[str]:
         import torch  # optional dependency, imported on use
 
@@ -332,9 +378,11 @@ class WhisperTranscriber:
         )
         features = inputs.input_features.to(self._device, dtype=self._model.dtype)
         attention_mask = inputs.attention_mask.to(self._device)
-        long_form_options: dict[str, Any] = (
+        options: dict[str, Any] = (
             {"return_timestamps": True, "condition_on_prev_tokens": False} if long_form else {}
         )
+        if recorder:
+            options["logits_processor"] = [recorder]
         with torch.inference_mode():
             token_ids = self._model.generate(
                 features,
@@ -343,7 +391,7 @@ class WhisperTranscriber:
                 task="transcribe",
                 num_beams=self._decoding.num_beams,
                 max_new_tokens=self._decoding.max_new_tokens,
-                **long_form_options,
+                **options,
             )
         # Timestamp tokens are removed from the text by the tokenizer.
         texts = self._processor.batch_decode(token_ids, skip_special_tokens=True)

@@ -113,6 +113,11 @@ ignore_missing_imports = true
 module = ["safetensors.*", "silero_vad"]
 ignore_missing_imports = true
 
+# Engines under comparison (requirements/engines.txt), installed only by the smoke test and Kaggle.
+[[tool.mypy.overrides]]
+module = ["ctranslate2", "transcribe_cpp"]
+ignore_missing_imports = true
+
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]

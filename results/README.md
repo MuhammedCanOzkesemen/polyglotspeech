@@ -114,15 +114,31 @@ and large-v3-turbo on the Polish and English sets, in one session. Files as in e
 
 Reading and limits: [docs/cohere-comparison-plan.md](../docs/cohere-comparison-plan.md#8-result).
 
+## Engines, waiting time and the Turkish model (experiment C3)
+
+Produced by [notebooks/engine_comparison.ipynb](../notebooks/engine_comparison.ipynb). One directory per set and `model@engine`, files as
+above, plus:
+
+- `system-*.json`: waiting time of a complete system per language, length and number of users, with memory and loading time.
+- `wrong-language-*.json`: every output for the right and for a wrong spoken language, with warnings and confidence.
+- `proposal.json`: mechanical checks and what the rules propose.
+
+| Run | Proposal of the rules | Code commit |
+|---|---|---|
+| `engine-comparison-c847e89c13c9` | Bitig for Turkish; transcribe.cpp, which has no FP16 file of Bitig | `c847e89`, accuracy `fd9fb64` |
+
+Reading and limits: [docs/engine-comparison.md](../docs/engine-comparison.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
 [FLEURS](https://huggingface.co/datasets/google/fleurs) (Conneau et al., 2022), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), or from
 [MLS](https://huggingface.co/datasets/facebook/multilingual_librispeech) (Pratap et al., 2020), also
-CC BY 4.0; normalised forms are modified by this project's normaliser. Hypotheses were produced by
+CC BY 4.0, or from [MediaSpeech](https://www.openslr.org/108/) (Kolobov et al., 2021), also CC BY 4.0; normalised forms are modified by this project's normaliser. Hypotheses were produced by
 OpenAI's [whisper-small](https://huggingface.co/openai/whisper-small),
 [medium](https://huggingface.co/openai/whisper-medium) and
 [large-v3](https://huggingface.co/openai/whisper-large-v3) (Apache-2.0) and
 [large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) (MIT),
-and by Cohere's [cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) (Apache-2.0). No audio is included. Training adapters are stored in a private Hugging Face repository, not here.
+and by Cohere's [cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) (Apache-2.0)
+and [bitig-large-v1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) (Apache-2.0). No audio is included. Training adapters are stored in a private Hugging Face repository, not here.

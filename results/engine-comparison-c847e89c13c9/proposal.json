@@ -1,0 +1,63 @@
+{
+  "code_commit": "c847e89c13c9bf98eeb328a2048137f47c0156dc",
+  "accuracy_measured_by": "fd9fb6418d1c1de89be351b34248d4cbcdd5ffbd",
+  "usable": true,
+  "problems": [],
+  "checks": {
+    "every set is complete": true,
+    "every run used FP16 on the GPU": true,
+    "all accuracy comes from one attempt": true,
+    "transformers used the pinned models": true,
+    "known results are within 0.2 points of experiments B and B2": true,
+    "the Turkish models differ in nothing but the model": true,
+    "engine comparisons differ only in the engine": true,
+    "no comparison depends on how long audio is handled": true,
+    "every system answered 50 recordings per language": true,
+    "transformers reports confidences": true
+  },
+  "dropped_engines": {},
+  "engine_checks": {
+    "transcribe.cpp, cohere-transcribe-2, pl-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "transcribe.cpp, cohere-transcribe-2, pl-mls": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "transcribe.cpp, cohere-transcribe-2, en-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "transcribe.cpp, large-v3, tr-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "transcribe.cpp, large-v3-turbo, tr-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "ctranslate2, large-v3, tr-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "ctranslate2, large-v3-turbo, tr-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    },
+    "ctranslate2, bitig-large-v1, tr-fleurs": {
+      "loss ruled out": true,
+      "no more loops": true
+    }
+  },
+  "passed": {
+    "transformers": true,
+    "transcribe.cpp": true,
+    "ctranslate2": true
+  },
+  "turkish_model": {
+    "most_accurate": "bitig-large-v1",
+    "proposed": "bitig-large-v1"
+  },
+  "proposed_system": "transcribe.cpp"
+}

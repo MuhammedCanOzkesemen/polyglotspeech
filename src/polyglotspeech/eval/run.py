@@ -42,6 +42,8 @@ _REPORTED_PACKAGES = (
     "polyglotspeech",
     "torch",
     "transformers",
+    "ctranslate2",
+    "transcribe-cpp",
     "peft",
     "jiwer",
     "numpy",
@@ -113,6 +115,8 @@ class RunConfig:
     adapter: AdapterSpec | None = None  # LoRA adapter merged into the model, if any
     babble_snr_db: float | None = None  # competing talkers added to the audio, if any
     precision: str | None = None  # of the model's weights and arithmetic, e.g. fp16
+    engine: str | None = None  # the software that runs the model
+    max_seconds: int | None = None  # longer utterances were left out
 
 
 def evaluate(
@@ -221,6 +225,8 @@ def _config_dict(config: RunConfig) -> dict[str, Any]:
         "normalizer_version": config.normalizer_version,
         "babble_snr_db": config.babble_snr_db,
         "precision": config.precision,
+        "engine": config.engine,
+        "max_seconds": config.max_seconds,
     }
 
 

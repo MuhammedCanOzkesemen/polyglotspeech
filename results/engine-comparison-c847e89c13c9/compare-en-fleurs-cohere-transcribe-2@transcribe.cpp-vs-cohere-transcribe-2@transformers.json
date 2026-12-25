@@ -1,0 +1,464 @@
+{
+  "baseline": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "candidate": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "handy-computer/cohere-transcribe-2.0-gguf",
+      "revision": "c5ee570b152bafdede71a08da15a10526d889209"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "by the engine"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transcribe.cpp",
+    "max_seconds": 30
+  },
+  "environment_differences": {
+    "engine": [
+      "transformers",
+      "transcribe.cpp"
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "chunks cut at quiet points",
+      "by the engine"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.04045465656318748,
+      "low": 0.031234296692083385,
+      "high": 0.05006582645604543
+    },
+    "candidate": {
+      "estimate": 0.04045465656318748,
+      "low": 0.031234296692083385,
+      "high": 0.05006582645604543
+    },
+    "difference": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "relative_change": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "conclusion": "inconclusive",
+    "clusters": 149,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.018589837000645336,
+      "low": 0.013630865006503387,
+      "high": 0.0243570643845364
+    },
+    "candidate": {
+      "estimate": 0.01861065428732019,
+      "low": 0.013670181853594811,
+      "high": 0.02436135169244271
+    },
+    "difference": {
+      "estimate": 2.0817286674854798e-05,
+      "low": -0.00010258388311053583,
+      "high": 0.0001472548026586545
+    },
+    "relative_change": {
+      "estimate": 0.0011198208286673506,
+      "low": -0.0054200542005418155,
+      "high": 0.008510638297872353
+    },
+    "conclusion": "inconclusive",
+    "clusters": 149,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.04045465656318748,
+      "cer": 0.018589837000645336,
+      "substitution_rate": 0.02945490100219995,
+      "deletion_rate": 0.007699828892691274,
+      "insertion_rate": 0.0032999266682962602,
+      "substitution_categories": {
+        "number": 43,
+        "diacritics": 3,
+        "ending": 41,
+        "similar": 73,
+        "other": 81
+      },
+      "word_boundary_errors": 15,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "36",
+          "hypothesis": "six",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 3
+        },
+        {
+          "reference": "chhappan",
+          "hypothesis": "chapan",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "ehrenstrahl",
+          "hypothesis": "estral",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "feathers",
+          "hypothesis": "feather",
+          "count": 3
+        },
+        {
+          "reference": "johndroe",
+          "hypothesis": "jondro",
+          "count": 3
+        },
+        {
+          "reference": "martellys",
+          "hypothesis": "martellis",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "siminoff",
+          "hypothesis": "simonoff",
+          "count": 3
+        },
+        {
+          "reference": "structure",
+          "hypothesis": "structures",
+          "count": 3
+        },
+        {
+          "reference": "suggests",
+          "hypothesis": "suggest",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.04045465656318748,
+      "cer": 0.01861065428732019,
+      "substitution_rate": 0.02945490100219995,
+      "deletion_rate": 0.007699828892691274,
+      "insertion_rate": 0.0032999266682962602,
+      "substitution_categories": {
+        "number": 43,
+        "diacritics": 2,
+        "ending": 41,
+        "similar": 73,
+        "other": 82
+      },
+      "word_boundary_errors": 15,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "javanese",
+          "hypothesis": "japanese",
+          "count": 9
+        },
+        {
+          "reference": "100m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "200m",
+          "hypothesis": "meter",
+          "count": 3
+        },
+        {
+          "reference": "36",
+          "hypothesis": "six",
+          "count": 3
+        },
+        {
+          "reference": "associations",
+          "hypothesis": "association",
+          "count": 3
+        },
+        {
+          "reference": "bell",
+          "hypothesis": "doorbell",
+          "count": 3
+        },
+        {
+          "reference": "chhappan",
+          "hypothesis": "chapan",
+          "count": 3
+        },
+        {
+          "reference": "chillies",
+          "hypothesis": "chilies",
+          "count": 3
+        },
+        {
+          "reference": "door",
+          "hypothesis": "fi",
+          "count": 3
+        },
+        {
+          "reference": "ehrenstrahl",
+          "hypothesis": "estral",
+          "count": 3
+        },
+        {
+          "reference": "eight",
+          "hypothesis": "8",
+          "count": 3
+        },
+        {
+          "reference": "eighty",
+          "hypothesis": "80",
+          "count": 3
+        },
+        {
+          "reference": "feathers",
+          "hypothesis": "feather",
+          "count": 3
+        },
+        {
+          "reference": "johndroe",
+          "hypothesis": "jondro",
+          "count": 3
+        },
+        {
+          "reference": "martellys",
+          "hypothesis": "martellis",
+          "count": 3
+        },
+        {
+          "reference": "north",
+          "hypothesis": "northeast",
+          "count": 3
+        },
+        {
+          "reference": "siminoff",
+          "hypothesis": "simonoff",
+          "count": 3
+        },
+        {
+          "reference": "structure",
+          "hypothesis": "structures",
+          "count": 3
+        },
+        {
+          "reference": "suggests",
+          "hypothesis": "suggest",
+          "count": 3
+        },
+        {
+          "reference": "ten",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 3
+        },
+        {
+          "reference": "thirteenth",
+          "hypothesis": "13th",
+          "count": 3
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 3
+        },
+        {
+          "reference": "twenty",
+          "hypothesis": "24th",
+          "count": 3
+        },
+        {
+          "reference": "u",
+          "hypothesis": "un",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 141,
+          "reference_words": 2198,
+          "baseline_wer": 0.03275705186533212,
+          "candidate_wer": 0.03275705186533212
+        },
+        "8-15 s": {
+          "utterances": 229,
+          "reference_words": 5236,
+          "baseline_wer": 0.038388082505729566,
+          "candidate_wer": 0.038388082505729566
+        },
+        "over 15 s": {
+          "utterances": 23,
+          "reference_words": 748,
+          "baseline_wer": 0.07754010695187166,
+          "candidate_wer": 0.07754010695187166
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 50,
+          "reference_words": 1219,
+          "baseline_wer": 0.06890894175553733,
+          "candidate_wer": 0.06890894175553733
+        },
+        "without digits": {
+          "utterances": 343,
+          "reference_words": 6963,
+          "baseline_wer": 0.0354732155680023,
+          "candidate_wer": 0.0354732155680023
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 0,
+      "utterances_worse": 0,
+      "utterances_unchanged": 393,
+      "largest_improvements": [],
+      "largest_regressions": []
+    }
+  }
+}

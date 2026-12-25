@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 import numpy as np
 import pytest
@@ -14,6 +15,7 @@ from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
 from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
+from polyglotspeech.pipeline import Segment, SileroDetector, SpeechSettings
 from tests.conftest import FleursParquetFactory
 from tests.fakes import ScriptedTranscriber
 
@@ -195,7 +197,7 @@ def test_eval_records_the_adapter(
     loaded: list[object] = []
 
     def load(
-        device: object, adapter: object, model: object, precision: object
+        device: object, adapter: object, model: object, precision: object, engine: object
     ) -> ScriptedTranscriber:
         loaded.append(adapter)
         return ScriptedTranscriber(["a", "b", "c"])
@@ -220,7 +222,7 @@ def test_eval_of_a_scaled_checkpoint(
     loaded: list[object] = []
 
     def load(
-        device: object, adapter: object, model: object, precision: object
+        device: object, adapter: object, model: object, precision: object, engine: object
     ) -> ScriptedTranscriber:
         loaded.append(adapter)
         return ScriptedTranscriber(["a", "b", "c"])
@@ -283,7 +285,7 @@ def test_eval_with_babble_on_another_model(
     loaded: list[object] = []
 
     def load(
-        device: object, adapter: object, model: object, precision: object
+        device: object, adapter: object, model: object, precision: object, engine: object
     ) -> ScriptedTranscriber:
         loaded.append(model)
         return ScriptedTranscriber(["a", "b"])
@@ -628,7 +630,11 @@ def test_memory_is_measured_with_all_models_of_the_system_loaded(
     measurements: list[tuple[int, int]] = []
 
     def load(
-        device: str | None, adapter: AdapterSpec | None, model: ModelSpec, precision: str | None
+        device: str | None,
+        adapter: AdapterSpec | None,
+        model: ModelSpec,
+        precision: str | None,
+        engine: str,
     ) -> ScriptedTranscriber:
         loaded[model.repo_id] = ScriptedTranscriber(["text"] * 10)
         return loaded[model.repo_id]
@@ -697,3 +703,125 @@ def test_peak_host_memory_is_in_gigabytes() -> None:
     peak = cli._peak_host_memory_gb()
     # A test process needs far more than 10 MB and far less than 100 GB: this catches a wrong unit.
     assert (peak is None) if sys.platform == "win32" else (peak is not None and 0.01 < peak < 100)
+
+
+def test_an_engine_without_a_file_of_the_model_is_refused_before_loading(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    options = ["--model", "cohere-transcribe-2", "--engine", "ctranslate2"]
+
+    assert cli.main([*_eval_argv(tmp_path), *options]) == cli.EXIT_USAGE_ERROR
+    assert "no file of cohere-transcribe-2 for ctranslate2" in capsys.readouterr().err
+    routes = _memory_argv(tmp_path, "pl=cohere-transcribe-2@ctranslate2")
+    assert cli.main(routes) == cli.EXIT_USAGE_ERROR
+
+
+def test_eval_records_the_engine_and_leaves_out_long_utterances(
+    offline_split: list[tuple[Language, Split]], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    requested: list[tuple[str, ModelSpec]] = []
+
+    def load(engine: str, model: ModelSpec, *_: object) -> ScriptedTranscriber:
+        requested.append((engine, model))
+        return ScriptedTranscriber(["a", "b", "c"])
+
+    monkeypatch.setattr(cli, "load_engine", load)
+    options = ["--model", "large-v3", "--engine", "transcribe.cpp", "--max-seconds", "1"]
+
+    assert cli.main([*_eval_argv(tmp_path), *options]) == cli.EXIT_OK
+
+    assert requested == [("transcribe.cpp", WHISPER_MODELS["large-v3"])]
+    summary = json.loads((tmp_path / "r" / "summary.json").read_text(encoding="utf-8"))
+    assert (summary["config"]["engine"], summary["config"]["max_seconds"]) == ("transcribe.cpp", 1)
+    assert summary["metrics"]["num_utterances"] == 1  # of 1, 2 and 3 seconds
+
+
+def test_mediaspeech_is_only_for_turkish(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    argv = [*_eval_argv(tmp_path), "--dataset", "mediaspeech"]
+
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+    assert "mediaspeech supports only --lang tr" in capsys.readouterr().err
+
+
+class _AllSpeech:
+    settings = SpeechSettings()
+
+    def detect(self, audio: Any) -> list[Segment]:
+        return [Segment(0, audio.size)]
+
+
+@pytest.fixture
+def system_models(
+    offline_split: list[tuple[Language, Split]], monkeypatch: pytest.MonkeyPatch
+) -> dict[tuple[str, str], ScriptedTranscriber]:
+    """Fake models for commands that run the whole pipeline."""
+    loaded: dict[tuple[str, str], ScriptedTranscriber] = {}
+
+    def load(
+        device: object, adapter: object, model: ModelSpec, precision: object, engine: str
+    ) -> ScriptedTranscriber:
+        transcriber = ScriptedTranscriber(["one two three"] * 100)
+        transcriber.confidence = 0.5
+        loaded[model.repo_id, engine] = transcriber
+        return transcriber
+
+    monkeypatch.setattr(cli, "_load_transcriber", load)
+    monkeypatch.setattr(SileroDetector, "load", _AllSpeech)
+    return loaded
+
+
+def test_system_measures_the_waiting_time_per_language(
+    system_models: dict[tuple[str, str], ScriptedTranscriber],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output = tmp_path / "system.json"
+    argv = ["system", "--route", "pl=cohere-transcribe-2", "--route", "tr=large-v3@ctranslate2"]
+    argv += ["--users", "1", "2", "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["route"] == {"pl": "cohere-transcribe-2", "tr": "large-v3@ctranslate2"}
+    assert set(report["load_seconds"]) == {*report["route"].values(), "voice detection"}
+    assert set(report["first_request_seconds"]) == {"pl", "tr"}
+    assert report["recordings"] == {"pl": 3, "tr": 3}
+    assert report["waiting_by_users"]["1"]["tr"]["requests"] == 6  # two repeats
+    assert report["waiting_by_users"]["2"]["tr"]["requests"] == 3
+    # One first request, two repeats of three recordings, and three for two users.
+    batches = {engine: t.batches for (_, engine), t in system_models.items()}
+    assert batches["ctranslate2"] == [(1, Language.TURKISH)] * 10
+    assert "2 users, tr: p50" in capsys.readouterr().out
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR  # never overwrites a result
+
+
+def test_wrong_language_reports_both_groups(
+    system_models: dict[tuple[str, str], ScriptedTranscriber], tmp_path: Path
+) -> None:
+    output = tmp_path / "wrong.json"
+    argv = ["wrong-language", "--route", "pl=large-v3", "--spoken", "tr", "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["selected"], report["spoken"]) == ("pl", "tr")
+    assert (report["right"]["clips"], report["wrong"]["clips"]) == (3, 3)
+    assert report["lower_confidence_share"] == 0.5
+    (transcriber,) = system_models.values()
+    assert transcriber.batches == [(1, Language.POLISH)] * 6
+
+
+@pytest.mark.parametrize(
+    "routes", [["tr=large-v3"], ["pl=large-v3", "en=large-v3"]], ids=["same language", "two routes"]
+)
+def test_wrong_language_needs_one_other_language(
+    routes: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    options = [part for route in routes for part in ("--route", route)]
+    argv = ["wrong-language", *options, "--spoken", "tr", "--output", str(tmp_path / "w.json")]
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR

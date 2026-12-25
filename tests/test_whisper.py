@@ -15,6 +15,7 @@ import pytest
 
 from polyglotspeech.asr.whisper import (
     BASELINE_MODEL,
+    MODEL_LANGUAGES,
     SHORT_FORM_MAX_SECONDS,
     WHISPER_MODELS,
     WHISPER_SAMPLE_RATE,
@@ -40,7 +41,8 @@ def test_baseline_model_is_pinned_to_a_full_commit_hash() -> None:
 def test_every_selectable_model_is_pinned() -> None:
     assert WHISPER_MODELS["small"] == BASELINE_MODEL
     for name, spec in WHISPER_MODELS.items():
-        assert spec.repo_id == f"openai/whisper-{name}"
+        if name not in MODEL_LANGUAGES:
+            assert spec.repo_id == f"openai/whisper-{name}"
         assert re.fullmatch(r"[0-9a-f]{40}", spec.revision)
 
 
@@ -148,6 +150,30 @@ class _FakeProcessor:
     def batch_decode(self, token_ids: Any, skip_special_tokens: bool) -> list[str]:
         assert skip_special_tokens
         return [f"  call {call} row {row} " for call, row in token_ids.tolist()]
+
+
+class _ScoringModel(_FakeModel):
+    """Also shows the scores of one step to the logits processors, like the real generate()."""
+
+    generation_config = SimpleNamespace(eos_token_id=1)
+
+    def generate(self, features: Any, **kwargs: Any) -> Any:
+        for processor in kwargs.get("logits_processor", ()):
+            processor(None, self._torch.tensor([[0.25, 0.75]] * features.shape[0]).log())
+        return super().generate(features, **kwargs)
+
+
+def test_recognize_adds_a_confidence_to_short_audio_only() -> None:
+    torch = pytest.importorskip("torch")
+    transcriber = WhisperTranscriber(
+        _ScoringModel(torch), _FakeProcessor(torch), BASELINE_MODEL, "cpu"
+    )
+
+    short, long = transcriber.recognize([_seconds(2.0), _seconds(31.0)], Language.POLISH)
+
+    assert (short.text, long.text) == ("call 0 row 0", "call 1 row 0")
+    assert short.confidence == pytest.approx(0.75)
+    assert long.confidence is None
 
 
 def _transcriber(torch: Any) -> tuple[WhisperTranscriber, _FakeModel, _FakeProcessor]:

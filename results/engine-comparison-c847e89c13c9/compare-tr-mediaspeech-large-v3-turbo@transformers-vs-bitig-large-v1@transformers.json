@@ -1,0 +1,649 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "ymoslem/MediaSpeech",
+      "revision": "4008a968760f2187b0c5b2b2db965f1283433059"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "validation",
+    "model": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "ymoslem/MediaSpeech",
+      "revision": "4008a968760f2187b0c5b2b2db965f1283433059"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30
+  },
+  "environment_differences": {},
+  "long_audio_difference": null,
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.14691259021651965,
+      "low": 0.13408783237589186,
+      "high": 0.1606777948962166
+    },
+    "candidate": {
+      "estimate": 0.2008019246190858,
+      "low": 0.1781476711904685,
+      "high": 0.22444048133106542
+    },
+    "difference": {
+      "estimate": 0.05388933440256616,
+      "low": 0.03375404004108842,
+      "high": 0.07536578159925676
+    },
+    "relative_change": {
+      "estimate": 0.3668122270742358,
+      "low": 0.22529561056792183,
+      "high": 0.5255480018898002
+    },
+    "conclusion": "worse",
+    "clusters": 419,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.09032366634879677,
+      "low": 0.07889998344721803,
+      "high": 0.10302753199747187
+    },
+    "candidate": {
+      "estimate": 0.145173052111965,
+      "low": 0.12325107796721577,
+      "high": 0.16806250669660802
+    },
+    "difference": {
+      "estimate": 0.05484938576316823,
+      "low": 0.03386915278814145,
+      "high": 0.07680971548881044
+    },
+    "relative_change": {
+      "estimate": 0.6072537572972301,
+      "low": 0.36124885360631104,
+      "high": 0.8997232216802414
+    },
+    "conclusion": "worse",
+    "clusters": 419,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.14691259021651965,
+      "cer": 0.09032366634879677,
+      "substitution_rate": 0.06399358460304731,
+      "deletion_rate": 0.05998396150761828,
+      "insertion_rate": 0.02293504410585405,
+      "substitution_categories": {
+        "number": 200,
+        "diacritics": 5,
+        "ending": 142,
+        "similar": 205,
+        "other": 246
+      },
+      "word_boundary_errors": 53,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          66,
+          147,
+          348,
+          390,
+          498,
+          546,
+          669,
+          786,
+          879
+        ],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "bi",
+          "hypothesis": "bir",
+          "count": 23
+        },
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 12
+        },
+        {
+          "reference": "bir",
+          "hypothesis": "1",
+          "count": 6
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 6
+        },
+        {
+          "reference": "on",
+          "hypothesis": "15",
+          "count": 6
+        },
+        {
+          "reference": "tabii",
+          "hypothesis": "tabi",
+          "count": 6
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "üç",
+          "hypothesis": "300",
+          "count": 5
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 4
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 4
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 4
+        },
+        {
+          "reference": "için",
+          "hypothesis": "içinde",
+          "count": 4
+        },
+        {
+          "reference": "yedi",
+          "hypothesis": "7",
+          "count": 4
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "25",
+          "count": 4
+        },
+        {
+          "reference": "bu",
+          "hypothesis": "bir",
+          "count": 3
+        },
+        {
+          "reference": "elli",
+          "hypothesis": "50",
+          "count": 3
+        },
+        {
+          "reference": "filan",
+          "hypothesis": "falan",
+          "count": 3
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2019",
+          "count": 3
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2020",
+          "count": 3
+        },
+        {
+          "reference": "korona",
+          "hypothesis": "koronavirüs",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "17",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "18",
+          "count": 3
+        },
+        {
+          "reference": "vakıa",
+          "hypothesis": "vaka",
+          "count": 3
+        },
+        {
+          "reference": "yetmiş",
+          "hypothesis": "70",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "20",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.2008019246190858,
+      "cer": 0.145173052111965,
+      "substitution_rate": 0.06599839615076183,
+      "deletion_rate": 0.1132317562149158,
+      "insertion_rate": 0.02157177225340818,
+      "substitution_categories": {
+        "number": 198,
+        "diacritics": 6,
+        "ending": 128,
+        "similar": 199,
+        "other": 292
+      },
+      "word_boundary_errors": 48,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          66,
+          90,
+          105,
+          147,
+          210,
+          213,
+          237,
+          339,
+          381,
+          390,
+          420,
+          453,
+          489,
+          516,
+          528,
+          588,
+          612,
+          627,
+          651,
+          669,
+          696,
+          714,
+          795,
+          807,
+          861,
+          879,
+          897,
+          966,
+          990,
+          1011,
+          1059,
+          1098,
+          1137,
+          1143,
+          1200
+        ],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "bi",
+          "hypothesis": "bir",
+          "count": 22
+        },
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 15
+        },
+        {
+          "reference": "on",
+          "hypothesis": "10",
+          "count": 7
+        },
+        {
+          "reference": "tabii",
+          "hypothesis": "tabi",
+          "count": 7
+        },
+        {
+          "reference": "bir",
+          "hypothesis": "1",
+          "count": 6
+        },
+        {
+          "reference": "on",
+          "hypothesis": "15",
+          "count": 6
+        },
+        {
+          "reference": "dört",
+          "hypothesis": "4",
+          "count": 5
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 5
+        },
+        {
+          "reference": "üç",
+          "hypothesis": "300",
+          "count": 5
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 4
+        },
+        {
+          "reference": "beş",
+          "hypothesis": "5",
+          "count": 4
+        },
+        {
+          "reference": "on",
+          "hypothesis": "12",
+          "count": 4
+        },
+        {
+          "reference": "yedi",
+          "hypothesis": "7",
+          "count": 4
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2019",
+          "count": 3
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2020",
+          "count": 3
+        },
+        {
+          "reference": "için",
+          "hypothesis": "içinde",
+          "count": 3
+        },
+        {
+          "reference": "yetmiş",
+          "hypothesis": "70",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "20",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "24",
+          "count": 3
+        },
+        {
+          "reference": "yirmi",
+          "hypothesis": "25",
+          "count": 3
+        },
+        {
+          "reference": "üçüncü",
+          "hypothesis": "3",
+          "count": 3
+        },
+        {
+          "reference": "altmış",
+          "hypothesis": "64ten",
+          "count": 2
+        },
+        {
+          "reference": "altmış",
+          "hypothesis": "65",
+          "count": 2
+        },
+        {
+          "reference": "ağabey",
+          "hypothesis": "abi",
+          "count": 2
+        },
+        {
+          "reference": "bin",
+          "hypothesis": "1999",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 1,
+          "reference_words": 15,
+          "baseline_wer": 0.0,
+          "candidate_wer": 0.0
+        },
+        "8-15 s": {
+          "utterances": 418,
+          "reference_words": 12455,
+          "baseline_wer": 0.14708952228020875,
+          "candidate_wer": 0.20104375752709755
+        }
+      },
+      "numbers": {
+        "without digits": {
+          "utterances": 419,
+          "reference_words": 12470,
+          "baseline_wer": 0.14691259021651965,
+          "candidate_wer": 0.2008019246190858
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 92,
+      "utterances_worse": 146,
+      "utterances_unchanged": 181,
+      "largest_improvements": [
+        {
+          "row_index": 348,
+          "baseline_errors": 28,
+          "candidate_errors": 3,
+          "reference": "binali yıldırımın ankarada çankaya köşkünü ve başbakanlık konutunu hala boşaltmadığını ve yine başbakanlık döneminde kiralanan makam aracını hala seçim çalışmalarında kullandığını sandığa dört kala muhalefet gündeme getirdi izmir milletvekili",
+          "baseline": "izmir milletvekili sıfırlı",
+          "candidate": "izmir yıldırımın ankarada çankaya köşkünü ve başbakanlık konutunu hala boşaltmadığını ve yine başbakanlık döneminde kiralanan makam aracını hala seçim çalışmalarında kullandığını sandığa dört kala muhalefet gündeme getirdi"
+        },
+        {
+          "row_index": 498,
+          "baseline_errors": 20,
+          "candidate_errors": 0,
+          "reference": "içişleri bakanı soyluyu aradı yapılan emniyette rutin bir işlemdir kimlerin emekliye sevk edildiğine ilişkin listeyi incelemedim önüme geldiği haliyle imzaladım içişleri bakanı süleyman soylu emekliye sevk edilen emniyet müdürleri listesini",
+          "baseline": "içişleri bakanı süleyman soylu emekliye sevk edilen emniyet müdürleri listesini",
+          "candidate": "içişleri bakanı soyluyu aradı yapılan emniyette rutin bir işlemdir kimlerin emekliye sevk edildiğine ilişkin listeyi incelemedim önüme geldiği haliyle imzaladım içişleri bakanı süleyman soylu emekliye sevk edilen emniyet müdürleri listesini"
+        },
+        {
+          "row_index": 546,
+          "baseline_errors": 23,
+          "candidate_errors": 6,
+          "reference": "üçleriyle ilk ortak kara devriyesini tamamladı askerler üstlerine döndü milli savunma bakanlığı ortak devriyelerin hem havadan hem de karadan süreceğini duyurdu türkiye amerika ilk müşterek",
+          "baseline": "türkiye amerika ilk müşterek kara devriyesi",
+          "candidate": "türkiye amerika ilk müşterek karadevriyesini tamamladı askerler üstlerine döndü milli savunma bakanlığı ortak devriyelerin hem havadan hem de karadan süreceğini duyurdu türkiye amerika ilk müşterek karadevriyesi"
+        },
+        {
+          "row_index": 786,
+          "baseline_errors": 18,
+          "candidate_errors": 3,
+          "reference": "tuttu eski savcı süleyman pehlivan hakkındaki fetö davasına müdahale edilmemişti tatar ailesi mahkeme başkanı suçtan zarar görmediniz demişti yorulduk mu evet yorulduk kırıldık mı",
+          "baseline": "yorulduk mu evet yorulduk kırıldık mı",
+          "candidate": "kurumlu tuttuğu eski savcı süleyman pehlivan hakkındaki fetö davasına müdahil edilmemişti tatar ailesi mahkeme başkanı suçtan zarar görmediniz demişti yorulduk mu evet yorulduk kırıldık mı"
+        },
+        {
+          "row_index": 810,
+          "baseline_errors": 13,
+          "candidate_errors": 4,
+          "reference": "iktidarın ihvanla ilgili olarak libyada da sürdürmeye gayret edeceği anlaşılmaktadır bunu doğru bulmuyoruz tezkerenin meclise geliş tarihi yedi ocak planlanıyordu ama iki ocağa çekildi trablus hükümetinden",
+          "baseline": "iktidarın ihvanla ilgili olarak libyada da sürdürmeye gayret edeceği anlaşılmaktadır bunu doğru bulmuyoruz",
+          "candidate": "iktidarın ihvanla ilgili olarak libyada da sürdürmeye gayret edeceği anlaşılmaktadır bunu doğru bulmuyoruz tezkerenin meclise geliş tarihi 7 ocak planlanıyordu ama 2 ocaka çekildi trablus hükümetinden geliştirdiler"
+        },
+        {
+          "row_index": 1041,
+          "baseline_errors": 11,
+          "candidate_errors": 4,
+          "reference": "zaten ortodoks dünyası genelde pek öyle çan kuleleriyle tanınmaz bizanstan elimizde hiçbir çan kulesi yok bugünde kalmış olan hani hatta çan kullanmadıkları seman dedikleri bazen ahşap bazen metal bir şeye gong gibi",
+          "baseline": "zaten ortodoks dünyası genelde pek öyle çankuleleriyle tanınmaz bizanstan elimizde hiçbir çankule yok bugün de kalmış olan hatta çank kullanmadıkları semantron dedikleri bazen ahşap bazen metal bir şey evgonk gibi",
+          "candidate": "zaten ortodoks dünyası genelde pek öyle çan kuleleriyle tanınmaz bizanstan elimizde hiçbir çan kulesi yok bugün de kalmış olan hatta çan kullanmadıkları semantron dedikleri bazen ahşap bazen metal bir şeye gong gibi"
+        },
+        {
+          "row_index": 618,
+          "baseline_errors": 12,
+          "candidate_errors": 6,
+          "reference": "bir parametredir bunu mutlaka dikkate almak zorundayız türkiye bir haziran itibariyle normalleşme takvimini başlatmıştı yaklaşık on gün içinde ortaya çıkan etkiler normalleşmenin de nasıl yaşandığını on iki",
+          "baseline": "türkiye 1 haziran itibariyle normalleşme takvimini başlatmıştı yaklaşık 10 gün içinde ortaya çıkan etkiler normalleşmenin de nasıl yaşandığını 12 haziranda görüyoruz",
+          "candidate": "bunu mutlaka dikkate almak zorundayız türkiye 1 haziran itibariyle normalleşme takvimini başlatmıştı yaklaşık 10 gün içinde ortaya çıkan etkiler normalleşmenin de nasıl yaşandığını 12 haziranda"
+        },
+        {
+          "row_index": 12,
+          "baseline_errors": 6,
+          "candidate_errors": 2,
+          "reference": "maddesi türkiye suriyenin kuzeyinde oluşturulacak güvenli bölge için amerikayla ilk ortak devriyesini yaptı devriyenin ardından akçakale karşısındaki tel skandal görüntüler ortaya çıktı sınır hat",
+          "baseline": "türkiye suriyenin kuzeyinde oluşturulacak güvenli bölge için amerika ile ilk ortak devriyesini yaptı devriyenin ardından akçakale karşısındaki tel abyadda skandal görüntüleri ortaya çıktı sınır hatlarında",
+          "candidate": "maddesi türkiye suriyenin kuzeyinde oluşturulacak güvenli bölge için amerikayla ilk ortak devriyesini yaptı devriyenin ardından akçakale karşısındaki tel abyadda skandal görüntüler ortaya çıktı sınır hattının"
+        },
+        {
+          "row_index": 69,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "leyla güven ise evinde gözaltına alındı adliyedeki işlemlerinden sonra tutuklanan leyla güven yüksek güvenlikli kadın kapalı ceza evine musa farisoğulları ise tipi ceza evine gönderildi",
+          "baseline": "leyla güven ise evinde gözaltına alındı adliyedeki işlemlerinden sonra tutuklanan leyla güven yüksek güvenlikli kadın kapalı cezaevine musa farisoğulları ise d tipi cezaevine gönderildi",
+          "candidate": "leyla güven ise evinde gözaltına alındı adliyedeki işlemlerinden sonra tutuklanan leyla güven yüksek güvenlikli kadın kapalı ceza evine musa farisoğulları ise d tipi ceza evine gönderildi"
+        },
+        {
+          "row_index": 261,
+          "baseline_errors": 7,
+          "candidate_errors": 3,
+          "reference": "olacak iş değildir cumhurbaşkanı çıkıyor diyor ki bu işler böyle yürümez böyle üç beş devriyeyle bu işler hallolmaz milli savunma bakanı çıkıyor diyor ki her şey takvime göre yürüyor hangisi doğru",
+          "baseline": "cumhurbaşkanı çıkıyor diyor ki bu işler böyle yürümez böyle 3 5 devriye ile bu işler hallolmaz milli savunma bakanı çıkıyor diyor ki her şey takvime göre yürüyor hangisi doğru",
+          "candidate": "cumhurbaşkanı çıkıyor diyor ki bu işler böyle yürümez böyle üç beş devriyeyle bu işler hallolmaz milli savunma bakanı çıkıyor diyor ki her şey takvime göre yürüyor hangisi doğru"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 966,
+          "baseline_errors": 3,
+          "candidate_errors": 37,
+          "reference": "diyorum neyi tartışıyoruz onu bilin istedim yani bu neydi ayasofyayı cami olarak yapıldı zanneden var ayasofyayı hala kilise olarak zanneden var ayasofyanın ne olduğunu bilmeyen var bilen var ben de hani fikir mikir türkiyede herkes çok fikir",
+          "baseline": "neyi tartışıyoruz onu bilin istedim yani bu neydi ayasofyayı cami olarak yapıldı zayiden var ayasofyayı hala kilise olarak zayiden var ayasofyanın ne olduğunu bilmeyen var bilen var ben de hani fikir mikir türkiyede herkes çok fikir",
+          "candidate": "izlediğiniz için teşekkür ederim"
+        },
+        {
+          "row_index": 897,
+          "baseline_errors": 3,
+          "candidate_errors": 34,
+          "reference": "ak parti eski milletvekilleri şahap kavcı oğlu dilek yüksel sadık yakut cumhurbaşkanı danışmanı cemil ertem cumhurbaşkanlığı devlet denetleme kurulu başkanı yunus arıncı ve çalışma bakan yardımcısı adnan ertem vakıf bank yönetim kurulu üyeleri eski",
+          "baseline": "ak parti eski milletvekilleri şahap kavcıoğlu dilek yüksel sadık yakut cumhurbaşkanı danışmanı cemil ertem cumhurbaşkanlığı devlet denetleme kurulu başkanı yunus arıncı ve çalışma bakan yardımcısı adnan ertem vakıf bank yönetim kurulu üyeleri",
+          "candidate": "altyazı m k"
+        },
+        {
+          "row_index": 489,
+          "baseline_errors": 4,
+          "candidate_errors": 34,
+          "reference": "sadece ve sadece biz maliyetine çalışmak zorunda bırakılıyoruz şu anda biz karadenizin bu yeşil ortamında doğasında türkiyenin en kaliteli yumurtalarını üretiyoruz ama bugün istanbulda ankarada tanesi bir buçuk liradan aşağıya satılmayan iki lira olan",
+          "baseline": "sadece ve sadece biz maliyetine çalışmak zorunda bırakıyoruz şu anda biz karadenizin bu yeşil ortamında doğasında türkiyenin en kaliteli yumurtalarını üretiyoruz ama bugün istanbulda ankarada tanesi 1,5 liradan aşağıya satılmayan 2 lira olan",
+          "candidate": "izlediğiniz için teşekkür ederim"
+        },
+        {
+          "row_index": 714,
+          "baseline_errors": 3,
+          "candidate_errors": 33,
+          "reference": "ortadakini desteklemiş olduğu için hiçbir kesinti yok hatta egzetre diye bir ilk ifade kullandı sayın hocamız bu da yine yarım daire diyebileceğimiz kıvrımsal bir böyle girinti diyebileceğimiz şeyler buralarda bakın şunlar onlarda bu",
+          "baseline": "ortadakini desteklemiş olduğu için hiçbir kesinti yok hatta egzetra diye bir ifade kullandı sayın hocamız bu da yine yarım daire diyebileceğimiz kıvrımsal bir böyle girinti diyebileceğimiz şeyler buralarda bakın şunlar onlarda bu girinti",
+          "candidate": "evet"
+        },
+        {
+          "row_index": 588,
+          "baseline_errors": 7,
+          "candidate_errors": 36,
+          "reference": "partisinin toplumda nasıl hızlı bir şekilde zemin bulmaya başladığını herkes görüyor başta da iktidar görüyor bunu hı hı iktidar da yeni bir şey üretemiyor yeni bir ümit vaat edemiyor gelecekle ilgili bir şey üretemiyor peki iktidarın devamını nasıl",
+          "baseline": "iktidar partisinin toplumda nasıl hızlı bir şekilde zemin bulmaya başladığını herkes görüyor başladı iktidar görüyor bunu iktidar da yeni bir şey üretemiyor yeni bir ümit vaat edemiyor gelecekle ilgili bir şey üretemiyor peki iktidarın devamı nasıl sağlanacak",
+          "candidate": "iktidarın devamını nasıl sağlayacak"
+        },
+        {
+          "row_index": 696,
+          "baseline_errors": 5,
+          "candidate_errors": 33,
+          "reference": "işsiz maaşı almak için başvuruda bulunuyor bugün de amerikada tarım dışı istihdam verileri ve işsizlik verileri açıklanacak piyasaların yakından takip ettiği bir gelişme bu bu arada döviz mevduatını olmuş yirmi iki mayısta biten haftada",
+          "baseline": "işsiz maaş almak için başvuruda bulunuyor bugün de amerikada tarım dışı istihdam verileri ve işsizlik verileri açıklanacak piyasaların yakından takip ettiği bir gelişme bu bu arada döviz mevduatı ne olmuş 22 mayısta biten haftada",
+          "candidate": "izlediğiniz için teşekkür ederim"
+        },
+        {
+          "row_index": 627,
+          "baseline_errors": 13,
+          "candidate_errors": 40,
+          "reference": "ürettiler her şey güzel dediler güzeldi dediler öyleydi dediler böyle dediler dışarı çıktılar teşekkür ederiz güzel bir tartışma oldu on yedi yıl sonra iyi dediler kırk sekiz saat sonra ne olduysa oldu kapalı kapılar ardında iktidarda birisi ve biriler birileriyle",
+          "baseline": "teşekkür ettiler her şey güzel dediler güzeldi dediler öyleydi dediler böyleydi dediler dışarı çıktılar teşekkür ederiz güzel bir tartışma oldu 17 gün sonra iyiydi dediler 48 saat sonra ne olduysa oldu kapalı kapılar ardında iktidarda birisiyle birileriyle konuştular",
+          "candidate": "izlediğiniz için teşekkürler"
+        },
+        {
+          "row_index": 90,
+          "baseline_errors": 1,
+          "candidate_errors": 27,
+          "reference": "netliğini kaybetti çağrılıp çağrılmadığına şehadet edemem ülkenin cumhurbaşkanının talimatıyla biz buradayız birisinin davetini beklemeyiz biz kendisi davet edilmiştir toplantının olduğu saatte başka bir programda boy göstermiştir cumhurbaşkanı",
+          "baseline": "netliğini kaybetti çağrılıp çağrılmadığına şehadet edemem ülkenin cumhurbaşkanının talimatıyla biz buradayız birisinin davetini beklemeyiz biz kendisi davet edilmiştir toplantının olduğu saatte başka bir programda boy göstermiştir cumhurbaşkanı erdoğanın",
+          "candidate": "cumhurbaşkanı erdoğanın"
+        },
+        {
+          "row_index": 651,
+          "baseline_errors": 5,
+          "candidate_errors": 31,
+          "reference": "maşa var bi akıl karışıklığı var dünden yansıyanlar çok özetle böyleydi hem şehirler arası hem içeride şehirler iç şehir içi yolcu taşımacılığı hem de sokak kısıtlamasına dönük düzenlemeler böyle bi yandan da türkiye futbol",
+          "baseline": "maşa var bir akıl karışıklığı var dünden yansıyanlar çok özetle böyleydi hem şehirler arası hem içeride şehirler içi şehir içi yolcu taşınmacılığı hem de sokak kısıtlamasına dönük düzenlemeler böyle bir yandan da türkiye futbol sesine",
+          "candidate": "bir yandan da türkiye futbol telefonunun"
+        },
+        {
+          "row_index": 990,
+          "baseline_errors": 7,
+          "candidate_errors": 32,
+          "reference": "gelen verilen ekonomide emsali görülmemiş daralmaya işaret ediyor iki bin yirmide derin bir resesyon bizi bekliyor bu da işsizlik ve gelir kaybı anlamına gelecek diyor bazı anketler ekonominin artık dibi gördüğünü ikinci",
+          "baseline": "gelen veriler ekonomide emsal görülmemiş daralmaya işaret ediyor 2020de derin bir resesyon bizi bekliyor bu da işsizlik ve gelir kaybı anlamına gelecek diyor lagard bazı anketler ekonominin artık dibi gördüğünü ikinci çeyreğindeki",
+          "candidate": "izlediğiniz için teşekkür ederim"
+        }
+      ]
+    }
+  }
+}

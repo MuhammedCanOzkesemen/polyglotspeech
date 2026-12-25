@@ -100,19 +100,42 @@ def load_run(directory: Path) -> Run:
     return Run(summary, sorted(utterances, key=lambda u: int(u["row_index"])))
 
 
+def _long_recordings(run: Run) -> int:
+    """Recordings over 30 s. One of unknown length counts as long."""
+    return sum(bool(utterance.get("long_form", True)) for utterance in run.utterances)
+
+
+def long_audio_difference(baseline: Run, candidate: Run) -> dict[str, Any] | None:
+    """The two ways of handling audio over 30 s and how many recordings they concern.
+
+    None if both runs handle it the same way. With 0 recordings the difference has no effect.
+    """
+    ways = [
+        (run.summary["config"].get("decoding") or {}).get("long_form")
+        for run in (baseline, candidate)
+    ]
+    if ways[0] == ways[1]:
+        return None
+    return {"long_form": ways, "recordings": max(map(_long_recordings, (baseline, candidate)))}
+
+
 def check_comparable(baseline: Run, candidate: Run) -> None:
     """Raise :class:`ComparisonError` unless the runs scored the same utterances the same way.
 
     An adapter is compared with exactly the base model it was merged into; otherwise the
     difference would mix the effect of the adapter with that of another model.
 
-    How audio beyond the model's window is handled (``long_form``) belongs to the model, so two
-    models may differ in it; beam size and token limit must still match.
+    How audio over 30 s is handled (``long_form``) belongs to the model, so two models may differ
+    in it. The same model in two engines may differ in it only if no recording of either run is
+    that long, because then the setting had no part in any text. The recordings decide this, not
+    the configuration, and a run that does not say how long they were counts as having long ones.
+    Beam size and token limit must always match.
     """
     models = [run.summary["config"].get("model") for run in (baseline, candidate)]
+    long_recordings = [_long_recordings(run) for run in (baseline, candidate)]
     for key in _MUST_MATCH:
         ours, theirs = baseline.summary["config"].get(key), candidate.summary["config"].get(key)
-        if key == "decoding" and models[0] != models[1]:
+        if key == "decoding" and (models[0] != models[1] or not any(long_recordings)):
             ours, theirs = ({**(d or {}), "long_form": None} for d in (ours, theirs))
         if ours != theirs:
             raise ComparisonError(f"The runs differ in {key}: {ours!r} and {theirs!r}")
@@ -145,6 +168,7 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
             # Runs stored before the precision was recorded used the default of their device.
             "precision": run.summary["config"].get("precision")
             or default_precision(environment["device"]),
+            "engine": run.summary["config"].get("engine") or "transformers",
             **packages,
         }
 

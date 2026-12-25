@@ -1,7 +1,7 @@
 # How do the finalists behave outside clean recordings? Plan for experiment C
 
-Status: **rule and limits decided on 23 December 2026, nothing is implemented or measured**. They are fixed
-before the first measurement. B2 has answered which
+Status: **C3 is measured ([engine-comparison.md](engine-comparison.md)); C1 is prepared, not run**. Rules and limits were fixed on
+23 December 2026, before the first measurement. B2 has answered which
 models take part; the resulting changes are in [section 9](#9-changes-after-b2). No training, no test split.
 
 ## 1. Question
@@ -215,7 +215,7 @@ degraded FLEURS in Polish and English, AMI and EdAcc decide about Polish and Eng
 |---|---|---|---|
 | transformers, FP16 | yes | yes | reference; one engine for both |
 | [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) (MIT, C++), FP16 | yes | yes | one engine for both; tried instead of whisper.cpp, which has no Cohere. **It is not chosen before its accuracy and speed are shown** |
-| faster-whisper, FP16 | no | yes | only for Turkish, next to Cohere in transformers |
+| CTranslate2, FP16: the engine inside faster-whisper, called directly | no | yes | only for Turkish, next to Cohere in transformers |
 | 8 bit version of an engine | | | only if its FP16 version passes |
 
 If it passes, transcribe.cpp also becomes the base of the C++ comparison, so the engine is tested only once. It is younger than whisper.cpp.
@@ -248,12 +248,60 @@ So even Cohere narrowly misses the median limit hands-free, before audio decodin
 button it has 0.48 s to spare. C3 therefore reports **both** ways of operation. If only the button passes, the first version uses the
 button.
 
-**Cost:** about 2 to 2.5 hours on one T4 (*estimate*), free on Kaggle. No training, no test split, no recordings of people we know.
+**Cost:** about 2 to 3 hours on one T4 (*estimate*), free on Kaggle. No training, no test split, no recordings of people we know.
+
+### C3: rules added while building it, before any measurement
+
+**The Turkish model.** Bitig was trained on the FLEURS train split, so FLEURS would favour it. MediaSpeech
+([OpenSLR 108](https://www.openslr.org/108/), CC BY 4.0, media videos) is added as the Turkish counterpart of MLS: every third clip
+of the first of two files. The [authors of Bitig](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) did not train on it; the four clips
+that they found in their training audio are left out for every model.
+
+1. Bitig replaces large-v3 if it is demonstrably better on MediaSpeech and not demonstrably worse on FLEURS.
+2. Turbo replaces the more accurate of the two only if a loss of more than 1 point is ruled out on both sets.
+3. Loops and text for clips without speech are reported next to it. Degraded Turkish FLEURS in C1 still decides at the end.
+
+**The engine.** The slowest language counts, not the average. What an engine saves must not cost more than 10% on the other side
+(time or memory). An engine that fails to run is dropped and reported.
+
+**Waiting time.** Recordings are balanced by length as far as FLEURS allows: Turkish has only 4 under 5 s, Polish only 12 over 15 s.
+Medians of the three languages are therefore also given by length, and are never pooled.
+
+### C3: what the source code of the engines already shows
+
+| | transformers | CTranslate2 4.9.4 | transcribe.cpp 0.6.0 |
+|---|---|---|---|
+| Cohere | yes | no | yes |
+| Bitig in FP16 | yes | yes, file of its authors | no file; its 8 bit `.bin` file may load |
+| Confidence per text | yes | yes | **no**: the field exists, but is not filled for Whisper or Cohere |
+| Several requests at once | one at a time | one at a time (ours) | one at a time per model (theirs) |
+| Installation with CUDA | PyPI | PyPI | wheel from the GitHub release; the package on PyPI is an empty placeholder |
+
+Without a confidence, transcribe.cpp could not mark uncertain text. If C1 shows that a confidence is useful, this counts against it
+even if it is faster.
+
+The 8 bit versions are not part of the first run. They follow only for an engine that passes in FP16.
+
+### C3: the first attempt (23 December 2026) and what changed after it
+
+The first run stopped after 53 minutes at the comparison of Bitig in CTranslate2 with Bitig in transformers. Both read files of the
+same repository, so the runs counted as the same model, and the same model had to handle audio over 30 s the same way. CTranslate2
+records "not supported" there. The other models passed only because their converted files are in other repositories.
+
+- **Comparison:** the same model may differ in this setting only if neither run contains a recording over 30 s. The recordings
+  decide it. One of unknown length counts as long. Beam size and token limit must always match. Reports now name the difference
+  and the number of recordings it concerns.
+- **Notebook:** the trial also checks that the engines can be compared. Everything that needs the GPU runs before the analysis. A
+  late failure costs only its own step, and then the notebook proposes nothing.
+- **Reuse:** accuracy of the first attempt is used only if all 17 runs and the three tests without speech are attached and complete.
+  Waiting times were not measured in the first attempt.
+
+The rules, the models, the data and the code that transcribes and scores are unchanged.
 
 ### What has to happen first
 
 1. The branches of B2 (Cohere) and of the pipeline are merged; C3 needs both.
-2. Step 0 is built in its own branch: a table from language to model, one adapter per engine, token probabilities.
+2. Step 0 is built in its own branch: a table from language to model, one adapter per engine, a confidence per text.
 3. The notebook is rehearsed in CI and pinned to a commit, as for B2. Then it runs on Kaggle.
 
 C1 and C2 follow as planned. **The architecture is final only after C1**; C2 looks for failures with real microphones.

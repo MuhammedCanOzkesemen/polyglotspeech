@@ -157,3 +157,18 @@ def propose(gains: Mapping[tuple[str, str], Gains], costs: Mapping[str, Cost]) -
         ):
             return Proposal((model,), COST)
     return Proposal(remaining, OPEN)
+
+
+def replaces_turkish_default(fleurs: Gain, mediaspeech: Gain) -> bool:
+    """Whether a challenger takes over Turkish, given its gains over the default model.
+
+    MediaSpeech decides. FLEURS can only speak against a challenger, because Bitig was trained on
+    the FLEURS train split.
+    """
+    better = mediaspeech.demonstrated and mediaspeech.estimate > 0
+    return better and not (fleurs.demonstrated and fleurs.estimate < 0)
+
+
+def loses_nothing_relevant(*gains: Gain) -> bool:
+    """Whether the data rule out a loss of more than one point, so that a cheaper model will do."""
+    return all(gain.low >= -MAX_POSSIBLE_LOSS["tr-fleurs"] for gain in gains)

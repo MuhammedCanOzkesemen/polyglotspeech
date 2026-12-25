@@ -1,0 +1,9 @@
+# Engines under comparison in experiment C3 (docs/robustness-plan.md, section 9). They are not
+# dependencies of the project: at most one of them will become one. Both have the MIT licence.
+#   pip install --constraint requirements/notebook-constraints.txt --requirement requirements/engines.txt
+ctranslate2==4.9.4
+# Runs on a CPU. CUDA needs the wheel transcribe_cpp_native_cu12 as well. PyPI has only an empty
+# placeholder of it, so notebooks/engine_comparison.ipynb takes it from the project's release on
+# GitHub and checks its SHA-256.
+transcribe-cpp==0.6.0
+transcribe-cpp-native==0.6.0

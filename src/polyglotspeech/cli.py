@@ -24,18 +24,26 @@ import logging
 import re
 import sys
 import time
-from collections.abc import Iterable, Sequence
-from dataclasses import asdict
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import asdict, dataclass
 from itertools import islice
 from pathlib import Path
 from typing import Any
 
 from polyglotspeech import __version__
 from polyglotspeech.asr.cohere import COHERE_LANGUAGES, COHERE_MODELS, CohereTranscriber
+from polyglotspeech.asr.engines import (
+    ENGINES,
+    TRANSFORMERS,
+    has_files,
+    load_engine,
+)
+from polyglotspeech.asr.router import LanguageRouter
 from polyglotspeech.asr.whisper import (
     ADAPTER_SUBFOLDER,
     FP16,
     FP32,
+    MODEL_LANGUAGES,
     WHISPER_MODELS,
     WHISPER_SAMPLE_RATE,
     AdapterSpec,
@@ -46,13 +54,17 @@ from polyglotspeech.asr.whisper import (
 from polyglotspeech.data import (
     FLEURS_REPO_ID,
     FLEURS_REVISION,
+    MEDIASPEECH_REPO_ID,
+    MEDIASPEECH_REVISION,
     MLS_REPO_ID,
     MLS_REVISION,
     FleursFormatError,
     Split,
     compute_split_stats,
+    download_mediaspeech,
     download_mls_dev,
     download_split,
+    iter_mediaspeech_samples,
     iter_mls_samples,
     iter_samples,
 )
@@ -65,7 +77,50 @@ EXIT_DATA_ERROR = 3
 
 MODELS = {**WHISPER_MODELS, **COHERE_MODELS}
 
+_PIECE_SECONDS = 30.0  # the most the pipeline sends to a model at once
+
+
+@dataclass(frozen=True, slots=True)
+class ExtraDataset:
+    """Validation data next to FLEURS, for one language."""
+
+    language: Language
+    repo_id: str
+    revision: str
+    samples: Callable[[int | None], Iterable[Any]]
+
+
+_EXTRA_DATASETS = {
+    "mls": ExtraDataset(
+        Language.POLISH,
+        MLS_REPO_ID,
+        MLS_REVISION,
+        lambda limit: iter_mls_samples(download_mls_dev(), limit=limit),
+    ),
+    "mediaspeech": ExtraDataset(
+        Language.TURKISH,
+        MEDIASPEECH_REPO_ID,
+        MEDIASPEECH_REVISION,
+        lambda limit: iter_mediaspeech_samples(download_mediaspeech(), limit=limit),
+    ),
+}
+
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True, slots=True)
+class Choice:
+    """A model and the engine that runs it."""
+
+    name: str
+    engine: str = TRANSFORMERS
+
+    @property
+    def model(self) -> ModelSpec:
+        return MODELS[self.name]
+
+    def __str__(self) -> str:
+        return self.name if self.engine == TRANSFORMERS else f"{self.name}@{self.engine}"
 
 
 def _positive_int(value: str) -> int:
@@ -107,19 +162,24 @@ def _adapter(args: argparse.Namespace) -> AdapterSpec | None:
         if args.adapter_path != ADAPTER_SUBFOLDER or args.adapter_scale != 1:
             raise argparse.ArgumentTypeError("--adapter-path and --adapter-scale need --adapter")
         return None
-    if args.model not in WHISPER_MODELS:
-        raise argparse.ArgumentTypeError("--adapter needs a Whisper model")
+    if args.model not in WHISPER_MODELS or args.engine != TRANSFORMERS:
+        raise argparse.ArgumentTypeError("--adapter needs a Whisper model in transformers")
     return AdapterSpec(
         args.adapter.repo_id, args.adapter.revision, args.adapter_path, args.adapter_scale
     )
 
 
-def _route(value: str) -> tuple[Language, str]:
-    code, _, model = value.partition("=")
+def _route(value: str) -> tuple[Language, Choice]:
+    code, _, choice = value.partition("=")
     language = parse_language(code)
+    model, _, engine = choice.partition("@")
     if model not in MODELS:
         raise argparse.ArgumentTypeError(f"unknown model {model!r}, expected {', '.join(MODELS)}")
-    return language, model
+    if engine and engine not in ENGINES:
+        raise argparse.ArgumentTypeError(
+            f"unknown engine {engine!r}, expected {', '.join(ENGINES)}"
+        )
+    return language, Choice(model, engine or TRANSFORMERS)
 
 
 def _add_model_options(parser: argparse.ArgumentParser) -> None:
@@ -128,6 +188,12 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
         choices=tuple(MODELS),
         default="small",
         help="Whisper or Cohere model, pinned to a commit (default: small)",
+    )
+    parser.add_argument(
+        "--engine",
+        choices=ENGINES,
+        default=TRANSFORMERS,
+        help="the others need requirements/engines.txt (default: transformers)",
     )
     parser.add_argument(
         "--adapter",
@@ -157,6 +223,19 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
         default=None,
         help="default: fp16 on a GPU, fp32 on a CPU",
     )
+
+
+def _add_route_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--route",
+        type=_route,
+        action="append",
+        required=True,
+        metavar="LANG=MODEL[@ENGINE]",
+        help="the model that transcribes a language; repeat it for every language",
+    )
+    parser.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+    parser.add_argument("--output", type=Path, required=True, metavar="FILE")
 
 
 def _add_language(parser: argparse.ArgumentParser) -> None:
@@ -209,9 +288,9 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_language_and_split(evaluation)
     evaluation.add_argument(
         "--dataset",
-        choices=("fleurs", "mls"),
+        choices=("fleurs", "mls", "mediaspeech"),
         default="fleurs",
-        help="mls: Polish audiobooks, validation only (out-of-domain check)",
+        help="out-of-domain checks, validation only: mls is Polish, mediaspeech Turkish",
     )
     evaluation.add_argument(
         "--babble-snr",
@@ -225,6 +304,13 @@ def _build_parser() -> argparse.ArgumentParser:
     evaluation.add_argument("--output-dir", type=Path, required=True)
     evaluation.add_argument("--batch-size", type=_positive_int, default=16)
     evaluation.add_argument("--limit", type=_positive_int, default=None, metavar="N")
+    evaluation.add_argument(
+        "--max-seconds",
+        type=_positive_int,
+        default=None,
+        metavar="S",
+        help="leave out longer utterances; the pipeline never sends a model more than 30 s",
+    )
     evaluation.add_argument(
         "--expect-commit",
         type=_commit_hash,
@@ -270,14 +356,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "memory",
         help="measure the memory of a whole system, with all its models loaded (needs [asr])",
     )
-    memory.add_argument(
-        "--route",
-        type=_route,
-        action="append",
-        required=True,
-        metavar="LANG=MODEL",
-        help="the model that transcribes a language; repeat it for every language",
-    )
+    _add_route_options(memory)
     memory.add_argument(
         "--limit",
         type=_positive_int,
@@ -285,8 +364,34 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="transcribe the N longest validation utterances of each language",
     )
-    memory.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
-    memory.add_argument("--output", type=Path, required=True, metavar="FILE")
+
+    system = commands.add_parser(
+        "system",
+        help="measure how long users wait for the whole system, by language (needs [asr])",
+    )
+    _add_route_options(system)
+    system.add_argument(
+        "--limit", type=_positive_int, default=50, metavar="N", help="recordings per language"
+    )
+    system.add_argument(
+        "--users",
+        type=_positive_int,
+        nargs="+",
+        default=[1, 2, 4],
+        metavar="N",
+        help="how many users send requests at the same time (default: 1 2 4)",
+    )
+    system.add_argument(
+        "--repeats", type=_positive_int, default=2, help="for a single user (default: 2)"
+    )
+
+    wrong = commands.add_parser(
+        "wrong-language",
+        help="see whether anything notices a wrongly selected language (needs [asr])",
+    )
+    _add_route_options(wrong)
+    wrong.add_argument("--spoken", type=parse_language, required=True, metavar="LANG")
+    wrong.add_argument("--limit", type=_positive_int, default=50, metavar="N")
 
     training = commands.add_parser(
         "train",
@@ -332,9 +437,15 @@ def _data_info(language: Language, split: Split, decode: int | None) -> int:
 
 
 def _load_transcriber(
-    device: str | None, adapter: AdapterSpec | None, model: ModelSpec, precision: str | None
+    device: str | None,
+    adapter: AdapterSpec | None,
+    model: ModelSpec,
+    precision: str | None,
+    engine: str,
 ) -> Transcriber:
     """Load a model, with an adapter if given. Tests replace this function."""
+    if engine != TRANSFORMERS:
+        return load_engine(engine, model, device, precision)
     if model in COHERE_MODELS.values():
         return CohereTranscriber.from_pretrained(model, device=device, precision=precision)
     return WhisperTranscriber.from_pretrained(
@@ -343,15 +454,36 @@ def _load_transcriber(
 
 
 def _supported_languages(model: str) -> tuple[Language, ...]:
-    return COHERE_LANGUAGES if model in COHERE_MODELS else tuple(Language)
+    if model in COHERE_MODELS:
+        return COHERE_LANGUAGES
+    return MODEL_LANGUAGES.get(model, tuple(Language))
 
 
-def _supports_language(model: str, language: Language) -> bool:
-    """Whether a model knows a language; prints an error if not."""
-    if language in _supported_languages(model):
-        return True
-    print(f"error: {model} does not support {get_spec(language).display_name}", file=sys.stderr)
-    return False
+def _is_usable(choice: Choice, *languages: Language) -> bool:
+    """Whether the engine has the model and the model knows the languages. Prints why not."""
+    if not has_files(choice.engine, choice.model):
+        print(f"error: there is no file of {choice.name} for {choice.engine}", file=sys.stderr)
+        return False
+    for language in languages:
+        if language not in _supported_languages(choice.name):
+            name = get_spec(language).display_name
+            print(f"error: {choice.name} does not support {name}", file=sys.stderr)
+            return False
+    return True
+
+
+def _usable_route(args: argparse.Namespace) -> dict[Language, Choice] | None:
+    """The route of a command, or None after printing why it cannot run."""
+    route: dict[Language, Choice] = dict(args.route)
+    if len(route) != len(args.route):
+        print("error: --route names a language twice", file=sys.stderr)
+        return None
+    if not all(_is_usable(choice, language) for language, choice in route.items()):
+        return None
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return None
+    return route
 
 
 def _device_name(device: str) -> str | None:
@@ -503,14 +635,18 @@ def _evaluate(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return EXIT_USAGE_ERROR
-    use_mls = args.dataset == "mls"
-    if use_mls and (args.lang is not Language.POLISH or args.split is not Split.VALIDATION):
-        print("error: --dataset mls supports only --lang pl --split validation", file=sys.stderr)
+    extra = _EXTRA_DATASETS.get(args.dataset)
+    if extra and (args.lang is not extra.language or args.split is not Split.VALIDATION):
+        print(
+            f"error: --dataset {args.dataset} supports only "
+            f"--lang {extra.language.value} --split validation",
+            file=sys.stderr,
+        )
         return EXIT_USAGE_ERROR
-    if args.babble_snr is not None and (use_mls or args.split is not Split.VALIDATION):
+    if args.babble_snr is not None and (extra or args.split is not Split.VALIDATION):
         print("error: --babble-snr supports only FLEURS validation", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    if not _supports_language(args.model, args.lang):
+    if not _is_usable(Choice(args.model, args.engine), args.lang):
         return EXIT_USAGE_ERROR
     if not _installed_commit_matches(args.expect_commit):
         return EXIT_USAGE_ERROR
@@ -518,7 +654,9 @@ def _evaluate(args: argparse.Namespace) -> int:
         print(f"error: {args.output_dir} already contains a run", file=sys.stderr)
         return EXIT_USAGE_ERROR
 
-    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
+    transcriber = _load_transcriber(
+        args.device, args.adapter, MODELS[args.model], args.precision, args.engine
+    )
     config = RunConfig(
         language=args.lang,
         split=args.split,
@@ -526,22 +664,26 @@ def _evaluate(args: argparse.Namespace) -> int:
         decoding=transcriber.decoding,
         batch_size=args.batch_size,
         limit=args.limit,
-        dataset_revision=MLS_REVISION if use_mls else FLEURS_REVISION,
+        dataset_revision=extra.revision if extra else FLEURS_REVISION,
         normalizer_version=NORMALIZER_VERSION,
-        dataset_repo_id=MLS_REPO_ID if use_mls else FLEURS_REPO_ID,
+        dataset_repo_id=extra.repo_id if extra else FLEURS_REPO_ID,
         adapter=args.adapter,
         babble_snr_db=args.babble_snr,
         precision=transcriber.precision,
+        engine=args.engine,
+        max_seconds=args.max_seconds,
     )
     samples: Iterable[Sample]
-    if use_mls:
-        samples = iter_mls_samples(download_mls_dev(), limit=args.limit)
+    if extra:
+        samples = extra.samples(args.limit)
     elif args.babble_snr is not None:
         # The noise comes from the whole split, also when only some utterances are evaluated.
         clean = list(iter_samples(download_split(args.lang, args.split), args.lang))
         samples = islice(add_babble(clean, args.babble_snr), args.limit)
     else:
         samples = iter_samples(download_split(args.lang, args.split), args.lang, limit=args.limit)
+    if args.max_seconds is not None:
+        samples = (s for s in samples if s.duration_seconds <= args.max_seconds)
 
     started = time.perf_counter()
     results = list(evaluate(transcriber, samples, args.lang, args.batch_size))
@@ -576,6 +718,7 @@ def _compare(args: argparse.Namespace) -> int:
         cer = compare.compare_error_rates(baseline, candidate, "chars")
         blocks = compare.block_sensitivity(baseline, candidate)
         differences = compare.environment_differences(baseline, candidate)
+        long_audio = compare.long_audio_difference(baseline, candidate)
         if differences and args.require_same_environment:
             raise compare.ComparisonError(f"The environments differ: {differences}")
     except compare.ComparisonError as error:
@@ -586,6 +729,7 @@ def _compare(args: argparse.Namespace) -> int:
         "baseline": baseline.summary["config"],
         "candidate": candidate.summary["config"],
         "environment_differences": differences,
+        "long_audio_difference": long_audio,
         "bootstrap": {
             "replicates": compare.REPLICATES,
             "confidence": compare.CONFIDENCE,
@@ -616,6 +760,11 @@ def _compare(args: argparse.Namespace) -> int:
         print("note: the conclusion depends on the block length, so it is not robust")
     if differences:
         print(f"note: the environments differ in {', '.join(differences)}")
+    if long_audio:
+        print(
+            "note: audio over 30 s is handled differently, which concerns "
+            f"{long_audio['recordings']} recordings"
+        )
     return EXIT_OK
 
 
@@ -623,12 +772,14 @@ def _bench(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.bench import measure_speed
     from polyglotspeech.eval.run import environment_info
 
-    if not _supports_language(args.model, args.lang):
+    if not _is_usable(Choice(args.model, args.engine), args.lang):
         return EXIT_USAGE_ERROR
     if args.output.exists():
         print(f"error: {args.output} already exists", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
+    transcriber = _load_transcriber(
+        args.device, args.adapter, MODELS[args.model], args.precision, args.engine
+    )
     path = download_split(args.lang, Split.VALIDATION)
     audios = [sample.audio for sample in iter_samples(path, args.lang, limit=args.limit)]
     speed = measure_speed(transcriber, audios, args.lang, args.batch_size, args.repeats)
@@ -639,6 +790,7 @@ def _bench(args: argparse.Namespace) -> int:
         "language": args.lang.value,
         "decoding": asdict(transcriber.decoding),
         "precision": transcriber.precision,
+        "engine": args.engine,
         "speed": speed,
         "peak_gpu_memory_gb": _peak_gpu_memory_gb(device),
         "environment": environment_info(device, _device_name(device)),
@@ -652,17 +804,21 @@ def _bench(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _describe_route(
+    route: dict[Language, Choice], models: dict[Choice, Transcriber]
+) -> dict[str, Any]:
+    return {
+        "route": {language.value: str(choice) for language, choice in route.items()},
+        "models": {str(choice): asdict(model.model) for choice, model in models.items()},
+        "precision": {str(choice): model.precision for choice, model in models.items()},
+    }
+
+
 def _memory(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.run import environment_info
 
-    route: dict[Language, str] = dict(args.route)
-    if len(route) != len(args.route):
-        print("error: --route names a language twice", file=sys.stderr)
-        return EXIT_USAGE_ERROR
-    if not all(_supports_language(model, language) for language, model in route.items()):
-        return EXIT_USAGE_ERROR
-    if args.output.exists():
-        print(f"error: {args.output} already exists", file=sys.stderr)
+    route = _usable_route(args)
+    if route is None:
         return EXIT_USAGE_ERROR
 
     # The longest utterances need the most memory. Only those are kept in memory themselves.
@@ -673,19 +829,17 @@ def _memory(args: argparse.Namespace) -> int:
 
     # Every model stays loaded, as in a running service.
     models = {
-        name: _load_transcriber(args.device, None, MODELS[name], None)
-        for name in dict.fromkeys(route.values())
+        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        for choice in dict.fromkeys(route.values())
     }
     device = next(iter(models.values())).device
     loaded = _gpu_memory_gb(device)
-    for language, name in route.items():
+    for language, choice in route.items():
         for audio in audios[language]:
-            models[name].transcribe([audio], language)
+            models[choice].transcribe([audio], language)
 
     report = {
-        "route": {language.value: name for language, name in route.items()},
-        "models": {name: asdict(model.model) for name, model in models.items()},
-        "precision": {name: model.precision for name, model in models.items()},
+        **_describe_route(route, models),
         "batch_size": 1,
         "utterances": {language.value: len(clips) for language, clips in audios.items()},
         "longest_seconds": {
@@ -698,8 +852,114 @@ def _memory(args: argparse.Namespace) -> int:
         "environment": environment_info(device, _device_name(device)),
     }
     _write_json(args.output, report)
-    print(f"{' + '.join(models)}: GPU {report['gpu_memory_gb']}")
+    print(f"{' + '.join(map(str, models))}: GPU {report['gpu_memory_gb']}")
     print(f"peak main memory: {report['peak_host_memory_gb']} GB")
+    return EXIT_OK
+
+
+def _system(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.run import environment_info
+    from polyglotspeech.eval.system import (
+        Request,
+        alternate,
+        choose_by_length,
+        serve,
+        summarize_waiting,
+    )
+    from polyglotspeech.pipeline import SileroDetector, SpeechPipeline
+
+    route = _usable_route(args)
+    if route is None:
+        return EXIT_USAGE_ERROR
+    groups = []
+    for language in route:
+        audios = [
+            sample.audio
+            for sample in iter_samples(download_split(language, Split.VALIDATION), language)
+            if sample.duration_seconds <= _PIECE_SECONDS
+        ]
+        chosen = choose_by_length([a.size / WHISPER_SAMPLE_RATE for a in audios], args.limit)
+        groups.append([Request.from_audio(audios[index], language) for index in chosen])
+
+    # Cold start: files are already on the disk, but nothing is in memory.
+    load_seconds = {}
+    models = {}
+    for choice in dict.fromkeys(route.values()):
+        started = time.perf_counter()
+        models[choice] = _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        load_seconds[str(choice)] = time.perf_counter() - started
+    started = time.perf_counter()
+    detector = SileroDetector.load()
+    load_seconds["voice detection"] = time.perf_counter() - started
+    device = next(iter(models.values())).device
+    router = LanguageRouter({language: models[choice] for language, choice in route.items()})
+    pipeline = SpeechPipeline(router, detector)
+
+    # The first request of a language is slow. It is reported, and not part of the other figures.
+    first = summarize_waiting(serve(pipeline, [group[0] for group in groups], users=1))
+    requests = alternate(groups)
+    waiting = {
+        str(users): summarize_waiting(
+            serve(pipeline, requests, users, args.repeats if users == 1 else 1)
+        )
+        for users in args.users
+    }
+    report = {
+        **_describe_route(route, models),
+        "recordings": {
+            language.value: len(group) for language, group in zip(route, groups, strict=True)
+        },
+        "load_seconds": load_seconds,
+        "first_request_seconds": {language: value["max"] for language, value in first.items()},
+        "waiting_by_users": waiting,
+        "gpu_memory_gb": _gpu_memory_gb(device),
+        "peak_host_memory_gb": _peak_host_memory_gb(),
+        "environment": environment_info(device, _device_name(device)),
+    }
+    _write_json(args.output, report)
+    for users, languages in waiting.items():
+        for code, value in languages.items():
+            print(f"{users} users, {code}: p50 {value['p50']:.2f} s, p95 {value['p95']:.2f} s")
+    return EXIT_OK
+
+
+def _wrong_language(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.run import environment_info
+    from polyglotspeech.eval.system import Request, wrong_language_report
+    from polyglotspeech.pipeline import SileroDetector, SpeechPipeline
+
+    route = _usable_route(args)
+    if route is None:
+        return EXIT_USAGE_ERROR
+    if len(route) != 1 or args.spoken in route:
+        print("error: give one --route, for another language than --spoken", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    ((selected, choice),) = route.items()
+
+    def recordings(language: Language) -> list[bytes]:
+        samples = iter_samples(
+            download_split(language, Split.VALIDATION), language, limit=args.limit
+        )
+        return [Request.from_audio(sample.audio, language).recording for sample in samples]
+
+    right, wrong = recordings(selected), recordings(args.spoken)
+    transcriber = _load_transcriber(args.device, None, choice.model, None, choice.engine)
+    pipeline = SpeechPipeline(transcriber, SileroDetector.load())
+    result = wrong_language_report(pipeline, selected, right, wrong)
+    device = transcriber.device
+    report = {
+        **_describe_route(route, {choice: transcriber}),
+        "spoken": args.spoken.value,
+        **result,
+        "environment": environment_info(device, _device_name(device)),
+    }
+    _write_json(args.output, report)
+    for name in ("right", "wrong"):
+        group = result[name]
+        print(
+            f"{name} language: warnings for {group['clips_with_warning']} of {group['clips']} "
+            f"clips, median confidence {group['median_confidence']}"
+        )
     return EXIT_OK
 
 
@@ -710,7 +970,11 @@ def _nonspeech(args: argparse.Namespace) -> int:
     if args.output.exists():
         print(f"error: {args.output} already exists", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
+    if not _is_usable(Choice(args.model, args.engine)):
+        return EXIT_USAGE_ERROR
+    transcriber = _load_transcriber(
+        args.device, args.adapter, MODELS[args.model], args.precision, args.engine
+    )
     clips = non_speech_clips()
     languages = {
         lang.value: transcribe_non_speech(transcriber, clips, lang)
@@ -722,6 +986,7 @@ def _nonspeech(args: argparse.Namespace) -> int:
         "adapter": asdict(args.adapter) if args.adapter else None,
         "decoding": asdict(transcriber.decoding),
         "precision": transcriber.precision,
+        "engine": args.engine,
         "languages": languages,
         "environment": environment_info(device, _device_name(device)),
     }
@@ -743,7 +1008,7 @@ def _transcribe(args: argparse.Namespace) -> int:
         read_recording,
     )
 
-    if not _supports_language(args.model, args.lang):
+    if not _is_usable(Choice(args.model, args.engine), args.lang):
         return EXIT_USAGE_ERROR
     try:
         # One byte more than allowed is enough to refuse a file without reading all of it.
@@ -753,7 +1018,9 @@ def _transcribe(args: argparse.Namespace) -> int:
     except (OSError, AudioError) as error:
         print(f"error: {error}", file=sys.stderr)
         return EXIT_DATA_ERROR
-    transcriber = _load_transcriber(args.device, args.adapter, MODELS[args.model], args.precision)
+    transcriber = _load_transcriber(
+        args.device, args.adapter, MODELS[args.model], args.precision, args.engine
+    )
     result = SpeechPipeline(transcriber, SileroDetector.load()).transcribe(recording, args.lang)
     if args.json:
         report = asdict(result) | {
@@ -796,6 +1063,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _nonspeech(args)
         if args.command == "memory":
             return _memory(args)
+        if args.command == "system":
+            return _system(args)
+        if args.command == "wrong-language":
+            return _wrong_language(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)

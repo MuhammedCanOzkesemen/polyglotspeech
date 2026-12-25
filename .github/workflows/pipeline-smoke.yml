@@ -8,6 +8,11 @@ on:
     paths:
       - "src/polyglotspeech/pipeline/**"
       - "src/polyglotspeech/asr/**"
+      - "src/polyglotspeech/cli.py"
+      - "src/polyglotspeech/eval/system.py"
+      - "src/polyglotspeech/data/mediaspeech.py"
+      - "requirements/engines.txt"
+      - "scripts/smoke_engines.py"
       - "scripts/smoke_pipeline.py"
       - ".github/workflows/pipeline-smoke.yml"
       - "uv.lock"
@@ -38,3 +43,66 @@ jobs:
 
       - name: Transcribe real speech between silence
         run: uv run --no-sync python scripts/smoke_pipeline.py
+
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      # Not in the lockfile while the comparison is open.
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Transcribe the same speech with every engine
+        run: uv run --no-sync python scripts/smoke_engines.py
+
+  # What the notebook of experiment C3 runs on a GPU, with the real engines in one process.
+  engine-commands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Time a system of two engines
+        run: >-
+          uv run --no-sync python -m polyglotspeech system
+          --route tr=large-v3-turbo@ctranslate2 --route en=large-v3-turbo@transcribe.cpp
+          --limit 3 --users 1 2 --repeats 1 --output report/system.json
+
+      - name: Speak another language than the selected one
+        run: >-
+          uv run --no-sync python -m polyglotspeech wrong-language
+          --route tr=large-v3-turbo --spoken pl --limit 1 --output report/wrong-language.json
+
+      - name: Time one model
+        run: >-
+          uv run --no-sync python -m polyglotspeech bench
+          --lang tr --model large-v3-turbo --limit 1 --repeats 1 --output report/bench.json
