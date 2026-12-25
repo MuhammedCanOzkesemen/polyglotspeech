@@ -21,9 +21,9 @@ Measured on 25 December 2026 on GitHub Actions, commit `58ef316`. No training, n
 | Something else was heard | 29 | 18 | **training, perhaps** |
 | **All** | **112** | 81 | |
 
-- **29 of the 112 are not mistakes that a user would mind much**: misspelled references and other spellings of the same sound. Among the remaining 83, training could address about two thirds. This is an observation after the run and does not change the decision.
-- **In 25 of the 40 commands with such a mistake, the command word itself is wrong** (*włącz, graj, usuń, odtwórz*). It is a small vocabulary. A list of expected words in the search could help here too, which is not measured, and would only fit a product for commands.
-- Seven times the only mistake is the wake word *olly*, which is not Polish.
+- **30 of the 112 say little about the system**: misspelled references and other spellings of the same sound. Among the remaining 82, training could address about two thirds. This is an observation after the run and does not change the decision.
+- **In 24 of the 40 commands with such a mistake, the command word itself is wrong** (*włącz, graj, usuń, odtwórz*). It is a small vocabulary. A list of expected words in the search could help here too, which is not measured, and would only fit a product for commands.
+- Seven wrong commands contain the wake word *olly*, which is not Polish. In four of them it is the only mistake.
 - Quiet recordings are hardly worse: 25% of 36 have a mistake, against 22% of the others.
 
 ## 3. What can software repair? Measured
@@ -37,10 +37,10 @@ Measured on 25 December 2026 on GitHub Actions, commit `58ef316`. No training, n
 
 - **Fixed loudness** meets the condition for a confirmation: +0.3 to +2.7 points of right commands. It is the best of three variants on 360 recordings, and five cases are few. It also emptied one very quiet recording.
 - **Speech only for everything** is not demonstrated (-1.1 to +3.7) and breaks seven commands.
-- **A second attempt only when the answer is empty** was calculated after the run from the same texts: 284 right, 107 wrong words. It repairs four of the five empty answers. The fifth, a very quiet one, became an invented sentence. The page would therefore have to mark such a text.
+- **A second attempt only when the answer is empty** was calculated after the run from the same texts: 284 right, 107 wrong words. It repairs three of the five empty answers exactly and one up to a space. The fifth, a very quiet one, became an invented sentence. The page would therefore have to mark such a text.
 - Both together: 289 right (80%), 98 wrong words (10.9%). **This combination was found on these recordings and needs a confirmation on others.**
 
-The five empty answers have 1.6 to 2.0 s of speech in 3.3 to 6.2 s of recording: just above the limit of 1.5 s under which the product cuts out the speech. This limit was a choice and not a measurement.
+The five empty answers have 1.6 to 2.3 s of speech in 3.3 to 6.2 s of recording: just above the limit of 1.5 s under which the product cuts out the speech. This limit was a choice and not a measurement.
 
 ## 4. How certain is the sorting?
 
