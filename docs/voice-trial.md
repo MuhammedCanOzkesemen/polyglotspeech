@@ -46,16 +46,17 @@ the problem.
 ## Waiting time to expect without a GPU
 
 Measured with [scripts/cpu_speed_study.py](../scripts/cpu_speed_study.py) on CI machines with 4 virtual cores: 12 validation recordings per row, one user. The
-machines had different processors, so differences of a few seconds between rows mean little. A codespace can be slower.
+machines had different processors, so differences of a few seconds between rows mean little. A codespace can be slower. The first
+recording after a start takes longer and is not in the table: 18 s of Turkish took 23 to 25 s.
 
 | | 1 s | 4 to 11 s of speech | 16 to 24 s | Highest memory | Word errors |
 |---|---|---|---|---|---|
 | **English, the product** | 1.1 s | 1.5 to 2.4 s | 4.0 to 5.1 s | 13.5 GB | 18 of 235 |
 | English, transcribe.cpp in 8 bits | 0.4 s | 1.2 to 2.6 s | 4.8 to 7.1 s | 3.3 GB | 18 of 235 |
-| **Polish, the product** | 1.3 s | 1.8 to 3.6 s | 5.7 to 7.6 s | 13.5 GB | 7 of 222 |
-| Polish, transcribe.cpp in 8 bits | 0.5 s | 1.4 to 3.4 s | 5.1 to 7.1 s | 3.2 GB | 7 of 222 |
+| **Polish, the product** | 1.3 s | 1.8 to 3.6 s | 5.2 to 7.6 s | 13.5 GB | 7 of 222 |
+| Polish, transcribe.cpp in 8 bits | 0.5 s | 1.4 to 3.4 s | 4.9 to 7.1 s | 3.2 GB | 7 of 222 |
 | **Turkish, the product** | **8.8 s** | 9.2 to 10.5 s | 12.4 to 14.9 s | 10.1 GB | 10 of 209 |
-| Turkish, CTranslate2 in 8 bits | 7.7 s | 8.5 to 9.7 s | 10.6 to 12.6 s | 5.5 GB | 10 of 209 |
+| Turkish, CTranslate2 in 8 bits | 7.7 s | 8.5 to 9.0 s | 10.6 to 12.6 s | 5.5 GB | 10 of 209 |
 
 - **Turkish is slow even for one word.** Bitig is a Whisper model, which always computes a window of 30 s. Eight bits save memory and little time. On a GPU this
   is no problem ([engine comparison](engine-comparison.md)).
