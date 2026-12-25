@@ -15,6 +15,7 @@ import numpy as np
 import numpy.typing as npt
 
 from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE
+from polyglotspeech.languages import Language
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +35,12 @@ class SpeechSettings:
     # With less speech than this, the model gets only the speech. Cohere writes nothing for a single
     # word in a long quiet recording (docs/short-answers.md). Includes the padding.
     short_seconds: float = 0.0
+    # Short speech that the detector is less sure of is transcribed a second time with more audio
+    # around it. Real words stay the same, and invented ones change (docs/silence.md). Not in
+    # Turkish: Whisper fills every recording up to 30 s, and invents the same text again.
+    confirm_below: float = 0.0
+    confirm_languages: tuple[Language, ...] = (Language.POLISH, Language.ENGLISH)
+    confirm_padding_seconds: float = 0.3
 
 
 DEFAULT_SETTINGS = SpeechSettings()
@@ -53,7 +60,11 @@ DETECTION_SETTINGS = {
     DetectionMode.LEVELED: SpeechSettings(level_dbfs=-20.0),
     DetectionMode.GATE: SpeechSettings(level_dbfs=-20.0, whole_recording=True),
     DetectionMode.ANSWERS: SpeechSettings(
-        level_dbfs=-20.0, whole_recording=True, min_speech_seconds=0.1, short_seconds=1.5
+        level_dbfs=-20.0,
+        whole_recording=True,
+        min_speech_seconds=0.1,
+        short_seconds=1.5,
+        confirm_below=0.98,
     ),
 }
 
@@ -64,6 +75,7 @@ class Segment:
 
     start: int
     end: int
+    probability: float = 1.0  # the highest one of the detector
 
     @property
     def seconds(self) -> float:
@@ -77,6 +89,7 @@ class Piece:
     start: int
     end: int
     speech_seconds: float
+    probability: float = 1.0
 
 
 class SpeechDetector(Protocol):
@@ -116,13 +129,17 @@ class SileroDetector:
 
     def detect(self, audio: npt.NDArray[np.float32]) -> list[Segment]:
         """Return the speech segments in order; an empty list means no speech."""
-        from polyglotspeech.pipeline.silero import import_silero_vad  # imports torch on use
+        from polyglotspeech.pipeline.silero import (  # imports torch on use
+            CHUNK_SAMPLES,
+            import_silero_vad,
+        )
 
         settings = self._settings
         if settings.level_dbfs is not None:
             audio = at_level(audio, settings.level_dbfs)
+        probabilities = self._predict(audio)
         found = import_silero_vad().utils_vad.get_speech_timestamps_from_probs(
-            self._predict(audio),
+            probabilities,
             sampling_rate=WHISPER_SAMPLE_RATE,
             threshold=settings.threshold,
             min_speech_duration_ms=round(settings.min_speech_seconds * 1000),
@@ -130,7 +147,12 @@ class SileroDetector:
             speech_pad_ms=round(settings.padding_seconds * 1000),
             audio_length_samples=audio.size,
         )
-        return [Segment(int(item["start"]), int(item["end"])) for item in found]
+        segments = []
+        for item in found:
+            start, end = int(item["start"]), int(item["end"])
+            heard = probabilities[start // CHUNK_SAMPLES : -(-end // CHUNK_SAMPLES)]
+            segments.append(Segment(start, end, max(heard)))
+        return segments
 
 
 def at_level(audio: npt.NDArray[np.float32], level_dbfs: float) -> npt.NDArray[np.float32]:
@@ -149,8 +171,19 @@ def find_speech(detector: SpeechDetector, audio: npt.NDArray[np.float32]) -> lis
     fits = audio.size <= settings.max_piece_seconds * WHISPER_SAMPLE_RATE
     speech = sum(piece.speech_seconds for piece in pieces)
     if pieces and settings.whole_recording and fits and speech >= settings.short_seconds:
-        return [Piece(0, audio.size, speech)]
+        return [Piece(0, audio.size, speech, max(piece.probability for piece in pieces))]
     return pieces
+
+
+def needs_confirmation(
+    pieces: Sequence[Piece], settings: SpeechSettings, language: Language
+) -> bool:
+    """Whether the speech is so short and unclear that it may be a breath or a key."""
+    if not pieces or language not in settings.confirm_languages:
+        return False
+    if sum(piece.speech_seconds for piece in pieces) >= settings.short_seconds:
+        return False
+    return max(piece.probability for piece in pieces) < settings.confirm_below
 
 
 def join_segments(
@@ -168,10 +201,12 @@ def join_segments(
         last = pieces[-1] if pieces else None
         if last and segment.start - last.end <= gap and segment.end - last.start <= longest:
             speech = last.speech_seconds + segment.seconds
-            pieces[-1] = Piece(last.start, segment.end, speech)
+            probability = max(last.probability, segment.probability)
+            pieces[-1] = Piece(last.start, segment.end, speech, probability)
             continue
         # The detector already cuts at the longest pause. This only guarantees the limit.
         for start in range(segment.start, segment.end, longest):
             end = min(start + longest, segment.end)
-            pieces.append(Piece(start, end, (end - start) / WHISPER_SAMPLE_RATE))
+            seconds = (end - start) / WHISPER_SAMPLE_RATE
+            pieces.append(Piece(start, end, seconds, segment.probability))
     return pieces

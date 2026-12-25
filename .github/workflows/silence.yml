@@ -4,7 +4,9 @@ name: Silence study
 
 on:
   workflow_dispatch:
+  # Not on every push: it takes 35 minutes.
   pull_request:
+    types: [opened, reopened, ready_for_review]
     paths:
       - "scripts/silence_study.py"
       - ".github/workflows/silence.yml"
