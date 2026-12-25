@@ -1,0 +1,3 @@
+# Only for names, places and dates (docs/entities-result.md). Not a dependency of the project.
+#   uv pip install --requirement requirements/entities.txt
+gliner2[local]==2.2.2 # Apache 2.0

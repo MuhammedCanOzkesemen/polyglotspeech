@@ -9,31 +9,62 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<main>
+<header class="top">
   <h1>PolyglotSpeech</h1>
-  <p class="intro">Speak, and read what was understood.</p>
+  <label><span data-text="page_language">Page</span>
+    <select id="page-language">
+      <option value="pl" lang="pl">Polski</option>
+      <option value="en" lang="en">English</option>
+      <option value="tr" lang="tr">Türkçe</option>
+    </select></label>
+</header>
 
-  <label for="language">You speak</label>
-  <select id="language"></select>
+<main id="app" data-state="loading">
+  <section class="card" aria-labelledby="speak-title">
+    <h2 id="speak-title" data-text="intro">Speak, and read what was understood.</h2>
+    <fieldset id="language"><legend data-text="you_speak">You speak</legend></fieldset>
 
-  <button id="record" type="button" disabled>Start speaking</button>
-  <p id="status" role="status">Loading…</p>
-  <progress id="level" max="1" value="0" aria-hidden="true"></progress>
-
-  <section id="result" hidden aria-labelledby="result-title">
-    <h2 id="result-title">Your text</h2>
-    <ul id="warnings"></ul>
-    <textarea id="text" rows="5" aria-label="Your text, which you can correct"></textarea>
-    <p class="hint">Mistakes also happen without a warning. Check names, numbers and word endings.</p>
-    <div class="row">
-      <button id="copy" type="button">Copy</button>
-      <audio id="playback" controls aria-label="Your recording"></audio>
+    <div class="speak">
+      <button id="record" type="button" disabled>Start speaking</button>
+      <div>
+        <p id="status" role="status">Loading…</p>
+        <p id="clock"></p>
+      </div>
+      <button id="cancel" class="plain" type="button" data-text="cancel" hidden>Stop waiting</button>
+      <button id="again" class="plain" type="button" data-text="again" hidden>Try again with this recording</button>
     </div>
-    <p id="time" class="hint"></p>
+    <canvas id="level" aria-hidden="true"></canvas>
   </section>
 
-  <p class="privacy">Your recording is sent to this server, transcribed in memory, and not stored.
-    The page forgets it when you record again or close it.</p>
+  <section id="result" class="card" hidden aria-labelledby="result-title">
+    <div class="title"><h2 id="result-title" data-text="your_text">Your text</h2><p id="origin" class="soft"></p></div>
+    <ul id="warnings"></ul>
+    <textarea id="text" rows="5" data-label="text_label" spellcheck="true"></textarea>
+    <p class="soft" data-text="hint">Mistakes also happen without a warning. Check names, numbers and word endings.</p>
+    <div class="row">
+      <button id="copy" class="plain" type="button" data-text="copy">Copy</button>
+      <button id="download" class="plain" type="button" data-text="download">Download</button>
+      <audio id="playback" controls data-label="your_recording"></audio>
+    </div>
+    <div id="entities" hidden>
+      <button id="find" class="plain" type="button" data-text="find">Find names and dates</button>
+      <p id="experimental" class="soft" data-text="experimental" hidden></p>
+      <ul id="found" class="found"></ul>
+    </div>
+    <details>
+      <summary data-text="how">How this text was made</summary>
+      <dl id="how"></dl>
+    </details>
+  </section>
+
+  <section id="earlier" class="card" hidden aria-labelledby="earlier-title">
+    <div class="title"><h2 id="earlier-title" data-text="earlier">Earlier texts</h2>
+      <button id="delete" class="plain" type="button" data-text="delete_all">Delete all</button></div>
+    <ul id="texts"></ul>
+  </section>
+
+  <p class="soft" data-text="privacy">Your recording is sent to this server, transcribed in memory, and not stored. Texts and recordings stay on this page until you close it.</p>
 </main>
+<noscript>This page needs JavaScript to use the microphone.</noscript>
 </body>
 </html>
