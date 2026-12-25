@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -120,3 +121,16 @@ def test_slurp_uses_the_headset_and_leaves_out_unclear_marks() -> None:
     (only,) = read_slurp(lines, metadata)
     assert (only.speaker_id, only.recording) == ("FO-1", "a-headset.flac")
     assert only.marked == "wake me [date : tomorrow]"
+
+
+@pytest.mark.parametrize("language", ["pl", "en"])
+def test_the_published_result_misses_the_limit_that_was_fixed_before(language: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    path = root / "results" / "entity-result-dc708e6" / f"{language}.json"
+    result = json.loads(path.read_text("utf-8"))
+    assert result["trial"] is False
+    written = result["models"]["gliner"]["C"]
+    assert written["main"]["f1"] < 0.70
+    assert written["better_than_words"][0] > 0
+    document = (root / "docs" / "entities-result.md").read_text("utf-8")
+    assert f"{written['main']['f1']:.3f}" in document

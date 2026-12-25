@@ -1,0 +1,505 @@
+{
+ "language": "pl",
+ "trial": false,
+ "sentences": 1046,
+ "models": {
+  "words": {
+   "setting": {},
+   "lost_between_a_and_b": {
+    "number format": 1
+   },
+   "A": {
+    "main": {
+     "precision": 0.783,
+     "recall": 0.418,
+     "f1": 0.545,
+     "marked": 354,
+     "interval": [
+      0.49903128676543895,
+      0.5880220888206369
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.926,
+     "recall": 0.494,
+     "f1": 0.645,
+     "marked": 354
+    },
+    "better_than_words": [
+     0.0,
+     0.0
+    ],
+    "person": {
+     "precision": 0.583,
+     "recall": 0.091,
+     "f1": 0.157,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.808,
+     "recall": 0.223,
+     "f1": 0.35,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.795,
+     "recall": 0.656,
+     "f1": 0.719,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.406,
+     "recall": 0.176,
+     "f1": 0.245,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 1.0,
+     "recall": 0.182,
+     "f1": 0.308,
+     "marked": 22
+    }
+   },
+   "B": {
+    "main": {
+     "precision": 0.782,
+     "recall": 0.415,
+     "f1": 0.542,
+     "marked": 354,
+     "interval": [
+      0.4980216822004262,
+      0.5849394194338565
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.926,
+     "recall": 0.492,
+     "f1": 0.642,
+     "marked": 354
+    },
+    "better_than_words": [
+     0.0,
+     0.0
+    ],
+    "person": {
+     "precision": 0.583,
+     "recall": 0.091,
+     "f1": 0.157,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.808,
+     "recall": 0.223,
+     "f1": 0.35,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.793,
+     "recall": 0.65,
+     "f1": 0.715,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.419,
+     "recall": 0.176,
+     "f1": 0.248,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 1.0,
+     "recall": 0.182,
+     "f1": 0.308,
+     "marked": 22
+    }
+   },
+   "C": {
+    "main": {
+     "precision": 0.782,
+     "recall": 0.415,
+     "f1": 0.542,
+     "marked": 354,
+     "interval": [
+      0.4980216822004262,
+      0.5849394194338565
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.926,
+     "recall": 0.492,
+     "f1": 0.642,
+     "marked": 354
+    },
+    "better_than_words": [
+     0.0,
+     0.0
+    ],
+    "person": {
+     "precision": 0.583,
+     "recall": 0.091,
+     "f1": 0.157,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.808,
+     "recall": 0.223,
+     "f1": 0.35,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.793,
+     "recall": 0.65,
+     "f1": 0.715,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.419,
+     "recall": 0.176,
+     "f1": 0.248,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 1.0,
+     "recall": 0.182,
+     "f1": 0.308,
+     "marked": 22
+    }
+   }
+  },
+  "herbert": {
+   "setting": {
+    "threshold": 0.6,
+    "seconds_per_sentence": 0.030917495174952188
+   },
+   "lost_between_a_and_b": {
+    "only the ending": 2,
+    "a word is wrong": 4,
+    "only the words around it": 1
+   },
+   "A": {
+    "main": {
+     "precision": 0.562,
+     "recall": 0.257,
+     "f1": 0.353,
+     "marked": 354,
+     "interval": [
+      0.3033175355450237,
+      0.3969186052864495
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.673,
+     "recall": 0.308,
+     "f1": 0.422,
+     "marked": 354
+    },
+    "better_than_words": [
+     -0.2567251354434122,
+     -0.12948940766343991
+    ],
+    "person": {
+     "precision": 0.603,
+     "recall": 0.571,
+     "f1": 0.587,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.528,
+     "recall": 0.5,
+     "f1": 0.514,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 0.046,
+     "recall": 0.5,
+     "f1": 0.084,
+     "marked": 22
+    }
+   },
+   "B": {
+    "main": {
+     "precision": 0.559,
+     "recall": 0.24,
+     "f1": 0.336,
+     "marked": 354,
+     "interval": [
+      0.2850755360623782,
+      0.38235851158645273
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.697,
+     "recall": 0.299,
+     "f1": 0.419,
+     "marked": 354
+    },
+    "better_than_words": [
+     -0.27130031866456383,
+     -0.1420449996363326
+    ],
+    "person": {
+     "precision": 0.667,
+     "recall": 0.519,
+     "f1": 0.584,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.489,
+     "recall": 0.479,
+     "f1": 0.484,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 0.039,
+     "recall": 0.455,
+     "f1": 0.072,
+     "marked": 22
+    }
+   },
+   "C": {
+    "main": {
+     "precision": 0.393,
+     "recall": 0.13,
+     "f1": 0.195,
+     "marked": 354,
+     "interval": [
+      0.1507520479107868,
+      0.23818544928053784
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.632,
+     "recall": 0.209,
+     "f1": 0.314,
+     "marked": 354
+    },
+    "better_than_words": [
+     -0.4126733983638198,
+     -0.2829774114494171
+    ],
+    "person": {
+     "precision": 0.4,
+     "recall": 0.364,
+     "f1": 0.381,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.383,
+     "recall": 0.191,
+     "f1": 0.255,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 0.025,
+     "recall": 0.182,
+     "f1": 0.043,
+     "marked": 22
+    }
+   }
+  },
+  "gliner": {
+   "setting": {
+    "labels": "polish",
+    "threshold": 0.7,
+    "seconds_per_sentence": 0.10233653611950286
+   },
+   "lost_between_a_and_b": {
+    "only the ending": 2,
+    "a word is wrong": 5,
+    "only the words around it": 2,
+    "number format": 6
+   },
+   "A": {
+    "main": {
+     "precision": 0.616,
+     "recall": 0.74,
+     "f1": 0.673,
+     "marked": 354,
+     "interval": [
+      0.6320214024981464,
+      0.7078524599564203
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.739,
+     "recall": 0.887,
+     "f1": 0.806,
+     "marked": 354
+    },
+    "better_than_words": [
+     0.07660265308409277,
+     0.17861271290879302
+    ],
+    "person": {
+     "precision": 0.565,
+     "recall": 0.909,
+     "f1": 0.697,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.548,
+     "recall": 0.723,
+     "f1": 0.624,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.701,
+     "recall": 0.678,
+     "f1": 0.689,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.468,
+     "recall": 0.297,
+     "f1": 0.364,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 0.6,
+     "recall": 0.545,
+     "f1": 0.571,
+     "marked": 22
+    }
+   },
+   "B": {
+    "main": {
+     "precision": 0.594,
+     "recall": 0.703,
+     "f1": 0.644,
+     "marked": 354,
+     "interval": [
+      0.607557559878504,
+      0.6773364881693649
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.742,
+     "recall": 0.879,
+     "f1": 0.805,
+     "marked": 354
+    },
+    "better_than_words": [
+     0.051260726610363974,
+     0.15289395721539895
+    ],
+    "person": {
+     "precision": 0.557,
+     "recall": 0.831,
+     "f1": 0.667,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.52,
+     "recall": 0.702,
+     "f1": 0.597,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.672,
+     "recall": 0.65,
+     "f1": 0.661,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.447,
+     "recall": 0.284,
+     "f1": 0.347,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 0.357,
+     "recall": 0.455,
+     "f1": 0.4,
+     "marked": 22
+    }
+   },
+   "C": {
+    "main": {
+     "precision": 0.571,
+     "recall": 0.684,
+     "f1": 0.622,
+     "marked": 354,
+     "interval": [
+      0.5827628541630789,
+      0.6567515608667401
+     ]
+    },
+    "main_overlap": {
+     "precision": 0.722,
+     "recall": 0.864,
+     "f1": 0.787,
+     "marked": 354
+    },
+    "better_than_words": [
+     0.0279017213175367,
+     0.13192948788795805
+    ],
+    "person": {
+     "precision": 0.516,
+     "recall": 0.818,
+     "f1": 0.633,
+     "marked": 77
+    },
+    "place": {
+     "precision": 0.508,
+     "recall": 0.691,
+     "f1": 0.586,
+     "marked": 94
+    },
+    "date": {
+     "precision": 0.655,
+     "recall": 0.623,
+     "f1": 0.639,
+     "marked": 183
+    },
+    "time": {
+     "precision": 0.488,
+     "recall": 0.284,
+     "f1": 0.359,
+     "marked": 74
+    },
+    "organisation": {
+     "precision": 0.379,
+     "recall": 0.5,
+     "f1": 0.431,
+     "marked": 22
+    }
+   }
+  }
+ }
+}

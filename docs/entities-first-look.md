@@ -1,5 +1,7 @@
 # Names, places and dates: first look on half of the speakers
 
+> **Measured later on the same day:** neither language meets the limit, see [entities-result.md](entities-result.md). The text below is kept as it was written before.
+
 Status: **settings are chosen, nothing is decided.** 25 December 2026. Plan and limits: pull request [#32](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/32).
 
 The taggers read the **correct text**, without recognition errors, of the first half of the speakers. Labels and thresholds were chosen on the same sentences. So these numbers are **too good on purpose**: they show what is possible, not what a user gets. The second half of the speakers has not been read.
