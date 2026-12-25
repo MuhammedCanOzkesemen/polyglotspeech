@@ -79,7 +79,7 @@ def parliament() -> list[Item]:
 
 
 def books() -> list[Item]:
-    """The nine hours that the authors chose from all eleven speakers for small experiments."""
+    """The nine hours that the authors chose for small experiments, from nine of eleven speakers."""
     file = "polish/9_hours-00000-of-00001.parquet"
     rows = read((MLS_REPO_ID, MLS_REVISION), file, ["transcript", "speaker_id", "audio_duration"])
     return [
@@ -110,13 +110,11 @@ def evaluation_texts() -> list[str]:
     return texts
 
 
-def sequences(texts: Iterable[str]) -> set[tuple[str, ...]]:
+def sequences(texts: Iterable[str], size: int = SHARED_WORDS) -> set[tuple[str, ...]]:
     found = set()
     for text in texts:
         words = normalize(text, Language.POLISH).split()
-        found.update(
-            tuple(words[i : i + SHARED_WORDS]) for i in range(len(words) - SHARED_WORDS + 1)
-        )
+        found.update(tuple(words[i : i + size]) for i in range(len(words) - size + 1))
     return found
 
 
@@ -149,7 +147,13 @@ def totals(items: Sequence[Item]) -> dict[str, Any]:
 
 def main() -> int:
     rng = np.random.default_rng(SEED)
-    reserved = sequences(evaluation_texts())
+    known = evaluation_texts()
+    reserved = sequences(known)
+    # The check itself is checked: a validation text inside a longer one has to be found.
+    longest = max(known, key=len)
+    if not sequences([f"Panie przewodniczący, {longest} Dziękuję."]) & reserved:
+        raise AssertionError("The search for shared texts does not work")
+    print(len(known), "validation texts,", len(reserved), "sequences of", SHARED_WORDS, "words")
 
     def free(items: list[Item]) -> list[Item]:
         kept = [item for item in items if not sequences([item.text]) & reserved]
@@ -188,6 +192,10 @@ def main() -> int:
             for source in dict.fromkeys(i.source for i in items)
         }
     Path(sys.argv[2]).write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    for size in (4, 6):
+        held_out = sequences(known, size)
+        near = sum(bool(sequences([i.text], size) & held_out) for i in sets["train"])
+        print(near, "training texts share", size, "words in a row with validation data")
     print(json.dumps(summary, indent=1))
     return 0
 
