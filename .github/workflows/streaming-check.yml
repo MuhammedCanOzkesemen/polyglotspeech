@@ -1,0 +1,40 @@
+# The published streaming model has to write the same with our search as with transformers.
+name: Streaming check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/polyglotspeech/asr/streaming.py"
+      - ".github/workflows/streaming-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: streaming-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  same-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Compare with transformers
+        run: uv run --no-sync python scripts/streaming_study.py check ${{ matrix.language }}
