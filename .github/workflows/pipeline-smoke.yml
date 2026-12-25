@@ -165,7 +165,7 @@ jobs:
       - name: Speak to the real product
         run: |
           bash scripts/trial.sh ${{ matrix.language }} > server.log 2>&1 & # as in a codespace
-          timeout 600 sh -c "until grep -q Ready server.log; do sleep 2; done" || { cat server.log; exit 1; }
+          timeout 600 sh -c "until grep -q '^Ready: http' server.log; do sleep 2; done" || { cat server.log; exit 1; }
           mkdir report
           node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
             http://localhost:8000/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png

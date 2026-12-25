@@ -33,5 +33,5 @@ echo "1/2 Installing the packages (a few minutes the first time) ..."
 uv sync --quiet --locked --extra asr --no-dev
 uv pip install --quiet --constraint requirements/notebook-constraints.txt --requirement requirements/engines.txt
 
-echo "2/2 Loading the models. Wait for the line that starts with \"Ready\" ..."
+echo "2/2 Downloading and loading the model. The address of the page appears when it can be used ..."
 exec uv run --no-sync python -m polyglotspeech serve "${routes[@]}"
