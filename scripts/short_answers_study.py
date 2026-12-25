@@ -4,7 +4,7 @@ The gate of experiment C1b drops about a quarter of the utterances under one sec
 compares settings of the detector on short answers in three languages and on sounds without speech
 (``detect``), and shows what the models write for the same answers (``texts``). A CPU is enough.
 
-Data: the dev split of the Multilingual Spoken Words Corpus (CC BY 4.0), and the segments of AMI and
+Data: a part of the Multilingual Spoken Words Corpus (CC BY 4.0), and the segments of AMI and
 EdAcc under one second. The corpus cuts words out of sentences, so they are shorter and less clear
 than an answer to a question. It is used to compare settings, not to measure accuracy.
 """
@@ -44,21 +44,26 @@ from polyglotspeech.eval.conditions import add_waiting
 from polyglotspeech.eval.robustness import Audio, non_speech_clips, recorded_clips
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.silero import load_network
-from polyglotspeech.pipeline.speech import SileroDetector, SpeechSettings, at_level
+from polyglotspeech.pipeline.speech import SileroDetector, SpeechSettings, at_level, find_speech
 from polyglotspeech.text.normalize import normalize
 
 RATE = 16_000
 REPO_ID = "MLCommons/ml_spoken_words"
 REVISION = "0bc9df68e92fd6bb54176bf7eb29e2b9e97cb218"
 ARCHIVES = {"pl": 1, "tr": 1, "en": 12}
+# The dev split has only 28 of the Turkish answers. Nothing is trained here.
+SPLITS = {"pl": "dev", "tr": "train", "en": "dev"}
 WORDS = {
     "pl": ("tak", "nie", "dobrze", "dziękuję"),
-    "tr": ("evet", "hayır", "tamam", "yok"),
+    "tr": ("evet", "hayır", "tamam", "yok"),  # noqa: RUF001
     "en": ("yes", "no", "okay", "right"),
 }
 PER_WORD = 150
 TEXTS_PER_WORD = 10
 LEVEL = -20.0  # what the detector hears in the gate
+PAUSES = (0.3, 1.0, 5.0)  # seconds before and after an answer; people press the button early
+# The proposal: count speech from 0.1 s, and give the model only the speech with some padding.
+PROPOSED = SpeechSettings(min_speech_seconds=0.1, level_dbfs=LEVEL)
 THRESHOLDS = (0.5, 0.35, 0.2)
 SHORTEST = (0.25, 0.1, 0.03)  # seconds of speech that count
 SILENCE = (0.0, 0.5)  # seconds added on both sides, for the detector only
@@ -82,7 +87,7 @@ def corpus_words(language: str) -> list[Answer]:
     for number in range(ARCHIVES[language]):
         path = hf_hub_download(
             repo_id=REPO_ID,
-            filename=f"data/wav/{language}/dev/audio/{number}.tar.gz",
+            filename=f"data/wav/{language}/{SPLITS[language]}/audio/{number}.tar.gz",
             repo_type="dataset",
             revision=REVISION,
         )
@@ -123,6 +128,21 @@ def versions(answers: list[Answer], library: AcousticLibrary) -> Iterator[tuple[
         yield "cut", number, answer
         rng = np.random.default_rng([2025, number])
         yield "waiting", number, Answer(answer.word, add_waiting(answer.audio, library, rng))
+
+
+def recorded(
+    answer: Answer, number: int, library: AcousticLibrary, detector: SileroDetector
+) -> Iterator[tuple[str, Audio]]:
+    """The answer alone, with a pause around it, and what the proposal keeps of the longest one."""
+    yield "cut", answer.audio
+    whole = add_waiting(answer.audio, library, np.random.default_rng([2025, number]))
+    side = (whole.size - answer.audio.size) // 2
+    for pause in PAUSES:
+        start = max(0, side - round(pause * RATE))
+        yield f"pause {pause:g} s", whole[start : whole.size - start]
+    pieces = find_speech(detector, whole)
+    kept = np.concatenate([whole[p.start : p.end] for p in pieces]) if pieces else whole[:0]
+    yield "only the speech", kept
 
 
 class Gate:
@@ -180,7 +200,7 @@ def detect(name: str, library: AcousticLibrary) -> dict[str, Any]:
     }
 
 
-def texts(name: str, library: AcousticLibrary) -> dict[str, Any]:
+def texts(name: str, library: AcousticLibrary, only: str | None = None) -> dict[str, Any]:
     """What the models of system B write if the gate lets every answer through."""
     language = Language(name)
     turkish = language is Language.TURKISH
@@ -189,19 +209,21 @@ def texts(name: str, library: AcousticLibrary) -> dict[str, Any]:
     recognizer: Recognizer = _load_transcriber(None, None, model, None, engine)
     chosen: list[Answer] = []
     answers = corpus_words(name)
-    for word in WORDS[name]:
+    for word in [only] if only else WORDS[name]:
         chosen += [answer for answer in answers if answer.word == word][:TEXTS_PER_WORD]
-    rows: dict[str, list[dict[str, Any]]] = {"cut": [], "waiting": []}
-    for version, _, answer in versions(chosen, library):
-        result = recognizer.recognize([answer.audio], language)[0]
-        rows[version].append(
-            {
+    detector = SileroDetector.load(PROPOSED)
+    rows: dict[str, list[dict[str, Any]]] = {}
+    for number, answer in enumerate(chosen):
+        for version, audio in recorded(answer, number, library, detector):
+            result = recognizer.recognize([audio], language)[0] if audio.size else None
+            text = result.text if result else ""
+            row = {
                 "word": answer.word,
-                "text": result.text,
-                "right": normalize(result.text, language) == normalize(answer.word, language),
-                "confidence": result.confidence,
+                "text": text or "-",
+                "right": normalize(text, language) == normalize(answer.word, language),
+                "confidence": result.confidence if result else None,
             }
-        )
+            rows.setdefault(version, []).append(row)
     return {
         version: {"clips": len(part), "right": sum(row["right"] for row in part), "rows": part}
         for version, part in rows.items()
@@ -213,8 +235,13 @@ def main() -> int:
     parser.add_argument("task", choices=["detect", "texts"])
     parser.add_argument("name", choices=[*WORDS, "ami-table", "edacc", "sounds"])
     parser.add_argument("output", type=Path)
+    parser.add_argument("--word", help="texts of one word only, to run several jobs at once")
     args = parser.parse_args()
-    report = (detect if args.task == "detect" else texts)(args.name, load_acoustics())
+    library = load_acoustics()
+    if args.task == "detect":
+        report = detect(args.name, library)
+    else:
+        report = texts(args.name, library, args.word)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, ensure_ascii=False, indent=1)
     args.output.write_text(text + "\n", encoding="utf-8")

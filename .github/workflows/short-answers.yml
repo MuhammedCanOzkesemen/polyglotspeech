@@ -23,7 +23,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [detect pl, detect tr, detect en, detect ami-table, detect edacc, detect sounds, texts pl, texts tr, texts en]
+        task: [detect pl, detect tr, detect en, detect ami-table, detect edacc, detect sounds, texts pl, texts en]
+        word: [""]
+        include: # Bitig is slow on a CPU
+          - { task: texts tr, word: evet }
+          - { task: texts tr, word: hayır }
+          - { task: texts tr, word: tamam }
+          - { task: texts tr, word: yok }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,11 +50,13 @@ jobs:
           --requirement requirements/engines.txt
 
       - name: Run the study
-        run: uv run --no-sync python scripts/short_answers_study.py ${{ matrix.task }} report/report.json
+        run: >-
+          uv run --no-sync python scripts/short_answers_study.py ${{ matrix.task }} report/report.json
+          ${{ matrix.word && format('--word {0}', matrix.word) || '' }}
 
       - name: Name the report
         id: name
-        run: echo "name=$(echo '${{ matrix.task }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+        run: echo "name=$(echo '${{ matrix.task }} ${{ strategy.job-index }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         with:
