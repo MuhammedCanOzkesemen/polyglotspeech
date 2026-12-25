@@ -14,7 +14,22 @@ from typing import Any
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SAID = "obudź mnie jutro o ósmej rano i włącz spokojną muzykę w salonie proszę bardzo".split()
+SAID = [
+    "obudź",
+    "mnie",
+    "jutro",
+    "o",
+    "ósmej",
+    "rano",
+    "i",
+    "włącz",
+    "spokojną",
+    "muzykę",
+    "w",
+    "salonie",
+    "proszę",
+    "bardzo",
+]
 
 
 @pytest.fixture
