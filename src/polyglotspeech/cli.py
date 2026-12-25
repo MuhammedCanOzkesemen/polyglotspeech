@@ -1170,10 +1170,7 @@ def _memory(args: argparse.Namespace) -> int:
         audios[language] = heapq.nlargest(args.limit, (s.audio for s in samples), key=len)
 
     # Every model stays loaded, as in a running service.
-    models = {
-        choice: _load_choice(args.device, choice)
-        for choice in dict.fromkeys(route.values())
-    }
+    models = {choice: _load_choice(args.device, choice) for choice in dict.fromkeys(route.values())}
     device = next(iter(models.values())).device
     loaded = _gpu_memory_gb(device)
     for language, choice in route.items():
@@ -1322,10 +1319,7 @@ def _microphone(args: argparse.Namespace) -> int:
     if not route:
         print("error: no --route for the languages of the recordings", file=sys.stderr)
         return EXIT_USAGE_ERROR
-    models = {
-        choice: _load_choice(args.device, choice)
-        for choice in dict.fromkeys(route.values())
-    }
+    models = {choice: _load_choice(args.device, choice) for choice in dict.fromkeys(route.values())}
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
     recognizers: dict[str, Recognizer] = {"none": router}
     for mode in _DETECTION_MODES:
@@ -1361,10 +1355,7 @@ def _serve(args: argparse.Namespace) -> int:
     route = _usable_route(args)
     if route is None:
         return EXIT_USAGE_ERROR
-    models = {
-        choice: _load_choice(args.device, choice)
-        for choice in dict.fromkeys(route.values())
-    }
+    models = {choice: _load_choice(args.device, choice) for choice in dict.fromkeys(route.values())}
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
     detector = SileroDetector.load(DETECTION_SETTINGS[DetectionMode.ANSWERS])
     # The router lets one request at a time use a model.
