@@ -115,7 +115,7 @@ ignore_missing_imports = true
 
 # Engines under comparison (requirements/engines.txt), installed only by the smoke test and Kaggle.
 [[tool.mypy.overrides]]
-module = ["ctranslate2", "sherpa_onnx", "transcribe_cpp"]
+module = ["ctranslate2", "sherpa_onnx", "transcribe_cpp", "onnx", "onnx.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
