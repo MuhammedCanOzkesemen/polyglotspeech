@@ -5,6 +5,7 @@ hears each recording as a whole. Validation data only, no training.
 
     python scripts/streaming_study.py run pl|en 320|560|1120|reference REPORT.jsonl
     python scripts/streaming_study.py compare FOLDER SUMMARY.json
+    python scripts/streaming_study.py check pl|en
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import re
 import resource
 import sys
 import time
@@ -162,6 +164,45 @@ def processor_name() -> str:
     return next(names, platform.processor())
 
 
+def check(code: str) -> None:
+    """The published model has to write the same with our search and with that of transformers."""
+    import torch
+
+    language, delay = Language(code), 560
+    recognizer = StreamingRecognizer.from_pretrained(delay_ms=delay)
+    model, processor = recognizer.model, recognizer.processor
+    path = download_split(language, Split.VALIDATION)
+    samples = evenly(list(iter_samples(path, language)), 6)
+    for sample in samples:
+        session = recognizer.start(language)
+        session.feed(sample.audio)
+        count, position = len(session.blocks), 0
+        features = []
+        for number in range(count):
+            frames = 8 * (recognizer.lookahead + 1) if number else 1 + 8 * recognizer.lookahead
+            start = position * 160 - 256 if number else 0
+            end = start + frames * 160 + 400 if number else (frames - 1) * 160 + 200
+            block = processor.feature_extractor(
+                sample.audio[start:end],
+                sampling_rate=RATE,
+                center=number == 0,
+                return_tensors="pt",
+            )
+            features.append(block.input_features[:, :frames])
+            position += frames
+        with torch.inference_mode():
+            output = model.generate(
+                input_features=iter(features),
+                num_lookahead_tokens=recognizer.lookahead,
+                prompt_ids=torch.tensor([processor.prompt_dictionary[code]]),
+            )
+        blank = model.config.blank_token_id
+        expected = [token for token in output.sequences[0].tolist() if token != blank]
+        print(len(expected), "tokens,", session.text)
+        if expected != session.tokens or not expected:
+            raise AssertionError(processor.tokenizer.decode(expected))
+
+
 def interval(rows: list[Row], errors: str, size: str) -> tuple[float, float]:
     """95% interval of an error rate, drawn over speakers where they are known."""
     groups: dict[str, list[Row]] = defaultdict(list)
@@ -183,9 +224,24 @@ def compare(folder: Path, output: Path) -> None:
             row = json.loads(line)
             groups[row["language"], row["system"], row["set"]].append(row)
             groups[row["language"], row["system"], "all"].append(row)
+    # The streaming model writes numbers as words, Cohere and FLEURS write digits. A recording is
+    # left out for every system if one of the texts has a digit.
+    numbers = {
+        (row["language"], row["number"])
+        for rows in groups.values()
+        for row in rows
+        if re.search(r"\d", row["reference"] + row["text"])
+    }
     results = []
     for (language, system, name), rows in groups.items():
         result: Row = {"language": language, "system": system, "set": name, "count": len(rows)}
+        plain = [row for row in rows if (language, row["number"]) not in numbers]
+        plain_words = sum(row["words"] for row in plain)
+        result["count_without_numbers"] = len(plain)
+        result["wer_without_numbers"] = round(
+            100 * sum(row["word_errors"] for row in plain) / plain_words, 2
+        )
+        result["interval_without_numbers"] = interval(plain, "word_errors", "words")
         words = sum(row["words"] for row in rows)
         result["wer"] = round(100 * sum(row["word_errors"] for row in rows) / words, 2)
         result["wer_interval"] = interval(rows, "word_errors", "words")
@@ -220,6 +276,8 @@ def main() -> int:
     task, *rest = sys.argv[1:]
     if task == "run":
         run(rest[0], rest[1], Path(rest[2]))
+    elif task == "check":
+        check(rest[0])
     else:
         compare(Path(rest[0]), Path(rest[1]))
     return 0
