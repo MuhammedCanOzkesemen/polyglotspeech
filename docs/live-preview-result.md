@@ -68,4 +68,4 @@ Nemotron at 560 ms is faster and cheaper in both languages, but in English 18% o
 2. **Polish:** later, one confirmation of exactly one setting: 2 s, speech detector on, the same limits, on recordings that no study has used. One value is added beforehand: the first text of recordings with less than 0.3 s of silence. About one hour on a free T4, *estimate*. It needs the owner's approval.
 3. **English:** no preview. The final text comes about 0.5 s after the end (median, T4).
 4. If the confirmation succeeds: an option that is off by default, for longer dictation, and only with a GPU.
-5. Cutting the sound at fixed words would lower points 2 and 4, but it is new development. It should wait until the confirmation shows that a preview is wanted.
+5. Cutting the sound at fixed words would shorten the wait of point 2, but it is new development. It should wait until the confirmation shows that a preview is wanted.
