@@ -25,6 +25,12 @@ elif [ "$?" -gt 1 ]; then
   exit 2
 fi
 
+# Recordings of voices are personal data. .gitignore can be overruled, this cannot.
+if git ls-files | grep -iE '\.(wav|flac|mp3|m4a|ogg|opus|webm|aac)$|(^|/)session\.json$'; then
+  echo "Audio and recording sessions must never be in the repository." >&2
+  found=1
+fi
+
 commits="$(git rev-list "$base..HEAD")"
 for commit in $commits; do
   message="$(git log -1 --format=%B "$commit")"

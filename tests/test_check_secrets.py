@@ -79,3 +79,12 @@ def test_a_token_that_was_removed_again_is_found_but_not_printed(repository: Rep
 def test_a_private_address_is_found(repository: Repository) -> None:
     repository.commit("fix: something", email="someone@example.org")
     assert repository.scan().returncode == 1
+
+
+@pytest.mark.parametrize("name", ["voice.WAV", "folder/session.json"])
+def test_a_recording_is_found(repository: Repository, name: str) -> None:
+    file = repository.root / name
+    file.parent.mkdir(exist_ok=True)
+    file.write_text("{}", encoding="utf-8")
+    repository.commit("feat: add a file")
+    assert repository.scan().returncode == 1

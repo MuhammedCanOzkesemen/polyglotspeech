@@ -91,3 +91,22 @@ jobs:
         run: >-
           uv run --no-sync --with onnxruntime==1.32.0 --with protobuf==7.37.1
           --with flatbuffers==26.12.11 python scripts/check_silero.py
+
+  # The page and its starter, in the browser and on the system for which they are made.
+  recorder:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Record with fake microphones
+        shell: powershell
+        run: |
+          $starter = Start-Process powershell -PassThru -ArgumentList "-NoProfile -File tools/start-recorder.ps1 -NoBrowser"
+          Start-Sleep -Seconds 3
+          node tools/check-recorder.mjs "$env:ProgramFiles/Google/Chrome/Application/chrome.exe" http://localhost:8765/
+          $result = $LASTEXITCODE
+          Stop-Process -Id $starter.Id
+          exit $result

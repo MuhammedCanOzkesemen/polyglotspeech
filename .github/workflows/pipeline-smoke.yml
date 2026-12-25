@@ -16,6 +16,8 @@ on:
       - "src/polyglotspeech/eval/conditions.py"
       - "requirements/engines.txt"
       - "scripts/smoke_engines.py"
+      - "scripts/smoke_microphone.py"
+      - "src/polyglotspeech/eval/microphone.py"
       - "scripts/smoke_pipeline.py"
       - "scripts/smoke_robustness.py"
       - ".github/workflows/pipeline-smoke.yml"
@@ -110,6 +112,17 @@ jobs:
         run: >-
           uv run --no-sync python -m polyglotspeech bench
           --lang tr --model large-v3-turbo --limit 1 --repeats 1 --output report/bench.json
+
+      # The first trial of experiment C2, with public recordings instead of our own voice.
+      - name: Transcribe a session of two microphones
+        run: |
+          uv run --no-sync python scripts/smoke_microphone.py session
+          uv run --no-sync python -m polyglotspeech microphone \
+            --route tr=bitig-large-v1@ctranslate2 --route pl=cohere-transcribe-2 \
+            --recordings session --output report/microphone.json --texts report/texts.jsonl
+          jq -c ".results[], .same_moment[]" report/microphone.json
+          jq -r "[.device, .mode, .text] | @tsv" report/texts.jsonl
+          jq -e "[.same_moment[].pairs] == [2, 2, 2, 2] and (.route | keys == [\"tr\"])" report/microphone.json
 
   # The public data of experiment C1 (8 GB) and its commands with real models.
   robustness:

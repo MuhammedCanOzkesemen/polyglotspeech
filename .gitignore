@@ -29,6 +29,11 @@ htmlcov/
 *.wav
 *.flac
 *.mp3
+*.m4a
+*.ogg
+*.webm
+# Sessions of tools/recorder.html (our own voice)
+session.json
 *.safetensors
 *.bin
 *.pt

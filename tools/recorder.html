@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Nothing can leave this page: no connection, image, form or script from anywhere else is allowed. -->
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; media-src blob:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyglotSpeech recorder</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+  fieldset { border: 1px solid #8886; border-radius: 8px; margin: 1rem 0; }
+  label { display: block; margin: .4rem 0; }
+  select, button, textarea { font: inherit; padding: .45rem .8rem; border-radius: 6px; border: 1px solid #8889; }
+  button.main { background: #1558b0; color: #fff; border-color: #1558b0; min-width: 9rem; }
+  button.main.on { background: #b3261e; border-color: #b3261e; }
+  button:disabled { opacity: .45; }
+  #prompt { font-size: 1.6rem; line-height: 1.35; min-height: 5rem; margin: .5rem 0 1rem; }
+  #hint, #progress, #level { color: #777; }
+  #message, #setupMessage { min-height: 1.5rem; font-weight: 600; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 6rem; }
+  pre { overflow-x: auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Recorder</h1>
+<p>Everything stays on this computer. This page cannot connect to the internet; it only writes to the folder that you choose.</p>
+
+<fieldset id="setup">
+  <legend>Setup</legend>
+  <button id="folder">1. Choose an empty folder outside the repository</button>
+  <button id="microphones" disabled>2. Allow microphones</button>
+  <label>Headset microphone <select id="headset" disabled></select></label>
+  <label>Laptop microphone <select id="laptop" disabled></select></label>
+  <p>One microphone is enough. If you choose both, they record at the same time.</p>
+  <label>Language
+    <select id="language">
+      <option value="pl">Polish</option><option value="en">English</option><option value="tr">Turkish</option>
+    </select></label>
+  <label>What to record
+    <select id="pass">
+      <option value="normal">Everything, without processing by the browser</option>
+      <option value="processed">The 20 sentences again with one microphone, processed by the browser</option>
+      <option value="phone">Add a file that the phone recorded at the same time</option>
+    </select></label>
+  <button id="begin" class="main" disabled>3. Begin</button>
+  <p id="setupMessage" role="alert"></p>
+  <button id="check" disabled>Check the sound quality of the folder</button>
+  <pre id="quality" hidden></pre>
+</fieldset>
+
+<section id="work" hidden>
+  <p id="progress"></p>
+  <p id="hint"></p>
+  <p id="prompt"></p>
+  <div id="recording">
+    <button id="record" class="main">Record</button>
+    <button id="next">Next</button>
+    <button id="back">Back</button>
+    <button id="setupAgain">Setup</button>
+    <p>Space bar: start, stop. Enter: next.</p>
+  </div>
+  <div id="phone" hidden>
+    <p>Choose the one long file that the phone recorded from before "Begin" until after "Setup". It is cut like the
+      other recordings.</p>
+    <input type="file" id="file" accept="audio/*">
+    <button id="setupFromPhone">Setup</button>
+  </div>
+  <div id="writing" hidden>
+    <audio id="player" controls></audio>
+    <label>Write down exactly what you said, before any model has seen the recording. Leave out "um".
+      <textarea id="reference"></textarea></label>
+    <button id="saveReference">Save the text</button>
+  </div>
+  <p id="level"></p>
+  <p id="message" role="status"></p>
+</section>
+
+<script>
+"use strict";
+const MAX_SECONDS = 29; // one model window is 30 s
+const ROOM_SECONDS = 20;
+const FRAMES = 50; // loudness values per second, to find the recordings in the file of the phone
+const MARGIN = 0.4; // seconds that are kept around a recording from the phone
+const MIN_MATCH = 0.5; // correlation of the loudness; far below it, the file belongs to something else
+
+// Newly written for this project. All people are invented.
+const SENTENCES = {
+  pl: [
+    "Pociąg do Gdańska odjeżdża o siódmej trzydzieści z peronu czwartego.",
+    "Czy możesz mi przypomnieć, żebym zadzwonił jutro do Zofii?",
+    "W zeszłym tygodniu Tomasz naprawił stary rower swojej siostry.",
+    "Szczecin leży bliżej Berlina niż Warszawy.",
+    "Proszę dodać do listy zakupów chleb, dwa jogurty i kawę.",
+    "Nie wiem, dlaczego drukarka znowu przestała działać.",
+    "Kasia mieszka na trzecim piętrze, tuż obok windy.",
+    "Jeżeli jutro będzie padać, zostaniemy w domu i obejrzymy film.",
+    "Spotkanie przesunięto z wtorku na czwartek o dziesiątej.",
+    "Grzegorz zgubił klucze gdzieś między parkingiem a biurem.",
+    "Ten przepis wymaga 250 gramów mąki i 3 jajek.",
+    "Autobus numer 175 zatrzymuje się przed głównym wejściem.",
+    "Włącz światło w kuchni i ścisz trochę muzykę.",
+    "Moja babcia piekła najlepszy sernik w całej okolicy.",
+    "O której godzinie zamykają bibliotekę w sobotę?",
+    "Nowa wersja programu działa szybciej, ale zużywa więcej pamięci.",
+    "Wczoraj wieczorem nad jeziorem było zaskakująco chłodno.",
+    "Paweł twierdzi, że widział łosia na skraju lasu.",
+    "Zanim wyjdziesz, sprawdź, czy okna są zamknięte.",
+    "Bilety kosztują 48 złotych, a dzieci wchodzą za darmo.",
+  ],
+  en: [
+    "The train to Gdansk leaves from platform four at half past seven.",
+    "Can you remind me to call Margaret tomorrow morning?",
+    "Last week Oliver repaired his sister's old bicycle.",
+    "Bristol is closer to Cardiff than to London.",
+    "Please add bread, two yoghurts and coffee to the shopping list.",
+    "I have no idea why the printer stopped working again.",
+    "Hannah lives on the third floor, right next to the lift.",
+    "If it rains tomorrow, we will stay at home and watch a film.",
+    "The meeting was moved from Tuesday to Thursday at ten.",
+    "George lost his keys somewhere between the car park and the office.",
+    "This recipe needs 250 grams of flour and 3 eggs.",
+    "Bus number 175 stops in front of the main entrance.",
+    "Turn on the kitchen light and turn the music down a little.",
+    "My grandmother baked the best cheesecake in the whole village.",
+    "What time does the library close on Saturday?",
+    "The new version of the program is faster, but it uses more memory.",
+    "Yesterday evening it was surprisingly cold by the lake.",
+    "Peter claims that he saw a moose at the edge of the forest.",
+    "Before you leave, check whether the windows are closed.",
+    "Tickets cost 48 pounds, and children get in for free.",
+  ],
+  tr: [
+    "Eskişehir treni yedi buçukta dördüncü perondan kalkıyor.",
+    "Yarın sabah Zeynep'i aramamı bana hatırlatır mısın?",
+    "Geçen hafta Emre, kız kardeşinin eski bisikletini tamir etti.",
+    "Edirne, Ankara'dan çok İstanbul'a yakındır.",
+    "Lütfen alışveriş listesine ekmek, iki yoğurt ve kahve ekle.",
+    "Yazıcının neden yine çalışmadığını bilmiyorum.",
+    "Defne üçüncü katta, asansörün hemen yanında oturuyor.",
+    "Yarın yağmur yağarsa evde kalıp film izleyeceğiz.",
+    "Toplantı salıdan perşembe günü saat ona alındı.",
+    "Kerem anahtarlarını otoparkla ofis arasında bir yerde kaybetmiş.",
+    "Bu tarif için 250 gram un ve 3 yumurta gerekiyor.",
+    "175 numaralı otobüs ana girişin önünde duruyor.",
+    "Mutfağın ışığını aç ve müziğin sesini biraz kıs.",
+    "Anneannem bütün mahallenin en güzel böreğini yapardı.",
+    "Cumartesi günü kütüphane saat kaçta kapanıyor?",
+    "Programın yeni sürümü daha hızlı ama daha fazla bellek kullanıyor.",
+    "Dün akşam göl kenarında hava şaşırtıcı derecede soğuktu.",
+    "Burak, ormanın kıyısında bir geyik gördüğünü iddia ediyor.",
+    "Çıkmadan önce pencerelerin kapalı olup olmadığını kontrol et.",
+    "Biletler 480 lira, çocuklar ise ücretsiz giriyor.",
+  ],
+};
+const SHORT = {
+  pl: ["Tak.", "Nie.", "Dobrze.", "Stop.", "Może.", "Dziękuję.", "Nie teraz.", "Oczywiście.", "Następny.", "Wróć.",
+    "Zgadzam się.", "Jutro.", "Zadzwoń później.", "Siedem.", "W lewo.", "W prawo.", "Otwórz okno.", "Wystarczy.",
+    "Kto tam?", "Do zobaczenia."],
+  en: ["Yes.", "No.", "Fine.", "Stop.", "Maybe.", "Thank you.", "Not now.", "Of course.", "Next one.", "Go back.",
+    "I agree.", "Tomorrow.", "Call me later.", "Seven.", "To the left.", "To the right.", "Open the window.",
+    "That's enough.", "Who is it?", "See you soon."],
+  tr: ["Evet.", "Hayır.", "Tamam.", "Dur.", "Belki.", "Teşekkürler.", "Şimdi değil.", "Tabii ki.", "Sonraki.",
+    "Geri dön.", "Katılıyorum.", "Yarın.", "Sonra ara.", "Yedi.", "Sola.", "Sağa.", "Pencereyi aç.", "Yeter.",
+    "Kim o?", "Görüşürüz."],
+};
+const TOPICS = [
+  "Describe the room you are in.", "How do you make your favourite meal?", "What was the last film you liked, and why?",
+  "Describe the way from your home to the nearest shop.", "What would you do on a free day?",
+  "Explain a hobby to somebody who does not know it.",
+];
+const HINTS = {
+  sentence: "Read the sentence in your normal voice.",
+  short: "Say it as an answer.",
+  quiet: "Read it quietly, as if somebody were sleeping in the next room.",
+  free: `Speak freely in the selected language, at most ${MAX_SECONDS} seconds. No real names, addresses or account data.`,
+  room: `Do not speak. The room is recorded for ${ROOM_SECONDS} seconds.`,
+};
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n + 1).padStart(2, "0");
+let folder, session = { version: 1, takes: [] };
+let context, taps = [], prompts = [], index = 0, timer = 0, busy = false;
+let wanted = []; // the names under which the chosen microphones are saved
+let chunks = {}; // samples of the running recording, by device
+let recording = false;
+let run = 0, started = 0; // when "Begin" and "Record" were pressed, in seconds
+
+function plan(language, pass) {
+  const sentences = SENTENCES[language].map((text, i) =>
+    ({ id: `${language}-sentence-${pad(i)}`, kind: "sentence", language, text, reference: text }));
+  if (pass !== "normal") return sentences;
+  return [
+    ...sentences,
+    ...SHORT[language].map((text, i) => ({ id: `${language}-short-${pad(i)}`, kind: "short", language, text, reference: text })),
+    ...sentences.slice(0, 10).map((s, i) => ({ ...s, id: `${language}-quiet-${pad(i)}`, kind: "quiet" })),
+    ...TOPICS.map((text, i) => ({ id: `${language}-free-${pad(i)}`, kind: "free", language, text, reference: "" })),
+    ...[0, 1, 2].map((i) => ({ id: `room-${pad(i)}`, kind: "room", language: null, text: "(silence)", reference: "" })),
+  ];
+}
+
+const complain = (text) => { $("setupMessage").textContent = text; };
+const say = (text) => { $("message").textContent = text; };
+
+async function writeFile(name, content) {
+  const file = await folder.getFileHandle(name, { create: true });
+  const stream = await file.createWritable();
+  await stream.write(content);
+  await stream.close();
+}
+
+function toWav(samples, rate) {
+  const view = new DataView(new ArrayBuffer(44 + samples.length * 2));
+  const text = (at, value) => [...value].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  text(0, "RIFF"); view.setUint32(4, 36 + samples.length * 2, true); text(8, "WAVEfmt ");
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  text(36, "data"); view.setUint32(40, samples.length * 2, true);
+  samples.forEach((s, i) => view.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, s)) * 32767), true));
+  return view.buffer;
+}
+
+function describe(samples) {
+  let sum = 0, peak = 0;
+  for (const s of samples) { sum += s * s; peak = Math.max(peak, Math.abs(s)); }
+  const level = 10 * Math.log10(sum / Math.max(1, samples.length) + 1e-12);
+  const problem = peak === 0 ? " NO SIGNAL" : peak > 0.99 ? " TOO LOUD" : "";
+  return { problem, text: `${level.toFixed(0)} dBFS${problem}` };
+}
+
+async function saveTake(prompt, name, samples, rate, when) {
+  const file = `${prompt.id}.${name}.wav`;
+  await writeFile(file, toWav(samples, rate));
+  session.takes = session.takes.filter((take) => take.file !== file);
+  // The name of a microphone can contain a person's name, so it is not stored.
+  session.takes.push({ id: prompt.id, kind: prompt.kind, device: name, language: prompt.language,
+    reference: prompt.reference, file, ...when });
+  await writeFile("session.json", JSON.stringify(session, null, 1));
+}
+
+const isDone = (prompt) => wanted.every((name) => session.takes.some((take) => take.id === prompt.id && take.device === name));
+
+async function show() {
+  const prompt = prompts[index];
+  $("progress").textContent = `${index + 1} of ${prompts.length}${isDone(prompt) ? " (recorded)" : ""}`;
+  $("hint").textContent = HINTS[prompt.kind];
+  $("prompt").textContent = prompt.text;
+  $("back").disabled = index === 0;
+  $("next").disabled = !isDone(prompt) || index === prompts.length - 1;
+  const take = session.takes.find((t) => t.id === prompt.id && wanted.includes(t.device));
+  $("writing").hidden = !(prompt.kind === "free" && take);
+  if (!$("writing").hidden) {
+    URL.revokeObjectURL($("player").src);
+    $("player").src = URL.createObjectURL(await (await folder.getFileHandle(take.file)).getFile());
+    $("reference").value = take.reference;
+  }
+}
+
+async function toggle() {
+  if (busy) return;
+  busy = true;
+  try {
+    if (!recording) {
+      await context.resume();
+      chunks = Object.fromEntries(taps.map((tap) => [tap.name, []]));
+      recording = true;
+      started = Date.now() / 1000;
+      const seconds = prompts[index].kind === "room" ? ROOM_SECONDS : MAX_SECONDS;
+      timer = setTimeout(toggle, seconds * 1000);
+      say("Recording …");
+    } else {
+      clearTimeout(timer);
+      recording = false;
+      const levels = [];
+      // Free speech is different every time, so an older recording does not fit the new one.
+      const prompt = prompts[index];
+      if (prompt.kind === "free") session.takes = session.takes.filter((take) => take.id !== prompt.id);
+      for (const [name, parts] of Object.entries(chunks)) {
+        const samples = Float32Array.from(parts.flatMap((part) => [...part]));
+        const { text } = describe(samples);
+        levels.push(`${name}: ${(samples.length / context.sampleRate).toFixed(1)} s, ${text}`);
+        await saveTake(prompt, name, samples, context.sampleRate, { run, start: started - run });
+      }
+      $("level").textContent = levels.join(" | ");
+      say("Saved. Record again to replace it.");
+      await show();
+    }
+  } catch (error) {
+    recording = false;
+    say(`Not saved: ${error.message}`);
+  } finally {
+    $("record").textContent = recording ? "Stop" : "Record";
+    $("record").classList.toggle("on", recording);
+    busy = false;
+  }
+}
+
+// Chrome does not remember the permission of a page that was opened as a file. It then hides the names and
+// numbers of the microphones, even while one of them is in use, and only the standard one can be opened.
+const UNNAMED = "unnamed";
+
+/** The chosen microphones: [[name of the recordings, device id], ...], the headset first. */
+function chosen() {
+  const suffix = $("pass").value === "processed" ? "-processed" : "";
+  const list = ["headset", "laptop"].filter((name) => $(name).value).map((name) => [name + suffix, $(name).value]);
+  return suffix ? list.slice(0, 1) : list;
+}
+
+async function tap(id, name, processed) {
+  const choice = id === UNNAMED ? {} : { deviceId: { exact: id } };
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { ...choice, channelCount: 1,
+    echoCancellation: processed, noiseSuppression: processed, autoGainControl: processed } });
+  const node = new AudioWorkletNode(context, "tap", { numberOfOutputs: 0 });
+  node.port.onmessage = ({ data }) => { if (recording) chunks[name].push(data); };
+  context.createMediaStreamSource(stream).connect(node);
+  return { name, stream };
+}
+
+async function openMicrophones(pass) {
+  const processed = pass === "processed";
+  context = new AudioContext();
+  const code = `registerProcessor("tap", class extends AudioWorkletProcessor {
+    process(inputs) { const c = inputs[0][0]; if (c) this.port.postMessage(c.slice()); return true; } });`;
+  // Not a blob: address, which Chrome refuses here if the page was opened as a file.
+  await context.audioWorklet.addModule(`data:text/javascript,${encodeURIComponent(code)}`);
+  taps = [];
+  for (const [name, id] of chosen()) if (wanted.includes(name)) taps.push(await tap(id, name, processed));
+}
+
+async function closeMicrophones() {
+  taps.forEach(({ stream }) => stream.getTracks().forEach((track) => track.stop()));
+  taps = [];
+  if (context) await context.close();
+  context = undefined;
+}
+
+async function readAudio(file) {
+  const decoder = new AudioContext({ sampleRate: 16000 }); // the rate of the models, and less memory
+  try { return (await decoder.decodeAudioData(await file.arrayBuffer())).getChannelData(0); } finally { await decoder.close(); }
+}
+
+/** The loudness over time, in dB. */
+function loudness(samples) {
+  const size = 16000 / FRAMES;
+  return Float32Array.from({ length: Math.floor(samples.length / size) }, (_, frame) => {
+    let sum = 0;
+    for (let i = frame * size; i < (frame + 1) * size; i++) sum += samples[i] ** 2;
+    return 10 * Math.log10(sum / size + 1e-9);
+  });
+}
+
+/** Where a run of recordings begins in a longer file: { match, offset in seconds }. */
+function locate(takes, file) {
+  const at = [], values = [];
+  for (const take of takes) take.loudness.forEach((v, i) => { at.push(Math.round(take.start * FRAMES) + i); values.push(v); });
+  const mean = values.reduce((a, b) => a + b, 0) / values.length;
+  const spread = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0));
+  let best = { match: 0, offset: 0 };
+  const last = at.reduce((a, b) => Math.max(a, b), 0), first = at.reduce((a, b) => Math.min(a, b), Infinity);
+  for (let lag = -first; lag + last < file.length; lag++) {
+    let sum = 0, squares = 0, both = 0;
+    for (let i = 0; i < at.length; i++) { const v = file[at[i] + lag]; sum += v; squares += v * v; both += (values[i] - mean) * v; }
+    const match = both / (spread * Math.sqrt(Math.max(1e-9, squares - sum * sum / at.length)));
+    if (match > best.match) best = { match, offset: lag / FRAMES };
+  }
+  return best;
+}
+
+// Limits of the report, in dB. They are rules of thumb, not results of this project.
+const NOISY = 10; // speech is hardly louder than the room
+const NARROW = 6; // nothing of the voice is left in the high tones
+const HIGH_HZ = 5500;
+const REMOVED = -80; // no room is that quiet: the noise was removed
+const NOTHING = -100; // the level of exact zeros
+
+/** The value below which this share of the numbers lies. */
+const share = (values, part) => [...values].sort((a, b) => a - b)[Math.floor((values.length - 1) * part)];
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b), half = sorted.length / 2;
+  return sorted.length % 2 ? sorted[Math.floor(half)] : (sorted[half - 1] + sorted[half]) / 2;
+}
+
+/** The level of every 20 ms, in dBFS. */
+function levels(samples, rate) {
+  const size = Math.round(rate / 50);
+  return Array.from({ length: Math.floor(samples.length / size) }, (_, frame) => {
+    let sum = 0;
+    for (let i = frame * size; i < (frame + 1) * size; i++) sum += samples[i] ** 2;
+    return 10 * Math.log10(sum / size + 1e-10);
+  });
+}
+
+/** Only the high tones. A headset in the phone mode of Bluetooth does not record them. */
+async function highTones(samples, rate) {
+  const offline = new OfflineAudioContext(1, samples.length, rate);
+  const source = offline.createBufferSource();
+  source.buffer = offline.createBuffer(1, samples.length, rate);
+  source.buffer.copyToChannel(samples, 0);
+  let last = source;
+  for (let i = 0; i < 6; i++) last = last.connect(new BiquadFilterNode(offline, { type: "highpass", frequency: HIGH_HZ }));
+  last.connect(offline.destination);
+  source.start();
+  return (await offline.startRendering()).getChannelData(0);
+}
+
+/** The quality of one recording of this page, without any text. */
+async function measure(file) {
+  const bytes = await file.arrayBuffer();
+  const rate = new DataView(bytes).getUint32(24, true); // written by toWav
+  const samples = Float32Array.from(new Int16Array(bytes, 44), (value) => value / 32768);
+  const all = levels(samples, rate), high = levels(await highTones(samples, rate), rate);
+  const loud = samples.filter((value) => Math.abs(value) > 0.99).length;
+  const noise = share(all, 0.1), speech = share(all, 0.95);
+  const first = all.findIndex((level) => level > NOTHING);
+  return { all, noise, speech, gap: speech - noise, high: share(high, 0.95) - share(high, 0.1), loud,
+    silent: all.filter((level) => level <= NOTHING).length / 50, start: (first < 0 ? all.length : first) / 50 };
+}
+
+/** Seconds of exact zeros while the other microphone, which recorded the same moment, heard speech. */
+function lostSpeech(own, other) {
+  const similar = (lag) => { // the devices do not start at exactly the same time
+    const pairs = own.all.map((level, i) => [level, other.all[i + lag]]).filter(([, level]) => level !== undefined);
+    const mean = (k) => pairs.reduce((sum, pair) => sum + pair[k], 0) / pairs.length;
+    const [a, b] = [mean(0), mean(1)];
+    let both = 0, first = 0, second = 0;
+    for (const [x, y] of pairs) { both += (x - a) * (y - b); first += (x - a) ** 2; second += (y - b) ** 2; }
+    return both / Math.sqrt(first * second || 1);
+  };
+  let lag = 0;
+  for (let i = -20; i <= 20; i++) if (similar(i) > similar(lag)) lag = i;
+  const heard = (i) => other.all[i + lag] > Math.max(other.speech - 25, REMOVED);
+  return own.all.filter((level, i) => level <= NOTHING && heard(i - 1) && heard(i) && heard(i + 1)).length / 50;
+}
+
+async function qualityReport() {
+  const lines = [], notes = [], problems = [], results = new Map();
+  for (const take of session.takes) results.set(take, await measure(await (await folder.getFileHandle(take.file)).getFile()));
+  for (const [name, takes] of Map.groupBy(session.takes, (take) => take.device)) {
+    const spoken = [], rooms = [];
+    for (const take of takes) {
+      const result = results.get(take);
+      (take.kind === "room" ? rooms : spoken).push(result);
+      const complaints = [];
+      if (take.kind !== "room" && result.silent > 0) {
+        const other = session.takes.find((t) => t !== take && t.id === take.id && t.run === take.run && t.start === take.start);
+        const lost = other ? lostSpeech(result, results.get(other)) : undefined;
+        const where = `${result.silent.toFixed(2)} s of exact silence, ${result.start.toFixed(2)} s of it at the start`;
+        if (lost === undefined) complaints.push(`${where}; no second microphone to compare with`);
+        else if (lost > 0.05) complaints.push(`SPEECH LOST: ${where}, ${lost.toFixed(2)} s while the ${other.device} heard speech`);
+        else notes.push(`  ${take.id}, ${name}: ${where}, none while the ${other.device} heard speech`);
+      }
+      if (take.kind !== "room" && result.loud > 0) complaints.push(`${result.loud} samples too loud`);
+      if (take.kind !== "room" && result.gap < NOISY) complaints.push(`speech only ${result.gap.toFixed(0)} dB above the noise`);
+      if (complaints.length) problems.push(`  ${take.id}, ${name}: ${complaints.join("; ")}`);
+    }
+    const middle = (key) => median(spoken.map((result) => result[key])).toFixed(0);
+    lines.push(`${name}: ${takes.length} recordings`);
+    if (spoken.length) {
+      lines.push(`  speech ${middle("speech")} dBFS, noise ${middle("noise")} dBFS, distance ${middle("gap")} dB, high tones ${middle("high")} dB`);
+      if (Number(middle("noise")) < REMOVED) lines.push("  Something removes the noise (driver or headset), so the distance says little.");
+      if (Number(middle("high")) < NARROW) lines.push("  The high tones are missing. Is it a Bluetooth headset in phone mode?");
+    }
+    if (rooms.length) lines.push(`  silent room ${median(rooms.map((room) => room.noise)).toFixed(0)} dBFS`);
+  }
+  if (notes.length) lines.push("", "No problem:", ...notes);
+  return [...lines, "", problems.length ? `Problems:\n${problems.join("\n")}` : "No problems found."].join("\n");
+}
+
+async function addPhone(file) {
+  const samples = await readAudio(file);
+  const envelope = loudness(samples);
+  const runs = Map.groupBy(session.takes.filter((take) => ["headset", "laptop"].includes(take.device)),
+    (take) => `${take.run} ${take.device}`);
+  let best = { match: 0 };
+  for (const takes of runs.values()) {
+    const spoken = takes.filter((take) => take.kind !== "room");
+    for (const take of spoken) {
+      take.loudness = loudness(await readAudio(await (await folder.getFileHandle(take.file)).getFile()));
+    }
+    if (spoken.length) best = [best, { ...locate(spoken, envelope), takes }].sort((a, b) => b.match - a.match)[0];
+    for (const take of spoken) delete take.loudness;
+  }
+  if (best.match < MIN_MATCH) throw new Error("no recordings of this folder were found in the file. Did the phone record from before \"Begin\" until after \"Setup\"?");
+  let saved = 0;
+  for (const take of best.takes) {
+    const wav = await (await folder.getFileHandle(take.file)).getFile();
+    const seconds = (await readAudio(wav)).length / 16000;
+    const from = Math.max(0, Math.round((best.offset + take.start - MARGIN) * 16000));
+    const piece = samples.slice(from, Math.round((best.offset + take.start + seconds + MARGIN) * 16000));
+    if (piece.length < seconds * 16000) continue; // the phone was stopped too early
+    await saveTake(take, "phone", piece, 16000, { run: take.run, start: take.start });
+    saved += 1;
+  }
+  return `${saved} of ${best.takes.length} recordings were found in the file (match ${best.match.toFixed(2)}).`;
+}
+
+$("folder").onclick = async () => {
+  if (!window.showDirectoryPicker) { complain("Please open this page in Chrome or Edge on a computer."); return; }
+  folder = await window.showDirectoryPicker({ mode: "readwrite" });
+  try {
+    session = JSON.parse(await (await (await folder.getFileHandle("session.json")).getFile()).text());
+    $("folder").textContent = `1. Folder chosen, ${session.takes.length} recordings are already in it`;
+  } catch (error) {
+    if (error.name !== "NotFoundError") throw error;
+    $("folder").textContent = "1. Folder chosen";
+  }
+  $("microphones").disabled = false;
+  $("check").disabled = false;
+};
+
+$("check").onclick = async () => {
+  $("quality").hidden = false;
+  $("quality").textContent = "Measuring …";
+  try { $("quality").textContent = session.takes.length ? await qualityReport() : "The folder has no recordings."; }
+  catch (error) { $("quality").textContent = `Not measured: ${error.message}`; }
+};
+
+$("microphones").onclick = async () => {
+  complain("");
+  let inputs;
+  try {
+    const permission = await navigator.mediaDevices.getUserMedia({ audio: true });
+    inputs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
+    permission.getTracks().forEach((track) => track.stop());
+  } catch (error) { complain(`No microphone can be used: ${error.message}`); return; }
+  const named = inputs.filter((d) => d.deviceId);
+  // Windows lists the standard microphone again under these names.
+  const real = named.filter((d) => !["default", "communications"].includes(d.deviceId));
+  const microphones = named.length === 0 ? [["Standard microphone of Windows", UNNAMED]]
+    : (real.length ? real : named).map((d, i) => [d.label || `Microphone ${i + 1}`, d.deviceId]);
+  for (const id of ["headset", "laptop"]) {
+    $(id).replaceChildren(new Option("(none)", ""), ...microphones.map(([label, value]) => new Option(label, value)));
+    $(id).disabled = false;
+  }
+  if (microphones.length === 1) $("headset").selectedIndex = 1;
+  if (named.length === 0) complain("Chrome hides the microphones of a page that was opened as a file. One microphone works: " +
+    "the standard one of Windows. For two, open this page with tools/start-recorder.ps1.");
+  $("begin").disabled = false;
+};
+
+$("begin").onclick = async () => {
+  const pass = $("pass").value;
+  const ids = chosen().map(([, id]) => id);
+  complain("");
+  if (pass !== "phone" && ids.length === 0) { complain("Please choose at least one microphone."); return; }
+  if (pass === "normal" && ids.length === 2 && ids[0] === ids[1]) {
+    complain("Headset and laptop are the same microphone. Please choose (none) for one of them."); return;
+  }
+  wanted = pass === "phone" ? ["phone"] : chosen().map(([name]) => name);
+  prompts = plan($("language").value, pass);
+  run = Date.now() / 1000;
+  index = Math.max(0, prompts.findIndex((prompt) => !isDone(prompt)));
+  $("recording").hidden = pass === "phone";
+  $("phone").hidden = pass !== "phone";
+  try {
+    if (pass !== "phone") await openMicrophones(pass);
+  } catch (error) { complain(`The microphone cannot be used: ${error.message || error.name}`); await closeMicrophones(); return; }
+  $("setup").hidden = true; $("work").hidden = false; $("level").textContent = taps.map(({ name, stream }) => `${name}: ${stream.getAudioTracks()[0].label}`).join(" | ");
+  say("");
+  if (pass === "phone") for (const id of ["progress", "hint", "prompt"]) $(id).textContent = "";
+  else await show();
+};
+
+$("file").onchange = async (event) => {
+  if (!event.target.files.length) return;
+  say("Searching …");
+  try { say(await addPhone(event.target.files[0])); } catch (error) { say(`Not added: ${error.message}`); }
+  event.target.value = "";
+};
+
+$("saveReference").onclick = async () => {
+  for (const take of session.takes) if (take.id === prompts[index].id) take.reference = $("reference").value.trim();
+  await writeFile("session.json", JSON.stringify(session, null, 1));
+  say("Text saved.");
+};
+
+async function move(step) {
+  if (recording || busy) return;
+  index = Math.max(0, Math.min(prompts.length - 1, index + step));
+  $("level").textContent = ""; say("");
+  await show();
+}
+async function setupAgain() {
+  if (recording || busy) return;
+  await closeMicrophones();
+  $("setup").hidden = false; $("work").hidden = true;
+}
+$("record").onclick = toggle;
+$("next").onclick = () => move(1);
+$("back").onclick = () => move(-1);
+$("setupAgain").onclick = setupAgain;
+$("setupFromPhone").onclick = setupAgain;
+document.addEventListener("keydown", (event) => {
+  if ($("work").hidden || $("recording").hidden || event.repeat || event.target.tagName === "TEXTAREA") return;
+  if (event.code === "Space") { event.preventDefault(); toggle(); }
+  if (event.code === "Enter" && !$("next").disabled) { event.preventDefault(); move(1); }
+});
+</script>
+</body>
+</html>
