@@ -130,9 +130,10 @@ no recordings of users are stored.
 
 ## Update of 25 December: first measurement
 
-| Finding | Consequence, **proposed and not decided** |
+| Finding | Consequence |
 |---|---|
 | Live text with 560 ms delay runs on four cores, but has 21.7% wrong words in Polish and 20.0% in English; the reference has 4.4% and 9.0% (pull request #29) | preview only, as planned |
-| Even a successful fine-tuning would leave a gap of about four times | first measure Cohere itself as live text on a free T4, then decide about training |
-| Features take 0.3% of the time | the C++ module should not calculate features; a search that prefers given names is the better use |
+| Even a successful fine-tuning would leave a gap of about four times | **decided:** first measure Cohere itself as live text on a free T4 (pull request #33). The fine-tuning is postponed and stays a goal |
+| Features take 0.3% of the time | **decided:** the ring buffer stays as a documented experiment. A search that prefers given names is evaluated in Python first |
+| Entities | **decided:** F1 of 0.70 is the entry limit, Polish and English each for itself |
 | The streaming model and the reference together need more than 16 GB without a GPU | live text needs a GPU or smaller weights |
