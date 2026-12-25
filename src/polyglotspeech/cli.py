@@ -516,8 +516,11 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_models(serve)
     serve.add_argument(
         "--sound-check",
-        action="store_true",
-        help="tell short Polish and English speech from coughs and keys with a sound classifier",
+        type=parse_language,
+        choices=(Language.POLISH, Language.ENGLISH),
+        action="append",
+        metavar="LANG",
+        help="tell short speech in this language, pl or en, from coughs and keys; can be repeated",
     )
     serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
     serve.add_argument("--port", type=int, default=8000)
@@ -1345,8 +1348,12 @@ def _serve(args: argparse.Namespace) -> int:
         for choice in dict.fromkeys(route.values())
     }
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
-    detector = SileroDetector.load(DETECTION_SETTINGS[DetectionMode.ANSWERS])
-    sound_check = SoundCheck.load() if args.sound_check else None
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    sound_check = None
+    if args.sound_check:
+        settings = replace(settings, confirm_languages=tuple(args.sound_check))
+        sound_check = SoundCheck.load()
+    detector = SileroDetector.load(settings)
     pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
     with TranscriptionServer((args.host, args.port), pipeline, list(route)) as server:
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)

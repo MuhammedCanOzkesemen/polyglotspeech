@@ -54,4 +54,5 @@ for each; short speech of real microphones; 40 sentences. [Script](../scripts/re
 - **Licence:** the weights of CED are Apache 2.0. The converted files that we load name no licence of their own; the code repository of CED is GPL 3.0 and is not used.
 - It needs sherpa-onnx, an optional dependency ([requirements/engines.txt](../requirements/engines.txt)).
 
-Try it with `bash scripts/trial.sh --sound-check pl`, and the reference with `bash scripts/trial.sh pl`.
+**Decided on 25 December 2026:** English gets the sound check, Polish keeps the reference. The option names the language, `serve --sound-check en`, and stays off
+until the merge is approved. Try it with `bash scripts/trial.sh --sound-check en`; `bash scripts/trial.sh pl en` starts the reference.
