@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [signals rooms, signals pl, signals tr, signals en, signals ami-table, signals edacc, texts pl, texts tr, texts en]
+        task: [signals rooms, signals sounds, signals pl, signals tr, signals en, signals ami-table, signals edacc, texts pl, texts tr, texts en]
     steps:
       - uses: actions/checkout@v7
         with:

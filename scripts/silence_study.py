@@ -7,12 +7,16 @@ The detector hears every recording at the same loudness, so it hears such a room
 ``signals`` describes what the detector finds in silent rooms and around short answers: length,
 probability, level, and distance from the room. ``texts`` shows what the models write for it.
 Rules are compared afterwards from the reports. Rooms, sounds and words are public recordings;
-clicks and breaths are synthetic. A CPU is enough.
+the clicks and some breaths are synthetic. A CPU is enough.
+
+Data besides the study of short answers: FSD50K (only clips under CC0 or CC BY), VocalSound
+(CC BY-SA 4.0), and FLEURS (CC BY 4.0) as a voice from far away.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from collections.abc import Iterator
@@ -21,16 +25,19 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pyarrow.parquet as pq
+from huggingface_hub import hf_hub_download
 from short_answers_study import WORDS, conversation_words, corpus_words
 
 from polyglotspeech.asr.cohere import COHERE_MODELS
 from polyglotspeech.asr.whisper import WHISPER_MODELS, Recognizer
 from polyglotspeech.cli import _load_transcriber
-from polyglotspeech.data import load_acoustics
+from polyglotspeech.data import Split, download_split, iter_samples, load_acoustics
 from polyglotspeech.data.acoustics import AcousticLibrary
 from polyglotspeech.eval.robustness import Audio, rms
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import DETECTION_SETTINGS, DetectionMode
+from polyglotspeech.pipeline.audio import AudioLimits, read_recording
 from polyglotspeech.pipeline.silero import CHUNK_SAMPLES, load_network
 from polyglotspeech.pipeline.speech import SileroDetector, SpeechSettings, at_level, find_speech
 from polyglotspeech.text.normalize import normalize
@@ -42,6 +49,23 @@ ROOM_LEVELS = (-75.0, -60.0, -50.0)  # dBFS; our microphones are in this range
 SPEECH_LEVELS = (-30.0, -42.0)  # our headset and our laptop
 DISTANCES = (30.0, 20.0, 12.0)  # dB between speech and room
 PER_WORD = 60
+FSD50K = ("Fhrozen/FSD50k", "ccf1acaff12f3f4a4c10052dddafbb6d22152c9b")
+VOCALSOUND = ("mteb/vocalsound", "426c4f4779901e731f0ba7157de727750325a68b")
+FREE_LICENCES = ("/licenses/by/", "/publicdomain/zero/")
+SOUNDS = (
+    "Sigh",
+    "Gasp",
+    "Breathing",
+    "Cough",
+    "Typing",
+    "Writing",
+    "Tap",
+    "Crumpling_and_crinkling",
+)
+VOICES = ("Speech", "Singing", "Music")
+PER_SOUND = 50
+SOUND_SECONDS = 3.0
+SOUND_ROOMS = (-75.0, -60.0)
 LEVEL = -20.0
 GAINS = (20.0, 30.0, 40.0)  # dB, the most that a recording may be amplified
 SHORT = SpeechSettings(min_speech_seconds=0.1, padding_seconds=0.0)
@@ -83,13 +107,10 @@ def click(rng: np.random.Generator) -> Audio:
     audio = np.zeros(round(0.2 * RATE), dtype=np.float32)
     for at, size in ((0.0, 1.0), (rng.uniform(0.07, 0.13), 0.6)):
         time = np.arange(round(0.02 * RATE)) / RATE
-        burst = rng.standard_normal(time.size) + 2 * np.sin(
-            2 * np.pi * rng.uniform(1500, 4000) * time
-        )
+        tone = np.sin(2 * np.pi * rng.uniform(1500, 4000) * time)
+        burst = (rng.standard_normal(time.size) + 2 * tone) * np.exp(-time / 0.003)
         start = round(at * RATE)
-        audio[start : start + time.size] += (size * burst * np.exp(-time / 0.003)).astype(
-            np.float32
-        )
+        audio[start : start + time.size] += (size * burst).astype(np.float32)
     peak = 10 ** (rng.uniform(-40, -15) / 20)
     return (audio * peak / np.abs(audio).max()).astype(np.float32)
 
@@ -125,6 +146,71 @@ def silent_rooms(library: AcousticLibrary) -> Iterator[Clip]:
                     at = late or int(rng.integers(RATE, size - RATE))
                     part = extra[: size - at]
                     audio[at : at + part.size] += part
+                yield Clip(f"{name} {level:g}", number, recorded(audio))
+
+
+def everyday_sounds() -> Iterator[tuple[str, Audio]]:
+    """Sounds that a person makes in front of a microphone without speaking."""
+    limits = AudioLimits(max_seconds=60)
+    repository, revision = FSD50K
+
+    def fetch(name: str) -> str:
+        return hf_hub_download(repository, name, repo_type="dataset", revision=revision)
+
+    info = json.loads(Path(fetch("metadata/eval_clips_info_FSD50K.json")).read_text("utf-8"))
+    with Path(fetch("labels/eval.csv")).open(encoding="utf-8") as file:
+        rows = [(row["fname"], row["labels"].split(",")) for row in csv.DictReader(file)]
+    used: set[str] = set()
+    for sound in SOUNDS:
+        count = 0
+        for name, labels in rows:
+            free = any(licence in info[name]["license"] for licence in FREE_LICENCES)
+            if count == PER_SOUND or sound not in labels or name in used or not free:
+                continue
+            if any(voice in label for voice in VOICES for label in labels):
+                continue
+            used.add(name)
+            try:
+                audio = read_recording(Path(fetch(f"clips/eval/{name}.wav")).read_bytes(), limits)
+            except ValueError as error:
+                print(f"{name}: {error}")
+                continue
+            count += 1
+            yield sound, audio
+    repository, revision = VOCALSOUND
+    path = hf_hub_download(
+        repository, "data/val-00000-of-00001.parquet", repo_type="dataset", revision=revision
+    )
+    counts: dict[str, int] = {}
+    for batch in pq.ParquetFile(path).iter_batches(32, columns=["audio", "answer"]):
+        for row in batch.to_pylist():
+            counts[row["answer"]] = counts.get(row["answer"], 0) + 1
+            if counts[row["answer"]] <= PER_SOUND:
+                yield f"person: {row['answer']}", read_recording(row["audio"]["bytes"], limits)
+
+
+def far_voices() -> Iterator[tuple[str, Audio]]:
+    for language in Language:
+        path = download_split(language, Split.VALIDATION)
+        for sample in iter_samples(path, language, limit=PER_SOUND):
+            yield "voice far away", sample.audio
+
+
+def rooms_with_sounds(library: AcousticLibrary) -> Iterator[Clip]:
+    size = round(SECONDS * RATE)
+    for sounds, distances in ((everyday_sounds(), (10, 35)), (far_voices(), (3, 15))):
+        for number, (name, sound) in enumerate(sounds):
+            loud = np.flatnonzero(np.abs(sound) > 0.1 * np.abs(sound).max())
+            if not loud.size:
+                continue
+            start = max(0, int(loud[0]) - RATE // 10)
+            part = sound[start : start + round(SOUND_SECONDS * RATE)]
+            for level in SOUND_ROOMS:
+                rng = np.random.default_rng([19, number, round(-level)])
+                audio = room(library, number, level, size)
+                at = int(rng.integers(RATE, size - RATE - part.size))
+                distance = float(rng.uniform(*distances))
+                audio[at : at + part.size] += scaled(part, level + distance)
                 yield Clip(f"{name} {level:g}", number, recorded(audio))
 
 
@@ -210,7 +296,12 @@ def max_frame(segment: Any) -> int:
 
 def signals(name: str, library: AcousticLibrary) -> list[dict[str, Any]]:
     network = load_network()
-    clips = silent_rooms(library) if name == "rooms" else answers(name, library)
+    if name == "rooms":
+        clips = silent_rooms(library)
+    elif name == "sounds":
+        clips = rooms_with_sounds(library)
+    else:
+        clips = answers(name, library)
     rows = []
     for clip in clips:
         speech = [round(x / RATE, 2) for x in clip.speech] if clip.speech else None
@@ -233,8 +324,13 @@ def texts(name: str, library: AcousticLibrary) -> list[dict[str, Any]]:
     recognizer: Recognizer = _load_transcriber(None, None, model, None, engine)
     network = load_network()
     detector = SileroDetector(network, DETECTION_SETTINGS[DetectionMode.ANSWERS])
-    silent = [c for c in silent_rooms(library) if find_speech(detector, c.audio)]
-    print(f"{len(silent)} silent rooms pass")
+    silent = [
+        clip
+        for clips in (silent_rooms(library), rooms_with_sounds(library))
+        for clip in clips
+        if "voice" not in clip.group and find_speech(detector, clip.audio)
+    ]
+    print(f"{len(silent)} recordings without speech pass")
     order = np.random.default_rng(17).permutation(len(silent))[: TEXTS[name]]
     # The laptop with a room 20 dB below: the harder of our two microphones.
     group = f"speech {SPEECH_LEVELS[1]:g}, room {DISTANCES[1]:g} below"
@@ -271,7 +367,7 @@ def texts(name: str, library: AcousticLibrary) -> list[dict[str, Any]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=["signals", "texts"])
-    parser.add_argument("name", choices=["rooms", *WORDS, "ami-table", "edacc"])
+    parser.add_argument("name", choices=["rooms", "sounds", *WORDS, "ami-table", "edacc"])
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     library = load_acoustics()
