@@ -13,7 +13,13 @@ import pytest
 from polyglotspeech import cli
 from polyglotspeech.asr.confidence import Hypothesis
 from polyglotspeech.languages import Language
-from polyglotspeech.pipeline import Segment, SileroDetector, SpeechPipeline, SpeechSettings
+from polyglotspeech.pipeline import (
+    Segment,
+    SileroDetector,
+    SoundCheck,
+    SpeechPipeline,
+    SpeechSettings,
+)
 from polyglotspeech.web.server import MAX_WAITING, TranscriptionServer
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
@@ -177,7 +183,14 @@ def test_the_command_serves_the_models_of_the_route(
     monkeypatch.setattr(SileroDetector, "load", lambda settings: _Detector())
     monkeypatch.setattr(TranscriptionServer, "serve_forever", interrupt)
 
+    checks: list[bool] = []
+    monkeypatch.setattr(SoundCheck, "load", lambda: checks.append(True))
+
     assert cli.main(["serve", "--route", "tr=large-v3", "--port", "0"]) == cli.EXIT_OK
+    assert checks == []
+    argv = ["serve", "--route", "pl=large-v3", "--sound-check", "--port", "0"]
+    assert cli.main(argv) == cli.EXIT_OK
+    assert checks == [True]
     assert served[0].languages == (Language.TURKISH,)
     assert served[0].server_address[0] == "127.0.0.1"
     assert "Ready: http://127.0.0.1:" in capsys.readouterr().out

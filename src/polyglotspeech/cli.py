@@ -514,6 +514,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "serve", help="a page with a microphone button on this computer (needs [asr])"
     )
     _add_models(serve)
+    serve.add_argument(
+        "--sound-check",
+        action="store_true",
+        help="tell short Polish and English speech from coughs and keys with a sound classifier",
+    )
     serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
     serve.add_argument("--port", type=int, default=8000)
 
@@ -1327,6 +1332,7 @@ def _serve(args: argparse.Namespace) -> int:
         DETECTION_SETTINGS,
         DetectionMode,
         SileroDetector,
+        SoundCheck,
         SpeechPipeline,
     )
     from polyglotspeech.web.server import TranscriptionServer
@@ -1340,7 +1346,8 @@ def _serve(args: argparse.Namespace) -> int:
     }
     router = LanguageRouter({language: models[choice] for language, choice in route.items()})
     detector = SileroDetector.load(DETECTION_SETTINGS[DetectionMode.ANSWERS])
-    pipeline = SpeechPipeline(router, detector)
+    sound_check = SoundCheck.load() if args.sound_check else None
+    pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
     with TranscriptionServer((args.host, args.port), pipeline, list(route)) as server:
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:

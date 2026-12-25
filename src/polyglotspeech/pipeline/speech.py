@@ -101,6 +101,12 @@ class SpeechDetector(Protocol):
     def detect(self, audio: npt.NDArray[np.float32]) -> list[Segment]: ...
 
 
+class SoundJudge(Protocol):
+    """Anything that tells short speech from other sounds of a person."""
+
+    def is_speech(self, audio: npt.NDArray[np.float32], pieces: Sequence[Piece]) -> bool: ...
+
+
 class SileroDetector:
     """Silero VAD (MIT). The model is part of the installed package, so nothing is downloaded.
 
