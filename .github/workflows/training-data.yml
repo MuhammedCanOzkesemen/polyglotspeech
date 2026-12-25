@@ -1,0 +1,45 @@
+# Chooses the recordings for a Polish fine-tuning. Reads text and speakers only; trains nothing.
+name: Polish training data
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/polish_training_data.py"
+      - ".github/workflows/training-data.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: training-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
+
+      # The list stays on this machine: it can be made again and holds speaker numbers.
+      - name: Choose twice, with the same result
+        run: |
+          uv run --no-sync python scripts/polish_training_data.py first.jsonl summary.json
+          uv run --no-sync python scripts/polish_training_data.py second.jsonl again.json > /dev/null
+          cmp first.jsonl second.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: training-data
+          path: summary.json

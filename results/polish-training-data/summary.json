@@ -1,0 +1,56 @@
+{
+ "seed": 20261225,
+ "sha256": "545ff90070415d406079639724d5416d1a1a2eebf3f7293574b72aeeddbc64b9",
+ "train": {
+  "all": {
+   "recordings": 6436,
+   "hours": 20.37,
+   "speakers": 96,
+   "largest_share": 0.083,
+   "effective_speakers": 32.6,
+   "different_words": 29429
+  },
+  "parliament": {
+   "recordings": 2349,
+   "hours": 6.03,
+   "speakers": 87,
+   "largest_share": 0.013,
+   "effective_speakers": 80.6,
+   "different_words": 11953
+  },
+  "books": {
+   "recordings": 1246,
+   "hours": 5.16,
+   "speakers": 9,
+   "largest_share": 0.241,
+   "effective_speakers": 4.7,
+   "different_words": 13073
+  },
+  "sentences": {
+   "recordings": 2841,
+   "hours": 9.18,
+   "speakers": null,
+   "largest_share": null,
+   "effective_speakers": null,
+   "different_words": 11242
+  }
+ },
+ "select": {
+  "all": {
+   "recordings": 200,
+   "hours": 0.49,
+   "speakers": 20,
+   "largest_share": 0.05,
+   "effective_speakers": 20.0,
+   "different_words": 1863
+  },
+  "parliament": {
+   "recordings": 200,
+   "hours": 0.49,
+   "speakers": 20,
+   "largest_share": 0.05,
+   "effective_speakers": 20.0,
+   "different_words": 1863
+  }
+ }
+}
