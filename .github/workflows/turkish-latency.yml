@@ -4,7 +4,9 @@ name: Turkish latency study
 
 on:
   workflow_dispatch:
+  # Not on every push: it takes 45 minutes on ten machines.
   pull_request:
+    types: [opened, reopened, ready_for_review]
     paths:
       - "scripts/turkish_latency_study.py"
       - ".github/workflows/turkish-latency.yml"
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   latency:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:

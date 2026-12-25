@@ -1,0 +1,57 @@
+# The Turkish engines on one and the same machine, because the jobs of the latency study get
+# different processors.
+name: Turkish speed study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/turkish_speed_study.py"
+      - ".github/workflows/turkish-speed.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turkish-speed-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      # sherpa-onnx (Apache 2.0) is only measured here and is not a dependency.
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt sherpa-onnx==2.0.4
+
+      - name: Build whisper.cpp
+        run: |
+          git clone --quiet --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp ../whisper.cpp
+          cmake -S ../whisper.cpp -B ../whisper.cpp/build -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build ../whisper.cpp/build --target whisper-cli -j 4 > /dev/null
+          echo "WHISPER_CLI=$(realpath ../whisper.cpp/build/bin/whisper-cli)" >> "$GITHUB_ENV"
+
+      - name: Measure
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread"
+          uv run --no-sync python scripts/turkish_speed_study.py report/report.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: turkish-speed
+          path: report
