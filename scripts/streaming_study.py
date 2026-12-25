@@ -192,7 +192,7 @@ def check(code: str) -> None:
             position += frames
         with torch.inference_mode():
             output = model.generate(
-                input_features=iter(features),
+                input_features=(block for block in features),
                 num_lookahead_tokens=recognizer.lookahead,
                 prompt_ids=torch.tensor([processor.prompt_dictionary[code]]),
             )
