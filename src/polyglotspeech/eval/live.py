@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import pairwise
 
 GRID_SECONDS = 0.5  # distance of the measured beginnings
 
@@ -99,7 +100,7 @@ def changed_words(shown: Sequence[Shown], final: Sequence[str]) -> int:
     """Words that were on the screen and then changed or disappeared, up to the final text."""
     texts = [*(state.words for state in shown), tuple(final)]
     changes = 0
-    for now, later in zip(texts, texts[1:], strict=False):
+    for now, later in pairwise(texts):
         same = common_beginning(now, later)
         # A word that only grows is still being written.
         if same == len(now) - 1 and len(later) > same and later[same].startswith(now[same]):
