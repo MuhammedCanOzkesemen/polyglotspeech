@@ -13,7 +13,13 @@ import pytest
 from polyglotspeech import cli
 from polyglotspeech.asr.confidence import Hypothesis
 from polyglotspeech.languages import Language
-from polyglotspeech.pipeline import Segment, SileroDetector, SpeechPipeline, SpeechSettings
+from polyglotspeech.pipeline import (
+    Segment,
+    SileroDetector,
+    SoundCheck,
+    SpeechPipeline,
+    SpeechSettings,
+)
 from polyglotspeech.web.server import MAX_WAITING, TranscriptionServer
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
@@ -174,10 +180,27 @@ def test_the_command_serves_the_models_of_the_route(
         raise KeyboardInterrupt
 
     monkeypatch.setattr(cli, "_load_transcriber", lambda *_: ScriptedTranscriber([]))
-    monkeypatch.setattr(SileroDetector, "load", lambda settings: _Detector())
+    checked: list[tuple[Language, ...]] = []
+
+    def load(settings: SpeechSettings) -> _Detector:
+        checked.append(settings.confirm_languages)
+        return _Detector()
+
+    monkeypatch.setattr(SileroDetector, "load", load)
     monkeypatch.setattr(TranscriptionServer, "serve_forever", interrupt)
 
+    checks: list[bool] = []
+    monkeypatch.setattr(SoundCheck, "load", lambda: checks.append(True))
+
     assert cli.main(["serve", "--route", "tr=large-v3", "--port", "0"]) == cli.EXIT_OK
+    assert checks == []
+    routes = ["--route", "pl=large-v3", "--route", "en=large-v3"]
+    argv = ["serve", *routes, "--sound-check", "en", "--port", "0"]
+    assert cli.main(argv) == cli.EXIT_OK
+    assert checks == [True]
+    assert checked[-1] == (Language.ENGLISH,)  # Polish stays as it is
+    with pytest.raises(SystemExit):
+        cli.main(["serve", "--route", "tr=large-v3", "--sound-check", "tr"])
     assert served[0].languages == (Language.TURKISH,)
     assert served[0].server_address[0] == "127.0.0.1"
     assert "Ready: http://127.0.0.1:" in capsys.readouterr().out

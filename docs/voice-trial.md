@@ -1,6 +1,6 @@
 # Voice trial: speak to the product in three languages
 
-A checklist for one person with a microphone. Setup, cost and privacy: [codespaces-plan.md](codespaces-plan.md). It takes about 15 minutes per
+A checklist for one person with a microphone. For Polish with a native speaker: [polish-trial.md](polish-trial.md). Setup, cost and privacy: [codespaces-plan.md](codespaces-plan.md). It takes about 15 minutes per
 language. The result shows whether the product can be used. It is **not** an accuracy: one speaker and a few sentences are too little for an error rate.
 
 ## Start

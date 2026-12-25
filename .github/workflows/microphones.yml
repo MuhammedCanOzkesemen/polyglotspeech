@@ -1,0 +1,86 @@
+# Whether the limit for "unclear" speech holds for other microphones than those that chose it.
+# Public data and no training.
+name: Microphone study
+
+on:
+  workflow_dispatch:
+  # Not on every push: it takes half an hour on many machines.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths:
+      - "scripts/microphone_study.py"
+      - ".github/workflows/microphones.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: microphones-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+        microphone: [headset, laptop, telephone, far]
+        include:
+          - { language: pl, microphone: massive }
+          - { language: en, microphone: ami-headset }
+          - { language: en, microphone: ami-table }
+          - { language: en, microphone: edacc }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Write the texts
+        run: >-
+          uv run --no-sync python scripts/microphone_study.py texts ${{ matrix.language }} ${{ matrix.microphone }}
+          report/${{ matrix.language }}-${{ matrix.microphone }}.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: microphone-${{ matrix.language }}-${{ matrix.microphone }}
+          path: report
+
+  compare:
+    needs: texts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: microphone-*
+          path: texts
+
+      - name: Compare
+        run: uv run --no-sync python scripts/microphone_study.py compare texts report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: microphone-study-summary
+          path: report

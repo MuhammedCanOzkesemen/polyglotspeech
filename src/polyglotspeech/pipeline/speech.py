@@ -36,8 +36,8 @@ class SpeechSettings:
     # word in a long quiet recording (docs/short-answers.md). Includes the padding.
     short_seconds: float = 0.0
     # Short speech that the detector is less sure of is transcribed a second time with more audio
-    # around it. Real words stay the same, and invented ones change (docs/silence.md). Not in
-    # Turkish: Whisper fills every recording up to 30 s, and invents the same text again.
+    # around it. Off in every mode: it loses short Polish answers (docs/sound-check.md). Not
+    # in Turkish: Whisper fills every recording up to 30 s, and invents the same text again.
     confirm_below: float = 0.0
     confirm_languages: tuple[Language, ...] = (Language.POLISH, Language.ENGLISH)
     confirm_padding_seconds: float = 0.3
@@ -64,7 +64,6 @@ DETECTION_SETTINGS = {
         whole_recording=True,
         min_speech_seconds=0.1,
         short_seconds=1.5,
-        confirm_below=0.98,
     ),
 }
 
@@ -99,6 +98,12 @@ class SpeechDetector(Protocol):
     def settings(self) -> SpeechSettings: ...
 
     def detect(self, audio: npt.NDArray[np.float32]) -> list[Segment]: ...
+
+
+class SoundJudge(Protocol):
+    """Anything that tells short speech from other sounds of a person."""
+
+    def is_speech(self, audio: npt.NDArray[np.float32], pieces: Sequence[Piece]) -> bool: ...
 
 
 class SileroDetector:
@@ -175,13 +180,16 @@ def find_speech(detector: SpeechDetector, audio: npt.NDArray[np.float32]) -> lis
     return pieces
 
 
+def is_short(pieces: Sequence[Piece], settings: SpeechSettings) -> bool:
+    """Whether there is speech, but no more than an answer of one or two words."""
+    return bool(pieces) and sum(piece.speech_seconds for piece in pieces) < settings.short_seconds
+
+
 def needs_confirmation(
     pieces: Sequence[Piece], settings: SpeechSettings, language: Language
 ) -> bool:
     """Whether the speech is so short and unclear that it may be a breath or a key."""
-    if not pieces or language not in settings.confirm_languages:
-        return False
-    if sum(piece.speech_seconds for piece in pieces) >= settings.short_seconds:
+    if language not in settings.confirm_languages or not is_short(pieces, settings):
         return False
     return max(piece.probability for piece in pieces) < settings.confirm_below
 

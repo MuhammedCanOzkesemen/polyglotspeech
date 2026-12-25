@@ -1,6 +1,7 @@
 # Words out of nothing: why it happens, and what stops it
 
-Status: cause measured. The rule for English and Polish is built; Turkish needs another remedy ([section 4](#4-turkish)). Written on 25 December 2026.
+Status: cause measured. **The rule of section 3 is built but switched off:** on other microphones it loses right Polish answers, 65 to 29 in a telephone band. Cause and successor:
+[sound-check.md](sound-check.md). Turkish needs another remedy ([section 4](#4-turkish)). Written on 25 December 2026.
 
 In the first trial with a real microphone, silence became "And." and typing became "Altyazı M.K.". Nothing of the trial was stored, so the study repeats the
 situation with public recordings: [scripts/silence_study.py](../scripts/silence_study.py), texts in [results/silence-88d0001](../results/silence-88d0001).

@@ -49,7 +49,7 @@ The empty texts have a high confidence, so nothing would warn the user.
 2. With less than 1.5 s of speech, including 0.3 s of padding on both sides, the model gets only the speech. Otherwise it gets the whole recording, as in C1b.
 3. A short text is always marked with `short_speech`: the product shows it and asks the user to check it. It never triggers an action by itself.
 4. Without speech, the product says so. Nothing is dropped silently.
-5. In English and Polish, short speech that the detector is less sure of is heard twice ([silence.md](silence.md)). Added later.
+5. Optional in English and Polish: a classifier of sounds judges short speech ([sound-check.md](sound-check.md)). Added later.
 
 Rule 3 is necessary. 19 instead of 4 of the 257 sounds now reach the model, and one Polish "nie" (no) became "Tak." (yes).
 
