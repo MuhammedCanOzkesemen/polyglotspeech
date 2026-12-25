@@ -50,7 +50,7 @@ class EntityTagger(Protocol):
 - The speakers are divided once: one half to choose labels and thresholds, the other half for the reported numbers. That leaves about 30 organisations, **too few for a conclusion about this kind**.
 - Marks of other kinds can contain names ("muzyka santany" is a list, `artist_name` is a singer). A find inside such a mark counts neither as right nor as wrong.
 
-**English is evaluated separately**, with [SLURP](https://github.com/pswietojanski/slurp): commands of the same kind (Speech-MASSIVE goes back to it), spoken by people and recorded close and far from the microphone, with marked entities. Texts CC BY 4.0, sound CC BY-NC 4.0, so it is used to evaluate and never to train. Development part only. The sound is a download of about 6 GB from Zenodo.
+**English is evaluated separately**, with [SLURP](https://github.com/pswietojanski/slurp): commands of the same kind (Speech-MASSIVE goes back to it), spoken by people and recorded close and far from the microphone, with marked entities. Texts CC BY 4.0, sound CC BY-NC 4.0, so it is used to evaluate and never to train. Development part only. The recordings of people are a download of 3.9 GB from [Zenodo](https://zenodo.org/record/4274930); the synthetic ones are not used.
 
 ## 4. The trap: small letters
 
