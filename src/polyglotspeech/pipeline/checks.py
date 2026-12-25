@@ -1,6 +1,6 @@
 """Signs that a transcript is wrong, found without knowing what was said.
 
-A warning never changes or removes text: a short "Evet." or a real "no, no, no" must survive.
+These checks never change or remove text: a short "Evet." or a real "no, no, no" must survive.
 The checks cannot notice a plausible wrong sentence.
 """
 
@@ -28,6 +28,8 @@ class OutputWarning(StrEnum):
     TOO_MANY_WORDS = "too_many_words"  # text may be invented
     OTHER_ALPHABET = "other_alphabet"  # the wrong language may be selected
     SHORT_SPEECH = "short_speech"  # one word can be a noise, or the opposite of what was said
+    # A second transcription of a short, unclear sound was different, so its text is withheld.
+    UNCONFIRMED = "unconfirmed"
 
 
 def _uses_another_alphabet(text: str) -> bool:
