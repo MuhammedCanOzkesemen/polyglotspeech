@@ -149,7 +149,7 @@ def silent_rooms(library: AcousticLibrary) -> Iterator[Clip]:
                 yield Clip(f"{name} {level:g}", number, recorded(audio))
 
 
-def everyday_sounds() -> Iterator[tuple[str, Audio]]:
+def everyday_sounds(per_sound: int = PER_SOUND) -> Iterator[tuple[str, Audio]]:
     """Sounds that a person makes in front of a microphone without speaking."""
     limits = AudioLimits(max_seconds=60)
     repository, revision = FSD50K
@@ -165,7 +165,7 @@ def everyday_sounds() -> Iterator[tuple[str, Audio]]:
         count = 0
         for name, labels in rows:
             free = any(licence in info[name]["license"] for licence in FREE_LICENCES)
-            if count == PER_SOUND or sound not in labels or name in used or not free:
+            if count == per_sound or sound not in labels or name in used or not free:
                 continue
             if any(voice in label for voice in VOICES for label in labels):
                 continue
@@ -185,7 +185,7 @@ def everyday_sounds() -> Iterator[tuple[str, Audio]]:
     for batch in pq.ParquetFile(path).iter_batches(32, columns=["audio", "answer"]):
         for row in batch.to_pylist():
             counts[row["answer"]] = counts.get(row["answer"], 0) + 1
-            if counts[row["answer"]] <= PER_SOUND:
+            if counts[row["answer"]] <= per_sound:
                 yield f"person: {row['answer']}", read_recording(row["audio"]["bytes"], limits)
 
 
