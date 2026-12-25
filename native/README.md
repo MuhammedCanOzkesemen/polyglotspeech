@@ -1,6 +1,6 @@
 # Live sound before the speech model, in C++
 
-Status: **first part built, not used by the product.** The reasons for this place, the alternatives and the rule for using it are in the plan of phase 2 (`docs/native-audio-plan.md`,
+Status: **finished engineering experiment, kept for reference and not used by the product** (decided on 25 December 2026). Nothing is added to it for now. The reasons for this place, the alternatives and the rule for using it are in the plan of phase 2 (`docs/native-audio-plan.md`,
 pull request #28).
 
 ```text
@@ -27,8 +27,8 @@ One block of a microphone (128 samples) every 2.7 ms, four cores, median of thre
 
 - C++ is twice as fast, but 1.5 of 2,667 microseconds decide nothing. Neither version lost a sample.
 - **The wait is caused by other Python threads and is the same for both.** It disappears only if the thread that receives the sound never needs Python. In our web page the sound arrives through Python in any case.
-- So the buffer is the proof that build, binding, sanitizers and shared tests work. **The measurement of live text gives the answer for part 3: features take 0.3% of the time** (pull request #29). Speed is no reason to write parts 2 and 3. They stay a design until the owner decides.
-- Work that Python really cannot do fast enough is a search that follows several sentences at once and prefers given names. That is the better use of C++ here (section 4 of the plan).
+- So the buffer is the proof that build, binding, sanitizers and shared tests work. **The measurement of live text gives the answer for part 3: features take 0.3% of the time** (pull request #29). Speed is no reason to write parts 2 and 3. They stay a design.
+- Work that Python really cannot do fast enough is a search that follows several sentences at once and prefers given names. That is the better use of C++ here. It is evaluated in Python first; C++ follows only if the idea works and Python is too slow for it (entity plan, pull request #32).
 
 ## Rules
 
