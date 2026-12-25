@@ -33,7 +33,6 @@ import numpy as np
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 from silence_study import (
-    PER_SOUND,
     RATE,
     SECONDS,
     SOUND_SECONDS,
@@ -74,7 +73,7 @@ MASSIVE = ("FBK-MT/Speech-MASSIVE", "ff792febc16187a21e5bca38fb02a55daf91dc05")
 TURBO = ModelSpec("darkem0/whisperturbo-fp", "46812c165efd2ebcff811fe5aab7e68bba1a52ea")
 TODAY = "bitig-fp32"  # the product
 SANTRAL_CLIPS, MASSIVE_CLIPS, SOUNDS = 520, 360, 150
-NEW_PER_SOUND = 110  # the first 50 of each kind were used before
+NEW_PER_SOUND = 60
 SETTINGS = DETECTION_SETTINGS[DetectionMode.ANSWERS]
 LIMITS = AudioLimits(max_seconds=60)
 Row = dict[str, Any]
@@ -150,12 +149,10 @@ def sounds(wanted: int, detector: SileroDetector) -> Iterator[tuple[Row, Callabl
     """New sounds in a quiet room, only those that the detector takes for speech."""
     library = load_acoustics()
     size = round(SECONDS * RATE)
-    seen: dict[str, int] = defaultdict(int)
     passing = []
-    for number, (name, sound) in enumerate(everyday_sounds(NEW_PER_SOUND)):
-        seen[name] += 1
+    for number, (name, sound) in enumerate(everyday_sounds(NEW_PER_SOUND, unused=True)):
         loud = np.flatnonzero(np.abs(sound) > 0.1 * np.abs(sound).max())
-        if seen[name] <= PER_SOUND or not loud.size:
+        if not loud.size:
             continue
         rng = np.random.default_rng([31, number])
         level = float(rng.uniform(-75, -55))

@@ -24,9 +24,8 @@ from typing import Any
 import numpy as np
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
-from short_answers_study import WORDS, corpus_words
+from short_answers_study import corpus_words
 from silence_study import (
-    PER_SOUND,
     PER_WORD,
     RATE,
     SECONDS,
@@ -38,6 +37,7 @@ from silence_study import (
 )
 
 from polyglotspeech.asr.cohere import COHERE_MODELS
+from polyglotspeech.asr.engines import TRANSFORMERS
 from polyglotspeech.cli import _load_transcriber
 from polyglotspeech.data import (
     AMI_HEADSET,
@@ -66,7 +66,7 @@ MASSIVE = ("FBK-MT/Speech-MASSIVE", "ff792febc16187a21e5bca38fb02a55daf91dc05")
 # Level of the speech in dBFS, and how far the room is below it in dB.
 SIMULATED = {"headset": (-30, 30), "laptop": (-42, 20), "telephone": (-30, 20), "far": (-45, 12)}
 CONVERSATIONS = {"ami-headset": AMI_HEADSET, "ami-table": AMI_TABLE, "edacc": EDACC}
-NEW_PER_SOUND = 110  # the first 50 of each kind and the first 60 of each word chose the limit
+NEW_PER_SOUND = 60
 CLIPS = 110  # of words and of sounds, per microphone
 LIMITS = (0.0, 0.8, 0.9, 0.95, 0.97, 0.98, 0.99, 0.995, 1.01)
 Row = dict[str, Any]
@@ -112,15 +112,14 @@ def simulated(language: Language, microphone: str, library: AcousticLibrary) -> 
     words = []
     for answer in corpus_words(language.value):
         seen[answer.word] += 1
-        if seen[answer.word] > PER_WORD:
+        if seen[answer.word] > PER_WORD:  # the first ones chose the limit
             words.append(answer)
     for number, answer in enumerate(evenly(words, CLIPS)):
         audio = through(microphone, answer.audio, 0.0, number, library)
         yield {"kind": "word", "said": answer.word, "audio": audio}
-    for number, (name, sound) in enumerate(everyday_sounds(NEW_PER_SOUND)):
-        seen[name] += 1
+    for number, (name, sound) in enumerate(everyday_sounds(NEW_PER_SOUND, unused=True)):
         loud = np.flatnonzero(np.abs(sound) > 0.1 * np.abs(sound).max())
-        if seen[name] <= PER_SOUND or not loud.size:
+        if not loud.size:
             continue
         start = max(0, int(loud[0]) - RATE // 10)
         part = sound[start : start + round(SOUND_SECONDS * RATE)]
@@ -167,7 +166,7 @@ def texts(code: str, microphone: str, output: Path) -> None:
         if is_short(pieces, SETTINGS):
             kept[row["kind"]].append(row | {"pieces": pieces})
     print({kind: (count, len(kept[kind])) for kind, count in passed.items()}, "all, short speech")
-    model = _load_transcriber("cpu", None, COHERE_MODELS["cohere-transcribe-2"], None)
+    model = _load_transcriber("cpu", None, COHERE_MODELS["cohere-transcribe-2"], None, TRANSFORMERS)
     more = round(SETTINGS.confirm_padding_seconds * RATE)
     rows = []
     for kind, found in kept.items():

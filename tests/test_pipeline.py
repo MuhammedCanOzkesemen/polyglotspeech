@@ -144,7 +144,7 @@ def _gated(
 ) -> tuple[Transcription, RecordingTranscriber, RecordingTranscriber]:
     detector = FixedDetector((1, 1 + seconds))
     detector.settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
-    large, small = RecordingTranscriber(["Altyazı M.K."]), RecordingTranscriber([heard])
+    large, small = RecordingTranscriber(["Devam edecek."]), RecordingTranscriber([heard])
     pipeline = SpeechPipeline(large, detector, gates={TR: small})
     return pipeline.transcribe(encode_wav(4.0), language), large, small
 
@@ -160,7 +160,7 @@ def test_the_large_model_never_hears_a_short_sound_without_words(heard: str) -> 
 
 def test_the_large_model_writes_the_text_if_the_small_one_hears_words() -> None:
     result, large, _ = _gated(0.8, "evet")
-    assert (result.text, result.warnings) == ("Altyazı M.K.", (OutputWarning.SHORT_SPEECH,))
+    assert (result.text, result.warnings) == ("Devam edecek.", (OutputWarning.SHORT_SPEECH,))
     assert len(large.batches) == 1
 
 
