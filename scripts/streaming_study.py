@@ -93,7 +93,7 @@ def recordings(language: Language) -> Iterator[Recording]:
         return
     for name, source in (("meetings", AMI_HEADSET), ("accents", EDACC)):
         for part in evenly(list(iter_conversation_samples(source, download_conversations(source)))):
-            yield name, str(part.speaker_id), part.raw_transcription, part.audio
+            yield name, str(part.sample_id), part.raw_transcription, part.audio
 
 
 def timing(session: StreamingSession, audio: Audio) -> Row:
