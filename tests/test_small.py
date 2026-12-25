@@ -58,8 +58,9 @@ def loaded(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     seen = SimpleNamespace(recognizers=[], downloads=[])
 
     def load(**options: Any) -> _Recognizer:
-        seen.recognizers.append(_Recognizer(**options))
-        return seen.recognizers[-1]
+        recognizer = _Recognizer(**options)
+        seen.recognizers.append(recognizer)
+        return recognizer
 
     def download(repo_id: str, **options: Any) -> str:
         seen.downloads.append((repo_id, options["revision"], options["allow_patterns"]))
