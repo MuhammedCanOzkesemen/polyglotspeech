@@ -52,10 +52,10 @@ One of the "endings" cannot be heard at all: *akcje* and *akcję* sound the same
 | Group | Words looked for | Present | Clips |
 |---|---:|---:|---:|
 | Numbers 0 to 10 | 11 | 11 | 1,861 |
-| *tak, nie, dobrze, dalej* and similar answers | 11 | 9 | 16,128 |
+| *tak, nie, dobrze, dalej* and similar answers | 11 | 9 | 16,132 |
 | Usual commands (*włącz, otwórz, zadzwoń, usuń, pokaż* ...) | 20 | **10** | **104** |
 | Days of the week | 7 | **2** | 20 |
-| Words of one or two letters (*w, z, na, do*) | 17 | **0** | 0 |
+| Words of one or two letters (*w, z, na, do*) | 15 | **0** | 0 |
 
 With at most 20 clips of a person and 20 of a word, 29,041 clips remain: 8.1 hours, 2,115 speakers, 9,611 words. More would only repeat *nie* and a few voices (the ten most active people have 36% of all clips).
 
