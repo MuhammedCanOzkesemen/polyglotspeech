@@ -167,7 +167,7 @@ def seen(row: Row, wait: float, gate: bool) -> tuple[list[Shown], float, float, 
 
 
 def measure(row: Row, final: Row, wait: float = 0.0, gate: bool = True) -> Row:
-    """What one recording was like. ``final`` is the same recording as Cohere hears it at the end."""
+    """What one recording was like. ``final`` is the same recording, as read by Cohere."""
     shown, busy, computing, attempts = seen(row, wait, gate)
     reference, last_text = row["reference"].split(), final["text"].split()
     onset, end = row["onset"], row["duration"]
