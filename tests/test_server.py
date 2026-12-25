@@ -84,7 +84,7 @@ def client(transcriber: ScriptedTranscriber, detector: _Detector) -> Iterator[_C
 
 
 def test_the_page_and_its_files_are_served_with_a_strict_policy(client: _Client) -> None:
-    for path, part in (("/", "<main>"), ("/app.js", "getUserMedia"), ("/texts.js", "TEXTS")):
+    for path, part in (("/", "<main id="), ("/app.js", "getUserMedia"), ("/texts.js", "TEXTS")):
         status, content, headers = client.ask("GET", path)
         assert status == 200
         assert part in content
