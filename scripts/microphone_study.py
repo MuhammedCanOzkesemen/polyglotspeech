@@ -7,24 +7,30 @@ microphone in meetings (AMI), and people's own microphones at home (EdAcc, and t
 validation split of Speech-MASSIVE, CC BY-NC-SA 4.0: only for this non-commercial evaluation).
 
 Every clip is transcribed twice, whatever its probability, so every limit can be compared.
+``gate`` asks another model whether it hears words in the same clips: Parakeet v3 of NVIDIA (CC BY
+4.0), a transducer that may write nothing. It has no limit that depends on a microphone.
 
     python scripts/microphone_study.py texts pl|en MICROPHONE REPORT.jsonl
+    python scripts/microphone_study.py gate pl|en MICROPHONE,... REPORT.jsonl
     python scripts/microphone_study.py compare FOLDER SUMMARY.json
 """
 
 from __future__ import annotations
 
 import json
+import resource
 import sys
+import time
 from collections import defaultdict
 from collections.abc import Iterator
+from functools import cache
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pyarrow.parquet as pq
-from huggingface_hub import hf_hub_download
-from short_answers_study import corpus_words
+from huggingface_hub import hf_hub_download, snapshot_download
+from short_answers_study import Answer, corpus_words
 from silence_study import (
     PER_WORD,
     RATE,
@@ -63,6 +69,10 @@ from polyglotspeech.text import normalize
 
 SETTINGS = DETECTION_SETTINGS[DetectionMode.ANSWERS]
 MASSIVE = ("FBK-MT/Speech-MASSIVE", "ff792febc16187a21e5bca38fb02a55daf91dc05")
+PARAKEET = (
+    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+    "1b9656b62082e659d631466eedad15e7fa75b2e0",
+)
 # Level of the speech in dBFS, and how far the room is below it in dB.
 SIMULATED = {"headset": (-30, 30), "laptop": (-42, 20), "telephone": (-30, 20), "far": (-45, 12)}
 CONVERSATIONS = {"ami-headset": AMI_HEADSET, "ami-table": AMI_TABLE, "edacc": EDACC}
@@ -70,6 +80,11 @@ NEW_PER_SOUND = 60
 CLIPS = 110  # of words and of sounds, per microphone
 LIMITS = (0.0, 0.8, 0.9, 0.95, 0.97, 0.98, 0.99, 0.995, 1.01)
 Row = dict[str, Any]
+
+
+@cache
+def cached_words(language: str) -> list[Answer]:
+    return corpus_words(language)
 
 
 def evenly(items: list[Any], wanted: int) -> list[Any]:
@@ -110,7 +125,7 @@ def through(
 def simulated(language: Language, microphone: str, library: AcousticLibrary) -> Iterator[Row]:
     seen: dict[str, int] = defaultdict(int)
     words = []
-    for answer in corpus_words(language.value):
+    for answer in cached_words(language.value):
         seen[answer.word] += 1
         if seen[answer.word] > PER_WORD:  # the first ones chose the limit
             words.append(answer)
@@ -151,8 +166,8 @@ def real(language: Language, microphone: str) -> Iterator[Row]:
                 yield {"kind": "word", "said": row["utt"], "audio": audio}
 
 
-def texts(code: str, microphone: str, output: Path) -> None:
-    language = Language(code)
+def short_clips(language: Language, microphone: str) -> tuple[dict[str, int], dict[str, list[Row]]]:
+    """How many clips there are of each kind, and those with short speech, always the same."""
     detector = SileroDetector.load(SETTINGS)
     if microphone in SIMULATED:
         clips = simulated(language, microphone, load_acoustics())
@@ -166,6 +181,61 @@ def texts(code: str, microphone: str, output: Path) -> None:
         if is_short(pieces, SETTINGS):
             kept[row["kind"]].append(row | {"pieces": pieces})
     print({kind: (count, len(kept[kind])) for kind, count in passed.items()}, "all, short speech")
+    return passed, kept
+
+
+def gate(code: str, microphones: list[str], output: Path) -> None:
+    import sherpa_onnx
+
+    language = Language(code)
+    repository, revision = PARAKEET
+    root = Path(snapshot_download(repository, revision=revision, ignore_patterns=["test_wavs/*"]))
+    model = sherpa_onnx.OfflineRecognizer.from_transducer(
+        tokens=str(root / "tokens.txt"),
+        encoder=str(root / "encoder.int8.onnx"),
+        decoder=str(root / "decoder.int8.onnx"),
+        joiner=str(root / "joiner.int8.onnx"),
+        num_threads=4,
+        model_type="nemo_transducer",
+    )
+    rows = []
+    for microphone in microphones:
+        for kind, found in short_clips(language, microphone)[1].items():
+            for number, row in enumerate(evenly(found, CLIPS)):
+                begin = time.perf_counter()
+                written = []
+                for piece in row["pieces"]:
+                    stream = model.create_stream()
+                    stream.accept_waveform(RATE, row["audio"][piece.start : piece.end])
+                    model.decode_stream(stream)
+                    written.append(stream.result.text)
+                text = normalize(" ".join(written), language)
+                rows.append(
+                    {
+                        "language": code,
+                        "microphone": microphone,
+                        "kind": kind,
+                        "number": number,
+                        "words": bool(text),
+                        "right": bool(text) and text == normalize(row["said"], language),
+                        "written": " ".join(written) if kind == "sound" else None,
+                        "seconds": round(time.perf_counter() - begin, 3),
+                    }
+                )
+        part = [row for row in rows if row["microphone"] == microphone]
+        for kind in ("word", "sound"):
+            chosen = [row["words"] for row in part if row["kind"] == kind]
+            print(f"GATE {code} {microphone} {kind}: {sum(chosen)} of {len(chosen)} have words")
+    print("median seconds", np.median([row["seconds"] for row in rows]))
+    print("peak GB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    output.write_text("".join(lines), encoding="utf-8")
+
+
+def texts(code: str, microphone: str, output: Path) -> None:
+    language = Language(code)
+    passed, kept = short_clips(language, microphone)
     model = _load_transcriber("cpu", None, COHERE_MODELS["cohere-transcribe-2"], None, TRANSFORMERS)
     more = round(SETTINGS.confirm_padding_seconds * RATE)
     rows = []
@@ -238,6 +308,8 @@ def main() -> int:
     task, *rest = sys.argv[1:]
     if task == "texts":
         texts(rest[0], rest[1], Path(rest[2]))
+    elif task == "gate":
+        gate(rest[0], rest[1].split(","), Path(rest[2]))
     else:
         compare(Path(rest[0]), Path(rest[1]))
     return 0
