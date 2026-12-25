@@ -1,0 +1,70 @@
+# The optional C++ package: its own tests with sanitizers, then the tests that it shares with Python.
+name: Native audio
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "native/**"
+      - "src/polyglotspeech/pipeline/live_audio.py"
+      - "tests/test_live_audio.py"
+      - ".github/workflows/native.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sanitizers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: ["address,undefined", thread]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          cmake -S native -B build/native -DPOLYGLOT_TESTS=ON -DPOLYGLOT_SANITIZE=${{ matrix.sanitizer }}
+          cmake --build build/native
+
+      - name: Test
+        run: ctest --test-dir build/native --output-on-failure --verbose
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies and the C++ package
+        run: |
+          uv sync --locked
+          uv pip install ./native
+
+      - name: The same tests for both versions
+        run: |
+          uv run --no-sync pytest tests/test_live_audio.py --no-cov -v | tee tests.log
+          if grep -q SKIPPED tests.log; then echo "The C++ version was not tested"; exit 1; fi
+
+      - name: Compare the speed
+        run: uv run --no-sync python native/benchmarks/ring_buffer.py report.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ring-buffer
+          path: report.json
