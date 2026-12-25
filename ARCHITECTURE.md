@@ -15,16 +15,28 @@ What the system is today, and why. Results are in the [README](README.md); histo
 
 ## 2. The path of a recording
 
-```text
-browser                                server
--------                                ------
-microphone, 16-bit WAV    -- POST -->  size, type, language                       web/server.py
-(browser processing off)               signature, decode, mono, 16 kHz            pipeline/audio.py
-                                       is somebody speaking? cut short answers    pipeline/speech.py
-                                       optional: speech or a cough? (English)     pipeline/soundcheck.py
-                                       the model of the language                  asr/router.py
-                                       suspicious text? notes                     pipeline/checks.py
-text, notes, times        <-- JSON --  what the page needs                        web/server.py
+```mermaid
+flowchart TB
+  subgraph browser [Browser]
+    mic[Microphone, 16-bit WAV<br>browser processing off] ~~~ shown[Text, notes, times<br>earlier texts in memory only]
+  end
+  subgraph server [Server, one process]
+    entry[Host, size, type, language<br><i>web/server.py</i>] --> read[Signature, decode, mono, 16 kHz<br><i>pipeline/audio.py</i>]
+    read --> speech{Is somebody speaking?<br><i>pipeline/speech.py</i>}
+    speech -- "short speech, if switched on" --> sound{Speech or a cough?<br><i>pipeline/soundcheck.py</i>}
+    speech -- yes --> router[Model of the language<br><i>asr/router.py</i>]
+    sound -- speech --> router
+    router --> cohere[Cohere Transcribe 2<br>Polish, English]
+    router --> bitig[Bitig Large 1.0<br>Turkish]
+    cohere & bitig --> checks[Suspicious text? Notes<br><i>pipeline/checks.py</i>]
+    tagger[Names and dates, if switched on<br><i>entities.py</i>]
+  end
+  mic -- "POST api/transcribe" --> entry
+  checks -- JSON --> shown
+  speech -- no --> shown
+  sound -- no --> shown
+  shown -. "on request: POST api/entities" .-> tagger
+  tagger -.-> shown
 ```
 
 `SpeechPipeline` ([core.py](src/polyglotspeech/pipeline/core.py)) is this path without a network. The page, the command line and the tests share it.
@@ -34,6 +46,7 @@ text, notes, times        <-- JSON --  what the page needs                      
 | Speech detection | Silero VAD. Speech counts from 0.1 s. With less than 1.5 s of speech the model gets only the speech; otherwise the whole recording. Without speech no model is called |
 | Sound check | off by default, `--sound-check en`. Judges only speech under 1.5 s |
 | Recognition | one model at a time answers; requests take turns |
+| Names and dates | off by default, `--entities`. Only after the text was shown and on request; it cannot change the text, and its failure leaves the text alone ([entities](docs/entities.md)) |
 | Checks | too few or too many words for the length, repetition, another alphabet, very short speech. A text is marked and never changed |
 
 ## 3. Models
@@ -57,7 +70,8 @@ a short answer. Whisper models stay available for comparison.
 | Transformers for Cohere | transcribe.cpp, five times as fast in Polish | it gives no confidence, which marks uncertain texts ([engines](docs/engine-comparison.md)) |
 | No fine-tuned model in use | the adapter of E1 | worse on audiobooks by 2.61 points ([analysis](docs/evaluation-results.md)) |
 | Server from the standard library | FastAPI | one page and two calls need no framework and no further dependency. To be revised for a public service |
-| Page without a framework | React and a build | four small files, strict security headers, tested in a real browser |
+| Texts stay on the page, in memory | a history on the server | nobody loses a correction, and nothing has to be protected or deleted |
+| Page without a framework | React and a build | five small files, strict security headers, tested in a real browser |
 
 ## 5. Code
 
@@ -66,12 +80,15 @@ a short answer. Whisper models stay available for comparison.
 | `languages` | the languages and their settings, in one place |
 | `asr` | models, engines, confidence, one entrance for all languages |
 | `pipeline` | from an encoded recording to a checked text |
-| `web` | the page and its server |
+| `web` | the page in three languages and its server |
+| `entities` | names, places and dates in a finished text; optional |
 | `text` | normalisation for the evaluation |
 | `data` | readers for public data at pinned revisions |
 | `eval` | error counts, intervals, and the rules that choose models |
 | `train` | LoRA fine-tuning of Whisper |
 | `cli` | commands for all of it |
+
+The [container](Dockerfile) holds the package with the engines of all languages, but no model.
 
 `scripts/` holds studies that ran once, `notebooks/` the GPU runs, `results/` their numbers, `tools/` the browser test and the recorder. Notebooks contain no
 logic of their own: they install a commit and call the package.
@@ -97,14 +114,17 @@ A recording is untrusted input and personal data.
 | Control | State |
 |---|---|
 | Size (25 MB) and length (60 s), file signature before decoding | in place |
-| At most four requests read or wait at once; 30 s without data ends a connection | in place |
-| Sound and text only in memory; requests are not logged; errors name only their type | in place |
+| At most four requests read or wait at once, 64 connections, 120 s for a recording | in place |
+| Only known names of the server are answered, against foreign pages that point to this computer | in place |
+| Sound and text only in memory; neither requests nor addresses of visitors are logged; errors name only their type | in place |
 | Content-Security-Policy without foreign sources, no framing, no referrer, no caching | in place |
 | No remote code from model pages; pinned commits | in place |
 | Locked packages, vulnerability scan and secret scan in CI, Dependabot | in place |
 | Listens on 127.0.0.1 only | default |
 | **Login, encryption, limit per user** | **missing.** Needed in front of the server before any public address |
-| **Container that runs without root rights** | **missing** |
+| Container without root rights and capabilities, on a read-only file system | in place with `compose.yaml` |
+
+Findings and repairs: [security-review.md](docs/security-review.md). Operation: [deployment.md](docs/deployment.md).
 
 Recordings of our own voices are never uploaded and never committed. Datasets with a non-commercial licence are used to evaluate and never to train.
 
@@ -116,19 +136,19 @@ Recordings of our own voices are never uploaded and never committed. Datasets wi
 - Wrong single words are not detected.
 - All Polish sentences measured so far are read aloud. Spontaneous Polish is not measured.
 - One request at a time is transcribed, so waiting times grow with the number of users.
+- The page was tested in Chrome only.
 - Without a GPU, Cohere needs up to 13.5 GB of memory.
 
 ## 9. Not built yet
 
-Each of these is a proposal in its own pull request. None is connected to the product.
+Each of these is a proposal in its own pull request. None is part of the product.
 
 | Topic | State | Pull request |
 |---|---|---|
 | Live text in Polish | measured; one setting is prepared for a confirmation | [#33](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/33), [#34](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34) |
-| Names, places and dates | evaluation built, no decision | [#32](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/32), [#35](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/35) |
+| Repairs for short Polish commands (equal loudness, second attempt) | measured on 1,859 recordings, **rejected** and removed | [#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
 | Polish fine-tuning | data chosen, training postponed | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36) |
 | C++ ring buffer for live sound | works and is tested; no practical gain over Python was measured | [#30](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/30) |
 | Faster Turkish without a GPU | works as an option | [#26](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/26) |
-| Better page | assessed and drafted | [#37](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/37) |
 
 The first plan of this project named FastAPI, Gradio, spaCy and a Whisper model for all languages. Measurements led elsewhere; section 4 says where and why.

@@ -1,6 +1,6 @@
 # PolyglotSpeech
 
-Speech recognition for **Polish, English and Turkish**: speak into a web page, get a checked text, correct it.
+Speech recognition for **Polish, English and Turkish**: speak into a web page, get a checked text, correct it, copy or download it.
 The project measures before it decides. Every number here links to a stored run, and results that failed are reported too.
 
 > **Status:** version 0.1, work in progress. The page works and has been tried with a real microphone in English and Turkish; Polish follows
@@ -19,6 +19,16 @@ Word error rate (WER) on FLEURS validation, read sentences, one Tesla T4:
 Validation data chose these models, so the numbers are slightly optimistic. The models may have seen public data in their own training; Bitig
 was trained on the training part of FLEURS. On independent Turkish media recordings it has 14.69%, against 17.75% for large-v3.
 
+**Time** from the recording to the checked text, all models loaded, one user, seconds ([source](docs/robustness-result.md#7-time-and-memory)):
+
+| Tesla T4 | Median | 95th percentile |
+|---|---:|---:|
+| Polish | 0.94 | 2.17 |
+| English | 0.74 | 1.49 |
+| Turkish | 0.88 | 1.17 |
+
+All three models together use 8.3 GB of the GPU. With four users at once the medians are 3.6 to 3.9 s, because one model works at a time.
+
 **Where it is still weak**
 
 | Situation | Result | Source |
@@ -26,13 +36,19 @@ was trained on the training part of FLEURS. On independent Turkish media recordi
 | English meeting, microphone on the table | 22.0% WER, against 10.4% with a headset | [robustness](docs/robustness-result.md) |
 | Single Polish words on four simulated microphones | 150 of 280 right (English 235) | [short sounds](docs/sound-check.md) |
 | Coughs, keys and other short sounds | text for 65 of 336 in English and 15 of 336 in Polish; an optional check lowers this to 17 and 6 | [short sounds](docs/sound-check.md) |
+| Short Polish commands of 103 people | 281 of 360 exactly right, 12.4% of the words wrong; 6.5% in 1,504 commands of four or more words | [short commands](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
 | Single wrong words | not noticed: the model is sure of them, so the page always asks for a look at the text | [robustness](docs/robustness-result.md#5-confidence) |
 | Turkish without a GPU | about 9 s of waiting, even for one word | [trial](docs/voice-trial.md) |
 
 ## How it works
 
-```text
-microphone -> page -> server -> speech detection -> Cohere (pl, en) or Bitig (tr) -> checks -> text with notes
+```mermaid
+flowchart LR
+  mic([Microphone]) --> page[Page] --> server[Server]
+  server --> detect{Is somebody<br>speaking?}
+  detect -- no --> none[No text]
+  detect -- yes --> model[Cohere: pl, en<br>Bitig: tr]
+  model --> checks[Checks] --> text[Text with notes]
 ```
 
 - **Silence does not become text.** A detector decides whether somebody speaks. Without it, Bitig wrote a text for all 257 recordings of noise and
@@ -40,20 +56,33 @@ microphone -> page -> server -> speech detection -> Cohere (pl, en) or Bitig (tr
 - **Short answers are kept.** "Tak" in a quiet room was often lost. The reason was found and repaired ([short answers](docs/short-answers.md)).
 - **Nothing is stored.** Sound and text stay in memory and never reach a log.
 - **Notes instead of a score.** A text that looks incomplete, repeated or uncertain gets a note. It is never changed.
+- **No text is lost on the page.** It is available in Polish, English and Turkish. Corrections survive a new recording, a busy server and a wrong button
+  ([page](docs/web-interface-plan.md)).
+
+<p align="center"><img src="docs/web/page.png" width="640" alt="The page with a transcribed Polish sentence, a player, and buttons to copy and download the text"></p>
 
 Design, reasons and limits: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Try it
 
-On Linux, for example in a GitHub codespace with 16 GB of memory:
+With Docker and 16 GB of memory, for Polish and English:
+
+```bash
+docker compose up        # then open http://localhost:8000/
+```
+
+Without Docker on Linux, for example in a GitHub codespace:
 
 ```bash
 bash scripts/trial.sh pl en      # one 4 GB model for both languages
 bash scripts/trial.sh tr         # Turkish has its own model
 ```
 
-This installs the locked packages and starts the page on `http://127.0.0.1:8000/`. Without a GPU, a Polish sentence takes about 2 to 4 seconds.
-There is no login: it listens only on its own machine, and a public address needs encryption and access control in front of it.
+Both use the locked packages and pinned models, download 4 GB at the first start, and run on a processor: a Polish sentence takes about 2 to 4 seconds.
+There is no login. The page can be opened only on the same machine, and a public address needs encryption and access control in front of it.
+
+- [How to show it in five minutes](docs/demo.md)
+- [Running it, and what to do when something goes wrong](docs/deployment.md)
 
 One recording on the command line (needs a GPU for the default model):
 
@@ -71,7 +100,7 @@ polyglotspeech transcribe recording.wav --lang pl
 | Does a second listening stop invented words? | Yes, but in a telephone band it lost more than half of the right Polish answers, 65 to 29. It was built, measured and switched off ([silence](docs/silence.md)) |
 | Which engine? | All keep the accuracy. transcribe.cpp is five times as fast in Polish, but gives no confidence ([engines](docs/engine-comparison.md)) |
 
-Being worked on, **not part of the product**: live text in Polish, names and dates in the text, a C++ audio module. See the
+Being worked on, **not part of the product**: live text in Polish, a C++ audio module. See the
 [open pull requests](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pulls).
 
 ## Reproduce a result
@@ -102,7 +131,7 @@ bash scripts/check-secrets.sh    # before every push
 ```
 
 All of this runs in GitHub Actions on every pull request, together with a real Chrome that uses the page with a recorded voice
-([check-app.mjs](tools/check-app.mjs)). `requirements/notebook-constraints.txt` is generated from `uv.lock`; after a dependency update run
+([check-app.mjs](tools/check-app.mjs)). The [container](.github/workflows/container.yml) is built and used in the same way. `requirements/notebook-constraints.txt` is generated from `uv.lock`; after a dependency update run
 `bash scripts/export-notebook-constraints.sh`. On the maintainer's Windows machine no Python is run, because Smart App Control blocks unsigned
 libraries; see [AGENTS.md](AGENTS.md).
 
@@ -112,6 +141,8 @@ libraries; see [AGENTS.md](AGENTS.md).
 |---|---|
 | Design | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | How results are judged | [evaluation-plan.md](docs/evaluation-plan.md), [robustness-plan.md](docs/robustness-plan.md) |
+| Page, demo, operation | [web-interface-plan.md](docs/web-interface-plan.md), [demo.md](docs/demo.md), [deployment.md](docs/deployment.md) |
+| Security and privacy | [security-review.md](docs/security-review.md) |
 | Trials with people | [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
 | Fine-tuning | [training-plan.md](docs/training-plan.md), [e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) |
 | What was planned at first | [quality-roadmap.md](docs/quality-roadmap.md) |
