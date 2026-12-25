@@ -11,8 +11,8 @@ browser, 48 kHz blocks -> [1] RingBuffer -> [2] Resampler to 16 kHz -> [3] LogMe
 | Part | State | What it has to do |
 |---|---|---|
 | 1. `RingBuffer` | **built** | hand sound from one thread to another without waiting; count what does not fit |
-| 2. `Resampler` | designed | 44.1 or 48 kHz to 16 kHz with a polyphase low-pass filter that keeps its state between blocks |
-| 3. `LogMel` | designed | pre-emphasis 0.97, Hann window of 400 samples, FFT of 512, 128 mel bands every 160 samples, as Nemotron expects |
+| 2. `Resampler` | designed, on hold | 44.1 or 48 kHz to 16 kHz with a polyphase low-pass filter that keeps its state between blocks |
+| 3. `LogMel` | designed, on hold | pre-emphasis 0.97, Hann window of 400 samples, FFT of 512, 128 mel bands every 160 samples, as Nemotron expects |
 
 ## First result: C++ is not needed for this part alone
 
@@ -27,7 +27,8 @@ One block of a microphone (128 samples) every 2.7 ms, four cores, median of thre
 
 - C++ is twice as fast, but 1.5 of 2,667 microseconds decide nothing. Neither version lost a sample.
 - **The wait is caused by other Python threads and is the same for both.** It disappears only if the thread that receives the sound never needs Python. In our web page the sound arrives through Python in any case.
-- So the buffer is the proof that build, binding, sanitizers and shared tests work. The next parts are written only if the measurement of live text shows that resampling and features take a relevant share of the time.
+- So the buffer is the proof that build, binding, sanitizers and shared tests work. **The measurement of live text gives the answer for part 3: features take 0.3% of the time** (pull request #29). Speed is no reason to write parts 2 and 3. They stay a design until the owner decides.
+- Work that Python really cannot do fast enough is a search that follows several sentences at once and prefers given names. That is the better use of C++ here (section 4 of the plan).
 
 ## Rules
 
