@@ -1,0 +1,332 @@
+{
+ "cut": {
+  "clips": 10,
+  "right": 9,
+  "rows": [
+   {
+    "word": "hayır",
+    "text": "Ayşe.",
+    "right": false,
+    "confidence": 0.6792226494445659
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8550810745733336
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8501838549085674
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.873157619072433
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.9009026828949311
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8680111664161566
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.722944720384636
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8514174329729165
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.9618006646584132
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.9009628266449411
+   }
+  ]
+ },
+ "pause 0.3 s": {
+  "clips": 10,
+  "right": 8,
+  "rows": [
+   {
+    "word": "hayır",
+    "text": "Hayşe.",
+    "right": false,
+    "confidence": 0.6315409853310133
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.941315476554007
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.88410135466476
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8261031877867046
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8924369491398886
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.80727698633611
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7838958648377601
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7820674230454163
+   },
+   {
+    "word": "hayır",
+    "text": "Haydi.",
+    "right": false,
+    "confidence": 0.882450822099141
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8956633075671974
+   }
+  ]
+ },
+ "pause 1 s": {
+  "clips": 10,
+  "right": 10,
+  "rows": [
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.6454476217217578
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.9346114383798773
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.729125748169124
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7306492236547845
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.893988990786661
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7029922841804309
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7263838265736333
+   },
+   {
+    "word": "hayır",
+    "text": "hayır",
+    "right": true,
+    "confidence": 0.7382586254156743
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8427742826861986
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8208081324931885
+   }
+  ]
+ },
+ "pause 5 s": {
+  "clips": 10,
+  "right": 9,
+  "rows": [
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7868561310090233
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.6140779605915592
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7931795489882545
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7121459142662093
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8390828116942318
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7565661448397363
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır, hayır.",
+    "right": false,
+    "confidence": 0.3564904627096578
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8901841141000972
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.4206734286572769
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8731279196590339
+   }
+  ]
+ },
+ "only the speech": {
+  "clips": 10,
+  "right": 10,
+  "rows": [
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8238747919480218
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.933910830472001
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8898918417793659
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8115745599039201
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.850151964098774
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7946390445868243
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7838106451960899
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.7540320988400268
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.9610720370876954
+   },
+   {
+    "word": "hayır",
+    "text": "Hayır.",
+    "right": true,
+    "confidence": 0.8976620169229719
+   }
+  ]
+ }
+}
