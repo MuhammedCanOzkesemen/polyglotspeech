@@ -100,13 +100,11 @@ async function open(address) {
     earlier: [...document.querySelectorAll("#texts span")].map((item) => item.textContent) })`);
   const record = async () => { await state("ready"); await click("record"); await state("recording"); };
   const speak = async (time) => {
-    const before = performance.now();
     await record();
     await new Promise((done) => setTimeout(done, time * 1000));
     await click("record");
-    const open = (performance.now() - before) / 1000; // how long the microphone can have been open
     await state("ready", 180_000);
-    return { ...(await look()), open };
+    return look();
   };
   const size = (width, height) => command("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   const dark = (yes) => command("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: yes ? "dark" : "light" }] });
@@ -140,6 +138,15 @@ async function wholePath() {
   await page.pageLanguage("en");
   await page.evaluate(`document.querySelector("#language input[value=tr]").click()`);
 
+  await page.evaluate(`{
+    const media = navigator.mediaDevices, ask = media.getUserMedia.bind(media);
+    media.getUserMedia = async (wishes) => {
+      window.microphoneFrom = performance.now();
+      const stream = await ask(wishes), [track] = stream.getTracks(), stop = track.stop.bind(track);
+      track.stop = () => { window.microphoneTo = performance.now(); stop(); };
+      return stream;
+    };
+  }`);
   const first = await page.speak(1);
   assert.ok(first.shown && first.player, first.status);
   await page.front(); // Chrome reads no sound for a page in the background
@@ -154,7 +161,8 @@ async function wholePath() {
   assert.equal(body.toString("latin1", 0, 4), "RIFF");
   assert.equal(body.readUInt32LE(40), body.length - 44);
   const length = (body.length - 44) / body.readUInt32LE(28);
-  assert.ok(length > 1.2 && length <= first.open + 0.3, `${length} s were sent, ${first.open} s were spoken`); // nothing lost or doubled
+  const listened = await page.evaluate(`(microphoneTo - microphoneFrom) / 1000`); // a busy machine keeps the microphone open longer
+  assert.ok(length > 1.2 && length < listened + 0.1, `${length} s were sent, the microphone was open for ${listened} s`); // nothing is doubled
   assert.ok(body.subarray(44).some((value) => value !== 0), "the recording is silent");
 
   // A corrected text survives a silent recording, a busy server and a new text.
