@@ -37,10 +37,10 @@ jobs:
 
       - name: Prepare a public recording
         run: |
-          mkdir -m 777 session
-          docker run --rm --entrypoint python -v "$PWD/scripts:/scripts:ro" -v "$PWD/session:/app/session" \
+          mkdir -m 777 public
+          docker run --rm --entrypoint python -v "$PWD/scripts:/scripts:ro" -v "$PWD/public:/public" -w /public \
             polyglotspeech /scripts/smoke_microphone.py session pl
-          ls session
+          ls public/session
 
       - name: Start, and wait until it is healthy
         run: |
@@ -50,7 +50,7 @@ jobs:
 
       - name: Speak Polish to it
         run: |
-          node tools/check-app.mjs "$(command -v google-chrome)" session/pl-sentence-01.headset.wav \
+          node tools/check-app.mjs "$(command -v google-chrome)" public/session/pl-sentence-01.headset.wav \
             http://localhost:8000/ pl "nowoczesne galerie handlowe"
           docker stats --no-stream
           if docker compose logs | grep -i "galerie\|172\.\|192\.168"; then echo "The log contains a text or an address"; exit 1; fi
