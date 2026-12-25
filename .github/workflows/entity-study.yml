@@ -7,6 +7,8 @@ on:
   pull_request:
     paths:
       - "scripts/entity_study.py"
+      - "src/polyglotspeech/entities.py"
+      - "requirements/entities.txt"
       - ".github/workflows/entity-study.yml"
 
 permissions:
@@ -15,9 +17,6 @@ permissions:
 concurrency:
   group: entity-study-${{ github.ref }}
   cancel-in-progress: true
-
-env:
-  TAGGER: "gliner2[local]==2.2.2" # Apache 2.0, for this measurement only
 
 jobs:
   choose:
@@ -48,7 +47,7 @@ jobs:
 
       - name: Install the tagger
         if: matrix.model == 'gliner'
-        run: uv pip install "$TAGGER"
+        run: uv pip install --requirement requirements/entities.txt
 
       - name: Choose on the first half of the speakers
         run: >
@@ -81,7 +80,7 @@ jobs:
       - name: Install
         run: |
           uv sync --locked --extra asr --no-dev
-          uv pip install "$TAGGER"
+          uv pip install --requirement requirements/entities.txt
 
       - uses: actions/download-artifact@v8
         with:

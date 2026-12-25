@@ -1,7 +1,7 @@
 """Which tagger finds names, places and dates in spoken Polish and English?
 
 Plan and limits: docs/entities-plan.md. Settings are chosen on the first half of the speakers and
-on correct texts. The second half is read by "report" only, once.
+on correct texts. The second half is transcribed and reported once.
 
     python scripts/entity_study.py choose pl|en MODEL CHOICE.json
     python scripts/entity_study.py transcribe pl|en PART PARTS TRANSCRIPTS.jsonl [--trial N]
@@ -33,6 +33,7 @@ from polyglotspeech.data.slurp import (
     SLURP_TEXTS,
     read_slurp,
 )
+from polyglotspeech.entities import GLINER_SETTINGS, EntityKind, GlinerTagger
 from polyglotspeech.eval.entities import (
     KINDS,
     MAIN_KINDS,
@@ -172,6 +173,21 @@ def gliner_tagger(labels: str, language: Language) -> Callable[[str], list[Score
     return find
 
 
+def product_tagger(chosen: dict[str, Any], language: Language) -> Callable[[str], list[Scored]]:
+    """The module that a user would switch on, if it has the settings that were chosen."""
+    settings = GLINER_SETTINGS[language]
+    labels = {name: EntityKind(kind) for name, kind in LABELS[chosen["labels"]].items()}
+    if dict(settings.labels) != labels or settings.threshold != chosen["threshold"]:
+        raise ValueError(f"The module has other settings than {chosen}")
+    tagger = GlinerTagger.load()
+
+    def find(text: str) -> list[Scored]:
+        found = tagger.find(text, language)
+        return [(to_mention(e.kind.value, e.text, language), e.score) for e in found]
+
+    return find
+
+
 def above(finds: Sequence[Sequence[Scored]], threshold: float) -> list[list[Mention]]:
     return [[mention for mention, score in found if score >= threshold] for found in finds]
 
@@ -267,7 +283,8 @@ def transcribe(code: str, part: int, parts: int, output: Path, trial: int | None
 
     language = Language(code)
     everything = sentences(language)
-    chosen = (halves(everything)[0][:trial] if trial else everything)[part::parts]
+    first, second = halves(everything)
+    chosen = (first[:trial] if trial else second)[part::parts]
     names = {name for name, _, _ in chosen}
     if language is Language.POLISH:
         sounds = (
@@ -317,8 +334,10 @@ def report(code: str, choices: Path, transcripts: Path, output: Path, trial: boo
             known = WordList([s for _, _, s in first], language)
             finds = {v: [known.find(text) for text in lines] for v, lines in versions.items()}
         else:
-            labels = best.get("labels")
-            tag = gliner_tagger(labels, language) if labels else token_tagger(model, language)
+            if model == "gliner":
+                tag = product_tagger(best, language)
+            else:
+                tag = token_tagger(model, language)
             begin = time.perf_counter()
             finds = {
                 v: above([tag(text) for text in lines], best["threshold"])
