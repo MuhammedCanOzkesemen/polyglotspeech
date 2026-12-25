@@ -127,3 +127,12 @@ no recordings of users are stored.
 - **Live text on a free machine.** Two models need more memory and time than one. If the processor is too slow, the preview needs a GPU, and the demo shows it as a film.
 - **Licences:** OpenMDW asks to pass on the licence and the notices with the weights. The ready-made ONNX files of the model name no licence, so the files of NVIDIA are used.
 - **Breadth instead of depth.** One improvement that is proven counts more than five features. If time is short, word classes and keywords are dropped first, then the second part of the C++ plan.
+
+## Update of 25 December: first measurement
+
+| Finding | Consequence, **proposed and not decided** |
+|---|---|
+| Live text with 560 ms delay runs on four cores, but has 21.7% wrong words in Polish and 20.0% in English; the reference has 4.4% and 9.0% (pull request #29) | preview only, as planned |
+| Even a successful fine-tuning would leave a gap of about four times | first measure Cohere itself as live text on a free T4, then decide about training |
+| Features take 0.3% of the time | the C++ module should not calculate features; a search that prefers given names is the better use |
+| The streaming model and the reference together need more than 16 GB without a GPU | live text needs a GPU or smaller weights |
