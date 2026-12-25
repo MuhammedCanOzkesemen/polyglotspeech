@@ -50,7 +50,7 @@ the text is withheld, and the page asks the user to repeat (`unconfirmed`).
 
 The same rule keeps 20 of 25 invented texts. Whisper fills every recording up to 30 s with silence, so more audio changes nothing for it, and it repeats
 "Altyazı M.K.". Its confidence does not help either: 0.82 to 0.95 for that phrase, 0.52 to 0.96 for right answers. The rule is therefore off in Turkish, where the
-text is only marked as uncertain. A remedy is measured in the study of the Turkish waiting time.
+text is only marked as uncertain. A small second model removes them: [turkish-latency.md](turkish-latency.md#3-turkish-words-out-of-nothing).
 
 ## 5. Limits
 
