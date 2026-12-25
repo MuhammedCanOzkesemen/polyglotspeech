@@ -22,6 +22,7 @@ class Entity:
     end: int
     score: float
 
+
 class EntityTagger(Protocol):
     def find(self, text: str, language: Language) -> list[Entity]: ...
 ```
