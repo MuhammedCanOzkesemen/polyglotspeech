@@ -1,0 +1,86 @@
+{
+ "language": "en",
+ "model": "words",
+ "best": {
+  "setting": {},
+  "main": {
+   "precision": 0.916,
+   "recall": 0.456,
+   "f1": 0.609,
+   "marked": 287
+  },
+  "person": {
+   "precision": 0.167,
+   "recall": 0.018,
+   "f1": 0.032,
+   "marked": 56
+  },
+  "place": {
+   "precision": 0.864,
+   "recall": 0.244,
+   "f1": 0.38,
+   "marked": 78
+  },
+  "date": {
+   "precision": 0.965,
+   "recall": 0.725,
+   "f1": 0.828,
+   "marked": 153
+  },
+  "time": {
+   "precision": 0.565,
+   "recall": 0.2,
+   "f1": 0.295,
+   "marked": 65
+  },
+  "organisation": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "marked": 23
+  }
+ },
+ "all": [
+  {
+   "setting": {},
+   "main": {
+    "precision": 0.916,
+    "recall": 0.456,
+    "f1": 0.609,
+    "marked": 287
+   },
+   "person": {
+    "precision": 0.167,
+    "recall": 0.018,
+    "f1": 0.032,
+    "marked": 56
+   },
+   "place": {
+    "precision": 0.864,
+    "recall": 0.244,
+    "f1": 0.38,
+    "marked": 78
+   },
+   "date": {
+    "precision": 0.965,
+    "recall": 0.725,
+    "f1": 0.828,
+    "marked": 153
+   },
+   "time": {
+    "precision": 0.565,
+    "recall": 0.2,
+    "f1": 0.295,
+    "marked": 65
+   },
+   "organisation": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "marked": 23
+   }
+  }
+ ],
+ "sentences": 882,
+ "seconds": 0.1
+}
