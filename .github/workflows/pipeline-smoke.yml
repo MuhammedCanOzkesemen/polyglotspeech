@@ -18,6 +18,9 @@ on:
       - "scripts/smoke_engines.py"
       - "scripts/smoke_microphone.py"
       - "src/polyglotspeech/eval/microphone.py"
+      - "src/polyglotspeech/web/**"
+      - "tools/check-app.mjs"
+      - "tools/chrome.mjs"
       - "scripts/smoke_pipeline.py"
       - "scripts/smoke_robustness.py"
       - ".github/workflows/pipeline-smoke.yml"
@@ -123,6 +126,55 @@ jobs:
           jq -c ".results[], .same_moment[]" report/microphone.json
           jq -r "[.device, .mode, .text] | @tsv" report/texts.jsonl
           jq -e "[.same_moment[].pairs] == [2, 2, 2, 2] and (.route | keys == [\"tr\"])" report/microphone.json
+
+  # The product as a person uses it: a real browser, a microphone that plays a public recording, and a real model.
+  product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: tr, route: tr=bitig-large-v1@ctranslate2, expected: "müzedeki yapıları" }
+          - { language: pl, route: pl=cohere-transcribe-2, expected: "nowoczesne galerie handlowe" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Prepare public recordings
+        run: uv run --no-sync python scripts/smoke_microphone.py session ${{ matrix.language }}
+
+      - name: Use the page with prepared answers
+        run: node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.headset.wav
+
+      - name: Speak to the real product
+        run: |
+          uv run --no-sync python -m polyglotspeech serve --route ${{ matrix.route }} > server.log 2>&1 &
+          timeout 600 sh -c "until grep -q Ready server.log; do sleep 2; done" || { cat server.log; exit 1; }
+          mkdir report
+          node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
+            http://localhost:8000/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png
+          if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
+          cat server.log
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: product-${{ matrix.language }}
+          path: report
 
   # The public data of experiment C1 (8 GB) and its commands with real models.
   robustness:
