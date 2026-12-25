@@ -89,6 +89,7 @@ def test_the_search_writes_what_transformers_writes(model: Any, processor: Any, 
             input_features=blocks(),
             num_lookahead_tokens=DELAYS[delay],
             prompt_ids=torch.tensor([17]),
+            decoder_start_token_id=BLANK,
         )
     expected = [token for token in output.sequences[0].tolist() if token != BLANK]
     assert expected
