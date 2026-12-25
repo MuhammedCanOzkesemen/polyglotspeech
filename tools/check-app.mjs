@@ -108,15 +108,17 @@ async function open(address) {
   };
   const size = (width, height) => command("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   const dark = (yes) => command("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: yes ? "dark" : "light" }] });
+  const front = () => command("Page.bringToFront");
   await state("ready");
   await pageLanguage("en");
-  return { evaluate, photo, until, state, click, pageLanguage, look, record, speak, size, dark };
+  return { front, evaluate, photo, until, state, click, pageLanguage, look, record, speak, size, dark };
 }
 
 async function takePictures(page) {
   const save = async (suffix) => page.evaluate(`scrollTo(0, 0)`).then(async () => writeFileSync(picture.replace(/(\.png)?$/, `${suffix}.png`), await page.photo()));
   await page.dark(false);
-  await page.evaluate(`document.querySelector("#playback").duration > 0 || new Promise((done) => setTimeout(done, 500))`);
+  await page.front();
+  await page.until(`document.querySelector("#playback").duration > 0`);
   await page.size(1280, 1000); await save("");
   await page.size(375, 812); await save("-phone");
   await page.dark(true);
@@ -138,6 +140,7 @@ async function wholePath() {
 
   const first = await page.speak(1);
   assert.ok(first.shown && first.player, first.status);
+  await page.front(); // Chrome reads no sound for a page in the background
   await page.until(`document.querySelector("#playback").duration > 1`);
   assert.equal(first.text, "Evet.");
   assert.equal(first.status, EN.done);
