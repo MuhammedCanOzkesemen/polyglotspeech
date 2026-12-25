@@ -1355,7 +1355,9 @@ def _serve(args: argparse.Namespace) -> int:
         sound_check = SoundCheck.load()
     detector = SileroDetector.load(settings)
     pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
-    with TranscriptionServer((args.host, args.port), pipeline, list(route)) as server:
+    names = {language: choice.model.repo_id for language, choice in route.items()}
+    address = (args.host, args.port)
+    with TranscriptionServer(address, pipeline, list(route), models=names) as server:
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:
             server.serve_forever()
