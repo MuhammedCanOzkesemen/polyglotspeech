@@ -13,13 +13,16 @@ from polyglotspeech.asr.cohere import COHERE_MODELS
 from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec, ModelSpec
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
+    DETECTION_SETTINGS,
     AudioError,
+    DetectionMode,
     OutputWarning,
     Segment,
     SileroDetector,
     SpeechOnly,
     SpeechPipeline,
     SpeechSettings,
+    Transcription,
     check_output,
 )
 from tests.conftest import encode_wav
@@ -107,6 +110,33 @@ def test_a_short_answer_has_to_be_checked() -> None:
     pipeline = SpeechPipeline(ScriptedTranscriber(["Evet."]), detector)
     result = pipeline.transcribe(encode_wav(3.0), TR)
     assert (result.text, result.warnings) == ("Evet.", (OutputWarning.SHORT_SPEECH,))
+
+
+def _short_sound(probability: float, *texts: str) -> tuple[Transcription, RecordingTranscriber]:
+    detector = FixedDetector()
+    detector._segments = [Segment(RATE, 2 * RATE, probability)]
+    detector.settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    transcriber = RecordingTranscriber(texts)
+    return SpeechPipeline(transcriber, detector).transcribe(encode_wav(4.0), EN), transcriber
+
+
+def test_text_that_changes_with_the_second_look_is_withheld() -> None:
+    result, transcriber = _short_sound(0.7, "And.", "")
+    assert (result.text, result.warnings) == ("", (OutputWarning.UNCONFIRMED,))
+    assert (result.speech_found, result.confidence) == (True, None)
+    assert transcriber.seconds == (1.6,)  # 0.3 s more on both sides
+
+
+def test_an_unclear_answer_that_stays_the_same_is_kept() -> None:
+    result, transcriber = _short_sound(0.7, "Yes.", "yes")
+    assert (result.text, result.warnings) == ("Yes.", (OutputWarning.SHORT_SPEECH,))
+    assert len(transcriber.batches) == 2
+
+
+def test_a_clear_answer_is_transcribed_once() -> None:
+    result, transcriber = _short_sound(0.99, "Yes.")
+    assert result.text == "Yes."
+    assert len(transcriber.batches) == 1
 
 
 def test_batches_are_reduced_to_speech_and_joined_again() -> None:

@@ -5,6 +5,7 @@ import numpy.typing as npt
 import pytest
 
 from polyglotspeech.eval.robustness import non_speech_clips
+from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.speech import (
     DETECTION_SETTINGS,
     DetectionMode,
@@ -15,6 +16,7 @@ from polyglotspeech.pipeline.speech import (
     at_level,
     find_speech,
     join_segments,
+    needs_confirmation,
 )
 
 RATE = 16_000
@@ -132,6 +134,30 @@ def test_the_level_is_limited_by_clipping_and_silence_stays_silent() -> None:
     assert at_level(click, -20.0) is click
     click[100] = 0.5
     assert np.abs(at_level(click, -20.0)).max() == pytest.approx(1.0)
+
+
+def test_a_segment_knows_how_sure_the_detector_was() -> None:
+    pytest.importorskip("torch")
+    probabilities = [0.0] * 40 + [0.6, 0.8, 0.7, 0.6] + [0.0] * 40
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    detector = SileroDetector(lambda audio: probabilities, settings)
+    (segment,) = detector.detect(np.ones(len(probabilities) * CHUNK, dtype=np.float32))
+    assert segment.probability == 0.8
+
+
+@pytest.mark.parametrize(
+    ("seconds", "probability", "expected"),
+    [(0.8, 0.9, True), (0.8, 0.98, False), (2.0, 0.6, False)],
+)
+def test_only_short_and_unclear_speech_is_confirmed(
+    seconds: float, probability: float, expected: bool
+) -> None:
+    pieces = [Piece(0, round(seconds * RATE), seconds, probability)]
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    assert needs_confirmation(pieces, settings, Language.POLISH) is expected
+    assert not needs_confirmation(pieces, settings, Language.TURKISH)
+    assert not needs_confirmation(pieces, SpeechSettings(), Language.POLISH)
+    assert not needs_confirmation([], settings, Language.POLISH)
 
 
 def _found(mode: DetectionMode, seconds: float, *speech: tuple[float, float]) -> list[Piece]:
