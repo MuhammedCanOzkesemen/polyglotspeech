@@ -4,7 +4,6 @@ import json
 from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -326,60 +325,3 @@ def test_transcribe_command_uses_cohere_only_for_its_languages(
 
     assert cli.main([*argv, "pl"]) == cli.EXIT_OK
     assert loaded_models == [COHERE_MODELS["cohere-transcribe-2"]]
-
-
-class RepairDetector(FixedDetector):
-    def __init__(self, *seconds: tuple[float, float], **repairs: Any) -> None:
-        super().__init__(*seconds)
-        self.settings = replace(DETECTION_SETTINGS[DetectionMode.ANSWERS], **repairs)
-
-
-def test_the_repairs_are_off_in_every_mode() -> None:
-    for settings in DETECTION_SETTINGS.values():
-        assert settings.model_level_dbfs is None
-        assert not settings.retry_empty
-
-
-def test_an_empty_answer_gets_a_second_attempt_with_the_speech_alone() -> None:
-    model = RecordingTranscriber(["", "Włącz światło."])
-    pipeline = SpeechPipeline(model, RepairDetector((1, 3), retry_empty=True))
-    result = pipeline.transcribe(encode_wav(6.0), PL)
-    assert (result.text, result.warnings) == ("Włącz światło.", (OutputWarning.SECOND_ATTEMPT,))
-    assert len(model.batches) == 2
-    assert model.seconds == (2.0,)
-
-
-@pytest.mark.parametrize(
-    ("speech", "texts", "calls"),
-    [
-        ((1, 3), ["Tak."], 1),  # there is a text
-        ((1, 2), ["", "never"], 1),  # short speech was already heard alone
-        ((1, 3), ["", ""], 2),  # nothing the second time either, and no third attempt
-    ],
-)
-def test_other_answers_get_no_second_attempt(
-    speech: tuple[float, float], texts: list[str], calls: int
-) -> None:
-    model = ScriptedTranscriber(texts)
-    detector = RepairDetector(speech, retry_empty=True)
-    result = SpeechPipeline(model, detector).transcribe(encode_wav(6.0), PL)
-    assert len(model.batches) == calls
-    assert OutputWarning.SECOND_ATTEMPT not in result.warnings
-
-
-def test_the_model_can_hear_every_recording_equally_loud() -> None:
-    heard: list[float] = []
-
-    class Model(ScriptedTranscriber):
-        def transcribe(
-            self, audios: Sequence[npt.NDArray[np.float32]], language: Language
-        ) -> list[str]:
-            heard.extend(float(np.sqrt(np.mean(audio**2))) for audio in audios)
-            return super().transcribe(audios, language)
-
-    data = encode_wav(3.0)
-    for level in (None, -30.0):
-        detector = RepairDetector((0, 3), model_level_dbfs=level)
-        SpeechPipeline(Model(["Tak."]), detector).transcribe(data, PL)
-    assert heard[1] == pytest.approx(10 ** (-30 / 20), rel=0.01)
-    assert heard[0] != pytest.approx(heard[1], rel=0.01)

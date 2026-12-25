@@ -19,10 +19,8 @@ from polyglotspeech.pipeline.speech import (
     Piece,
     SoundJudge,
     SpeechDetector,
-    at_level,
     find_speech,
     is_short,
-    join_segments,
     needs_confirmation,
 )
 from polyglotspeech.text import normalize
@@ -87,13 +85,10 @@ class SpeechPipeline:
 
         with stage("read"):
             audio = read_recording(recording, self._limits)
-            if (level := self._detector.settings.model_level_dbfs) is not None:
-                audio = at_level(audio, level)
         with stage("detect_speech"):
             pieces = find_speech(self._detector, audio)
             confirmed = self._sounds_like_speech(audio, pieces, language)
         hypotheses: list[Hypothesis] = []
-        second_attempt = False
         with stage("transcribe"):
             if pieces and confirmed:
                 clips = [audio[piece.start : piece.end] for piece in pieces]
@@ -102,12 +97,6 @@ class SpeechPipeline:
                     pieces, self._detector.settings, language
                 ):
                     confirmed = self._confirm(hypotheses, audio, pieces, language)
-                if self._detector.settings.retry_empty and not _words(hypotheses, language):
-                    speech = join_segments(self._detector.detect(audio), self._detector.settings)
-                    if speech != pieces:  # otherwise the model would hear the same again
-                        clips = [audio[piece.start : piece.end] for piece in speech]
-                        pieces, hypotheses = speech, self._recognizer.recognize(clips, language)
-                        second_attempt = bool(_words(hypotheses, language))
         with stage("check"):
             if not confirmed:
                 hypotheses = []
@@ -119,8 +108,6 @@ class SpeechPipeline:
             speech_seconds = sum(piece.speech_seconds for piece in pieces)
             if is_short(pieces, self._detector.settings):
                 found.add(OutputWarning.SHORT_SPEECH)
-            if second_attempt:
-                found.add(OutputWarning.SECOND_ATTEMPT)
             if not confirmed:
                 found = {OutputWarning.UNCONFIRMED}
         joined = join_hypotheses(hypotheses)
@@ -155,16 +142,13 @@ class SpeechPipeline:
         language: Language,
     ) -> bool:
         """Whether the model writes the same words with more of the recording around them."""
-        words = _words(hypotheses, language)
+        words = normalize(join_hypotheses(hypotheses).text, language)
         if not words:
             return True  # nothing was invented
         more = round(self._detector.settings.confirm_padding_seconds * WHISPER_SAMPLE_RATE)
         clips = [audio[max(0, piece.start - more) : piece.end + more] for piece in pieces]
-        return _words(self._recognizer.recognize(clips, language), language) == words
-
-
-def _words(hypotheses: Sequence[Hypothesis], language: Language) -> str:
-    return normalize(join_hypotheses(hypotheses).text, language)
+        again = join_hypotheses(self._recognizer.recognize(clips, language))
+        return normalize(again.text, language) == words
 
 
 class SpeechOnly:

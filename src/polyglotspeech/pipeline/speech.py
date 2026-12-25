@@ -41,11 +41,6 @@ class SpeechSettings:
     confirm_below: float = 0.0
     confirm_languages: tuple[Language, ...] = (Language.POLISH, Language.ENGLISH)
     confirm_padding_seconds: float = 0.3
-    # Two repairs for short commands. Off in every mode until docs/short-commands-confirmation.md
-    # has an answer. The model, too, hears every recording at this loudness.
-    model_level_dbfs: float | None = None
-    # If the model writes nothing for a recording with speech, it hears the speech alone once.
-    retry_empty: bool = False
 
 
 DEFAULT_SETTINGS = SpeechSettings()

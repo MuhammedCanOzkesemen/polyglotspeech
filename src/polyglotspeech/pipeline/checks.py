@@ -30,7 +30,6 @@ class OutputWarning(StrEnum):
     SHORT_SPEECH = "short_speech"  # one word can be a noise, or the opposite of what was said
     # A short sound that is probably no speech, or whose second transcription was different.
     UNCONFIRMED = "unconfirmed"
-    SECOND_ATTEMPT = "second_attempt"  # the first one wrote nothing for this recording
 
 
 def _uses_another_alphabet(text: str) -> bool:
