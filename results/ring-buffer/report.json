@@ -1,0 +1,48 @@
+{
+ "cores": 4,
+ "unit": "microseconds",
+ "python, alone": {
+  "write, median": 2.93,
+  "write, 99%": 15.67,
+  "write, 99.9%": 22.52,
+  "write, slowest": 37.16,
+  "from the due time, median": 63.52,
+  "from the due time, 99%": 97.13,
+  "from the due time, 99.9%": 110.71,
+  "from the due time, slowest": 248.23,
+  "lost": 0.0
+ },
+ "c++, alone": {
+  "write, median": 1.51,
+  "write, 99%": 7.23,
+  "write, 99.9%": 22.03,
+  "write, slowest": 42.98,
+  "from the due time, median": 62.06,
+  "from the due time, 99%": 74.88,
+  "from the due time, 99.9%": 114.55,
+  "from the due time, slowest": 447.42,
+  "lost": 0.0
+ },
+ "python, busy": {
+  "write, median": 3.2,
+  "write, 99%": 11.2,
+  "write, 99.9%": 14.89,
+  "write, slowest": 24.11,
+  "from the due time, median": 2895.67,
+  "from the due time, 99%": 8100.98,
+  "from the due time, 99.9%": 14328.14,
+  "from the due time, slowest": 18629.89,
+  "lost": 0.0
+ },
+ "c++, busy": {
+  "write, median": 1.42,
+  "write, 99%": 7.92,
+  "write, 99.9%": 12.84,
+  "write, slowest": 23.28,
+  "from the due time, median": 2792.16,
+  "from the due time, 99%": 8670.09,
+  "from the due time, 99.9%": 14321.03,
+  "from the due time, slowest": 14327.1,
+  "lost": 0.0
+ }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "polyglot-native"
+version = "0.1.0"
+description = "Live sound before the speech model, in C++. Optional: PolyglotSpeech runs without it."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=2.5.5"]
+
+[build-system]
+requires = ["scikit-build-core==1.2.1", "pybind11==3.1.0"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+cmake.build-type = "Release"
+wheel.packages = []
