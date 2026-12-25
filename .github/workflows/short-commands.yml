@@ -1,0 +1,81 @@
+# Short Polish commands through the product, with three other preparations of the same sound.
+# Public validation data and no training.
+name: Short commands
+
+on:
+  workflow_dispatch:
+  # Not on every push: it takes four machines.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths:
+      - "scripts/short_commands_study.py"
+      - ".github/workflows/short-commands.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: short-commands-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Transcribe a quarter of the commands
+        run: >-
+          uv run --no-sync python scripts/short_commands_study.py run ${{ matrix.part }} 4
+          rows/part-${{ matrix.part }}.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rows-${{ matrix.part }}
+          path: rows
+          retention-days: 3
+
+  compare:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: rows-*
+          path: rows
+
+      - name: Compare
+        run: uv run --no-sync python scripts/short_commands_study.py compare rows report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: summary
+          path: report
