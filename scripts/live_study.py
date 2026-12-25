@@ -33,7 +33,6 @@ from polyglotspeech.eval.live import (
     Reading,
     Shown,
     changed_words,
-    common_beginning,
     first_time,
     replay,
     word_delays,
@@ -180,7 +179,6 @@ def measure(row: Row, final: Row, wait: float = 0.0, gate: bool = True) -> Row:
         if state.words and last_text and state.words[0] == last_text[0]
     ]
     fixed = shown[-1].words[: shown[-1].fixed] if shown else ()
-    kept = common_beginning(fixed, last_text)
     own = row.get("own_text")  # the streaming model alone, as in scripts/streaming_study.py
     return {
         "speaker": row["speaker"],
@@ -195,7 +193,7 @@ def measure(row: Row, final: Row, wait: float = 0.0, gate: bool = True) -> Row:
         "changes": changed_words(shown, last_text),
         "own_changes": changed_words(shown, shown[-1].words) if shown else 0,
         "fixed_words": len(fixed),
-        "fixed_changed": len(fixed) - kept,
+        "fixed_changed": wrong_words(fixed, last_text),
         "first": None if first is None else first - onset,
         "first_fixed": None if first_fixed is None else first_fixed - onset,
         "first_right": right[0] - onset if right else None,

@@ -23,8 +23,8 @@ The time and text of each beginning are measured once. A tested [replay](../src/
 | Wrong words in the preview | mistakes among the words on the screen while somebody speaks; words that are still missing do not count |
 | First text, first fixed text, first right word | seconds after the first sound, median and 95%. "Fixed": two attempts agree |
 | Word delay | from a word in the sound until it stays on the screen (place of the word estimated, for comparison only) |
-| Changes per word | words that changed or disappeared, including the change to the final text |
-| Fixed but changed | words shown as fixed that the final text corrects |
+| Changes per word | words that changed or disappeared, including the change to the final text. One word at the beginning counts with everything after it, as in the literature |
+| Fixed but changed | words shown as fixed that the final text corrects; a single wrong word counts once, also if it stands at the beginning |
 | Real-time factor, computing seconds per minute | cost of the preview, and of the final text |
 | Final text after the end | with the preview on the same GPU |
 | Memory | highest value on the GPU and of the process |
