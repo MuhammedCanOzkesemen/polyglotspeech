@@ -1,0 +1,75 @@
+{
+ "commands": 360,
+ "words": 901,
+ "speakers": 103,
+ "product": {
+  "wrong_words": 112,
+  "wer": 12.43,
+  "wer_interval": [
+   9.6,
+   15.5
+  ],
+  "right": 281,
+  "empty": 5,
+  "won": 0,
+  "lost": 0,
+  "difference_in_right_percent": [
+   0.0,
+   0.0
+  ]
+ },
+ "whole": {
+  "wrong_words": 112,
+  "wer": 12.43,
+  "wer_interval": [
+   9.6,
+   15.6
+  ],
+  "right": 279,
+  "empty": 9,
+  "won": 2,
+  "lost": 4,
+  "difference_in_right_percent": [
+   -2.0,
+   0.8
+  ]
+ },
+ "speech only": {
+  "wrong_words": 109,
+  "wer": 12.1,
+  "wer_interval": [
+   9.1,
+   15.3
+  ],
+  "right": 286,
+  "empty": 0,
+  "won": 12,
+  "lost": 7,
+  "difference_in_right_percent": [
+   -1.1,
+   3.7
+  ]
+ },
+ "louder": {
+  "wrong_words": 104,
+  "wer": 11.54,
+  "wer_interval": [
+   8.8,
+   14.6
+  ],
+  "right": 286,
+  "empty": 6,
+  "won": 5,
+  "lost": 0,
+  "difference_in_right_percent": [
+   0.3,
+   2.7
+  ]
+ },
+ "sorted_by_rule": {
+  "one sound": 45,
+  "same sound": 11,
+  "other": 44,
+  "nothing written": 12
+ }
+}

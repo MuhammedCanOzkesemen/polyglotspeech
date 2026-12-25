@@ -190,9 +190,7 @@ def drawn_over_speakers(rows: list[Row], value: Any, size: Any) -> list[float]:
     table = np.array(list(groups.values()))
     order = np.random.default_rng(23).integers(len(table), size=(4000, len(table)))
     sums = table[order].sum(axis=1)
-    return [
-        round(float(x), 1) for x in np.quantile(100 * sums[:, 0] / sums[:, 1], [0.025, 0.975])
-    ]
+    return [round(float(x), 1) for x in np.quantile(100 * sums[:, 0] / sums[:, 1], [0.025, 0.975])]
 
 
 def compare(folder: Path, output: Path) -> None:

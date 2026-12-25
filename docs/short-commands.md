@@ -1,6 +1,6 @@
 # 360 short Polish commands: which mistakes need training, and which need software?
 
-Status: **method and decision rule, fixed before the run.** Nothing is trained and the product is not changed.
+Status: **measured on 25 December 2026, see the [result](short-commands-result.md).** Method and decision rule below are unchanged since before the run. Nothing is trained and the product is not changed.
 
 ## 1. Question
 

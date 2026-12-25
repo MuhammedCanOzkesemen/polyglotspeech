@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from types import ModuleType
 
@@ -44,3 +45,24 @@ def test_distance(study: ModuleType) -> None:
     assert study.distance("kot", "kot") == 0
     assert study.distance("kot", "koty") == study.distance("kot", "kos") == 1
     assert study.distance("", "abc") == 3
+
+
+def test_the_decision_follows_from_the_stored_classes() -> None:
+    folder = Path(__file__).resolve().parents[1] / "results" / "short-commands-58ef316"
+    places = json.loads((folder / "classes.json").read_text("utf-8"))
+    summary = json.loads((folder / "summary.json").read_text("utf-8"))
+    training = {"one sound", "other"}
+    total = sum(place["words"] for place in places)
+    assert total == summary["product"]["wrong_words"]
+    against = sum(
+        place["words"]
+        for place in places
+        if place["class"] in training and place.get("or", "other") in training
+    )
+    in_favour = sum(
+        place["words"] for place in places if training & {place["class"], place.get("or")}
+    )
+    # Neither "at least half" nor "below half" holds for every doubt: not decided.
+    assert (against, in_favour) == (49, 60)
+    assert against < total / 2 < in_favour
+    assert all(set(place) <= {"command", "class", "or", "words"} for place in places)
