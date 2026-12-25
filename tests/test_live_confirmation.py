@@ -6,7 +6,8 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
-from test_live_notebook import ROOT, Player, _run
+
+from tests.test_live_notebook import ROOT, Player, _run
 
 NOTEBOOK = "live_confirmation"
 
