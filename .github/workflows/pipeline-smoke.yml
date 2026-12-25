@@ -17,6 +17,7 @@ on:
       - "requirements/engines.txt"
       - "scripts/smoke_engines.py"
       - "scripts/smoke_microphone.py"
+      - "scripts/trial.sh"
       - "src/polyglotspeech/eval/microphone.py"
       - "src/polyglotspeech/web/**"
       - "tools/check-app.mjs"
@@ -135,8 +136,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { language: tr, route: tr=bitig-large-v1@ctranslate2, expected: "müzedeki yapıları" }
-          - { language: pl, route: pl=cohere-transcribe-2, expected: "nowoczesne galerie handlowe" }
+          - { language: tr, expected: "müzedeki yapıları" }
+          - { language: pl, expected: "nowoczesne galerie handlowe" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -163,7 +164,7 @@ jobs:
 
       - name: Speak to the real product
         run: |
-          uv run --no-sync python -m polyglotspeech serve --route ${{ matrix.route }} > server.log 2>&1 &
+          bash scripts/trial.sh ${{ matrix.language }} > server.log 2>&1 & # as in a codespace
           timeout 600 sh -c "until grep -q Ready server.log; do sleep 2; done" || { cat server.log; exit 1; }
           mkdir report
           node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
