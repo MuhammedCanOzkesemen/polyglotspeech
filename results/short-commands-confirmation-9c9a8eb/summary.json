@@ -1,0 +1,460 @@
+{
+ "sets": {
+  "deciding": {
+   "reference": {
+    "recordings": 1859,
+    "with_text": 1846,
+    "heard_but_empty": 11,
+    "second_attempts": 0,
+    "median_seconds": 1.79,
+    "slowest_5_percent_seconds": 3.02,
+    "wrong_words": 867,
+    "wer": 8.1,
+    "right": 1317,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "loudness": {
+    "recordings": 1859,
+    "with_text": 1850,
+    "heard_but_empty": 7,
+    "second_attempts": 0,
+    "median_seconds": 1.8,
+    "slowest_5_percent_seconds": 3.04,
+    "wrong_words": 854,
+    "wer": 7.98,
+    "right": 1323,
+    "won": 17,
+    "lost": 11,
+    "difference_in_right_percent": [
+     -0.2,
+     0.9
+    ]
+   },
+   "retry": {
+    "recordings": 1859,
+    "with_text": 1847,
+    "heard_but_empty": 10,
+    "second_attempts": 1,
+    "median_seconds": 1.79,
+    "slowest_5_percent_seconds": 3.02,
+    "wrong_words": 864,
+    "wer": 8.07,
+    "right": 1317,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "recordings": 1859,
+    "with_text": 1851,
+    "heard_but_empty": 6,
+    "second_attempts": 1,
+    "median_seconds": 1.8,
+    "slowest_5_percent_seconds": 3.04,
+    "wrong_words": 851,
+    "wer": 7.95,
+    "right": 1323,
+    "won": 17,
+    "lost": 11,
+    "difference_in_right_percent": [
+     -0.2,
+     0.9
+    ]
+   }
+  },
+  "commands": {
+   "reference": {
+    "recordings": 1504,
+    "with_text": 1502,
+    "heard_but_empty": 1,
+    "second_attempts": 0,
+    "median_seconds": 1.91,
+    "slowest_5_percent_seconds": 3.1,
+    "wrong_words": 633,
+    "wer": 6.46,
+    "right": 1132,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "loudness": {
+    "recordings": 1504,
+    "with_text": 1502,
+    "heard_but_empty": 1,
+    "second_attempts": 0,
+    "median_seconds": 1.9,
+    "slowest_5_percent_seconds": 3.12,
+    "wrong_words": 627,
+    "wer": 6.39,
+    "right": 1133,
+    "won": 8,
+    "lost": 7,
+    "difference_in_right_percent": [
+     -0.5,
+     0.6
+    ]
+   },
+   "retry": {
+    "recordings": 1504,
+    "with_text": 1503,
+    "heard_but_empty": 0,
+    "second_attempts": 1,
+    "median_seconds": 1.91,
+    "slowest_5_percent_seconds": 3.1,
+    "wrong_words": 630,
+    "wer": 6.42,
+    "right": 1132,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "recordings": 1504,
+    "with_text": 1503,
+    "heard_but_empty": 0,
+    "second_attempts": 1,
+    "median_seconds": 1.9,
+    "slowest_5_percent_seconds": 3.12,
+    "wrong_words": 624,
+    "wer": 6.36,
+    "right": 1133,
+    "won": 8,
+    "lost": 7,
+    "difference_in_right_percent": [
+     -0.5,
+     0.6
+    ]
+   }
+  },
+  "more commands": {
+   "reference": {
+    "recordings": 115,
+    "with_text": 115,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 1.65,
+    "slowest_5_percent_seconds": 2.81,
+    "wrong_words": 39,
+    "wer": 5.9,
+    "right": 90,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "loudness": {
+    "recordings": 115,
+    "with_text": 115,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 1.65,
+    "slowest_5_percent_seconds": 2.81,
+    "wrong_words": 37,
+    "wer": 5.6,
+    "right": 92,
+    "won": 2,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     4.0
+    ]
+   },
+   "retry": {
+    "recordings": 115,
+    "with_text": 115,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 1.65,
+    "slowest_5_percent_seconds": 2.81,
+    "wrong_words": 39,
+    "wer": 5.9,
+    "right": 90,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "recordings": 115,
+    "with_text": 115,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 1.65,
+    "slowest_5_percent_seconds": 2.81,
+    "wrong_words": 37,
+    "wer": 5.6,
+    "right": 92,
+    "won": 2,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     4.0
+    ]
+   }
+  },
+  "single words": {
+   "reference": {
+    "recordings": 240,
+    "with_text": 229,
+    "heard_but_empty": 10,
+    "second_attempts": 0,
+    "median_seconds": 1.06,
+    "slowest_5_percent_seconds": 1.4,
+    "wrong_words": 195,
+    "wer": 81.25,
+    "right": 95,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "loudness": {
+    "recordings": 240,
+    "with_text": 233,
+    "heard_but_empty": 6,
+    "second_attempts": 0,
+    "median_seconds": 1.06,
+    "slowest_5_percent_seconds": 1.47,
+    "wrong_words": 190,
+    "wer": 79.17,
+    "right": 98,
+    "won": 7,
+    "lost": 4,
+    "difference_in_right_percent": [
+     -1.2,
+     4.2
+    ]
+   },
+   "retry": {
+    "recordings": 240,
+    "with_text": 229,
+    "heard_but_empty": 10,
+    "second_attempts": 0,
+    "median_seconds": 1.06,
+    "slowest_5_percent_seconds": 1.4,
+    "wrong_words": 195,
+    "wer": 81.25,
+    "right": 95,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "recordings": 240,
+    "with_text": 233,
+    "heard_but_empty": 6,
+    "second_attempts": 0,
+    "median_seconds": 1.07,
+    "slowest_5_percent_seconds": 1.47,
+    "wrong_words": 190,
+    "wer": 79.17,
+    "right": 98,
+    "won": 7,
+    "lost": 4,
+    "difference_in_right_percent": [
+     -1.2,
+     4.2
+    ]
+   }
+  },
+  "sounds": {
+   "reference": {
+    "recordings": 150,
+    "with_text": 11,
+    "heard_but_empty": 90,
+    "second_attempts": 0,
+    "median_seconds": 0.92,
+    "slowest_5_percent_seconds": 3.19
+   },
+   "loudness": {
+    "recordings": 150,
+    "with_text": 16,
+    "heard_but_empty": 85,
+    "second_attempts": 0,
+    "median_seconds": 0.93,
+    "slowest_5_percent_seconds": 3.18
+   },
+   "retry": {
+    "recordings": 150,
+    "with_text": 13,
+    "heard_but_empty": 88,
+    "second_attempts": 2,
+    "median_seconds": 0.93,
+    "slowest_5_percent_seconds": 4.67
+   },
+   "both": {
+    "recordings": 150,
+    "with_text": 24,
+    "heard_but_empty": 77,
+    "second_attempts": 8,
+    "median_seconds": 0.94,
+    "slowest_5_percent_seconds": 4.61
+   }
+  },
+  "rooms": {
+   "reference": {
+    "recordings": 40,
+    "with_text": 0,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 0.01,
+    "slowest_5_percent_seconds": 0.01
+   },
+   "loudness": {
+    "recordings": 40,
+    "with_text": 0,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 0.01,
+    "slowest_5_percent_seconds": 0.01
+   },
+   "retry": {
+    "recordings": 40,
+    "with_text": 0,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 0.01,
+    "slowest_5_percent_seconds": 0.01
+   },
+   "both": {
+    "recordings": 40,
+    "with_text": 0,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 0.01,
+    "slowest_5_percent_seconds": 0.01
+   }
+  },
+  "sentences": {
+   "reference": {
+    "recordings": 80,
+    "with_text": 80,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 3.6,
+    "slowest_5_percent_seconds": 6.54,
+    "wrong_words": 37,
+    "wer": 2.65,
+    "right": 55,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "loudness": {
+    "recordings": 80,
+    "with_text": 80,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 3.62,
+    "slowest_5_percent_seconds": 6.52,
+    "wrong_words": 39,
+    "wer": 2.79,
+    "right": 52,
+    "won": 0,
+    "lost": 3,
+    "difference_in_right_percent": [
+     -8.8,
+     0.0
+    ]
+   },
+   "retry": {
+    "recordings": 80,
+    "with_text": 80,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 3.6,
+    "slowest_5_percent_seconds": 6.54,
+    "wrong_words": 37,
+    "wer": 2.65,
+    "right": 55,
+    "won": 0,
+    "lost": 0,
+    "difference_in_right_percent": [
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "recordings": 80,
+    "with_text": 80,
+    "heard_but_empty": 0,
+    "second_attempts": 0,
+    "median_seconds": 3.62,
+    "slowest_5_percent_seconds": 6.52,
+    "wrong_words": 39,
+    "wer": 2.79,
+    "right": 52,
+    "won": 0,
+    "lost": 3,
+    "difference_in_right_percent": [
+     -8.8,
+     0.0
+    ]
+   }
+  }
+ },
+ "verdicts": {
+  "loudness": {
+   "answer": "rejected",
+   "checks": {
+    "benefit": false,
+    "no damage in a set": false,
+    "no new invented text": false,
+    "sentences": true,
+    "time": true,
+    "texts of second attempts": true
+   },
+   "added": 0
+  },
+  "retry": {
+   "answer": "rejected",
+   "checks": {
+    "benefit": false,
+    "no damage in a set": true,
+    "no new invented text": true,
+    "sentences": true,
+    "time": true,
+    "texts of second attempts": false
+   },
+   "added": 1
+  },
+  "both": {
+   "answer": "rejected",
+   "checks": {
+    "benefit": false,
+    "no damage in a set": false,
+    "no new invented text": false,
+    "sentences": true,
+    "time": true,
+    "texts of second attempts": false
+   },
+   "added": 1
+  }
+ }
+}
