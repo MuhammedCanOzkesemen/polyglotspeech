@@ -119,7 +119,8 @@ polyglotspeech serve --route tr=bitig-large-v1@ctranslate2 --route pl=cohere-tra
 ```
 
 This opens a page on `http://127.0.0.1:8000/`: choose a language, press the button, speak, and correct the text. It needs the optional `asr` extra,
-[requirements/engines.txt](requirements/engines.txt) for Turkish, and a GPU to be fast.
+[requirements/engines.txt](requirements/engines.txt) for Turkish, and a GPU to be fast. On Linux, `bash scripts/trial.sh pl en` installs
+and starts it; [docs/voice-trial.md](docs/voice-trial.md) has test sentences and the waiting time without a GPU.
 
 - **Nothing is stored.** Recordings stay in memory, and neither audio nor text reaches a log.
 - **It warns** about very short answers, missing or invented words and uncertain texts, and says so when it heard no speech.
