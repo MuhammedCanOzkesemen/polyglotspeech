@@ -46,6 +46,8 @@ TRANSFORMERS = "transformers"
 CTRANSLATE2 = "ctranslate2"
 TRANSCRIBE_CPP = "transcribe.cpp"
 ENGINES = (TRANSFORMERS, CTRANSLATE2, TRANSCRIBE_CPP)
+INT8 = "int8"  # CTranslate2 only: half the time on a processor, nearly the same text
+_COMPUTE_TYPES = {**DTYPE_NAMES, INT8: "int8"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,7 +191,10 @@ class CTranslate2Transcriber(_EngineTranscriber):
         device: str | None = None,
         precision: str | None = None,
     ) -> CTranslate2Transcriber:
-        """Load pinned files. FP16 on CUDA and FP32 on CPU unless ``precision`` is given."""
+        """Load pinned files. FP16 on CUDA and FP32 on CPU unless ``precision`` is given.
+
+        INT8 is made from the same files while they are loaded.
+        """
         import ctranslate2  # optional dependency, imported on use
         from huggingface_hub import snapshot_download
         from transformers import WhisperProcessor
@@ -206,7 +211,7 @@ class CTranslate2Transcriber(_EngineTranscriber):
         if device.startswith("cuda"):
             _load_cuda_12()
         model = ctranslate2.models.Whisper(
-            str(Path(root) / files.path), device=device, compute_type=DTYPE_NAMES[precision]
+            str(Path(root) / files.path), device=device, compute_type=_COMPUTE_TYPES[precision]
         )
         return cls(model, processor, files.spec, device, precision)
 
