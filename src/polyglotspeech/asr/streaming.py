@@ -59,7 +59,8 @@ class StreamingRecognizer:
         import torch
         from transformers import AutoModelForRNNT, AutoProcessor
 
-        processor = AutoProcessor.from_pretrained(spec.repo_id, revision=spec.revision)
+        load_processor: Any = AutoProcessor.from_pretrained
+        processor = load_processor(spec.repo_id, revision=spec.revision)
         model = AutoModelForRNNT.from_pretrained(
             spec.repo_id,
             revision=spec.revision,
