@@ -29,7 +29,7 @@ flowchart TB
     router --> cohere[Cohere Transcribe 2<br>Polish, English]
     router --> bitig[Bitig Large 1.0<br>Turkish]
     cohere & bitig --> checks[Suspicious text? Notes<br><i>pipeline/checks.py</i>]
-    tagger[Names and dates, if switched on<br><i>entities.py</i>]
+    tagger[Names and dates, an experiment,<br>if switched on<br><i>entities.py</i>]
   end
   mic -- "POST api/transcribe" --> entry
   checks -- JSON --> shown
@@ -46,7 +46,7 @@ flowchart TB
 | Speech detection | Silero VAD. Speech counts from 0.1 s. With less than 1.5 s of speech the model gets only the speech; otherwise the whole recording. Without speech no model is called |
 | Sound check | off by default, `--sound-check en`. Judges only speech under 1.5 s |
 | Recognition | one model at a time answers; requests take turns |
-| Names and dates | off by default, `--entities`. Only after the text was shown and on request; it cannot change the text, and its failure leaves the text alone ([entities](docs/entities.md)) |
+| Names and dates | an experiment below its limit (F1 0.62 and 0.66 against 0.70), off by default, `--entities`. Only after the text was shown and on request; it cannot change the text, and its failure leaves the text alone ([entities](docs/entities.md)) |
 | Checks | too few or too many words for the length, repetition, another alphabet, very short speech. A text is marked and never changed |
 
 ## 3. Models
@@ -81,7 +81,7 @@ a short answer. Whisper models stay available for comparison.
 | `asr` | models, engines, confidence, one entrance for all languages |
 | `pipeline` | from an encoded recording to a checked text |
 | `web` | the page in three languages and its server |
-| `entities` | names, places and dates in a finished text; optional |
+| `entities` | names, places and dates in a finished text; an experiment |
 | `text` | normalisation for the evaluation |
 | `data` | readers for public data at pinned revisions |
 | `eval` | error counts, intervals, and the rules that choose models |
