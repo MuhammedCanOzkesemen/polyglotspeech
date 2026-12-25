@@ -19,6 +19,7 @@ import pytest
 
 from polyglotspeech import cli
 from polyglotspeech.asr.confidence import Hypothesis
+from polyglotspeech.entities import SHOWN_KINDS, Entity, EntityKind, GlinerTagger
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
     OutputWarning,
@@ -103,7 +104,7 @@ def test_the_page_offers_only_the_loaded_languages_and_stops_before_the_limit(
     client: _Client,
 ) -> None:
     _, settings, _ = client.ask("GET", "/api/settings")
-    assert settings == {"languages": ["pl", "tr"], "max_seconds": 59.0}
+    assert settings == {"languages": ["pl", "tr"], "max_seconds": 59.0, "entities": []}
 
 
 def test_the_page_has_a_text_for_every_warning_and_error() -> None:
@@ -116,6 +117,7 @@ def test_the_page_has_a_text_for_every_warning_and_error() -> None:
     shown = codes - {"not_found", "type", "length", "host"} | {"other"}
     keys = [f"error_{code}" for code in shown] + [f"warning_{w.value}" for w in OutputWarning]
     keys += [f"speech_{language.value}" for language in Language]
+    keys += [f"kind_{kind.value}" for kind in SHOWN_KINDS]
     for key in keys:
         assert texts.count(f"{key}: ") == 3, f"{key} needs a text in three languages"
 
@@ -362,3 +364,71 @@ def test_a_container_and_a_codespace(
     captured = capsys.readouterr()
     assert "no login" in captured.err
     assert "Stopped" in captured.out
+
+
+class _Tagger:
+    broken = False
+
+    def find(self, text: str, language: Language) -> list[Entity]:
+        if self.broken:
+            raise RuntimeError(text)
+        return [
+            Entity(EntityKind.TIME, text[:2], 0, 2, 0.9),  # not shown: too often wrong
+            Entity(EntityKind.PERSON, text[3:7], 3, 7, 0.9),
+        ]
+
+
+JSON = {"Content-Type": "application/json"}
+
+
+def test_names_are_not_offered_unless_they_are_switched_on(client: _Client) -> None:
+    assert client.ask("POST", "/api/entities?language=pl", b"{}", JSON)[0] == 404
+
+
+def test_names_are_found_in_a_text_on_request(
+    client: _Client, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tagger = _Tagger()
+    client.server.tagger, client.server.tagged = tagger, frozenset({Language.POLISH})
+    assert client.ask("GET", "/api/settings")[1]["entities"] == ["pl"]
+    path = "/api/entities?language=pl"
+    body = json.dumps({"text": "Do Anny"}).encode()
+    expected = {"entities": [{"kind": "person", "text": "Anny"}], "experimental": True}
+    monkeypatch.setattr(server, "ACCEPTED_LANGUAGES", frozenset())
+    assert client.ask("POST", path, body, JSON)[:2] == (200, expected)
+    monkeypatch.setattr(server, "ACCEPTED_LANGUAGES", frozenset({Language.POLISH}))
+    assert client.ask("POST", path, body, JSON)[1]["experimental"] is False
+
+    for content, headers, status in (
+        (b"no json", JSON, 400),
+        (b"[]", JSON, 400),
+        (b'{"text": 1}', JSON, 400),
+        (body, {"Content-Type": "text/plain"}, 415),
+        (json.dumps({"text": "a" * 20_000}).encode(), JSON, 413),
+    ):
+        assert client.ask("POST", path, content, headers)[0] == status
+    assert client.ask("POST", "/api/entities?language=tr", body, JSON)[0] == 400
+
+    capsys.readouterr()
+    tagger.broken = True
+    assert client.ask("POST", path, body, JSON)[0] == 500
+    log = capsys.readouterr().err
+    assert "RuntimeError" in log
+    assert "Anny" not in log
+
+
+def test_the_command_loads_the_tagger_only_on_request(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    served: list[TranscriptionServer] = []
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *_: ScriptedTranscriber([]))
+    monkeypatch.setattr(SileroDetector, "load", lambda _: _Detector())
+    monkeypatch.setattr(TranscriptionServer, "serve_forever", served.append)
+    monkeypatch.setitem(sys.modules, "gliner2", None)  # not installed
+    argv = ["serve", "--route", "pl=large-v3", "--port", "0"]
+    assert cli.main(argv) == cli.EXIT_OK
+    assert cli.main([*argv, "--entities", "pl"]) == cli.EXIT_DATA_ERROR
+    assert "gliner2" in capsys.readouterr().err
+    monkeypatch.setattr(GlinerTagger, "load", _Tagger)
+    assert cli.main([*argv, "--entities", "pl"]) == cli.EXIT_OK
+    assert [found.tagged for found in served] == [frozenset(), {Language.POLISH}]

@@ -36,6 +36,12 @@ class Entity:
     score: float
 
 
+SHOWN_KINDS = (EntityKind.PERSON, EntityKind.ORGANISATION, EntityKind.PLACE, EntityKind.DATE)
+# Languages that met the limits of the plan on speakers who were not used to choose the settings.
+# The others are an experiment, and the page says so.
+ACCEPTED_LANGUAGES: frozenset[Language] = frozenset()
+
+
 class EntityTagger(Protocol):
     """Anything that finds entities in a text of a known language."""
 

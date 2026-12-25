@@ -525,6 +525,16 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="LANG",
         help="tell short speech in this language, pl or en, from coughs and keys; can be repeated",
     )
+    serve.add_argument(
+        "--entities",
+        type=parse_language,
+        choices=(Language.POLISH, Language.ENGLISH),
+        action="append",
+        default=[],
+        metavar="LANG",
+        help="offer to find names and dates in texts of this language, pl or en; can be repeated "
+        "(needs requirements/entities.txt)",
+    )
     serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
     serve.add_argument("--port", type=int, default=8000)
     serve.add_argument(
@@ -1355,6 +1365,7 @@ def _serve(args: argparse.Namespace) -> int:
         SoundCheck,
         SpeechPipeline,
     )
+    from polyglotspeech.entities import ACCEPTED_LANGUAGES, GlinerTagger
     from polyglotspeech.web.server import LOCAL_HOSTS, TranscriptionServer
 
     route = _usable_route(args)
@@ -1376,6 +1387,7 @@ def _serve(args: argparse.Namespace) -> int:
             choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
             for choice in dict.fromkeys(route.values())
         }
+        tagger = GlinerTagger.load() if args.entities else None
     except (OSError, ImportError) as error:
         print(f"error: a model cannot be loaded: {error}", file=sys.stderr)
         print("The first start needs the internet and about 10 GB of disk.", file=sys.stderr)
@@ -1389,8 +1401,19 @@ def _serve(args: argparse.Namespace) -> int:
     detector = SileroDetector.load(settings)
     pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
     names = {language: choice.model.repo_id for language, choice in route.items()}
+    for language in args.entities:
+        if language not in ACCEPTED_LANGUAGES:
+            print(f"note: names in {language.value} are an experiment (docs/entities.md)")
     hosts = [*args.allow_host, *_codespace_hosts(args.port)]
-    with TranscriptionServer(address, pipeline, list(route), models=names, hosts=hosts) as server:
+    with TranscriptionServer(
+        address,
+        pipeline,
+        list(route),
+        models=names,
+        hosts=hosts,
+        tagger=tagger,
+        tagged=args.entities,
+    ) as server:
         signal.signal(signal.SIGTERM, signal.default_int_handler)  # what a container sends
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:

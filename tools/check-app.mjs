@@ -59,16 +59,25 @@ const prepared = {
   21: [ANSWER],
 };
 const received = [];
+const asked = []; // for names and dates
 const TYPES = { html: "text/html", js: "text/javascript", css: "text/css" };
 const server = createServer(async (request, response) => {
   const [, longest, path] = /^\/(\d+)(\/.*)$/.exec(new URL(request.url, "http://localhost").pathname);
-  if (path === "/api/settings") { response.end(JSON.stringify({ languages: ["pl", "tr"], max_seconds: Number(longest) })); return; }
+  if (path === "/api/settings") { response.end(JSON.stringify({ languages: ["pl", "tr"], max_seconds: Number(longest), entities: ["tr"] })); return; }
   if (path === "/api/transcribe") {
     const parts = [];
     for await (const part of request) parts.push(part);
     received.push({ url: request.url, type: request.headers["content-type"], body: Buffer.concat(parts) });
     const answer = prepared[longest].shift();
     if (answer !== NEVER) response.end(JSON.stringify(answer));
+    return;
+  }
+  if (path === "/api/entities") {
+    const parts = [];
+    for await (const part of request) parts.push(part);
+    asked.push([request.url, request.headers["content-type"], JSON.parse(Buffer.concat(parts))]);
+    response.end(JSON.stringify(asked.length > 1 ? { error: "no", code: "failed" }
+      : { experimental: true, entities: [{ kind: "person", text: "Anna <b>" }, { kind: "date", text: "yarın" }] }));
     return;
   }
   const name = path === "/" ? "index.html" : path.slice(1);
@@ -168,6 +177,21 @@ async function wholePath() {
   await page.evaluate(`document.querySelector("#texts button").click()`);
   const opened = await page.look();
   assert.deepEqual([opened.text, opened.earlier, opened.player], ["Evet, geldim.", ["Włącz światło."], true]);
+
+  // Names are found on request, belong to one text, and a failure leaves the text alone.
+  const names = () => page.evaluate(`[...document.querySelectorAll("#found li")].map((item) => [...item.children].map((part) => part.textContent))`);
+  assert.deepEqual(await names(), []);
+  await page.click("find");
+  await page.until(`document.querySelector("#status").textContent === ${JSON.stringify(EN.found)}`);
+  assert.deepEqual(asked, [["/59/api/entities?language=tr", "application/json", { text: "Evet, geldim." }]]);
+  assert.deepEqual(await names(), [[EN.kind_person, "Anna <b>"], [EN.kind_date, "yarın"]]);
+  assert.equal(await page.evaluate(`document.querySelector("#experimental").hidden`), false);
+  await page.evaluate(`{ const text = document.querySelector("#text"); text.value = "Evet, geldim!"; text.dispatchEvent(new Event("input")); }`);
+  assert.deepEqual(await names(), []);
+  await page.click("find");
+  await page.until(`document.querySelector("#status").textContent === ${JSON.stringify(EN.not_searched)}`);
+  assert.equal((await page.look()).text, "Evet, geldim!");
+  await page.evaluate(`{ const text = document.querySelector("#text"); text.value = "Evet, geldim."; text.dispatchEvent(new Event("input")); }`);
 
   await chrome.command("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: downloads });
   await page.click("download");
