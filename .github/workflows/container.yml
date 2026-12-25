@@ -1,0 +1,73 @@
+# Builds the container and uses it like a person: a real browser, a public recording, a real model.
+# The image is not published.
+name: Container
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "compose.yaml"
+      - ".dockerignore"
+      - ".github/workflows/container.yml"
+      - "uv.lock"
+      - "requirements/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  use:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          docker compose build --quiet
+          docker image inspect polyglotspeech --format 'Size: {{ .Size }} bytes, user: {{ .Config.User }}'
+          test "$(docker image inspect polyglotspeech --format '{{ .Config.User }}')" = app
+
+      - name: Prepare a public recording
+        run: |
+          mkdir -m 777 session
+          docker run --rm --entrypoint python -v "$PWD/scripts:/scripts:ro" -v "$PWD/session:/app/session" \
+            polyglotspeech /scripts/smoke_microphone.py session pl
+          ls session
+
+      - name: Start, and wait until it is healthy
+        run: |
+          docker compose up --detach
+          timeout 900 sh -c 'until [ "$(docker inspect --format "{{ .State.Health.Status }}" "$(docker compose ps -q)")" = healthy ]; do sleep 5; done' \
+            || { docker compose logs; exit 1; }
+
+      - name: Speak Polish to it
+        run: |
+          node tools/check-app.mjs "$(command -v google-chrome)" session/pl-sentence-01.headset.wav \
+            http://localhost:8000/ pl "nowoczesne galerie handlowe"
+          docker stats --no-stream
+          if docker compose logs | grep -i "galerie\|172\.\|192\.168"; then echo "The log contains a text or an address"; exit 1; fi
+
+      - name: Rights and files
+        run: |
+          docker compose exec -T polyglotspeech sh -c 'id; ! touch /app/file; ! touch /home/app/file; test "$(id -u)" = 10001'
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Host: evil.example" http://localhost:8000/)
+          test "$code" = 421
+
+      - name: Stop at once, and start again without the internet
+        run: |
+          begin=$(date +%s); docker compose stop; end=$(date +%s)
+          echo "Stopped in $((end - begin)) s"; test $((end - begin)) -lt 9
+          docker compose logs | tail -3
+          volume=$(docker volume ls --quiet | grep models)
+          docker run --detach --name offline --network none -e HF_HUB_OFFLINE=1 -v "$volume:/models" polyglotspeech
+          timeout 300 sh -c 'until [ "$(docker inspect --format "{{ .State.Health.Status }}" offline)" = healthy ]; do sleep 5; done' \
+            || { docker logs offline; exit 1; }
+          docker logs offline
