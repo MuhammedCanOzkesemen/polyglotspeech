@@ -22,6 +22,20 @@ const web = new URL("../src/polyglotspeech/web/", import.meta.url);
 const file = (name) => readFileSync(new URL(name, web));
 const { TEXTS } = await import(`data:text/javascript;base64,${file("texts.js").toString("base64")}`);
 const EN = TEXTS.en;
+const NAMES = { pl: ["Jutro Anna Kowalska jedzie do Krakowa.", /Kowalska/, /Krak/], en: ["Tomorrow Anna Smith travels to London.", /Smith/, /London/] };
+
+// With the real tagger: a sentence that nobody can miss, because this checks the way and not the accuracy.
+async function findNames(page) {
+  const [sentence, person, place] = NAMES[language];
+  await page.evaluate(`{ const text = document.querySelector("#text"); text.value = ${JSON.stringify(sentence)}; text.dispatchEvent(new Event("input")); }`);
+  await page.click("find");
+  await page.until(`!document.querySelector("#find").disabled`);
+  const found = await page.evaluate(`document.querySelector("#found").textContent`);
+  console.log(JSON.stringify({ found }));
+  assert.match(found, person);
+  assert.match(found, place);
+  assert.equal((await page.look()).text, sentence);
+}
 
 // ---- What needs no browser
 
@@ -267,6 +281,7 @@ try {
     assert.ok(first.shown && first.player, first.status);
     if (picture) await takePictures(page);
     assert.match(first.text, new RegExp(expected));
+    if (await page.evaluate(`!document.querySelector("#entities").hidden`)) await findNames(page);
   } else {
     await Promise.all([wholePath(), limit(), microphones()]);
   }
