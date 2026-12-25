@@ -148,6 +148,12 @@ Produced by [scripts/vad_study.py](../scripts/vad_study.py) in GitHub Actions wi
 per setting, and agreement with the texts of C1. `sounds.json` counts sounds that are taken for speech. Reading:
 [docs/voice-detection.md](../docs/voice-detection.md).
 
+## Live text from Cohere
+
+Produced by [notebooks/live_preview.ipynb](../notebooks/live_preview.ipynb): `live-preview-e723fe9ec99e`, Kaggle, Tesla T4,
+commit `e723fe9`. Only totals are stored; the transcripts stay out because one data set is not for
+commercial use. Reading: [docs/live-preview-result.md](../docs/live-preview-result.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from

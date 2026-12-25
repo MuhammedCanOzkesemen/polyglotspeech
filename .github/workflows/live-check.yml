@@ -1,0 +1,54 @@
+# Tries the measurement of the Kaggle notebook on a processor with a few recordings, so that an
+# error is found here and not on the GPU. The times say nothing about a GPU.
+name: Live preview check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/live_study.py"
+      - "src/polyglotspeech/eval/live.py"
+      - ".github/workflows/live-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Measure three recordings with every system
+        run: |
+          for system in cohere 320 560 1120; do
+            uv run --no-sync python scripts/live_study.py run ${{ matrix.language }} "$system" \
+              "report/${{ matrix.language }}-$system.jsonl" --limit 3
+          done
+
+      - name: Compare
+        run: uv run --no-sync python scripts/live_study.py compare report report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: live-check-${{ matrix.language }}
+          path: report/summary.json

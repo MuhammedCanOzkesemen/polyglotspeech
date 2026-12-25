@@ -154,6 +154,8 @@ class StreamingSession:
                 **self._caches,
             )
             self._caches = {"cache": output.cache, "padding_cache": output.padding_cache}
+            if self._model.device.type == "cuda":  # pragma: no cover (no GPU in CI)
+                torch.cuda.synchronize()  # otherwise the search would get the time of the network
             seconds["network"] = time.perf_counter() - begin
 
             begin = time.perf_counter()
