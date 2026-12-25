@@ -44,7 +44,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--accent); outline-
 #warnings { margin: .75rem 0 0; padding: .6rem .9rem; list-style: none; border-radius: .6rem; background: var(--note-paper); color: var(--note); }
 #warnings:empty { display: none; }
 textarea { width: 100%; margin: .75rem 0 .4rem; padding: .8rem; border: 1px solid var(--edge); border-radius: .6rem; background: var(--paper);
-  font-size: 1.15rem; resize: vertical; }
+  font-size: 1.15rem; resize: vertical; field-sizing: content; min-height: 6rem; max-height: 60vh; }
 .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .75rem; }
 .plain { padding: .5rem 1rem; border: 1px solid var(--edge); border-radius: .6rem; background: none; cursor: pointer; }
 .plain:hover { background: var(--paper); }
