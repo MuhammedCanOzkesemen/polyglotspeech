@@ -62,6 +62,8 @@ def processor() -> Any:
     )
 
 
+# It stops at the end of the sound and not at a length.
+@pytest.mark.filterwarnings("ignore:Using the model-agnostic default")
 @pytest.mark.parametrize("delay", DELAYS)
 def test_the_search_writes_what_transformers_writes(model: Any, processor: Any, delay: int) -> None:
     torch = pytest.importorskip("torch")
