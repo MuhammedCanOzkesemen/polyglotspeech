@@ -118,11 +118,11 @@ def encoded(audio: Audio) -> bytes:
 def run(code: str, microphone: str, output: Path) -> None:
     language = Language(code)
     settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
-    once = SileroDetector.load(replace(settings, confirm_below=0.0))
+    once = SileroDetector.load(settings)
     model = _load_transcriber("cpu", None, COHERE_MODELS["cohere-transcribe-2"], None, TRANSFORMERS)
     pipelines = {
         "reference": SpeechPipeline(model, once),
-        "twice": SpeechPipeline(model, SileroDetector.load(settings)),
+        "twice": SpeechPipeline(model, SileroDetector.load(replace(settings, confirm_below=0.98))),
         "check": SpeechPipeline(model, once, sound_check=SoundCheck.load()),
     }
     rows = []

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -113,10 +114,13 @@ def test_a_short_answer_has_to_be_checked() -> None:
     assert (result.text, result.warnings) == ("Evet.", (OutputWarning.SHORT_SPEECH,))
 
 
-def _short_sound(probability: float, *texts: str) -> tuple[Transcription, RecordingTranscriber]:
+def _short_sound(
+    probability: float, *texts: str, confirm_below: float = 0.98
+) -> tuple[Transcription, RecordingTranscriber]:
     detector = FixedDetector()
     detector._segments = [Segment(RATE, 2 * RATE, probability)]
-    detector.settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    detector.settings = replace(settings, confirm_below=confirm_below)
     transcriber = RecordingTranscriber(texts)
     return SpeechPipeline(transcriber, detector).transcribe(encode_wav(4.0), EN), transcriber
 
@@ -137,6 +141,13 @@ def test_an_unclear_answer_that_stays_the_same_is_kept() -> None:
 def test_a_clear_answer_is_transcribed_once() -> None:
     result, transcriber = _short_sound(0.99, "Yes.")
     assert result.text == "Yes."
+    assert len(transcriber.batches) == 1
+
+
+def test_without_the_option_unclear_speech_is_transcribed_once_and_shown() -> None:
+    preset = DETECTION_SETTINGS[DetectionMode.ANSWERS].confirm_below
+    result, transcriber = _short_sound(0.7, "Yes.", confirm_below=preset)
+    assert (result.text, result.warnings) == ("Yes.", (OutputWarning.SHORT_SPEECH,))
     assert len(transcriber.batches) == 1
 
 

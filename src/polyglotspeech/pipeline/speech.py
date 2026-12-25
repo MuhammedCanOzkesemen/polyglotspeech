@@ -36,8 +36,8 @@ class SpeechSettings:
     # word in a long quiet recording (docs/short-answers.md). Includes the padding.
     short_seconds: float = 0.0
     # Short speech that the detector is less sure of is transcribed a second time with more audio
-    # around it. Real words stay the same, and invented ones change (docs/silence.md). Not in
-    # Turkish: Whisper fills every recording up to 30 s, and invents the same text again.
+    # around it. Off in every mode: it loses short Polish answers (docs/sound-check.md). Not
+    # in Turkish: Whisper fills every recording up to 30 s, and invents the same text again.
     confirm_below: float = 0.0
     confirm_languages: tuple[Language, ...] = (Language.POLISH, Language.ENGLISH)
     confirm_padding_seconds: float = 0.3
@@ -64,7 +64,6 @@ DETECTION_SETTINGS = {
         whole_recording=True,
         min_speech_seconds=0.1,
         short_seconds=1.5,
-        confirm_below=0.98,
     ),
 }
 

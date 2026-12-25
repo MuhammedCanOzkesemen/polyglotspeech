@@ -62,8 +62,8 @@ class SpeechPipeline:
         limits: AudioLimits = DEFAULT_LIMITS,
         sound_check: SoundJudge | None = None,
     ) -> None:
-        """``sound_check`` judges short speech before the model hears it, in the languages that
-        otherwise transcribe unclear speech twice, and instead of that."""
+        """``sound_check`` judges short speech before the model hears it, in
+        `SpeechSettings.confirm_languages`. It replaces a second transcription."""
         self._recognizer = recognizer
         self._detector = detector
         self._limits = limits

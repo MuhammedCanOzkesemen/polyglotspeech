@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import numpy.typing as npt
 import pytest
@@ -153,10 +155,12 @@ def test_only_short_and_unclear_speech_is_confirmed(
     seconds: float, probability: float, expected: bool
 ) -> None:
     pieces = [Piece(0, round(seconds * RATE), seconds, probability)]
-    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    settings = replace(DETECTION_SETTINGS[DetectionMode.ANSWERS], confirm_below=0.98)
     assert needs_confirmation(pieces, settings, Language.POLISH) is expected
     assert not needs_confirmation(pieces, settings, Language.TURKISH)
     assert not needs_confirmation(pieces, SpeechSettings(), Language.POLISH)
+    for unchanged in DETECTION_SETTINGS.values():
+        assert not needs_confirmation(pieces, unchanged, Language.POLISH)
     assert not needs_confirmation([], settings, Language.POLISH)
 
 
