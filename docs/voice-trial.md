@@ -60,7 +60,7 @@ recording after a start takes longer and is not in the table: 18 s of Turkish to
 
 **Correction:** the two Turkish rows come from different processors and hide the gain of 8 bits. On the same processor it is 1.7 to 2 times faster ([turkish-latency.md](turkish-latency.md)).
 
-- **Turkish is slow even for one word.** Bitig is a Whisper model, which always computes a window of 30 s. Eight bits save memory and little time. On a GPU this
+- **Turkish is slow even for one word.** Bitig is a Whisper model, which always computes a window of 30 s. On a GPU this
   is no problem ([engine comparison](engine-comparison.md)).
 - The memory is the peak of the process and contains file pages that the system can take back. If the product is stopped for lack of memory, the 8-bit formats are
   the way out. They stay an option: 12 recordings do not show that they are equally accurate.

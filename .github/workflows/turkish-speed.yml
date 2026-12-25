@@ -4,7 +4,9 @@ name: Turkish speed study
 
 on:
   workflow_dispatch:
+  # Not on every push: it takes 25 minutes.
   pull_request:
+    types: [opened, reopened, ready_for_review]
     paths:
       - "scripts/turkish_speed_study.py"
       - ".github/workflows/turkish-speed.yml"
