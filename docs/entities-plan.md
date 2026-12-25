@@ -1,4 +1,4 @@
-# Names, places and dates in spoken Polish: architecture and plan
+# Names, places and dates in spoken Polish and English: architecture and plan
 
 Status: **plan. No code, no new dependency, nothing connected to the product.** It starts after the Polish microphone test and the decision about fine-tuning.
 
@@ -49,7 +49,8 @@ class EntityTagger(Protocol):
 
 - The speakers are divided once: one half to choose labels and thresholds, the other half for the reported numbers. That leaves about 30 organisations, **too few for a conclusion about this kind**.
 - Marks of other kinds can contain names ("muzyka santany" is a list, `artist_name` is a singer). A find inside such a mark counts neither as right nor as wrong.
-- There is no English part. English comes later, with other data, only if Polish is useful.
+
+**English is evaluated separately**, with [SLURP](https://github.com/pswietojanski/slurp): commands of the same kind (Speech-MASSIVE goes back to it), spoken by people and recorded close and far from the microphone, with marked entities. Texts CC BY 4.0, sound CC BY-NC 4.0, so it is used to evaluate and never to train. Development part only. The sound is a download of about 6 GB from Zenodo.
 
 ## 4. The trap: small letters
 
@@ -80,18 +81,32 @@ Not used: spaCy for Polish (GPL 3.0) and Stanza for Polish (trained on data that
 3. One run on the second half: precision, recall and F1 for each kind on A, B and C, with 95% intervals over speakers; time and memory.
 4. Every entity that is found on A and lost on B is put in one class by a script: a word is wrong, only the ending is wrong, a word is missing, number format, other.
 
-**Decision, fixed now:**
+**Decision, fixed now, for Polish and English each for itself.** One language can pass while the other does not, and no average of both is reported:
 
 | Result | Consequence |
 |---|---|
-| F1 on C at least 0.70 for persons, places and dates together, and its interval above the word list | connect it as an option, in its own pull request |
+| F1 on C at least 0.70 for persons, places and dates together, and its interval above the word list | connect it as an option **for this language**, in its own pull request. 0.70 is the entry limit agreed on 25 December, not the goal |
 | Below that | publish the result, connect nothing |
-| At least a quarter of the entities is lost by recognition errors | a decoder that prefers given names becomes the next topic (section 4 of the native audio plan) |
+| At least a quarter of the entities is lost by recognition errors | a search that prefers given names becomes the next topic, first in Python (section 7) |
 | Persons or places clearly below dates on B | names get their own number in the evaluation of the fine-tuning |
 
 0.70 is a judgement, not taken from a source: with fewer than seven of ten right, marks in the page annoy more than they help.
 
-## 7. Work
+## 7. Names that the recogniser should know: Python first
+
+Decided on 25 December: the idea is evaluated in Python before any C++ is written. The search of Cohere in `transformers` allows a bonus for the word pieces of given names at every step, so no new search is needed for the first answer.
+
+| Question | Measured by |
+|---|---|
+| Does it help? | names right, on recordings that contain a name of the list; lists of 10, 100 and 1,000 names, most of them not spoken |
+| Does it harm? | WER of the same recordings without the list, and names written although nobody said them |
+| What does it cost? | extra time per sentence, median and 99% |
+
+**Fixed limits, each language for itself:** at least a third of the lost names comes back with 100 names in the list, at most 0.5% of the recordings get a name that nobody said, and the WER is not worse by more than 0.1 points. The bonus is chosen on the first half of the speakers.
+
+**C++ follows only if** this works *and* the Python version adds more than 10% to the time of a sentence. Otherwise Python stays.
+
+## 8. Work
 
 | Step | Time |
 |---|---|
@@ -99,5 +114,6 @@ Not used: spaCy for Polish (GPL 3.0) and Stanza for Polish (trained on data that
 | Both taggers behind the interface, comparison, workflow | 1 to 2 h |
 | Result and decision | about 1 h |
 | Page, only after a positive decision | 1 h |
+| Names in the search, Python only (section 7) | 2 to 3 h, about 1 h on a free GPU |
 
 *Estimates.* The reader for the data already exists on the streaming branch (`data/commands.py`), so this work starts after that branch is merged. Word classes and keywords stay out until this result is known.
