@@ -1,0 +1,332 @@
+{
+ "cut": {
+  "clips": 10,
+  "right": 6,
+  "rows": [
+   {
+    "word": "yok",
+    "text": "Çok.",
+    "right": false,
+    "confidence": 0.6432360662218338
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.896776129073059
+   },
+   {
+    "word": "yok",
+    "text": "Altyazı M.K.",
+    "right": false,
+    "confidence": 0.9281334350985824
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8445897229510596
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.8789624848815089
+   },
+   {
+    "word": "yok",
+    "text": "Çok.",
+    "right": false,
+    "confidence": 0.539270758957054
+   },
+   {
+    "word": "yok",
+    "text": "Çok",
+    "right": false,
+    "confidence": 0.32068996484810036
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.7695134053409912
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.8664967872694742
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.8425704272800685
+   }
+  ]
+ },
+ "pause 0.3 s": {
+  "clips": 10,
+  "right": 7,
+  "rows": [
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8036955204037005
+   },
+   {
+    "word": "yok",
+    "text": "Çok.",
+    "right": false,
+    "confidence": 0.7202977089902436
+   },
+   {
+    "word": "yok",
+    "text": "Hoşçakalın.",
+    "right": false,
+    "confidence": 0.8659477495270735
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8053673814807636
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8584818005689397
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.6725189302584168
+   },
+   {
+    "word": "yok",
+    "text": "Oku.",
+    "right": false,
+    "confidence": 0.5695901670977741
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.7359360778513101
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.7227062087188477
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.6899415277813935
+   }
+  ]
+ },
+ "pause 1 s": {
+  "clips": 10,
+  "right": 7,
+  "rows": [
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.9165536466464593
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.7452866865260601
+   },
+   {
+    "word": "yok",
+    "text": "Altyazı M.K.",
+    "right": false,
+    "confidence": 0.9081117246702766
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.9084166229191144
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.791353854338588
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8462584102391237
+   },
+   {
+    "word": "yok",
+    "text": "Teşekkür ederim.",
+    "right": false,
+    "confidence": 0.6721172570725437
+   },
+   {
+    "word": "yok",
+    "text": "Çok",
+    "right": false,
+    "confidence": 0.5444766704163735
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.6651695860022048
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.9153359696497447
+   }
+  ]
+ },
+ "pause 5 s": {
+  "clips": 10,
+  "right": 8,
+  "rows": [
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.7972373245267406
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8746113482086787
+   },
+   {
+    "word": "yok",
+    "text": "abone ol",
+    "right": false,
+    "confidence": 0.7046194491267277
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.9278182814894924
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.6429576257811566
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8392241943425561
+   },
+   {
+    "word": "yok",
+    "text": "Oku.",
+    "right": false,
+    "confidence": 0.5152323414519084
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.7061903157043513
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.598158895081766
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8727383125236913
+   }
+  ]
+ },
+ "only the speech": {
+  "clips": 10,
+  "right": 7,
+  "rows": [
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.7746102700263767
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.7784275307984263
+   },
+   {
+    "word": "yok",
+    "text": "-",
+    "right": false,
+    "confidence": null
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8413472601025698
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.70673806365723
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.8465533056690318
+   },
+   {
+    "word": "yok",
+    "text": "Oku.",
+    "right": false,
+    "confidence": 0.5567480601952384
+   },
+   {
+    "word": "yok",
+    "text": "Çok",
+    "right": false,
+    "confidence": 0.48919390327463064
+   },
+   {
+    "word": "yok",
+    "text": "yok.",
+    "right": true,
+    "confidence": 0.7337999654923524
+   },
+   {
+    "word": "yok",
+    "text": "Yok.",
+    "right": true,
+    "confidence": 0.6567370891566781
+   }
+  ]
+ }
+}

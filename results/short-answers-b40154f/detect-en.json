@@ -1,0 +1,258 @@
+{
+ "cut": {
+  "clips": 357,
+  "median_seconds": 0.3865625,
+  "words_open_today": {
+   "yes": [
+    140,
+    150
+   ],
+   "right": [
+    97,
+    150
+   ],
+   "okay": [
+    55,
+    57
+   ]
+  },
+  "settings": [
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 292
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 355
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 357
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 292
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 356
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 357
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 292
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 356
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 357
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 308
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 355
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 320
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 348
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 356
+   }
+  ]
+ },
+ "waiting": {
+  "clips": 357,
+  "median_seconds": 0.3865625,
+  "words_open_today": {
+   "yes": [
+    146,
+    150
+   ],
+   "right": [
+    117,
+    150
+   ],
+   "okay": [
+    56,
+    57
+   ]
+  },
+  "settings": [
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 319
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 354
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 356
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 329
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 355
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 356
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 344
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 356
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 321
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 354
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 355
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 324
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 354
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 344
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 356
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 357
+   }
+  ]
+ }
+}

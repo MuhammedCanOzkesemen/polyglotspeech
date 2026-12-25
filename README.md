@@ -249,6 +249,7 @@ blocked, while `python -m <tool>` runs the same code.
 - [docs/engine-comparison.md](docs/engine-comparison.md) — engines, waiting time and the Turkish model
 - [docs/robustness-plan.md](docs/robustness-plan.md) — tests in difficult conditions and their rules
 - [docs/voice-detection.md](docs/voice-detection.md) — why speech was lost, and how the solution is confirmed
+- [docs/short-answers.md](docs/short-answers.md) — why short answers disappeared, and the rule that keeps them
 - [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) — diagnosis of E1 without training
 - [docs/e3-data-review.md](docs/e3-data-review.md) — quality, licence and speakers of VoxPopuli
 - [AGENTS.md](AGENTS.md) — rules for AI-assisted development in this repository

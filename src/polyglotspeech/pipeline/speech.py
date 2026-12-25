@@ -31,6 +31,9 @@ class SpeechSettings:
     level_dbfs: float | None = None
     # Give the model the whole recording if it contains speech and fits into one piece.
     whole_recording: bool = False
+    # With less speech than this, the model gets only the speech. Cohere writes nothing for a single
+    # word in a long quiet recording (docs/short-answers.md). Includes the padding.
+    short_seconds: float = 0.0
 
 
 DEFAULT_SETTINGS = SpeechSettings()
@@ -42,12 +45,16 @@ class DetectionMode(StrEnum):
     TRIM = "trim"  # as measured in experiment C1
     LEVELED = "leveled"  # the same at a fixed loudness
     GATE = "gate"  # only decides whether somebody speaks, and removes nothing
+    ANSWERS = "answers"  # the gate, which also hears short answers and cuts them out
 
 
 DETECTION_SETTINGS = {
     DetectionMode.TRIM: DEFAULT_SETTINGS,
     DetectionMode.LEVELED: SpeechSettings(level_dbfs=-20.0),
     DetectionMode.GATE: SpeechSettings(level_dbfs=-20.0, whole_recording=True),
+    DetectionMode.ANSWERS: SpeechSettings(
+        level_dbfs=-20.0, whole_recording=True, min_speech_seconds=0.1, short_seconds=1.5
+    ),
 }
 
 
@@ -140,8 +147,9 @@ def find_speech(detector: SpeechDetector, audio: npt.NDArray[np.float32]) -> lis
     settings = detector.settings
     pieces = join_segments(detector.detect(audio), settings)
     fits = audio.size <= settings.max_piece_seconds * WHISPER_SAMPLE_RATE
-    if pieces and settings.whole_recording and fits:
-        return [Piece(0, audio.size, sum(piece.speech_seconds for piece in pieces))]
+    speech = sum(piece.speech_seconds for piece in pieces)
+    if pieces and settings.whole_recording and fits and speech >= settings.short_seconds:
+        return [Piece(0, audio.size, speech)]
     return pieces
 
 

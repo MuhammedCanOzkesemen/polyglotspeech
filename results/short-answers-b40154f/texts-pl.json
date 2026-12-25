@@ -1,0 +1,1232 @@
+{
+ "cut": {
+  "clips": 40,
+  "right": 32,
+  "rows": [
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9765586853027344
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.6755013465881348
+   },
+   {
+    "word": "tak",
+    "text": "Tak?",
+    "right": true,
+    "confidence": 0.9319345951080322
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.7120947241783142
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.7474828958511353
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9165963530540466
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9921846985816956
+   },
+   {
+    "word": "tak",
+    "text": "Pamiętam.",
+    "right": false,
+    "confidence": 0.7327797412872314
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9915948510169983
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8301310539245605
+   },
+   {
+    "word": "nie",
+    "text": "Nie wiem.",
+    "right": false,
+    "confidence": 0.8112703561782837
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.4827626049518585
+   },
+   {
+    "word": "nie",
+    "text": "Nie wiem.",
+    "right": false,
+    "confidence": 0.663741946220398
+   },
+   {
+    "word": "nie",
+    "text": "Tak.",
+    "right": false,
+    "confidence": 0.732029914855957
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9034212231636047
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.40883976221084595
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.7395665645599365
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.6487652659416199
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.6994670629501343
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9923316836357117
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze?",
+    "right": true,
+    "confidence": 0.8721030354499817
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9956482648849487
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9901310801506042
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9908638000488281
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9831534624099731
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9970621466636658
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze?",
+    "right": true,
+    "confidence": 0.7842329144477844
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobra.",
+    "right": false,
+    "confidence": 0.8885073065757751
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9962306022644043
+   },
+   {
+    "word": "dobrze",
+    "text": "Proszę.",
+    "right": false,
+    "confidence": 0.606164813041687
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9992145895957947
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9923736453056335
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9996081590652466
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9980793595314026
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9628053903579712
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9988390803337097
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9262953400611877
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9764068722724915
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9744452238082886
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9921280145645142
+   }
+  ]
+ },
+ "pause 0.3 s": {
+  "clips": 40,
+  "right": 32,
+  "rows": [
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8451772332191467
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9929131269454956
+   },
+   {
+    "word": "tak",
+    "text": "Tak?",
+    "right": true,
+    "confidence": 0.8737868666648865
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.5533736944198608
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9083486199378967
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8890946507453918
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8554596900939941
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9375196695327759
+   },
+   {
+    "word": "tak",
+    "text": "– Tak.",
+    "right": true,
+    "confidence": 0.7661829590797424
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8455707430839539
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9173973202705383
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.946792483329773
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.7004966735839844
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.45973023772239685
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9574230909347534
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9998502731323242
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.7327581644058228
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.3788487911224365
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.7542005181312561
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9736394882202148
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze?",
+    "right": true,
+    "confidence": 0.8521935343742371
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.841153085231781
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.9163550734519958
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.859166145324707
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.948464035987854
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.8189402222633362
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobry.",
+    "right": false,
+    "confidence": 0.7208415269851685
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobra.",
+    "right": false,
+    "confidence": 0.86308753490448
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9788035750389099
+   },
+   {
+    "word": "dobrze",
+    "text": "„Tomcz”.",
+    "right": false,
+    "confidence": 0.5082814693450928
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.932707667350769
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.903877317905426
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9921444654464722
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.87818443775177
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9174594879150391
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.7495079636573792
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.9065750241279602
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9277507066726685
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.8694102168083191
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9207621216773987
+   }
+  ]
+ },
+ "pause 1 s": {
+  "clips": 40,
+  "right": 20,
+  "rows": [
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.7707017660140991
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999755024909973
+   },
+   {
+    "word": "tak",
+    "text": "Tak?",
+    "right": true,
+    "confidence": 0.8626431226730347
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8056284189224243
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9998354911804199
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9244234561920166
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8621360063552856
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9935471415519714
+   },
+   {
+    "word": "tak",
+    "text": "„Tak.”",
+    "right": true,
+    "confidence": 0.8022608160972595
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9986606240272522
+   },
+   {
+    "word": "nie",
+    "text": "Nie wiem.",
+    "right": false,
+    "confidence": 0.7629233002662659
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9996867179870605
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9998559951782227
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.999972403049469
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9229450821876526
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999890923500061
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.7975881099700928
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9936559200286865
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.972731351852417
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.7193523645401001
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze?",
+    "right": true,
+    "confidence": 0.837256133556366
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.861153244972229
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.9299372434616089
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.8730880618095398
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.8591637015342712
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.9062060713768005
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8336344957351685
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobra.",
+    "right": false,
+    "confidence": 0.9396477937698364
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9313178658485413
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.7173520922660828
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.7777820825576782
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.9176981449127197
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9935824871063232
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.9188863635063171
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.8730607032775879
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.7750239372253418
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.8835057616233826
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.8241080641746521
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.8666722774505615
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.7850727438926697
+   }
+  ]
+ },
+ "pause 5 s": {
+  "clips": 40,
+  "right": 11,
+  "rows": [
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8013083338737488
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999879598617554
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.7749640345573425
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9942741990089417
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999035000801086
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9997541904449463
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9998578429222107
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.999859094619751
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9924164414405823
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999721646308899
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.998491108417511
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999827146530151
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999393820762634
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999924302101135
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9993845224380493
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9999868869781494
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9945563673973083
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9822219610214233
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9998285174369812
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9980106949806213
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9350669384002686
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9070267677307129
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9919732809066772
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9828264117240906
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9770681858062744
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9998307824134827
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9907968044281006
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9460979700088501
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9379125833511353
+   },
+   {
+    "word": "dobrze",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9978814721107483
+   },
+   {
+    "word": "dziękuję",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9600179195404053
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9462020993232727
+   },
+   {
+    "word": "dziękuję",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9925707578659058
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9811452627182007
+   },
+   {
+    "word": "dziękuję",
+    "text": "„Tym cudem.”",
+    "right": false,
+    "confidence": 0.570820689201355
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9903090000152588
+   },
+   {
+    "word": "dziękuję",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9443426728248596
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.7631160020828247
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9608817100524902
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9855191111564636
+   }
+  ]
+ },
+ "only the speech": {
+  "clips": 40,
+  "right": 32,
+  "rows": [
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8558332920074463
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.996632993221283
+   },
+   {
+    "word": "tak",
+    "text": "Tak?",
+    "right": true,
+    "confidence": 0.8539851307868958
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": 0.5818815231323242
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.787378191947937
+   },
+   {
+    "word": "tak",
+    "text": "-",
+    "right": false,
+    "confidence": null
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.9669583439826965
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.7690239548683167
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.7056520581245422
+   },
+   {
+    "word": "tak",
+    "text": "Tak.",
+    "right": true,
+    "confidence": 0.8321039080619812
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9164624214172363
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9543904662132263
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.6898807883262634
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": 0.42251303791999817
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9344183802604675
+   },
+   {
+    "word": "nie",
+    "text": "-",
+    "right": false,
+    "confidence": null
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.7997351884841919
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.31874915957450867
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.7612976431846619
+   },
+   {
+    "word": "nie",
+    "text": "Nie.",
+    "right": true,
+    "confidence": 0.9769989848136902
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze?",
+    "right": true,
+    "confidence": 0.8159462213516235
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9095517992973328
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.9121683239936829
+   },
+   {
+    "word": "dobrze",
+    "text": "– Dobrze.",
+    "right": true,
+    "confidence": 0.8633742928504944
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9405953884124756
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.8573294878005981
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobry.",
+    "right": false,
+    "confidence": 0.7390514016151428
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobra.",
+    "right": false,
+    "confidence": 0.8968326449394226
+   },
+   {
+    "word": "dobrze",
+    "text": "Dobrze.",
+    "right": true,
+    "confidence": 0.9779027104377747
+   },
+   {
+    "word": "dobrze",
+    "text": "„Tomcz”.",
+    "right": false,
+    "confidence": 0.5067043900489807
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.7798321843147278
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.9263584017753601
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9796972274780273
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.9320996999740601
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.8845399618148804
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.856931209564209
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję",
+    "right": true,
+    "confidence": 0.8909080028533936
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9673627018928528
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.8388186693191528
+   },
+   {
+    "word": "dziękuję",
+    "text": "Dziękuję.",
+    "right": true,
+    "confidence": 0.9074046611785889
+   }
+  ]
+ }
+}
