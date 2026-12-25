@@ -1,0 +1,56 @@
+# Which settings of the voice detection keep short answers, and what the models write for them.
+# Public data, no training, and a CPU is enough.
+name: Short answers study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/short_answers_study.py"
+      - ".github/workflows/short-answers.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: short-answers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [detect pl, detect tr, detect en, detect ami-table, detect edacc, detect sounds, texts pl, texts tr, texts en]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        if: startsWith(matrix.task, 'texts')
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Run the study
+        run: uv run --no-sync python scripts/short_answers_study.py ${{ matrix.task }} report/report.json
+
+      - name: Name the report
+        id: name
+        run: echo "name=$(echo '${{ matrix.task }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: short-answers-${{ steps.name.outputs.name }}
+          path: report
