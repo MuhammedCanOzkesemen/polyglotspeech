@@ -1,6 +1,6 @@
 # Phase 2: what to build next, and what not
 
-Status: **proposal; no step has been started.** Written on 25 December 2026. Numbers marked *estimate* have not been measured. Every training
+Status: **order approved on 25 December 2026; no step has been started.** After the Polish trial closes phase 1, only the streaming measurement may begin. Numbers marked *estimate* have not been measured. Every training
 run, merge, account or paid service needs its own approval.
 
 **Goal:** evidence for a speech recognition engineer role, first in Polish and English. Turkish is kept as it is.
@@ -55,14 +55,14 @@ phase 1 took 2 to 4 hours each. Reading and approving comes on top.
 
 | | Value for the role | Effort | Main risk | Effect on the architecture | Assessment |
 |---|---|---|---|---|---|
-| **Streaming, Polish and English** | high | 4 to 8 h, 1 to 2 GPU h | Polish preview with one wrong word in six; two models in memory | new module and a WebSocket, off by default | **yes, second** |
-| **Polish fine-tuning of the streaming model** | **highest** | 4 to 6 h, 8 to 15 GPU h | memory of a T4; no gain outside the training domain | none: another set of weights | **yes, third, after a feasibility test** |
-| **Entities on spoken text** | high | 3 to 5 h, below 1 GPU h | errors of the ASR spoil names; inflection | one optional step after the text | **yes, fourth, small** |
-| Word classes and keywords | low to medium | 1 to 2 h after the entities | looks like a list of features | same step | only with the entities |
+| **Streaming, Polish and English** | high | 4 to 8 h, 1 to 2 GPU h | Polish preview with one wrong word in six; two models in memory | new module and a WebSocket, off by default | **yes, first** |
+| **Polish fine-tuning of the streaming model** | **highest** | 4 to 6 h, 8 to 15 GPU h | memory of a T4; no gain outside the training domain | none: another set of weights | **yes, after a feasibility test** |
+| **Entities on spoken text** | high | 3 to 5 h, below 1 GPU h | errors of the ASR spoil names; inflection | one optional step after the text | **yes, small** |
+| Word classes and keywords | low to medium | 1 to 2 h after the entities | looks like a list of features | same step | only if time is left |
 | **One benchmark table** | high | 2 to 3 h, 1 to 2 GPU h | times from different machines | none | **yes, runs along** |
 | **Page, documents, demo** | high | 3 to 5 h | free machines are slow | none | **yes, last** |
 | LoRA on Cohere or Whisper | low | 3 h, 4 to 7 GPU h | repeats E1 | none | no |
-| Own C++ engine | medium | 10 h or more | effort without a gain | second language to maintain | not in this phase |
+| **Own C++ module for live audio** | high | 5 to 7 h | the network takes most of the time, so little is gained in total | optional package, Python version stays | **yes, after the measurement** ([plan](native-audio-plan.md)) |
 
 ## 4. Why E1 did not generalise, and what changes
 
@@ -75,10 +75,21 @@ it moved too far. It had seen 1,446 different sentences of one type.
 | Learning rate | 3e-4 | at most a tenth of it |
 | Strength | alpha / r = 2 | at most 0.5, or averaging with the original weights, fixed beforehand |
 | Choice of the checkpoint | WER of the domain of the training | mean over the domains; a loss in one domain stops the run |
+| Speakers | not separated, FLEURS publishes none | each speaker is in one set only: training, choice of the checkpoint, or decision |
 | Success | better on FLEURS and not worse on MLS | better on two domains, not worse on the third **that training never saw**; English and short words not worse |
 
-- **The third domain is needed.** The model card names MLS, FLEURS, VoxPopuli and Common Voice as training data of the original model. Its results on these sets
-  may be too good, so the decision needs other speech. Speech-MASSIVE (CC BY-NC-SA, evaluation only) is one candidate.
+- **The third domain is needed.** The model card names MLS, FLEURS, VoxPopuli and Common Voice as training data of the original model, so its results on these sets may be too
+  good, also for speakers that we hold back.
+- **Speakers, counted on 25 December 2026:**
+
+| Polish data | Speakers | Use |
+|---|---|---|
+| MLS, training part | **11, and one of them reads 64%** | training, with a limit per speaker |
+| VoxPopuli, training part | 107 | training and choice of the checkpoint, divided by speaker. Its own validation part shares 43 of 48 speakers with training and is not used as it is |
+| FLEURS | not published | training part for training, validation part only as a second opinion |
+| **Speech-MASSIVE, validation part** | **105, nearly all native** | **decision**: spoken commands, never used for training (CC BY-NC-SA). 120 of its 2,033 recordings were already used in pull request #27 and are left out |
+
+- Confidence intervals are drawn over speakers and not over sentences, where the speaker is known.
 - **The first step is a test of 15 minutes:** do forward, backward and one optimiser step fit in 16 GB? If not, only a part of the encoder is trained.
 
 ## 5. Language analysis
@@ -95,12 +106,15 @@ it moved too far. It had seen 1,446 different sentences of one type.
 | Step | Result | Continue if |
 |---|---|---|
 | **0. Finish phase 1** | open pull requests decided, Polish microphone test, product in `main` | the owner approves each merge |
-| **1. Measure streaming** | WER and CER at three delays, time to the first word, changes of the shown text, memory, real-time factor | faster than real time on the target machine |
-| **2. Live preview** | page shows grey text; the old way stays the default | final text identical to the reference |
+| **1. Measure streaming** | WER and CER at three delays, time to the first word, changes of the shown text, memory, real-time factor, **time per stage** | faster than real time on the target machine |
+| **2. C++ module and live preview** | page shows grey text; the old way stays the default | final text identical to the reference |
 | **3. Test, then train** | feasibility, then one run with a fixed rule | section 4 |
 | **4. Entities** | F1 on written text and on transcripts | a measured use |
 | **5. Presentation** | one results table, model card, short film, start with one command | |
 | **6. Final test, once** | the published numbers | everything else is frozen |
+| If time is left | word classes and keywords | |
+
+Steps 2 and 3 can overlap: a training run on Kaggle needs hours of waiting, not of work.
 
 If step 1 fails, steps 2 and 3 are dropped and nothing is lost but one measurement. If step 3 fails, the negative result is published with its cause, as E1 was.
 
@@ -111,5 +125,5 @@ no recordings of users are stored.
 
 - **Too many open pull requests.** They depend on each other, and visitors see none of it. This comes before every new feature.
 - **Live text on a free machine.** Two models need more memory and time than one. If the processor is too slow, the preview needs a GPU, and the demo shows it as a film.
-- **Licences:** OpenMDW asks to pass on the licence and the notices with the weights. The ready-made ONNX files of the model name no licence of their own.
-- **Breadth instead of depth.** One improvement that is proven counts more than five features. If time is short, language analysis is shortened first.
+- **Licences:** OpenMDW asks to pass on the licence and the notices with the weights. The ready-made ONNX files of the model name no licence, so the files of NVIDIA are used.
+- **Breadth instead of depth.** One improvement that is proven counts more than five features. If time is short, word classes and keywords are dropped first, then the second part of the C++ plan.
