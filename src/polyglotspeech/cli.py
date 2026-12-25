@@ -12,6 +12,8 @@ Usage examples::
     polyglotspeech nonspeech --model medium --output nonspeech.json
     polyglotspeech memory --route pl=cohere-transcribe-2 --route tr=large-v3 --output mem.json
     polyglotspeech eval --model cohere-transcribe-2 --lang en --split validation --output-dir r/en
+    polyglotspeech eval --lang tr --split validation --condition noise-5 room --output-dir r/tr
+    polyglotspeech judge --baseline a/noise-5 a/room --candidate b/noise-5 b/room --output j.json
     polyglotspeech train --config configs/e1_lora_pl.toml --output-dir runs/e1
 """
 
@@ -24,17 +26,20 @@ import logging
 import re
 import sys
 import time
-from collections.abc import Callable, Iterable, Sequence
-from dataclasses import asdict, dataclass
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from dataclasses import asdict, dataclass, replace
 from itertools import islice
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from polyglotspeech import __version__
 from polyglotspeech.asr.cohere import COHERE_LANGUAGES, COHERE_MODELS, CohereTranscriber
 from polyglotspeech.asr.engines import (
+    CTRANSLATE2,
+    ENGINE_FILES,
     ENGINES,
     TRANSFORMERS,
+    CTranslate2Transcriber,
     has_files,
     load_engine,
 )
@@ -48,28 +53,40 @@ from polyglotspeech.asr.whisper import (
     WHISPER_SAMPLE_RATE,
     AdapterSpec,
     ModelSpec,
+    Recognizer,
     Transcriber,
     WhisperTranscriber,
 )
 from polyglotspeech.data import (
+    AMI_HEADSET,
+    AMI_TABLE,
+    EDACC,
     FLEURS_REPO_ID,
     FLEURS_REVISION,
     MEDIASPEECH_REPO_ID,
     MEDIASPEECH_REVISION,
     MLS_REPO_ID,
     MLS_REVISION,
+    SPOKEN_WORDS,
+    ConversationSet,
     FleursFormatError,
     Split,
     compute_split_stats,
+    download_conversations,
     download_mediaspeech,
     download_mls_dev,
     download_split,
+    iter_conversation_samples,
     iter_mediaspeech_samples,
     iter_mls_samples,
     iter_samples,
+    load_acoustics,
 )
 from polyglotspeech.languages import Language, get_spec, parse_language
 from polyglotspeech.text import NORMALIZER_VERSION
+
+if TYPE_CHECKING:
+    from polyglotspeech.eval.run import RunConfig, Sample
 
 EXIT_OK = 0
 EXIT_USAGE_ERROR = 2
@@ -88,6 +105,18 @@ class ExtraDataset:
     repo_id: str
     revision: str
     samples: Callable[[int | None], Iterable[Any]]
+    conditions: bool = False  # whether noise and rooms may be added
+    word_replacements: Mapping[str, str] | None = None
+
+
+def _conversations(source: ConversationSet) -> ExtraDataset:
+    return ExtraDataset(
+        Language.ENGLISH,
+        source.repo_id,
+        source.revision,
+        lambda limit: iter_conversation_samples(source, download_conversations(source), limit),
+        word_replacements=SPOKEN_WORDS,
+    )
 
 
 _EXTRA_DATASETS = {
@@ -102,7 +131,11 @@ _EXTRA_DATASETS = {
         MEDIASPEECH_REPO_ID,
         MEDIASPEECH_REVISION,
         lambda limit: iter_mediaspeech_samples(download_mediaspeech(), limit=limit),
+        conditions=True,
     ),
+    "ami-headset": _conversations(AMI_HEADSET),
+    "ami-table": _conversations(AMI_TABLE),
+    "edacc": _conversations(EDACC),
 }
 
 logger = logging.getLogger(__name__)
@@ -121,6 +154,10 @@ class Choice:
 
     def __str__(self) -> str:
         return self.name if self.engine == TRANSFORMERS else f"{self.name}@{self.engine}"
+
+
+# The names in polyglotspeech.eval.conditions, which is imported only when needed.
+_CONDITIONS = ("clean", "noise-10", "noise-5", "noise-0", "room", "room-noise-10")
 
 
 def _positive_int(value: str) -> int:
@@ -288,9 +325,27 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_language_and_split(evaluation)
     evaluation.add_argument(
         "--dataset",
-        choices=("fleurs", "mls", "mediaspeech"),
+        choices=("fleurs", *_EXTRA_DATASETS),
         default="fleurs",
-        help="out-of-domain checks, validation only: mls is Polish, mediaspeech Turkish",
+        help="validation only: mls is Polish, mediaspeech Turkish, the others English",
+    )
+    evaluation.add_argument(
+        "--condition",
+        choices=_CONDITIONS,
+        nargs="+",
+        default=None,
+        help="add real noise (dB) or a room; one run per condition in a subdirectory "
+        "(FLEURS validation and mediaspeech)",
+    )
+    evaluation.add_argument(
+        "--confidence",
+        action="store_true",
+        help="record how sure the model was of every text, if its engine reports it",
+    )
+    evaluation.add_argument(
+        "--voice-detection",
+        action="store_true",
+        help="give the model only the detected speech, as the pipeline does (needs [asr])",
     )
     evaluation.add_argument(
         "--babble-snr",
@@ -336,6 +391,41 @@ def _build_parser() -> argparse.ArgumentParser:
         help="fail, instead of printing a note, if GPU, package versions, code or batch differ",
     )
 
+    judge = commands.add_parser(
+        "judge", help="apply the rule for difficult conditions to one or several pairs of runs"
+    )
+    judge.add_argument("--baseline", type=Path, nargs="+", required=True, metavar="DIR")
+    judge.add_argument("--candidate", type=Path, nargs="+", required=True, metavar="DIR")
+    judge.add_argument(
+        "--clean",
+        action="store_true",
+        help="clean speech: a limit of 0.5 instead of 2 points, on the standard WER",
+    )
+    judge.add_argument("--output", type=Path, required=True, metavar="FILE")
+
+    confidence = commands.add_parser(
+        "confidence", help="test whether a confidence finds bad texts that other checks miss"
+    )
+    confidence.add_argument("--runs", type=Path, nargs="+", required=True, metavar="DIR")
+    confidence.add_argument("--output", type=Path, required=True, metavar="FILE")
+
+    detection = commands.add_parser(
+        "detect-language",
+        help="test whether language detection notices a wrongly selected language (needs [asr])",
+    )
+    _add_language(detection)
+    detection.add_argument(
+        "--model",
+        choices=[name for name, model in MODELS.items() if model in ENGINE_FILES[CTRANSLATE2]],
+        default="small",
+        help="Whisper model, run with CTranslate2 (default: small)",
+    )
+    detection.add_argument("--dataset", choices=("fleurs", *_EXTRA_DATASETS), default="fleurs")
+    detection.add_argument("--condition", choices=_CONDITIONS, nargs="+", default=["clean"])
+    detection.add_argument("--limit", type=_positive_int, default=None, metavar="N")
+    detection.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+    detection.add_argument("--output", type=Path, required=True, metavar="FILE")
+
     bench = commands.add_parser(
         "bench", help="measure transcription speed on FLEURS validation audio (needs [asr])"
     )
@@ -350,6 +440,14 @@ def _build_parser() -> argparse.ArgumentParser:
         "nonspeech", help="count text invented for silence and noise, per language (needs [asr])"
     )
     nonspeech.add_argument("--output", type=Path, required=True, metavar="FILE")
+    nonspeech.add_argument(
+        "--recorded", action="store_true", help="add 200 recorded noises and rooms"
+    )
+    nonspeech.add_argument(
+        "--voice-detection",
+        action="store_true",
+        help="give the model only the detected speech, as the pipeline does",
+    )
     _add_model_options(nonspeech)
 
     memory = commands.add_parser(
@@ -617,16 +715,39 @@ def _train(args: argparse.Namespace) -> int:
     return _run_training(config, args.output_dir, args.stop_after_step)
 
 
+def _speech_only(recognizer: Recognizer) -> Recognizer:
+    from polyglotspeech.pipeline import SileroDetector, SpeechOnly
+
+    return SpeechOnly(recognizer, SileroDetector.load())
+
+
+def _in_conditions(
+    samples: Iterable[Any], conditions: Sequence[str]
+) -> Iterator[tuple[str, Iterable[Any]]]:
+    """The same samples in every condition. The noises are downloaded only if needed."""
+    from polyglotspeech.eval.conditions import CLEAN, CONDITIONS, degrade
+
+    samples = list(samples)
+    library = load_acoustics() if set(conditions) != {CLEAN} else None
+    for name in conditions:
+        if library is None or name == CLEAN:
+            yield name, samples
+        else:
+            yield name, degrade(samples, CONDITIONS[name], library)
+
+
+def _conditions_allowed(args: argparse.Namespace) -> bool:
+    """Whether noise and rooms can be added to the chosen data. Prints why not."""
+    extra = _EXTRA_DATASETS.get(args.dataset)
+    if set(args.condition or ()) <= {"clean"} or (extra is None or extra.conditions):
+        return True
+    print("error: --condition supports FLEURS validation and mediaspeech", file=sys.stderr)
+    return False
+
+
 def _evaluate(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.robustness import add_babble
-    from polyglotspeech.eval.run import (
-        RunConfig,
-        Sample,
-        environment_info,
-        evaluate,
-        summarize,
-        write_run,
-    )
+    from polyglotspeech.eval.run import RunConfig
 
     if args.split is Split.TEST and not args.final_test:
         print(
@@ -645,6 +766,11 @@ def _evaluate(args: argparse.Namespace) -> int:
         return EXIT_USAGE_ERROR
     if args.babble_snr is not None and (extra or args.split is not Split.VALIDATION):
         print("error: --babble-snr supports only FLEURS validation", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if args.condition and (args.babble_snr is not None or args.split is not Split.VALIDATION):
+        print("error: --condition supports only validation, without --babble-snr", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if not _conditions_allowed(args):
         return EXIT_USAGE_ERROR
     if not _is_usable(Choice(args.model, args.engine), args.lang):
         return EXIT_USAGE_ERROR
@@ -672,7 +798,14 @@ def _evaluate(args: argparse.Namespace) -> int:
         precision=transcriber.precision,
         engine=args.engine,
         max_seconds=args.max_seconds,
+        voice_detection=args.voice_detection,
+        word_replacements=extra.word_replacements if extra else None,
     )
+    recognizer: Recognizer | None = None
+    if args.voice_detection:
+        recognizer = _speech_only(transcriber)
+    elif args.confidence:
+        recognizer = transcriber
     samples: Iterable[Sample]
     if extra:
         samples = extra.samples(args.limit)
@@ -684,19 +817,50 @@ def _evaluate(args: argparse.Namespace) -> int:
         samples = iter_samples(download_split(args.lang, args.split), args.lang, limit=args.limit)
     if args.max_seconds is not None:
         samples = (s for s in samples if s.duration_seconds <= args.max_seconds)
+    if not args.condition:
+        _write_evaluation(args.output_dir, transcriber, recognizer, config, samples)
+        return EXIT_OK
+    for name, changed in _in_conditions(samples, args.condition):
+        condition = None if name == "clean" else name
+        _write_evaluation(
+            args.output_dir / name,
+            transcriber,
+            recognizer,
+            replace(config, condition=condition),
+            changed,
+        )
+    return EXIT_OK
+
+
+def _write_evaluation(
+    output_dir: Path,
+    transcriber: Transcriber,
+    recognizer: Recognizer | None,
+    config: RunConfig,
+    samples: Iterable[Sample],
+) -> None:
+    from polyglotspeech.eval.run import environment_info, evaluate, summarize, write_run
 
     started = time.perf_counter()
-    results = list(evaluate(transcriber, samples, args.lang, args.batch_size))
+    results = list(
+        evaluate(
+            transcriber,
+            samples,
+            config.language,
+            config.batch_size,
+            recognizer,
+            config.word_replacements,
+        )
+    )
     elapsed = time.perf_counter() - started
-
     environment = environment_info(transcriber.device, _device_name(transcriber.device))
-    summary_path = write_run(args.output_dir, config, environment, results, elapsed)
+    summary_path = write_run(output_dir, config, environment, results, elapsed)
     metrics = summarize(results)
+    name = get_spec(config.language).display_name
     print(
-        f"{get_spec(args.lang).display_name} / {args.split.value}: {len(results)} utterances, "
+        f"{name} / {config.condition or config.split.value}: {len(results)} utterances, "
         f"WER {metrics['wer']:.2%}, CER {metrics['cer']:.2%} ({elapsed:.0f} s) -> {summary_path}"
     )
-    return EXIT_OK
 
 
 def _write_json(path: Path, content: dict[str, Any]) -> None:
@@ -764,6 +928,109 @@ def _compare(args: argparse.Namespace) -> int:
         print(
             "note: audio over 30 s is handled differently, which concerns "
             f"{long_audio['recordings']} recordings"
+        )
+    return EXIT_OK
+
+
+def _judge(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval import robust_choice
+    from polyglotspeech.eval.compare import ComparisonError, load_run
+
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if len(args.baseline) != len(args.candidate):
+        print("error: give as many --candidate as --baseline runs", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    max_loss = robust_choice.MAX_LOSS_CLEAN if args.clean else robust_choice.MAX_LOSS_DIFFICULT
+    try:
+        runs = {
+            baseline.name: (load_run(baseline), load_run(candidate))
+            for baseline, candidate in zip(args.baseline, args.candidate, strict=True)
+        }
+        if len(runs) != len(args.baseline):
+            raise ComparisonError("Two runs have the same directory name")
+        report = robust_choice.judge(runs, max_loss, capped=not args.clean)
+    except ComparisonError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    _write_json(args.output, report)
+    change = report["difference"]
+    low, high = change["interval_95"]
+    print(
+        f"{report['decided_on']}: difference {change['estimate'] * 100:+.2f} points "
+        f"(95% CI {low * 100:+.2f} to {high * 100:+.2f}), limit {max_loss * 100:g}: "
+        f"{report['verdict']}"
+    )
+    return EXIT_OK
+
+
+def _confidence(args: argparse.Namespace) -> int:
+    from polyglotspeech.eval.compare import ComparisonError, load_run
+    from polyglotspeech.eval.flags import confidence_value
+
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    try:
+        report = confidence_value([load_run(directory) for directory in args.runs])
+    except (ComparisonError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    _write_json(args.output, {"runs": [str(directory) for directory in args.runs], **report})
+    bad = report["bad_texts"]
+    print(
+        f"bad texts found: {bad['checks']:.0%} by checks, {bad['with_confidence']:.0%} with the "
+        f"confidence, of {bad['texts']}: {report['conclusion']}"
+    )
+    return EXIT_OK
+
+
+def _detect_language(args: argparse.Namespace) -> int:
+    from polyglotspeech.data.conversations import SHORT_SECONDS
+    from polyglotspeech.eval.language_check import check_language
+    from polyglotspeech.eval.run import environment_info
+
+    extra = _EXTRA_DATASETS.get(args.dataset)
+    if extra and args.lang is not extra.language:
+        print(
+            f"error: --dataset {args.dataset} supports only --lang {extra.language.value}",
+            file=sys.stderr,
+        )
+        return EXIT_USAGE_ERROR
+    if args.output.exists():
+        print(f"error: {args.output} already exists", file=sys.stderr)
+        return EXIT_USAGE_ERROR
+    if not _conditions_allowed(args):
+        return EXIT_USAGE_ERROR
+    detector = cast(
+        CTranslate2Transcriber,
+        _load_transcriber(args.device, None, MODELS[args.model], None, CTRANSLATE2),
+    )
+    recordings: Iterable[Any] = (
+        extra.samples(args.limit)
+        if extra
+        else iter_samples(download_split(args.lang, Split.VALIDATION), args.lang, limit=args.limit)
+    )
+    recordings = (s for s in recordings if s.duration_seconds >= SHORT_SECONDS)
+    conditions = {
+        name: check_language(
+            detector.language_probabilities, (sample.audio for sample in samples), args.lang
+        )
+        for name, samples in _in_conditions(recordings, args.condition)
+    }
+    report = {
+        "model": asdict(detector.model),
+        "dataset": args.dataset,
+        "conditions": conditions,
+        "environment": environment_info(detector.device, _device_name(detector.device)),
+    }
+    _write_json(args.output, report)
+    for name, result in conditions.items():
+        noticed = ", ".join(f"{key} {share:.1%}" for key, share in result["noticed"].items())
+        print(
+            f"{args.lang} {name}: false alarms {result['false_alarms']:.1%}; "
+            f"noticed when selected: {noticed}"
         )
     return EXIT_OK
 
@@ -964,7 +1231,11 @@ def _wrong_language(args: argparse.Namespace) -> int:
 
 
 def _nonspeech(args: argparse.Namespace) -> int:
-    from polyglotspeech.eval.robustness import non_speech_clips, transcribe_non_speech
+    from polyglotspeech.eval.robustness import (
+        non_speech_clips,
+        recorded_clips,
+        transcribe_non_speech,
+    )
     from polyglotspeech.eval.run import environment_info
 
     if args.output.exists():
@@ -976,8 +1247,11 @@ def _nonspeech(args: argparse.Namespace) -> int:
         args.device, args.adapter, MODELS[args.model], args.precision, args.engine
     )
     clips = non_speech_clips()
+    if args.recorded:
+        clips += recorded_clips(load_acoustics())
+    recognizer = _speech_only(transcriber) if args.voice_detection else transcriber
     languages = {
-        lang.value: transcribe_non_speech(transcriber, clips, lang)
+        lang.value: transcribe_non_speech(recognizer, clips, lang)
         for lang in _supported_languages(args.model)
     }
     device = transcriber.device
@@ -987,6 +1261,7 @@ def _nonspeech(args: argparse.Namespace) -> int:
         "decoding": asdict(transcriber.decoding),
         "precision": transcriber.precision,
         "engine": args.engine,
+        "voice_detection": args.voice_detection,
         "languages": languages,
         "environment": environment_info(device, _device_name(device)),
     }
@@ -1057,6 +1332,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _evaluate(args)
         if args.command == "compare":
             return _compare(args)
+        if args.command == "judge":
+            return _judge(args)
+        if args.command == "confidence":
+            return _confidence(args)
+        if args.command == "detect-language":
+            return _detect_language(args)
         if args.command == "bench":
             return _bench(args)
         if args.command == "nonspeech":

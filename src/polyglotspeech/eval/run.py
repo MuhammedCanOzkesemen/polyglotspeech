@@ -14,7 +14,7 @@ import json
 import platform
 import shutil
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import asdict, dataclass
 from importlib import metadata
 from itertools import batched
@@ -24,13 +24,16 @@ from typing import Any, Protocol
 import numpy as np
 import numpy.typing as npt
 
+from polyglotspeech.asr.confidence import Hypothesis
 from polyglotspeech.asr.whisper import (
     AdapterSpec,
     DecodingConfig,
     ModelSpec,
+    Recognizer,
     Transcriber,
     is_long_form,
 )
+from polyglotspeech.data.conversations import replace_words
 from polyglotspeech.data.fleurs import FLEURS_REPO_ID, Split
 from polyglotspeech.eval.metrics import ErrorCounts, char_errors, total, word_errors
 from polyglotspeech.languages import Language
@@ -97,6 +100,8 @@ class UtteranceResult:
     chars: ErrorCounts
     speaker_id: str | None = None
     position: int | None = None  # place in the speaker's reading order (MLS)
+    group: str | None = None  # the accent (EdAcc)
+    confidence: float | None = None  # if it was recorded and the engine reports one
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,6 +122,9 @@ class RunConfig:
     precision: str | None = None  # of the model's weights and arithmetic, e.g. fp16
     engine: str | None = None  # the software that runs the model
     max_seconds: int | None = None  # longer utterances were left out
+    condition: str | None = None  # noise and room added to the audio, if any
+    voice_detection: bool = False  # the model received only the detected speech
+    word_replacements: Mapping[str, str] | None = None  # applied to both texts before scoring
 
 
 def evaluate(
@@ -124,32 +132,55 @@ def evaluate(
     samples: Iterable[Sample],
     language: Language,
     batch_size: int,
+    recognizer: Recognizer | None = None,
+    word_replacements: Mapping[str, str] | None = None,
 ) -> Iterator[UtteranceResult]:
-    """Transcribe samples in batches and score each one against its reference."""
+    """Transcribe samples in batches and score each one against its reference.
+
+    Args:
+        transcriber: The model.
+        samples: What to transcribe.
+        language: The selected language.
+        batch_size: Recordings per call.
+        recognizer: Used instead of the model if given, to record confidences or to put voice
+            detection in front of it.
+        word_replacements: Whole words to replace in both normalised texts, or to remove.
+    """
+
+    def prepare(text: str) -> str:
+        normalized = normalize(text, language)
+        return replace_words(normalized, word_replacements) if word_replacements else normalized
+
     if batch_size <= 0:
         raise ValueError("batch_size must be a positive integer")
     for batch in batched(samples, batch_size):
-        hypotheses = transcriber.transcribe([sample.audio for sample in batch], language)
+        audios = [sample.audio for sample in batch]
+        if recognizer:
+            hypotheses = recognizer.recognize(audios, language)
+        else:
+            hypotheses = [Hypothesis(text) for text in transcriber.transcribe(audios, language)]
         if len(hypotheses) != len(batch):
             raise RuntimeError(
                 f"Transcriber returned {len(hypotheses)} texts for {len(batch)} utterances"
             )
         for sample, hypothesis in zip(batch, hypotheses, strict=True):
-            reference_normalized = normalize(sample.raw_transcription, language)
-            hypothesis_normalized = normalize(hypothesis, language)
+            reference_normalized = prepare(sample.raw_transcription)
+            hypothesis_normalized = prepare(hypothesis.text)
             yield UtteranceResult(
                 row_index=sample.row_index,
                 sample_id=sample.sample_id,
                 duration_seconds=sample.duration_seconds,
                 long_form=is_long_form(sample.audio),
                 reference=sample.raw_transcription,
-                hypothesis=hypothesis,
+                hypothesis=hypothesis.text,
                 reference_normalized=reference_normalized,
                 hypothesis_normalized=hypothesis_normalized,
                 words=word_errors(reference_normalized, hypothesis_normalized),
                 chars=char_errors(reference_normalized, hypothesis_normalized),
                 speaker_id=sample.speaker_id,
                 position=sample.position,
+                group=getattr(sample, "group", None),
+                confidence=hypothesis.confidence,
             )
 
 
@@ -227,6 +258,9 @@ def _config_dict(config: RunConfig) -> dict[str, Any]:
         "precision": config.precision,
         "engine": config.engine,
         "max_seconds": config.max_seconds,
+        "condition": config.condition,
+        "voice_detection": config.voice_detection,
+        "word_replacements": dict(config.word_replacements) if config.word_replacements else None,
     }
 
 

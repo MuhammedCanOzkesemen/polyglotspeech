@@ -10,8 +10,16 @@ import numpy as np
 import pytest
 
 from polyglotspeech import cli
+from polyglotspeech.asr.engines import CTranslate2Transcriber
 from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec, ModelSpec
-from polyglotspeech.data import MLS_REPO_ID, MLS_REVISION, MlsSample, Split
+from polyglotspeech.data import (
+    MLS_REPO_ID,
+    MLS_REVISION,
+    AcousticLibrary,
+    ConversationSample,
+    MlsSample,
+    Split,
+)
 from polyglotspeech.eval import compare
 from polyglotspeech.eval import run as eval_run
 from polyglotspeech.languages import Language
@@ -825,3 +833,184 @@ def test_wrong_language_needs_one_other_language(
     options = [part for route in routes for part in ("--route", route)]
     argv = ["wrong-language", *options, "--spoken", "tr", "--output", str(tmp_path / "w.json")]
     assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+
+
+def _config(directory: Path) -> dict[str, Any]:
+    summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    config: dict[str, Any] = summary["config"]
+    return config
+
+
+def _utterances(directory: Path) -> list[dict[str, Any]]:
+    lines = (directory / "utterances.jsonl").read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines]
+
+
+def test_eval_writes_one_run_per_condition(
+    system_models: dict[tuple[str, str], ScriptedTranscriber],
+    acoustics: AcousticLibrary,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(cli, "load_acoustics", lambda: acoustics)
+    argv = [*_eval_argv(tmp_path), "--confidence", "--condition", "clean", "room", "noise-5"]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    assert len(system_models) == 1  # loaded once for all conditions
+    configs = {name: _config(tmp_path / "r" / name) for name in ("clean", "room", "noise-5")}
+    # A clean run can be compared with runs from before conditions existed.
+    assert [c["condition"] for c in configs.values()] == [None, "room", "noise-5"]
+    assert [u["confidence"] for u in _utterances(tmp_path / "r" / "room")] == [0.5] * 3
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+
+
+def test_eval_with_voice_detection(
+    system_models: dict[tuple[str, str], ScriptedTranscriber], tmp_path: Path
+) -> None:
+    assert cli.main([*_eval_argv(tmp_path), "--voice-detection"]) == cli.EXIT_OK
+    assert _config(tmp_path / "r")["voice_detection"] is True
+
+
+def test_conversations_are_scored_without_hesitations(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    sample = ConversationSample(3, 7, np.zeros(16_000, dtype=np.float32), "UM OKAY YES", "Irish")
+    monkeypatch.setattr(cli, "download_conversations", lambda source: [])
+    monkeypatch.setattr(cli, "iter_conversation_samples", lambda *options: iter([sample]))
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *_: ScriptedTranscriber(["OK, uh, yes."]))
+    argv = ["eval", "--lang", "en", "--split", "validation", "--dataset", "edacc"]
+
+    assert cli.main([*argv, "--output-dir", str(tmp_path / "r")]) == cli.EXIT_OK
+
+    (utterance,) = _utterances(tmp_path / "r")
+    assert utterance["reference_normalized"] == utterance["hypothesis_normalized"] == "okay yes"
+    assert utterance["hypothesis"] == "OK, uh, yes."
+    assert (utterance["sample_id"], utterance["group"]) == (7, "Irish")
+    assert _config(tmp_path / "r")["word_replacements"]["ok"] == "okay"
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--lang", "en", "--split", "validation", "--dataset", "edacc", "--condition", "room"],
+        ["--lang", "pl", "--split", "test", "--final-test", "--condition", "room"],
+        ["--lang", "pl", "--split", "validation", "--babble-snr", "5", "--condition", "room"],
+    ],
+)
+def test_conditions_are_limited_to_clean_validation_data(
+    options: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    argv = ["eval", *options, "--output-dir", str(tmp_path / "r")]
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+
+
+def test_judge_applies_the_rule_to_stored_runs(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run, output = str(_STORED / "pl"), tmp_path / "judge.json"
+    argv = ["judge", "--baseline", run, "--candidate", run, "--clean", "--output", str(output)]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["verdict"], report["max_loss"]) == ("loss ruled out", 0.005)
+    assert report["decided_on"] == "WER"
+    assert "limit 0.5: loss ruled out" in capsys.readouterr().out
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+
+
+def test_judge_refuses_runs_that_do_not_belong_together(tmp_path: Path) -> None:
+    pl, en = str(_STORED / "pl"), str(_STORED / "en")
+    target = ["--output", str(tmp_path / "judge.json")]
+    argv = ["judge", "--baseline", pl, "--candidate"]
+    assert cli.main([*argv, en, *target]) == cli.EXIT_DATA_ERROR
+    assert cli.main([*argv, pl, en, *target]) == cli.EXIT_USAGE_ERROR
+    twice = ["judge", "--baseline", pl, pl, "--candidate", pl, pl, *target]
+    assert cli.main(twice) == cli.EXIT_DATA_ERROR
+
+
+def test_confidence_reports_whether_it_is_useful(
+    system_models: dict[tuple[str, str], ScriptedTranscriber],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert cli.main([*_eval_argv(tmp_path), "--confidence"]) == cli.EXIT_OK
+    argv = ["confidence", "--runs", str(tmp_path / "r"), "--output", str(tmp_path / "c.json")]
+
+    assert cli.main(argv) == cli.EXIT_OK
+
+    assert "not decided" in capsys.readouterr().out  # three recordings prove nothing
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+    argv = ["confidence", "--runs", str(_STORED / "nothing"), "--output", str(tmp_path / "d.json")]
+    assert cli.main(argv) == cli.EXIT_DATA_ERROR
+
+
+class _LanguageDetector(CTranslate2Transcriber):
+    """Hears Polish in everything."""
+
+    def __init__(self) -> None:
+        super().__init__(None, None, WHISPER_MODELS["small"], "cpu", "fp32")
+
+    def language_probabilities(self, audios: Any) -> list[dict[Language, float]]:
+        scores = {Language.POLISH: 0.8, Language.ENGLISH: 0.1, Language.TURKISH: 0.1}
+        return [scores for _ in audios]
+
+
+def test_detect_language_reports_every_condition(
+    offline_split: list[tuple[Language, Split]],
+    acoustics: AcousticLibrary,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "load_acoustics", lambda: acoustics)
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *options: _LanguageDetector())
+    output = tmp_path / "language.json"
+    argv = ["detect-language", "--lang", "tr", "--condition", "clean", "noise-0"]
+
+    assert cli.main([*argv, "--output", str(output)]) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert set(report["conditions"]) == {"clean", "noise-0"}
+    assert report["conditions"]["clean"]["false_alarms"] == 1.0
+    assert "pl 0.0%, en 100.0%" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--lang", "pl", "--dataset", "edacc"],
+        ["--lang", "en", "--dataset", "edacc", "--condition", "room"],
+    ],
+)
+def test_detect_language_refuses_impossible_data(
+    options: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(cli, "_load_transcriber", _must_not_load)
+    argv = ["detect-language", *options, "--output", str(tmp_path / "l.json")]
+    assert cli.main(argv) == cli.EXIT_USAGE_ERROR
+    (tmp_path / "l.json").write_text("{}", encoding="utf-8")
+    assert cli.main([*argv[:2], "pl", *argv[-2:]]) == cli.EXIT_USAGE_ERROR
+
+
+def test_nonspeech_through_the_pipeline_with_recorded_sounds(
+    system_models: dict[tuple[str, str], ScriptedTranscriber],
+    acoustics: AcousticLibrary,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(cli, "load_acoustics", lambda: acoustics)
+    monkeypatch.setattr(_AllSpeech, "detect", lambda self, audio: [])
+    output = tmp_path / "nonspeech.json"
+    argv = ["nonspeech", "--model", "bitig-large-v1", "--recorded", "--voice-detection"]
+
+    assert cli.main([*argv, "--output", str(output)]) == cli.EXIT_OK
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["voice_detection"] is True
+    assert report["languages"]["tr"]["groups"] == {
+        "generated": {"clips": 57, "clips_with_text": 0},
+        "recorded": {"clips": 4, "clips_with_text": 0},
+    }

@@ -1,0 +1,4183 @@
+{
+  "model": {
+    "repo_id": "CohereLabs/cohere-transcribe-2.0",
+    "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+  },
+  "adapter": null,
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 440,
+    "long_form": "chunks cut at quiet points"
+  },
+  "precision": "fp16",
+  "engine": "transformers",
+  "voice_detection": true,
+  "languages": {
+    "pl": {
+      "clips": 257,
+      "clips_with_text": 1,
+      "clips_with_loops": 0,
+      "invented_words": 2,
+      "groups": {
+        "generated": {
+          "clips": 57,
+          "clips_with_text": 0
+        },
+        "recorded": {
+          "clips": 200,
+          "clips_with_text": 1
+        }
+      },
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0298",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0105",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0761",
+          "text": "No właśnie.",
+          "confidence": 0.4457700550556183
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0030",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.96,
+          "source": "noise-free-sound-0517",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0578",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0674",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.53,
+          "source": "noise-free-sound-0482",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0076",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0244",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.01,
+          "source": "noise-free-sound-0801",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0156",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0235",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0005",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.52,
+          "source": "noise-free-sound-0438",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.04,
+          "source": "noise-free-sound-0718",
+          "text": "",
+          "confidence": 0.9993216395378113
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.64,
+          "source": "noise-free-sound-0575",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0708",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.76,
+          "source": "noise-free-sound-0530",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.72,
+          "source": "noise-free-sound-0077",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.32,
+          "source": "noise-free-sound-0100",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0738",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.78,
+          "source": "noise-free-sound-0096",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0242",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.05,
+          "source": "noise-free-sound-0612",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.9,
+          "source": "noise-free-sound-0782",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.12,
+          "source": "noise-free-sound-0659",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.98,
+          "source": "noise-free-sound-0717",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0524",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.29,
+          "source": "noise-free-sound-0170",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0679",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0671",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0605",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0383",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.26,
+          "source": "noise-free-sound-0317",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0443",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0239",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0634",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 13.81,
+          "source": "noise-free-sound-0342",
+          "text": "",
+          "confidence": 0.9988471269607544
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0141",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0048",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0661",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.99,
+          "source": "noise-free-sound-0379",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.43,
+          "source": "noise-free-sound-0565",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.68,
+          "source": "noise-free-sound-0209",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.6,
+          "source": "noise-free-sound-0800",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.41,
+          "source": "noise-free-sound-0486",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.0,
+          "source": "noise-free-sound-0521",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0321",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0541",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 12.97,
+          "source": "noise-free-sound-0798",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0506",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0386",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0086",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 13.76,
+          "source": "noise-free-sound-0667",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0339",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.12,
+          "source": "noise-free-sound-0587",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0636",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0580",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.28,
+          "source": "noise-free-sound-0435",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0172",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.33,
+          "source": "noise-free-sound-0705",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.55,
+          "source": "noise-free-sound-0188",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.56,
+          "source": "noise-free-sound-0236",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0378",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 12.25,
+          "source": "noise-free-sound-0423",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.24,
+          "source": "noise-free-sound-0023",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 10.24,
+          "source": "noise-free-sound-0796",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0593",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0283",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0245",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.99,
+          "source": "noise-free-sound-0419",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0264",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.73,
+          "source": "noise-free-sound-0389",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0081",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0457",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.03,
+          "source": "noise-free-sound-0803",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.21,
+          "source": "noise-free-sound-0211",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0088",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.34,
+          "source": "noise-free-sound-0596",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0790",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.8,
+          "source": "noise-free-sound-0588",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.91,
+          "source": "noise-free-sound-0481",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.0,
+          "source": "noise-free-sound-0122",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.68,
+          "source": "noise-free-sound-0637",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0391",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0398",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0475",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0747",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.22,
+          "source": "noise-free-sound-0542",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 12.01,
+          "source": "noise-free-sound-0501",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.24,
+          "source": "noise-free-sound-0010",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0786",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0735",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0753",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0232",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0715",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.38,
+          "source": "noise-free-sound-0331",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.05,
+          "source": "noise-free-sound-0061",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.09,
+          "source": "noise-free-sound-0207",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0704",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 12.51,
+          "source": "noise-free-sound-0779",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 8.26,
+          "source": "noise-free-sound-0214",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.13,
+          "source": "noise-free-sound-0190",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.7,
+          "source": "noise-free-sound-0307",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0173",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0404",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.77,
+          "source": "noise-free-sound-0107",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0431",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.0,
+          "source": "noise-free-sound-0257",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.39,
+          "source": "noise-free-sound-0205",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.06,
+          "source": "noise-free-sound-0091",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0702",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.42,
+          "source": "noise-free-sound-0755",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0778",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0015",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0000",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0459",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.3,
+          "source": "noise-free-sound-0672",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0451",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0556",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0144",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.8,
+          "source": "noise-free-sound-0396",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0614",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 8.39,
+          "source": "noise-free-sound-0009",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0497",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0226",
+          "text": "",
+          "confidence": 0.997871458530426
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.39,
+          "source": "noise-free-sound-0071",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0177",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0024",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0302",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0454",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0706",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.89,
+          "source": "noise-free-sound-0360",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.05,
+          "source": "noise-free-sound-0773",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 10.07,
+          "source": "noise-free-sound-0691",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0445",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.2,
+          "source": "noise-free-sound-0559",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 5.09,
+          "source": "noise-free-sound-0376",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0477",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0341",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0372",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.18,
+          "source": "noise-free-sound-0610",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0344",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0021",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.85,
+          "source": "noise-free-sound-0789",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0723",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.03,
+          "source": "noise-free-sound-0493",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0384",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.74,
+          "source": "noise-free-sound-0320",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_3",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_3",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_3",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom2_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_5",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_5",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_5",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom2_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_5",
+          "text": "",
+          "confidence": null
+        }
+      ]
+    },
+    "en": {
+      "clips": 257,
+      "clips_with_text": 1,
+      "clips_with_loops": 0,
+      "invented_words": 2,
+      "groups": {
+        "generated": {
+          "clips": 57,
+          "clips_with_text": 0
+        },
+        "recorded": {
+          "clips": 200,
+          "clips_with_text": 1
+        }
+      },
+      "outputs": [
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "silence",
+          "level_dbfs": null,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "white noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "pink noise",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -60.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 2.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 10.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "mains hum",
+          "level_dbfs": -30.0,
+          "seconds": 30.0,
+          "source": null,
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0298",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0105",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0761",
+          "text": "Thank you.",
+          "confidence": 0.6662467122077942
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0030",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.96,
+          "source": "noise-free-sound-0517",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0578",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0674",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.53,
+          "source": "noise-free-sound-0482",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0076",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0244",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.01,
+          "source": "noise-free-sound-0801",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0156",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0235",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0005",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.52,
+          "source": "noise-free-sound-0438",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.04,
+          "source": "noise-free-sound-0718",
+          "text": "",
+          "confidence": 0.9912956357002258
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.64,
+          "source": "noise-free-sound-0575",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0708",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.76,
+          "source": "noise-free-sound-0530",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.72,
+          "source": "noise-free-sound-0077",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.32,
+          "source": "noise-free-sound-0100",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0738",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.78,
+          "source": "noise-free-sound-0096",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0242",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.05,
+          "source": "noise-free-sound-0612",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.9,
+          "source": "noise-free-sound-0782",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.12,
+          "source": "noise-free-sound-0659",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.98,
+          "source": "noise-free-sound-0717",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0524",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.29,
+          "source": "noise-free-sound-0170",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0679",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0671",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0605",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0383",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.26,
+          "source": "noise-free-sound-0317",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0443",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0239",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0634",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 13.81,
+          "source": "noise-free-sound-0342",
+          "text": "",
+          "confidence": 0.98996901512146
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0141",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0048",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0661",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.99,
+          "source": "noise-free-sound-0379",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.43,
+          "source": "noise-free-sound-0565",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.68,
+          "source": "noise-free-sound-0209",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.6,
+          "source": "noise-free-sound-0800",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.41,
+          "source": "noise-free-sound-0486",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.0,
+          "source": "noise-free-sound-0521",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0321",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0541",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 12.97,
+          "source": "noise-free-sound-0798",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0506",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0386",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0086",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 13.76,
+          "source": "noise-free-sound-0667",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0339",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.12,
+          "source": "noise-free-sound-0587",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0636",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0580",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.28,
+          "source": "noise-free-sound-0435",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0172",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.33,
+          "source": "noise-free-sound-0705",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.55,
+          "source": "noise-free-sound-0188",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.56,
+          "source": "noise-free-sound-0236",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0378",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 12.25,
+          "source": "noise-free-sound-0423",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.24,
+          "source": "noise-free-sound-0023",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 10.24,
+          "source": "noise-free-sound-0796",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0593",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0283",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0245",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.99,
+          "source": "noise-free-sound-0419",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0264",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.73,
+          "source": "noise-free-sound-0389",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0081",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0457",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.03,
+          "source": "noise-free-sound-0803",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.21,
+          "source": "noise-free-sound-0211",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0088",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.34,
+          "source": "noise-free-sound-0596",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0790",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.8,
+          "source": "noise-free-sound-0588",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 7.91,
+          "source": "noise-free-sound-0481",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.0,
+          "source": "noise-free-sound-0122",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.68,
+          "source": "noise-free-sound-0637",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0391",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0398",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0475",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0747",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.22,
+          "source": "noise-free-sound-0542",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 12.01,
+          "source": "noise-free-sound-0501",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.24,
+          "source": "noise-free-sound-0010",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0786",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0735",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0753",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0232",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0715",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.38,
+          "source": "noise-free-sound-0331",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.05,
+          "source": "noise-free-sound-0061",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 7.09,
+          "source": "noise-free-sound-0207",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0704",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 12.51,
+          "source": "noise-free-sound-0779",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 8.26,
+          "source": "noise-free-sound-0214",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.13,
+          "source": "noise-free-sound-0190",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 10.7,
+          "source": "noise-free-sound-0307",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0173",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0404",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 11.77,
+          "source": "noise-free-sound-0107",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0431",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.0,
+          "source": "noise-free-sound-0257",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 14.39,
+          "source": "noise-free-sound-0205",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 5.06,
+          "source": "noise-free-sound-0091",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0702",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.42,
+          "source": "noise-free-sound-0755",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0778",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0015",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0000",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0459",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 6.3,
+          "source": "noise-free-sound-0672",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0451",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0556",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0144",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.8,
+          "source": "noise-free-sound-0396",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0614",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 8.39,
+          "source": "noise-free-sound-0009",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0497",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0226",
+          "text": "",
+          "confidence": 0.9788698554039001
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 9.39,
+          "source": "noise-free-sound-0071",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0177",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0024",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0302",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0454",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0706",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 13.89,
+          "source": "noise-free-sound-0360",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 9.05,
+          "source": "noise-free-sound-0773",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 10.07,
+          "source": "noise-free-sound-0691",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0445",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.2,
+          "source": "noise-free-sound-0559",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 5.09,
+          "source": "noise-free-sound-0376",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0477",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0341",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0372",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 11.18,
+          "source": "noise-free-sound-0610",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0344",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0021",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 8.85,
+          "source": "noise-free-sound-0789",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0723",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 14.03,
+          "source": "noise-free-sound-0493",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "noise-free-sound-0384",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded noise",
+          "level_dbfs": -20.0,
+          "seconds": 6.74,
+          "source": "noise-free-sound-0320",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_3",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_3",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_3",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom2_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom2_5",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_8",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom1_5",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_9",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom1_5",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_smallroom2_4",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom2_2",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_largeroom1_7",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type2_noise_simroom3_6",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_10",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -30.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom2_1",
+          "text": "",
+          "confidence": null
+        },
+        {
+          "kind": "recorded room",
+          "level_dbfs": -20.0,
+          "seconds": 15.0,
+          "source": "RVB2014_type1_noise_mediumroom1_5",
+          "text": "",
+          "confidence": null
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "route": {
+    "tr": "bitig-large-v1@ctranslate2"
+  },
+  "models": {
+    "bitig-large-v1@ctranslate2": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    }
+  },
+  "precision": {
+    "bitig-large-v1@ctranslate2": "fp16"
+  },
+  "spoken": "en",
+  "selected": "tr",
+  "right": {
+    "clips": 50,
+    "clips_with_warning": 0,
+    "median_confidence": 0.9814384865206077,
+    "outputs": [
+      {
+        "text": "Teknoloji çözümü sanal bir tur sunarak getirir. Öğrenciler müzedeki yapıları inceleyebilir, bir akvaryum ziyaret edebilir veya sınıfta otururken güzel sanat eserlerinin büyüsüne kapılabilir.",
+        "warnings": [],
+        "confidence": 0.9991610655183527
+      },
+      {
+        "text": "Japonlar en büyük Honshu olan 7000 civarında adaya sahiptir ki bu durum Japonya'yı yeryüzünün en büyük yedinci adası yapıyor.",
+        "warnings": [],
+        "confidence": 0.957277081966702
+      },
+      {
+        "text": "Sonra Laka Singh Bajans'ın söylenmesinde liderliği ele aldı.",
+        "warnings": [],
+        "confidence": 0.8580354310665648
+      },
+      {
+        "text": "Bir alt kültürü ayrı olarak belirleyen nitelikler, dilsel, estetik, dini, politik, cinsel, coğrafi veya çeşitli faktörlerin bir kombinasyonu olabilir.",
+        "warnings": [],
+        "confidence": 0.9900037548870645
+      },
+      {
+        "text": "Bazı eyerler, özellikle de İngiliz eyerleri, düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur.",
+        "warnings": [],
+        "confidence": 0.9859059573831753
+      },
+      {
+        "text": "11 dörtlük ve 2 altılık vurarak sadece 41 topta 70 run ile Robin Uthapa atışta en yüksek skoru elde etmiştir.",
+        "warnings": [],
+        "confidence": 0.9637303112831598
+      },
+      {
+        "text": "Başlıca yerel birası number onedir. Çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır. Diğer yerel birasının adı da Manta'dır.",
+        "warnings": [],
+        "confidence": 0.9654239251223367
+      },
+      {
+        "text": "Buzlanmış ve karlı yollarda sürtünme oldukça düşüktür ve kuru asfalt üzerindeymiş gibi araç sürmeniz mümkün değildir.",
+        "warnings": [],
+        "confidence": 0.9978268031301624
+      },
+      {
+        "text": "Kız kardeşimi ve arkadaşını kaybettim. Yolda, insanların üzerinden atlayıp itip kalktığı tekerlekli sandalyeli iki engelli vardı, dedi Armand Versace.",
+        "warnings": [],
+        "confidence": 0.9887383183837126
+      },
+      {
+        "text": "Başlıca yerel birası number one'dir. Çok karmaşık bir bira olmasa da hoş ve ferahlatıcıdır. Diğer yerel birasının adı da manta'dır.",
+        "warnings": [],
+        "confidence": 0.9458967140998924
+      },
+      {
+        "text": "İleri sürülen fikirler, başka yerlerdeki daha ayrıntılı bilgilere nazaran çoğunlukla üstünkörü genel ve fazla basitleştirilmiştir.",
+        "warnings": [],
+        "confidence": 0.9702350641574079
+      },
+      {
+        "text": "En eleştiriler kilitli genelde öğrenciler olduğundan, blog yazarları eleştiriden kaçınmak için yazısını geliştirmeye çalışır.",
+        "warnings": [],
+        "confidence": 0.9714514507809026
+      },
+      {
+        "text": "Bilim insanları çarpışmanın çok büyük bir patlamaya neden olduğunu söylüyorlar.",
+        "warnings": [],
+        "confidence": 0.9873391787373391
+      },
+      {
+        "text": "Bişkek sokaklarında güvenlik güçleri bulunmadığı için geniş çaplı yağmanın gece boyunca devam ettiği bildirildi.",
+        "warnings": [],
+        "confidence": 0.9878289506233787
+      },
+      {
+        "text": "Ürünlerimizin %80'lik bir bölümü Orta Amerika ülkelerindeki oranlar üzerinden vergilendirildi.",
+        "warnings": [],
+        "confidence": 0.9958140664995392
+      },
+      {
+        "text": "Kısa süre sonra çevik kuvvet ekipmanları giyen görevliler avluya girdi ve hükümlüleri biber gazıyla etkisiz hale getirdi.",
+        "warnings": [],
+        "confidence": 0.9937321831323978
+      },
+      {
+        "text": "Hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer radarı tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır.",
+        "warnings": [],
+        "confidence": 0.9942676289203776
+      },
+      {
+        "text": "Mallorca mutfağı Akdeniz'deki benzer bölgelerde olduğu gibi ekmek, sebze ve ete, özellikle domuz etine dayalıdır ve bütün yemeklerde zeytinyağı kullanır.",
+        "warnings": [],
+        "confidence": 0.9784255978498319
+      },
+      {
+        "text": "Ancak işaretlerin çoğu yasalara göre ilk resmi dil olarak belirlendiği için yalnızca Katalancadır.",
+        "warnings": [],
+        "confidence": 0.9807225269560595
+      },
+      {
+        "text": "Yeni Krallık'taki antik Mısırlılar, seleflerinin bıraktıkları anıtlara hayret içerisinde bakarlardı ve bu anıtlar o zamanlar bin yıldan daha eskiydi.",
+        "warnings": [],
+        "confidence": 0.9855451635038714
+      },
+      {
+        "text": "Tibet Budizmi, Buda'nın öğretilerine dayanan ancak Mahayana sevgi yolu ile ve Hint yogasından alınan birçok teknikle geliştirilen bir öğretidir.",
+        "warnings": [],
+        "confidence": 0.9801801328942227
+      },
+      {
+        "text": "Japonlar en büyük Honshu olan 7000 civarında adaya sahiptir ki bu durum Japonya'yı yeryüzünün en büyük yedinci adası yapıyor.",
+        "warnings": [],
+        "confidence": 0.9676425511941519
+      },
+      {
+        "text": "Bush'un sözcüsü Gordon Jondro, Kuzey Kore'nin bu vaadini Kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım olarak niteledi.",
+        "warnings": [],
+        "confidence": 0.9691706990932119
+      },
+      {
+        "text": "Zamanla yeni nüfus yeni çevresine uyum sağlamaya başladıkça diğer popülasyondan gittikçe daha farklı görünmeye başlarlar.",
+        "warnings": [],
+        "confidence": 0.9997176116696374
+      },
+      {
+        "text": "Sonuç olarak ağaçtan yapılmış tekerleklerin yerini demir tekerlekleri aldı. 1767'de tamamen demirden yapılma ilk raylar kullanıma sokuldu.",
+        "warnings": [],
+        "confidence": 0.9922519400405357
+      },
+      {
+        "text": "Söz konusu tezler, bireylerin yetişkin oldukları döneme kadar olgunlaşırken, içselleştirilen belirli gereksinim ve veya istekleri bulunduğunu ortaya koymaktadır.",
+        "warnings": [],
+        "confidence": 0.9737389334999239
+      },
+      {
+        "text": "İspanyollar üç asır süren Koronaleşme dönemini başlattı.",
+        "warnings": [],
+        "confidence": 0.9141902481284021
+      },
+      {
+        "text": "Çoğunlukla boş yıl için yurt dışında bir kursa kayıt yaptırmak aslında kendi ülkenizde yüksek öğrenime geri dönme şansınızı arttırabilir.",
+        "warnings": [],
+        "confidence": 0.9863369588140654
+      },
+      {
+        "text": "Noel, Hristiyanlığın en mühim bayramlarından biridir ve İsa'nın doğum günü olarak kutlanır.",
+        "warnings": [],
+        "confidence": 0.9714072209108244
+      },
+      {
+        "text": "Polis cesedin yaklaşık bir gündür orada bulunduğunu söyledi.",
+        "warnings": [],
+        "confidence": 0.9801571392280373
+      },
+      {
+        "text": "Mesela, öğrenme ve sosyalleşme internet kullanımı için önemli motivasyonlar olarak tavsiye edilmektedir. James ve Diğerleri",
+        "warnings": [],
+        "confidence": 0.9583536539654564
+      },
+      {
+        "text": "Zamanla yeni nüfus yeni çevresine uyum sağlamaya başladıkça diğer popülasyondan gittikçe daha farklı görünmeye başlarlar.",
+        "warnings": [],
+        "confidence": 0.999512338991617
+      },
+      {
+        "text": "Kurgel Ulusal Parkı).KNP), Güney Afrika'nın kuzeydoğusunda yer alır ve doğuda Mozambik kuzeyde Zimbabwe sınırı boyunca uzanır ve güney sınırı Timsah Nehrinden oluşur.",
+        "warnings": [],
+        "confidence": 0.9165875642221967
+      },
+      {
+        "text": "Bilim insanları, oselotların diğer hayvanları yerin neresinde olduklarını sezerek, koklayarak yemek için takip ettiklerini ve bulduklarını düşünüyor.",
+        "warnings": [],
+        "confidence": 0.9872613224189072
+      },
+      {
+        "text": "Araba çarptığında evde üç kişi vardı, ancak hiçbiri zarar görmediniz.",
+        "warnings": [],
+        "confidence": 0.94196130053586
+      },
+      {
+        "text": "Hükümet binalarının çevresinde 3 bomba daha 2 saat içerisinde patladı.",
+        "warnings": [],
+        "confidence": 0.9653036841331705
+      },
+      {
+        "text": "Salı günü kesilmesi planlanıyordu ama olağanüstü hal mahkemesi kararıyla kurtarıldı.",
+        "warnings": [],
+        "confidence": 0.9825473077486413
+      },
+      {
+        "text": "Bishkek sokaklarında güvenlik güçleri bulunmadığı için geniş çaplı yağmanın gece boyunca devam ettiği bildirildi.",
+        "warnings": [],
+        "confidence": 0.9889329859859745
+      },
+      {
+        "text": "Yorumu sorulduğunda Miller, ''Mike duruşma sırasında çok konuşuyor. Ben hazırlanıyordum, o yüzden ne dediğini tam olarak duyamadım.'' dedi.",
+        "warnings": [],
+        "confidence": 0.9692927893378604
+      },
+      {
+        "text": "Olimpiyat altın madalya sahibinin 100 metre ve 200 metre serbest stil ve İngiliz Milletler Topluluğu oyunlarında 3 bayrak yarışında yüzmesi gerekiyordu. Fakat şikayetlerinden dolayı zindeliği şüphe altında.",
+        "warnings": [],
+        "confidence": 0.9980522314008209
+      },
+      {
+        "text": "Bazı festivaller küçük çocuklu aileler için özel kamp alanlarına sahiptir.",
+        "warnings": [],
+        "confidence": 0.9861396681975058
+      },
+      {
+        "text": "Wi-Fi ile çalışan bir kapı zili yaptığını söyledi.",
+        "warnings": [],
+        "confidence": 0.9062019905816143
+      },
+      {
+        "text": "Kısa süre sonra çevik kuvvet ekipmanları giyen görevliler avlaya girdi ve hükümlüleri biber gazıyla etkisiz hale getirdi.",
+        "warnings": [],
+        "confidence": 0.9757976248135588
+      },
+      {
+        "text": "Hava trafik kontrolcülerinin uçakları daha hassas bir şekilde saptamasına ve pilotlara daha doğru bilgi vermesine olanak tanımak için eski yer radarı tabanlı teknolojinin aksine uydu tabanlı teknolojiyi kullanır.",
+        "warnings": [],
+        "confidence": 0.9950160801408009
+      },
+      {
+        "text": "Yerel merciler, tesisin etrafında oturanları, kapalı mekanlarda durmaları, klimaları kapamaları ve çeşme suyu içmemeleri konusunda ikaz ediyor.",
+        "warnings": [],
+        "confidence": 0.9731758387680509
+      },
+      {
+        "text": "Sonuç olarak ağaçtan yapılmış tekerleklerin yerini demir tekerlekler aldı. 1767'de tamamen demirden yapılma ilk raylar kullanıma sokuldu.",
+        "warnings": [],
+        "confidence": 0.9821544460851559
+      },
+      {
+        "text": "Point Marlon ve Fairmont arasındaki arazi sık sık tenha geri kalmış bölgelerden geçen Buffalo-Pittsburgh otoyolunun en zorlu sürüş koşullarını sunuyor.",
+        "warnings": [],
+        "confidence": 0.9829548393470976
+      },
+      {
+        "text": "Bilimin temel amacı bilimsel yöntemle dünyanın nasıl işlemekte olduğunu ortaya çıkarmaktır. Bu yöntem aslında çoğu bilimsel araştırmaya yön gösterir.",
+        "warnings": [],
+        "confidence": 0.9938945377083909
+      },
+      {
+        "text": "Ürünlerimizin %80'lik bir bölümü Orta Amerika ülkelerindeki oranlar üzerinden vergilendirildi.",
+        "warnings": [],
+        "confidence": 0.9985303224556829
+      },
+      {
+        "text": "Fakat ormanlar sadece bankrobot atıkları değildir, ganj ovasını bir zamanlar kaplayan büyük ormanların kalan son parçalarını da içirirler.",
+        "warnings": [],
+        "confidence": 0.9214538251955969
+      }
+    ]
+  },
+  "wrong": {
+    "clips": 50,
+    "clips_with_warning": 3,
+    "median_confidence": 0.5688567842330405,
+    "outputs": [
+      {
+        "text": "Birisi binlerce mil uzakta olanı arayıp, sen bir satelit kullanıyorsun.",
+        "warnings": [],
+        "confidence": 0.506553271367087
+      },
+      {
+        "text": "Arkiplago'da, Japon hizmetleri, sadece tazminat yemeği, Japon lezzetleri, peynir, çilek, şeker, özellikle Japon kokonat şekeri ve farklı aromatik peynirlerle ilgili çok farklı bir araya sahip.",
+        "warnings": [],
+        "confidence": 0.5521299226989375
+      },
+      {
+        "text": "Üniversite, global warming ile etkilenen ülkelerin imparatorluğunu korumak için finalize bir fon uygulaması umdu.",
+        "warnings": [],
+        "confidence": 0.5923144238114227
+      },
+      {
+        "text": "Sonra, Laka, lideri ve Pashans'ı şarkı söylemeye başladı.",
+        "warnings": [],
+        "confidence": 0.6107062251775611
+      },
+      {
+        "text": "Moldova'da en büyük din, Ortodoks Hristiyanlıktır.",
+        "warnings": [],
+        "confidence": 0.8705019165744059
+      },
+      {
+        "text": "Batı'daki Afrika'nın en iyi ülkeleri Afrika'nın doğu kutusundan İndiya'nın.",
+        "warnings": [],
+        "confidence": 0.5082979269909496
+      },
+      {
+        "text": "Bazı festivaller, genç çocuklarının özel camping yerleri var.",
+        "warnings": [],
+        "confidence": 0.7269211907750568
+      },
+      {
+        "text": "Tabi'ten Budda'nın öğretimlerine baktığımızda, Indian Yoga'dan birçok teknik için Mayanna'nın sevgi ve sevgi yoluyla,",
+        "warnings": [],
+        "confidence": 0.5615842518384555
+      },
+      {
+        "text": "İtalyan'da konuşma genellikle İtalyan'da konuşma, en çok dilin nasıl yazıldığını,",
+        "warnings": [],
+        "confidence": 0.5554275926868578
+      },
+      {
+        "text": "Bu dinamik otostradda herkes özel araba basınçlı bir otostradı destekleyen herkesle bağlantılıdır.",
+        "warnings": [],
+        "confidence": 0.5800228960505478
+      },
+      {
+        "text": "Hızdan çıkan hızdan hemen sonra, normalden daha zor bir şeye dönebilirsiniz.",
+        "warnings": [],
+        "confidence": 0.5894523734608822
+      },
+      {
+        "text": "Halk, yerliyken, içeriye kalmak, ısı tutmak ve su içmek için",
+        "warnings": [],
+        "confidence": 0.4853866526941278
+      },
+      {
+        "text": "Ancak, en çok belirlendiği dil Katalin'de sadece Katalin'de, ilk ulusal dil olarak yaratılmıştır.",
+        "warnings": [],
+        "confidence": 0.5513757481856952
+      },
+      {
+        "text": "Ayrıca, evin içi güvenli insanlar, araba dağıtırdı. Hiçbiri acıdı.",
+        "warnings": [],
+        "confidence": 0.4679579898475925
+      },
+      {
+        "text": "Bu teoriler, insanların birçok ihtiyaç ve ya da umutu, genellikle yaşlıca büyüyenler için içeri alınan.",
+        "warnings": [],
+        "confidence": 0.4980577732066517
+      },
+      {
+        "text": "Bu sonuçta, çoğunlukla erkek ve kadın kişilerin, kontrasepçin medikasyonu bir medikasyon gereksinimine sahip olduğundan ve bu medikasyonun bir",
+        "warnings": [],
+        "confidence": 0.5813600106657352
+      },
+      {
+        "text": "Kontinente uzaklaştıkça, çoğunlukla yürüyemeyen, çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla çoğunlukla ç",
+        "warnings": [
+          "repetition"
+        ],
+        "confidence": 0.9222511244982524
+      },
+      {
+        "text": "Sonrasında, kısacası iron röylerle köşelerde yerleştirilmişti ve 1767'de ilk full iron röyler ortaya çıkmıştı.",
+        "warnings": [],
+        "confidence": 0.5116667310560359
+      },
+      {
+        "text": "Hala sadece bu çözümün ne kadar büyük olduğunu ve Dünya'nın ne kadar etkili olduğunu hala deniyor.",
+        "warnings": [],
+        "confidence": 0.5143499658753644
+      },
+      {
+        "text": "Hayatçılar ve filozoflar, klasik teksirle ve özellikle Latin'de Kuran'a odaklanmışlardır.",
+        "warnings": [],
+        "confidence": 0.5774540430648937
+      },
+      {
+        "text": "Satellite telefonu genellikle mobil telefon için bir değişiklik değil, çünkü telefonu almak için satelite telefonu ile açık bir sahne var.",
+        "warnings": [],
+        "confidence": 0.6700692948477466
+      },
+      {
+        "text": "Bazı raporlar açık ölümünün 8'i, açık raporlar 30'un acıdan aşıdığı konusunda açık raporlar henüz bilinmiyor.",
+        "warnings": [],
+        "confidence": 0.5921326825342876
+      },
+      {
+        "text": "Yıllarca önce, solar sistem sunu arasında hareket ettiğini söyledi bir adam.",
+        "warnings": [],
+        "confidence": 0.5979235847545747
+      },
+      {
+        "text": "Hızdan çıkan hızdan hemen geri dönen normalden daha zor.",
+        "warnings": [],
+        "confidence": 0.5813745315677471
+      },
+      {
+        "text": "Artık ya da Antarktik bölgelerinde seneyi izlediğinizde, güneşin yüzeyinde veya yüzeyinde",
+        "warnings": [],
+        "confidence": 0.542481654259156
+      },
+      {
+        "text": "Ski, bir yerinde skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve skiyi ve",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.9270891155196411
+      },
+      {
+        "text": "Bir eski Filipinli polis, Manila'daki Filipinler'in şehriyle Hong Kong turistleri hafifletti.",
+        "warnings": [],
+        "confidence": 0.6445080677826548
+      },
+      {
+        "text": "Bazı raporlar açık ölüm hızını 8 ve açık raporlar 30'a kadar öldürüldüğü için ama son numaralar henüz bilinmiyor.",
+        "warnings": [],
+        "confidence": 0.6474382631100707
+      },
+      {
+        "text": "İlginç bir şehir için yarım saat çalışmak önemli.",
+        "warnings": [],
+        "confidence": 0.46726312919815827
+      },
+      {
+        "text": "İstiklal ve AI, kişisel hareketler için yapılan işlemleri otomatik yapmak için yapılan maskelerdir.",
+        "warnings": [],
+        "confidence": 0.5021324046789866
+      },
+      {
+        "text": "Hızlıca, fiyatlı askerler, yarda gittikleri yerde ve onları çığ gazla korudular.",
+        "warnings": [],
+        "confidence": 0.4991649571141711
+      },
+      {
+        "text": "Dün kapatılacak ama, acil suçluyla kurtuluşta kurtulmuştur.",
+        "warnings": [],
+        "confidence": 0.48620510111965365
+      },
+      {
+        "text": "Bu sezonun ilk ciltin cilti, Yüzyılın sonunda haberdar oldu.",
+        "warnings": [],
+        "confidence": 0.48008001076839635
+      },
+      {
+        "text": "Bir subkulturun üyeliği, fashiyen, manurizm ve argotlarının kullanıldığı bir çeşitli ve simbolik stil üzerinde üyelerini destekliyor.",
+        "warnings": [],
+        "confidence": 0.5558150453208268
+      },
+      {
+        "text": "3 kişi evin içi vardı ve araba dağıtıyorsa kimse öldü.",
+        "warnings": [],
+        "confidence": 0.47029527623688766
+      },
+      {
+        "text": "U.S. imparatorluğunun ve Filipinler'in savaşı Filipinler kendilerine ödülü verildi.",
+        "warnings": [],
+        "confidence": 0.6709442565120836
+      },
+      {
+        "text": "İkinci, birçok saddle, özellikle İngiliz saddlesi, bir çıplak ile çıplak bir saddle yapar.",
+        "warnings": [],
+        "confidence": 0.5180401472455849
+      },
+      {
+        "text": "Evde daha iyi yaşayabileceğimiz, çevreye katılabileceğimiz, ve gelecekte bir şekilde acı çekebileceğimiz aktivistlerle yaşayabileceğimiz.",
+        "warnings": [],
+        "confidence": 0.5562023214704289
+      },
+      {
+        "text": "Farklı birçok araştırmacı, bu genç bina deneyiminde genç bir köyünün genç bir köyü olmadığını söyledi.",
+        "warnings": [],
+        "confidence": 0.4558806109840826
+      },
+      {
+        "text": "İlk şovda, ilk röntgeninde bir başarı yoktu. 116 kişinin 36'ı aynı röntgenin sonucu vardı.",
+        "warnings": [],
+        "confidence": 0.5337506530550435
+      },
+      {
+        "text": "Kariyer şirketleri hızlıca şeyleri getirmek için iyi ödül veriyor. Çoğunlukla, iş biletleri, merkez sahipleri veya ödülü için hızlı bir arama için çok önemli.",
+        "warnings": [],
+        "confidence": 0.5761293166276257
+      },
+      {
+        "text": "Ancak, en çok şikayet Ketalan'da sadece yasal olarak, ilk ulusal dili olarak, yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yasal olarak yas",
+        "warnings": [
+          "repetition",
+          "too_many_words"
+        ],
+        "confidence": 0.8576539493004426
+      },
+      {
+        "text": "2010'un federal seçimlerinden 1400'ünün Avustralya'yı 8%'e yönelik bir republik grubu olmaya başladığı için 2008'in öncesi.",
+        "warnings": [],
+        "confidence": 0.6419108822957454
+      },
+      {
+        "text": "Bazı hayvanlar, mesela kuşlar ve çıraplar, araçlara yakınlaştırır ve standart ekipmanlar iyi izlenim sağlar.",
+        "warnings": [],
+        "confidence": 0.6183039747554969
+      },
+      {
+        "text": "Çerçevede, birkaç kuşın üzerinde ilginç maruz kuşlar var.",
+        "warnings": [],
+        "confidence": 0.5091291808928167
+      },
+      {
+        "text": "Bazı hastalar, doktorun ne düşünüyordu ve en az iki kişi hastalık çalışanıydı.",
+        "warnings": [],
+        "confidence": 0.6036706474994716
+      },
+      {
+        "text": "Satellite-based teknoloji, uluslararası radar, uluslararası teknoloji, otobüslerle daha fazla pozisyon ve pilotlara daha akıllı biletler verir.",
+        "warnings": [],
+        "confidence": 0.5977032452195206
+      },
+      {
+        "text": "Fırın stüksüllerinin uygulaması değil, sıcaklık, regülasyon veya gösterge için kullanılmaktadır. Fiziksel araştırmacılar, bu genç dino'nun kutusunun genç bir çiçekten değil, genç bir çiçekten olduğu için",
+        "warnings": [],
+        "confidence": 0.555809701020443
+      },
+      {
+        "text": "Polonya'nın vizyonu kayıp sanki, Maciej Kreskel ve vizyoner Anna Olgarszinska Super G'de 13. sonuçlandı. Kore'de de 24. sonuçlandı.",
+        "warnings": [],
+        "confidence": 0.5932164050221145
+      },
+      {
+        "text": "Arjantin'de dünyanın en iyi polo takımı ve oyuncu olan bir şeyin çok tanınması gerektiğini biliyoruz.",
+        "warnings": [],
+        "confidence": 0.6576223433028177
+      }
+    ]
+  },
+  "lower_confidence_share": 0.9956,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

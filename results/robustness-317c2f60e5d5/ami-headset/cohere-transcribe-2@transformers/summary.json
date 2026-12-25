@@ -1,0 +1,84 @@
+{
+  "config": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "edinburghcstr/ami",
+      "revision": "46f28f2503e2ec48f8867a84eef356c70476beab"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": 30,
+    "condition": null,
+    "voice_detection": false,
+    "word_replacements": {
+      "uh": "",
+      "um": "",
+      "uhm": "",
+      "hm": "",
+      "hmm": "",
+      "mm": "",
+      "mmm": "",
+      "mhm": "",
+      "huh": "",
+      "er": "",
+      "erm": "",
+      "ok": "okay"
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  },
+  "elapsed_seconds": 115.22291502500002,
+  "metrics": {
+    "num_utterances": 1200,
+    "audio_hours": 1.0070194618055557,
+    "wer": 0.10790185471406491,
+    "cer": 0.0618044752901759,
+    "words": {
+      "hits": 9543,
+      "substitutions": 577,
+      "deletions": 232,
+      "insertions": 308,
+      "reference_length": 10352
+    },
+    "chars": {
+      "hits": 48522,
+      "substitutions": 623,
+      "deletions": 997,
+      "insertions": 1479,
+      "reference_length": 50142
+    },
+    "empty_hypotheses": 8,
+    "long_form_utterances": 0
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "code_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d",
+  "usable": true,
+  "reused_measurements": 0,
+  "problems": [],
+  "checks": {
+    "every run is there": true,
+    "every run is complete": true,
+    "every run used FP16 on the GPU": true,
+    "every run used this code, on one kind of GPU": true,
+    "every run used the pinned model": true,
+    "every run used validation data in its own condition": true,
+    "clean speech is within 0.2 points of C3": true,
+    "both systems answered 50 recordings per language": true,
+    "every sound without speech was tried": true
+  },
+  "models": {
+    "Polish and English": {
+      "verdicts": {
+        "pl-fleurs": "loss shown",
+        "en-fleurs": "loss shown",
+        "ami-table": "loss shown",
+        "edacc": "loss shown"
+      },
+      "proposal": "default"
+    },
+    "Turkish": {
+      "verdicts": {
+        "tr-fleurs": "loss shown",
+        "tr-mediaspeech": "loss shown"
+      },
+      "proposal": "default"
+    }
+  },
+  "language_detection": {
+    "small": true,
+    "bitig-large-v1": false
+  },
+  "text_without_speech": {
+    "cohere-transcribe-2, pl, generated": true,
+    "cohere-transcribe-2, pl, recorded": true,
+    "cohere-transcribe-2, en, generated": true,
+    "cohere-transcribe-2, en, recorded": true,
+    "bitig-large-v1, tr, generated": true,
+    "bitig-large-v1, tr, recorded": true
+  },
+  "systems_within_limits": {
+    "A": false,
+    "B": false
+  },
+  "proposed_system": null
+}

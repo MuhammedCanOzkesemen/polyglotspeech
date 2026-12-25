@@ -1,0 +1,194 @@
+{
+  "verdict": "loss shown",
+  "max_loss": 0.02,
+  "decided_on": "capped WER",
+  "difference": {
+    "estimate": 0.027155012948575658,
+    "interval_95": [
+      0.019718662321720835,
+      0.03511124112844697
+    ],
+    "interval_99": [
+      0.017451574459426553,
+      0.037662651072099776
+    ]
+  },
+  "difference_without_digits": {
+    "estimate": 0.020578147966683,
+    "interval_95": [
+      0.013331367329688234,
+      0.027848833420229403
+    ],
+    "interval_99": [
+      0.011217618968649652,
+      0.030198041720680604
+    ]
+  },
+  "utterances_with_digits": 370,
+  "more_loops": 0.0,
+  "baseline": {
+    "utterances": 1685,
+    "reference_words": 27030,
+    "wer": 0.09371069182389936,
+    "capped_wer": 0.09371069182389936,
+    "substitutions_rate": 0.07373288938216796,
+    "deletions_rate": 0.010617832038475768,
+    "insertions_rate": 0.009359970403255641,
+    "empty": 0,
+    "loops": 0,
+    "beginnings_lost": 0
+  },
+  "candidate": {
+    "utterances": 1685,
+    "reference_words": 27030,
+    "wer": 0.12086570477247503,
+    "capped_wer": 0.12086570477247503,
+    "substitutions_rate": 0.0974472807991121,
+    "deletions_rate": 0.012282648908620053,
+    "insertions_rate": 0.011135775064742878,
+    "empty": 0,
+    "loops": 0,
+    "beginnings_lost": 1
+  },
+  "versions": {
+    "noise-10": {
+      "baseline": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.07195708472068073,
+        "capped_wer": 0.07195708472068073,
+        "substitutions_rate": 0.05623381428042915,
+        "deletions_rate": 0.008509064002959674,
+        "insertions_rate": 0.007214206437291898,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.08916019237883832,
+        "capped_wer": 0.08916019237883832,
+        "substitutions_rate": 0.07195708472068073,
+        "deletions_rate": 0.008694043655197927,
+        "insertions_rate": 0.008509064002959674,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      }
+    },
+    "noise-5": {
+      "baseline": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.08879023307436182,
+        "capped_wer": 0.08879023307436182,
+        "substitutions_rate": 0.06973732889382168,
+        "deletions_rate": 0.010173880873103959,
+        "insertions_rate": 0.008879023307436182,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.12042175360710322,
+        "capped_wer": 0.12042175360710322,
+        "substitutions_rate": 0.09452460229374769,
+        "deletions_rate": 0.014428412874583796,
+        "insertions_rate": 0.011468738438771735,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 1
+      }
+    },
+    "noise-0": {
+      "baseline": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.13337032926378098,
+        "capped_wer": 0.13337032926378098,
+        "substitutions_rate": 0.10543840177580466,
+        "deletions_rate": 0.014058453570107288,
+        "insertions_rate": 0.013873473917869035,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.17110617832038474,
+        "capped_wer": 0.17110617832038474,
+        "substitutions_rate": 0.14095449500554938,
+        "deletions_rate": 0.01609322974472808,
+        "insertions_rate": 0.014058453570107288,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      }
+    },
+    "room": {
+      "baseline": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.06733259341472438,
+        "capped_wer": 0.06733259341472438,
+        "substitutions_rate": 0.051424343322234556,
+        "deletions_rate": 0.009064002959674435,
+        "insertions_rate": 0.00684424713281539,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.08638549759526452,
+        "capped_wer": 0.08638549759526452,
+        "substitutions_rate": 0.06659267480577137,
+        "deletions_rate": 0.009433962264150943,
+        "insertions_rate": 0.010358860525342212,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      }
+    },
+    "room-noise-10": {
+      "baseline": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.10710321864594895,
+        "capped_wer": 0.10710321864594895,
+        "substitutions_rate": 0.08583055863854976,
+        "deletions_rate": 0.011283758786533482,
+        "insertions_rate": 0.009988901220865706,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      },
+      "candidate": {
+        "utterances": 337,
+        "reference_words": 5406,
+        "wer": 0.13725490196078433,
+        "capped_wer": 0.13725490196078433,
+        "substitutions_rate": 0.11320754716981132,
+        "deletions_rate": 0.012763596004439512,
+        "insertions_rate": 0.011283758786533482,
+        "empty": 0,
+        "loops": 0,
+        "beginnings_lost": 0
+      }
+    }
+  },
+  "groups": {},
+  "under_one_second": {
+    "baseline": {
+      "utterances": 0
+    },
+    "candidate": {
+      "utterances": 0
+    }
+  }
+}

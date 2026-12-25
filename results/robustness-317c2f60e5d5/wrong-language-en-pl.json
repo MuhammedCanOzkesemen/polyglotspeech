@@ -1,0 +1,549 @@
+{
+  "route": {
+    "en": "cohere-transcribe-2"
+  },
+  "models": {
+    "cohere-transcribe-2": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    }
+  },
+  "precision": {
+    "cohere-transcribe-2": "fp16"
+  },
+  "spoken": "pl",
+  "selected": "en",
+  "right": {
+    "clips": 50,
+    "clips_with_warning": 0,
+    "median_confidence": 0.9879095554351807,
+    "outputs": [
+      {
+        "text": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "warnings": [],
+        "confidence": 0.9991980791091919
+      },
+      {
+        "text": "Now widely available throughout the archipelago, Japanese cuisine features an array of simply seasoned dishes. The predominant flavorings, the Japanese favor, being peanuts, chilies, sugar (especially Japanese coconut sugar), and various aromatic spices.",
+        "warnings": [],
+        "confidence": 0.9578985571861267
+      },
+      {
+        "text": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+        "warnings": [],
+        "confidence": 0.9998793005943298
+      },
+      {
+        "text": "Then Laka Singh took the lead in singing the bhajans.",
+        "warnings": [],
+        "confidence": 0.9556945562362671
+      },
+      {
+        "text": "The major religion in Moldova is Orthodox Christian.",
+        "warnings": [],
+        "confidence": 0.9999971389770508
+      },
+      {
+        "text": "East African islands are in the Indian Ocean off the eastern coast of Africa.",
+        "warnings": [],
+        "confidence": 0.9413631558418274
+      },
+      {
+        "text": "Some festivals have special camping areas for families with young children.",
+        "warnings": [],
+        "confidence": 0.9999656677246094
+      },
+      {
+        "text": "The Tibetan Buddhism is based on the teachings of Buddha but were extended by the Mahayana path of love and by a lot of techniques from Indian yoga.",
+        "warnings": [],
+        "confidence": 0.9337965846061707
+      },
+      {
+        "text": "Pronunciation is relatively easy in Italian since most words are pronounced exactly how they are written.",
+        "warnings": [],
+        "confidence": 0.9973633885383606
+      },
+      {
+        "text": "In this dynamic transport shuttle, everyone is show connected with and supporting a transport system based on private cars.",
+        "warnings": [],
+        "confidence": 0.9617135524749756
+      },
+      {
+        "text": "As soon as you get out of the current, swimming back is no more difficult than normally.",
+        "warnings": [],
+        "confidence": 0.999721348285675
+      },
+      {
+        "text": "Local authorities are warning residents in the vicinity of the plant to stay indoors, turn off air conditioners, and not to drink tap water.",
+        "warnings": [],
+        "confidence": 0.9953279495239258
+      },
+      {
+        "text": "However, most signs are indicated only in Catalan because it is established by law as the first official language.",
+        "warnings": [],
+        "confidence": 0.9878934025764465
+      },
+      {
+        "text": "Although three people were inside the house when the car impacted it, none of them were hurt.",
+        "warnings": [],
+        "confidence": 0.9985211491584778
+      },
+      {
+        "text": "These theories suggest that people have certain needs and or desires which have been internalized as they mature to adulthood.",
+        "warnings": [],
+        "confidence": 0.981817364692688
+      },
+      {
+        "text": "She came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity.",
+        "warnings": [],
+        "confidence": 0.9892327785491943
+      },
+      {
+        "text": "Due to the long distance from the continent, mammals were unable to make the journey, making the giant tortoise the primary grazing animal in the Galapagos.",
+        "warnings": [],
+        "confidence": 0.9818387031555176
+      },
+      {
+        "text": "Eventually, wooden wheels were replaced by iron wheels. In 1767, the first full iron rails were introduced.",
+        "warnings": [],
+        "confidence": 0.9591861367225647
+      },
+      {
+        "text": "They are still trying to determine just how large the crash was and how the Earth will be affected.",
+        "warnings": [],
+        "confidence": 0.9955282211303711
+      },
+      {
+        "text": "Naturalists and philosophers focused on classical texts and in particular on the Bible and Latin.",
+        "warnings": [],
+        "confidence": 0.9610058665275574
+      },
+      {
+        "text": "A satellite phone is not generally a replacement for a mobile phone, as you have to be outdoors with clear line of sight to the satellite to make a phone call.",
+        "warnings": [],
+        "confidence": 0.9879257082939148
+      },
+      {
+        "text": "Some reports put the official death toll at 8, and official reports confirm that up to 30 were injured, but final numbers are not yet known.",
+        "warnings": [],
+        "confidence": 0.9737707376480103
+      },
+      {
+        "text": "Thousands of years ago, a man called Aristarchus said the solar system moved around the sun.",
+        "warnings": [],
+        "confidence": 0.9650579690933228
+      },
+      {
+        "text": "As soon as you get out of the current, swimming back is no more difficult than normally.",
+        "warnings": [],
+        "confidence": 0.9999023079872131
+      },
+      {
+        "text": "If you visit the Arctic or Antarctic areas in the winter, you will experience the polar night, which means that the sun doesn't rise above the horizon.",
+        "warnings": [],
+        "confidence": 0.9955734610557556
+      },
+      {
+        "text": "Skiing is a major traveling activity with many enthusiasts, occasionally known as \"ski bones\", planning entire vacations around skiing at a particular location.",
+        "warnings": [],
+        "confidence": 0.9710562825202942
+      },
+      {
+        "text": "A former Filipino policeman has kept Hong Kong tourists hostage by hijacking their bus in Manila, the capital of the Philippines.",
+        "warnings": [],
+        "confidence": 0.9986822009086609
+      },
+      {
+        "text": "Some reports put the official death toll at 8, and official reports confirm that up to 30 were injured, but final numbers are not yet known.",
+        "warnings": [],
+        "confidence": 0.9689446687698364
+      },
+      {
+        "text": "It's worth half an hour to stroll about the intriguing village.",
+        "warnings": [],
+        "confidence": 0.9995508193969727
+      },
+      {
+        "text": "Research in AI involves making machines to automate tasks that require intelligent behavior.",
+        "warnings": [],
+        "confidence": 0.9961779713630676
+      },
+      {
+        "text": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+        "warnings": [],
+        "confidence": 0.990263044834137
+      },
+      {
+        "text": "It has been scheduled to be cut down on Tuesday, but was saved after an emergency court ruling.",
+        "warnings": [],
+        "confidence": 0.9769795536994934
+      },
+      {
+        "text": "The first cases of the disease this season were reported in late July.",
+        "warnings": [],
+        "confidence": 0.9999927878379822
+      },
+      {
+        "text": "Members of a subculture often signal their membership through a distinctive and symbolic use of style, which includes fashions, mannerisms, and argot.",
+        "warnings": [],
+        "confidence": 0.9918791055679321
+      },
+      {
+        "text": "Although three people were inside the house when the car impacted it, none of them were hurt.",
+        "warnings": [],
+        "confidence": 0.9993216395378113
+      },
+      {
+        "text": "The war expenditures of US imperialism and the conquest of the Philippines were paid for by the Filipino people themselves.",
+        "warnings": [],
+        "confidence": 0.9837755560874939
+      },
+      {
+        "text": "Next, some saddles, particularly English saddles, have safety bars that allow a stirrup leather to fall off the saddle if pulled backwards by a falling rider.",
+        "warnings": [],
+        "confidence": 0.9955388307571411
+      },
+      {
+        "text": "We can start living more friendly to the environment, we can join to the environmental movement, and we can even be activists in order to reduce the future suffering in some degree.",
+        "warnings": [],
+        "confidence": 0.9706425070762634
+      },
+      {
+        "text": "The researchers suggested that even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+        "warnings": [],
+        "confidence": 0.9946273565292358
+      },
+      {
+        "text": "Her first was the Shalom, where she earned a did not finish in her first run. Thirty-six of the one hundred sixteen competitors had the same result in that race.",
+        "warnings": [],
+        "confidence": 0.9732310175895691
+      },
+      {
+        "text": "Career companies are well paid for delivering things quickly. Frequently, time is very important with business documents, merchandise, or spare parts for an urgent repair.",
+        "warnings": [],
+        "confidence": 0.9791499972343445
+      },
+      {
+        "text": "However, most signs are indicated only in Catalan because it is established by law as the first official language.",
+        "warnings": [],
+        "confidence": 0.9991266131401062
+      },
+      {
+        "text": "Out of 1,400 people polled prior to the 2010 federal election, those who opposed Australia becoming a republic grew by 8% since 2008.",
+        "warnings": [],
+        "confidence": 0.9622377157211304
+      },
+      {
+        "text": "Some animals, such as elephants and giraffes, tend to approach closely to cars and standard equipment will allow good viewing.",
+        "warnings": [],
+        "confidence": 0.9800564646720886
+      },
+      {
+        "text": "In the churchyard there are interesting marble sculptures of dust over some tombs.",
+        "warnings": [],
+        "confidence": 0.992881715297699
+      },
+      {
+        "text": "Some patients might have contracted the bug in the hospital, Dr. Maul thinks, and at least two were hospital health workers.",
+        "warnings": [],
+        "confidence": 0.9547259211540222
+      },
+      {
+        "text": "It uses satellite-based technology as opposed to older ground radar-based technology to allow air traffic controllers to pinpoint aircraft with greater precision and give pilots more accurate information.",
+        "warnings": [],
+        "confidence": 0.9710521697998047
+      },
+      {
+        "text": "The feather structures suggest that they were not used in flight, but rather for temperature regulation or display. The researchers suggest that even though this is the tail of a young dinosaur, the sample shows an adult plumage and not a chick's down.",
+        "warnings": [],
+        "confidence": 0.9750978350639343
+      },
+      {
+        "text": "Poland's men's visually impaired skier Masijev Kreskel and guide Anna Ogarzynska finished thirteenth in the Super G. South Korea's Jong Seok Park finished twenty-fourth in the men's sitting Super G.",
+        "warnings": [],
+        "confidence": 0.9117798805236816
+      },
+      {
+        "text": "Argentina is well known for having one of the best polo teams and players in the world.",
+        "warnings": [],
+        "confidence": 0.9995553493499756
+      }
+    ]
+  },
+  "wrong": {
+    "clips": 50,
+    "clips_with_warning": 0,
+    "median_confidence": 0.9870508015155792,
+    "outputs": [
+      {
+        "text": "Szerokie bulwary, przeszklone fronty budynków i nowoczesne galerie handlowe współistnieją z tradycyjnymi dachami krytymi czerwonymi dachówkami, rynkiem z XVIII wieku i starymi meczetami i kościołami, choć w mieście panuje atmosfera przywołująca bardziej śródziemnomorską Europę niż tradycyjną Turcję.",
+        "warnings": [],
+        "confidence": 0.9982473254203796
+      },
+      {
+        "text": "Jakiekolwiek korekty lub żądania powinny trafiać najpierw do biura podróży, a nie bezpośrednio do hotelu.",
+        "warnings": [],
+        "confidence": 0.986404299736023
+      },
+      {
+        "text": "Wśród osób, które planują roczną przerwę, opcje podróży i nauki cieszą się coraz większą popularnością",
+        "warnings": [],
+        "confidence": 0.9976754784584045
+      },
+      {
+        "text": "Amerykański prezydent George W. Bush wyraził zadowolenie w związku z tym oświadczeniem",
+        "warnings": [],
+        "confidence": 0.9790943264961243
+      },
+      {
+        "text": "Hiszpanii dali początek okresowi kolonizacji, który trwał trzy stulecia.",
+        "warnings": [],
+        "confidence": 0.9711971879005432
+      },
+      {
+        "text": "Pacjent przebywał w Nigerii, gdzie odnotowano kilka przypadków wirusa Ebola.",
+        "warnings": [],
+        "confidence": 0.9873365163803101
+      },
+      {
+        "text": "Prosimy traktować tę wizytynę z odpowiednią godnością, powagą i szacunkiem, prosimy nie żartować na tematy Holokaustu ani nazistów",
+        "warnings": [],
+        "confidence": 0.949339747428894
+      },
+      {
+        "text": "Policja twierdzi, że kierowca pojazdu, który potrącił fotografa, raczej nie usłyszy zarzutów.",
+        "warnings": [],
+        "confidence": 0.9960778951644897
+      },
+      {
+        "text": "Jeśli wybierzesz się na Arktykę lub Antarktydę zimą, przeżyjesz noc polarną, podczas której słońce nie wschodzi nad horyzontem.",
+        "warnings": [],
+        "confidence": 0.9932425022125244
+      },
+      {
+        "text": "„Zgubiłem siostrę i koleżankę, a po drodze minąłem dwie niepełnosprawne osoby na wózkach, które przeskakiwali i popychali ludzie” – powiedział Arman Velsacza.",
+        "warnings": [],
+        "confidence": 0.9356693029403687
+      },
+      {
+        "text": "Większa część życia rodziny hebrajskiej odbywała się na powietrzu.",
+        "warnings": [],
+        "confidence": 0.9834160208702087
+      },
+      {
+        "text": "Odległość od kontynentu była tak duża, że ssaki nie były w stanie się tam przedostać, przez co żółw olbrzymi stał się podstawowym gatunkiem żyjącym na Galapagos.",
+        "warnings": [],
+        "confidence": 0.9973674416542053
+      },
+      {
+        "text": "Naukowcy uważają, że oceloty śledzą i odnajdują zwierzęta do zjedzenia (żer) po zapachu.",
+        "warnings": [],
+        "confidence": 0.9622166156768799
+      },
+      {
+        "text": "Telefon satelitarny na ogół nie może być zamiennikiem telefonu komórkowego, ponieważ trzeba wyjść na zewnątrz i mieć dobrą widoczność satelity, aby się połączyć.",
+        "warnings": [],
+        "confidence": 0.9882597327232361
+      },
+      {
+        "text": "Telefon satelitarny na ogół nie może być zamiennikiem telefonu komórkowego, ponieważ trzeba wyjść na zewnątrz i mieć dobrą widoczność satelity, aby się połączyć.",
+        "warnings": [],
+        "confidence": 0.9972617030143738
+      },
+      {
+        "text": "Widzą bardzo dobrze w ciemnościach dzięki zdolności widzenia w nocy oraz poruszając się kratkiem. Polują na swoje ofiary, wtapiając się w otoczenie, po czym rzucając się na zdobycz.",
+        "warnings": [],
+        "confidence": 0.9762246608734131
+      },
+      {
+        "text": "Arlie Velasquez z Meksyku zajął piętnaste miejsce w supergigacie w kategorii siedzącej mężczyzn, Adam Hall z Nowej Zelandii zajął dziewiąte miejsce w supergigancie w kategorii stojącej mężczyzn.",
+        "warnings": [],
+        "confidence": 0.9508101940155029
+      },
+      {
+        "text": "Złoty medalista olimpijski miał wystartować na 100 metrów i 200 metrów w stylem dowolnym oraz w trzech sztafetach podczas Igrzysk Wspólnoty Narodów, ale ponieważ narzekał na swoją formę, pojawiły się wątpliwości co do jego spodziewanych wyników.",
+        "warnings": [],
+        "confidence": 0.9916595816612244
+      },
+      {
+        "text": "Portugalczycy je zniszczyli i zbudowali ponownie pod nazwą Casa Branca, ale porzucili je po trzęsieniu ziemi z 1755 roku.",
+        "warnings": [],
+        "confidence": 0.9969918131828308
+      },
+      {
+        "text": "Użycie technologii satelitarnej zamiast technologii radarowej starszej generacji pozwala kontrolerom ruchu lotniczego lokalizować samoloty z większą precyzją i przekazywać pilotom bardziej szczegółowe informacje.",
+        "warnings": [],
+        "confidence": 0.9972381591796875
+      },
+      {
+        "text": "Podstawą kuchni na Majorce, tak jak w innych podobnych obszarach Morza Śródziemnego, jest chleb, warzywa i mięso (zwłaszcza wieprzowina), jak również oliwa z oliwek.",
+        "warnings": [],
+        "confidence": 0.990176260471344
+      },
+      {
+        "text": "Autobus z turystami z Hongkongu został porwany w Manili, stolicy Filipin, przez byłego filipińskiego policjanta, który wziął pasażerów jako zakładników.",
+        "warnings": [],
+        "confidence": 0.9795627593994141
+      },
+      {
+        "text": "Ostrzega, że nikt nie jest w stanie dać gwarancji, iż jakiekolwiek podjęte w tym momencie działania Iraku położą kres wojnie na tle religijnym, rosnącej przemocy bądź zagrożeniu chaosem.",
+        "warnings": [],
+        "confidence": 0.9867650866508484
+      },
+      {
+        "text": "Hiszpanie dali początek okresowi kolonizacji, który trwał trzy stulecia.",
+        "warnings": [],
+        "confidence": 0.9912077188491821
+      },
+      {
+        "text": "Wśród osób, które planują roczną przerwę, opcje podróży i nauki cieszą się coraz większą popularnością",
+        "warnings": [],
+        "confidence": 0.9890379309654236
+      },
+      {
+        "text": "Niedowidzący narciarz Maciej Krężel, występujący w barwach Polski, i jego przewodniczka Anna Ogarzyńska zajęli trzynaste miejsce w supergigancie. Jong Seok Park z Korei Południowej zajął dwudzieste czwarte miejsce w supergigancie w kategorii zawodników siedzących.",
+        "warnings": [],
+        "confidence": 0.9721707105636597
+      },
+      {
+        "text": "Poproszony o komentarz Miller powiedział: Podczas przesłuchania Mike dużo mówił. Tak naprawdę nie słyszałem, co mówił, bo się przygotowywałem.",
+        "warnings": [],
+        "confidence": 0.9443346858024597
+      },
+      {
+        "text": "Potem inicjatywę przejął Luck Kazing, śpiewając badżany.",
+        "warnings": [],
+        "confidence": 0.8954750895500183
+      },
+      {
+        "text": "W tym sezonie pierwsze przypadki choroby zgłoszono pod koniec lipca.",
+        "warnings": [],
+        "confidence": 0.9881486892700195
+      },
+      {
+        "text": "W kontekście swojej stosunkowo trudnej, dostępnej lokalizacji Timbuktu stało się metaforą dla krain egzotycznych i odległych",
+        "warnings": [],
+        "confidence": 0.9845438599586487
+      },
+      {
+        "text": "Zdaniem doktora Mola niektórzy pacjenci mogli złapać wirusa w szpitalu, a przynajmniej dwóch z nich było pracownikami opieki zdrowotnej zatrudnionymi w szpitalu.",
+        "warnings": [],
+        "confidence": 0.9808849096298218
+      },
+      {
+        "text": "Hiszpanie dali początek okresowi kolonizacji, który trwał trzy stulecia.",
+        "warnings": [],
+        "confidence": 0.9889945983886719
+      },
+      {
+        "text": "Arabowie przynieśli również islam na tę ziemię, który zdecydowanie przyjął się na Komorach i Majotcie.",
+        "warnings": [],
+        "confidence": 0.978554368019104
+      },
+      {
+        "text": "Japonia posiada prawie siedem tysięcy wysp, z których największa to Honshū, co czyni z niej siódmą co do wielkości wyspę na świecie.",
+        "warnings": [],
+        "confidence": 0.9915421605110168
+      },
+      {
+        "text": "Śródlądowe szlaki wodne mogą być dobrym pomysłem na wakacje.",
+        "warnings": [],
+        "confidence": 0.9835004806518555
+      },
+      {
+        "text": "Na pokrytych lodem i śniegiem drogach występuje niewielkie tarcie, więc nie da się jechać tak, jak po czystym asfalcie.",
+        "warnings": [],
+        "confidence": 0.992318332195282
+      },
+      {
+        "text": "Według mnie to nie miało sensu i na pewno nie było sprawiedliwe",
+        "warnings": [],
+        "confidence": 0.9911249876022339
+      },
+      {
+        "text": "Kiedy po przywiezieniu rannych do szpitala walki ustały, około czterdziestu pozostałych więźniów zostało na dziedzińcu, nie zgadzając się na powrót do własnych cel.",
+        "warnings": [],
+        "confidence": 0.9918738603591919
+      },
+      {
+        "text": "Ostatecznie wygrali jednym punktem 21 do 20 i tym samym przerwali passę piętnastu zwycięstw All Blacks pod rząd.",
+        "warnings": [],
+        "confidence": 0.9528822898864746
+      },
+      {
+        "text": "Według doniesień łupieszcze napady przeciągnęły się na całą noc przy nieobecności policji na ulicach Biszkeku.",
+        "warnings": [],
+        "confidence": 0.9723508358001709
+      },
+      {
+        "text": "Według mnie to nie miało sensu i na pewno nie było sprawiedliwe",
+        "warnings": [],
+        "confidence": 0.9909409880638123
+      },
+      {
+        "text": "Rzecznik Busha Gordon John Roe określił przyrzeczenie Korei Północnej „wielkim krokiem w stronę wiarygodnej denuklearyzacji Półwyspu Koreańskiego”.",
+        "warnings": [],
+        "confidence": 0.9755460619926453
+      },
+      {
+        "text": "Mając tylko osiemnaście medali dziennie, wiele krajów nie zdołało uplasować się na medalowym podium.",
+        "warnings": [],
+        "confidence": 0.9857540726661682
+      },
+      {
+        "text": "Kurs zwykle obejmuje wszystkie omówione tu kwestie dużo bardziej szczegółowo i w połączeniu z praktyką",
+        "warnings": [],
+        "confidence": 0.9939379096031189
+      },
+      {
+        "text": "Bloger zaczyna podejmować wysiłki, by poprawić jakość swoich tekstów i uniknąć krytyki, ponieważ uczniowie często oferują najsurowsze oceny.",
+        "warnings": [],
+        "confidence": 0.9842164516448975
+      },
+      {
+        "text": "Naukowcy mówią, że wybuch spowodowany kolizją był potężny",
+        "warnings": [],
+        "confidence": 0.9667056202888489
+      },
+      {
+        "text": "Raport rozpoczyna się apelem o otwartą debatę i konsensus w kwestii polityki Stanów Zjednoczonych w stosunku do Bliskiego Wschodu",
+        "warnings": [],
+        "confidence": 0.9975729584693909
+      },
+      {
+        "text": "Często udział w rocznym kursie za granicą może w istotny sposób poprawić szanse na zdobycie wyższego wykształcenia w kraju ojczystym",
+        "warnings": [],
+        "confidence": 0.993679404258728
+      },
+      {
+        "text": "Podczas Twoich pierwszych wyjazdów za granicę ludzie traktowali Cię zapewne z cierpliwością i wyrozumiałością, wiedząc, że podróżny przybywający do obcego kraju musi się zaadaptować.",
+        "warnings": [],
+        "confidence": 0.9828809499740601
+      },
+      {
+        "text": "Policja poinformowała, że ciało znajdowało się tam około doby.",
+        "warnings": [],
+        "confidence": 0.9939752221107483
+      }
+    ]
+  },
+  "lower_confidence_share": 0.5416,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  }
+}

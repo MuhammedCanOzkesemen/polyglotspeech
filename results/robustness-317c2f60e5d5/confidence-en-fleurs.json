@@ -1,0 +1,28 @@
+{
+  "runs": [
+    "/kaggle/working/robustness-report/en-fleurs/cohere-transcribe-2@transformers/clean",
+    "/kaggle/working/robustness-report/en-fleurs/cohere-transcribe-2@transformers/noise-10",
+    "/kaggle/working/robustness-report/en-fleurs/cohere-transcribe-2@transformers/noise-5",
+    "/kaggle/working/robustness-report/en-fleurs/cohere-transcribe-2@transformers/noise-0",
+    "/kaggle/working/robustness-report/en-fleurs/cohere-transcribe-2@transformers/room",
+    "/kaggle/working/robustness-report/en-fleurs/cohere-transcribe-2@transformers/room-noise-10"
+  ],
+  "conclusion": "not decided",
+  "threshold": 0.9120286703109741,
+  "bad_texts": {
+    "texts": 13,
+    "checks": 0.0,
+    "with_confidence": 0.6923076923076923
+  },
+  "good_texts": {
+    "texts": 1175,
+    "checks": 0.0,
+    "with_confidence": 0.04340425531914894
+  },
+  "extra_found": 0.6923076923076923,
+  "extra_found_interval_95": [
+    0.42857142857142855,
+    1.0
+  ],
+  "false_alarms_added": 0.04340425531914894
+}

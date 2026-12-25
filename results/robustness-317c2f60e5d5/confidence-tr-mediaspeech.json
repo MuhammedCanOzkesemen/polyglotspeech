@@ -1,0 +1,25 @@
+{
+  "runs": [
+    "/kaggle/working/robustness-report/tr-mediaspeech/bitig-large-v1@ctranslate2/clean",
+    "/kaggle/working/robustness-report/tr-mediaspeech/bitig-large-v1@ctranslate2/noise-5",
+    "/kaggle/working/robustness-report/tr-mediaspeech/bitig-large-v1@ctranslate2/room-noise-10"
+  ],
+  "conclusion": "useful",
+  "threshold": 0.9081810429048333,
+  "bad_texts": {
+    "texts": 59,
+    "checks": 0.06779661016949153,
+    "with_confidence": 0.3389830508474576
+  },
+  "good_texts": {
+    "texts": 568,
+    "checks": 0.01056338028169014,
+    "with_confidence": 0.056338028169014086
+  },
+  "extra_found": 0.2711864406779661,
+  "extra_found_interval_95": [
+    0.16175284629981027,
+    0.40350877192982454
+  ],
+  "false_alarms_added": 0.045774647887323945
+}

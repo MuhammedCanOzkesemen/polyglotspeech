@@ -1,0 +1,23 @@
+{
+  "runs": [
+    "/kaggle/working/robustness-report/ami-table/cohere-transcribe-2@transformers"
+  ],
+  "conclusion": "useful",
+  "threshold": 0.8532007932662964,
+  "bad_texts": {
+    "texts": 148,
+    "checks": 0.06756756756756757,
+    "with_confidence": 0.4594594594594595
+  },
+  "good_texts": {
+    "texts": 328,
+    "checks": 0.0701219512195122,
+    "with_confidence": 0.12195121951219512
+  },
+  "extra_found": 0.3918918918918919,
+  "extra_found_interval_95": [
+    0.32061068702290074,
+    0.4523809523809524
+  ],
+  "false_alarms_added": 0.05182926829268292
+}

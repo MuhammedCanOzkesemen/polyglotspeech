@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
-from polyglotspeech.asr.confidence import Hypothesis
+import numpy as np
+import numpy.typing as npt
+
+from polyglotspeech.asr.confidence import Hypothesis, join_hypotheses
 from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Recognizer
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.audio import DEFAULT_LIMITS, AudioLimits, read_recording
@@ -83,14 +86,38 @@ class SpeechPipeline:
                 for piece, hypothesis in zip(pieces, hypotheses, strict=True)
                 for warning in check_output(hypothesis.text, piece.speech_seconds, language)
             }
-        confidences = [h.confidence for h in hypotheses if h.confidence is not None]
+        joined = join_hypotheses(hypotheses)
         return Transcription(
-            text=" ".join(h.text for h in hypotheses if h.text),
+            text=joined.text,
             language=language,
             audio_seconds=audio.size / WHISPER_SAMPLE_RATE,
             speech_seconds=sum(piece.speech_seconds for piece in pieces),
             pieces=len(pieces),
             warnings=tuple(warning for warning in OutputWarning if warning in found),
             stage_seconds=stages,
-            confidence=min(confidences, default=None),
+            confidence=joined.confidence,
         )
+
+
+class SpeechOnly:
+    """Gives a model only the speech in each recording, divided as the pipeline divides it.
+
+    For evaluation: it works on batches of decoded audio, where the pipeline takes one file.
+    """
+
+    def __init__(self, recognizer: Recognizer, detector: SpeechDetector) -> None:
+        self._recognizer = recognizer
+        self._detector = detector
+
+    def recognize(
+        self, audios: Sequence[npt.NDArray[np.float32]], language: Language
+    ) -> list[Hypothesis]:
+        """Transcribe a batch. A recording without speech has an empty text."""
+        pieces = [join_segments(self._detector.detect(a), self._detector.settings) for a in audios]
+        clips = [
+            audio[piece.start : piece.end]
+            for audio, found in zip(audios, pieces, strict=True)
+            for piece in found
+        ]
+        hypotheses = iter(self._recognizer.recognize(clips, language) if clips else [])
+        return [join_hypotheses([next(hypotheses) for _ in found]) for found in pieces]

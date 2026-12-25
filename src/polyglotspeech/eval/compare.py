@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -49,6 +49,8 @@ _MUST_MATCH = (
     "decoding",
     "limit",
     "babble_snr_db",
+    "condition",
+    "word_replacements",
 )
 
 IntArray = npt.NDArray[np.int64]
@@ -169,6 +171,7 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
             "precision": run.summary["config"].get("precision")
             or default_precision(environment["device"]),
             "engine": run.summary["config"].get("engine") or "transformers",
+            "voice_detection": bool(run.summary["config"].get("voice_detection")),
             **packages,
         }
 
@@ -180,8 +183,8 @@ def environment_differences(baseline: Run, candidate: Run) -> dict[str, list[Any
     }
 
 
-def _cluster_totals(
-    utterances: Sequence[dict[str, Any]], values: npt.ArrayLike
+def cluster_totals(
+    utterances: Sequence[Mapping[str, Any]], values: npt.ArrayLike
 ) -> tuple[IntArray, IntArray]:
     """Sum per-utterance values (one row each) by group.
 
@@ -198,7 +201,7 @@ def _cluster_totals(
     return totals, np.array([strata[group[0]] for group in groups], dtype=np.int64)
 
 
-def _resample(
+def resample(
     totals: IntArray, strata: IntArray, replicates: int, rng: np.random.Generator
 ) -> IntArray:
     """Bootstrap totals (replicates x columns): draw groups with replacement per stratum."""
@@ -210,8 +213,11 @@ def _resample(
     return result
 
 
-def _interval(estimate: float, replicates: FloatArray) -> Interval:
-    tail = (1 - CONFIDENCE) / 2 * 100
+def bootstrap_interval(
+    estimate: float, replicates: FloatArray, confidence: float = CONFIDENCE
+) -> Interval:
+    """The percentile interval of bootstrap replicates."""
+    tail = (1 - confidence) / 2 * 100
     low, high = np.percentile(replicates, [tail, 100 - tail])
     return Interval(estimate, float(low), float(high))
 
@@ -238,7 +244,7 @@ def compare_error_rates(
         (errors(ours), errors(theirs), int(ours[unit]["reference_length"]))
         for ours, theirs in zip(baseline.utterances, candidate.utterances, strict=True)
     ]
-    totals, strata = _cluster_totals(baseline.utterances, table)
+    totals, strata = cluster_totals(baseline.utterances, table)
     if len(totals) < MIN_CLUSTERS:
         raise ComparisonError(
             f"Only {len(totals)} independent groups; at least {MIN_CLUSTERS} are needed "
@@ -248,11 +254,11 @@ def compare_error_rates(
     if base_errors == 0:
         raise ComparisonError("The baseline has no errors; a relative change is undefined")
 
-    draws = _resample(totals, strata, replicates, np.random.default_rng(seed)).astype(np.float64)
+    draws = resample(totals, strata, replicates, np.random.default_rng(seed)).astype(np.float64)
     base_rates, cand_rates = draws[:, 0] / draws[:, 2], draws[:, 1] / draws[:, 2]
     with np.errstate(divide="ignore", invalid="ignore"):
         relative = cand_rates / base_rates - 1
-    difference = _interval((cand_errors - base_errors) / length, cand_rates - base_rates)
+    difference = bootstrap_interval((cand_errors - base_errors) / length, cand_rates - base_rates)
     if difference.high < 0:
         conclusion = BETTER
     elif difference.low > 0:
@@ -260,10 +266,10 @@ def compare_error_rates(
     else:
         conclusion = INCONCLUSIVE
     return ErrorRateComparison(
-        baseline=_interval(base_errors / length, base_rates),
-        candidate=_interval(cand_errors / length, cand_rates),
+        baseline=bootstrap_interval(base_errors / length, base_rates),
+        candidate=bootstrap_interval(cand_errors / length, cand_rates),
         difference=difference,
-        relative_change=_interval(cand_errors / base_errors - 1, relative),
+        relative_change=bootstrap_interval(cand_errors / base_errors - 1, relative),
         conclusion=conclusion,
         clusters=len(totals),
         strata=int(strata.max()) + 1,

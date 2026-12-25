@@ -20,6 +20,14 @@ class Hypothesis:
     confidence: float | None = None
 
 
+def join_hypotheses(hypotheses: Sequence[Hypothesis]) -> Hypothesis:
+    """One text for all pieces of a recording, as uncertain as its least certain piece."""
+    confidences = [h.confidence for h in hypotheses if h.confidence is not None]
+    return Hypothesis(
+        " ".join(h.text for h in hypotheses if h.text), min(confidences, default=None)
+    )
+
+
 class ConfidenceRecorder:
     """Reads the scores of greedy decoding with transformers and never changes them.
 

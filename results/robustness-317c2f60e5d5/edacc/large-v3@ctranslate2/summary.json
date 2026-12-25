@@ -1,0 +1,84 @@
+{
+  "config": {
+    "language": "en",
+    "split": "validation",
+    "model": {
+      "repo_id": "Systran/faster-whisper-large-v3",
+      "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "not supported"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "edinburghcstr/edacc",
+      "revision": "d9ae7bd344f0562b766ec93ee5ce8f2f9568ce66"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "ctranslate2",
+    "max_seconds": 30,
+    "condition": null,
+    "voice_detection": false,
+    "word_replacements": {
+      "uh": "",
+      "um": "",
+      "uhm": "",
+      "hm": "",
+      "hmm": "",
+      "mm": "",
+      "mmm": "",
+      "mhm": "",
+      "huh": "",
+      "er": "",
+      "erm": "",
+      "ok": "okay"
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "packages": {
+      "polyglotspeech": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.27.1",
+      "ctranslate2": "4.9.4",
+      "transcribe-cpp": "0.6.0",
+      "peft": "0.21.2",
+      "jiwer": "4.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "23.0.1"
+    },
+    "installed_commit": "317c2f60e5d5f435b8623b74974cb49ec46ada9d"
+  },
+  "elapsed_seconds": 599.6104916149998,
+  "metrics": {
+    "num_utterances": 1200,
+    "audio_hours": 1.9548696006944444,
+    "wer": 0.1800614146548073,
+    "cer": 0.13125594307761249,
+    "words": {
+      "hits": 15817,
+      "substitutions": 1226,
+      "deletions": 1845,
+      "insertions": 330,
+      "reference_length": 18888
+    },
+    "chars": {
+      "hits": 81126,
+      "substitutions": 2184,
+      "deletions": 8183,
+      "insertions": 1642,
+      "reference_length": 91493
+    },
+    "empty_hypotheses": 8,
+    "long_form_utterances": 0
+  }
+}

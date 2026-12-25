@@ -305,3 +305,105 @@ The rules, the models, the data and the code that transcribes and scores are unc
 3. The notebook is rehearsed in CI and pinned to a commit, as for B2. Then it runs on Kaggle.
 
 C1 and C2 follow as planned. **The architecture is final only after C1**; C2 looks for failures with real microphones.
+
+## 10. C1 in detail
+
+Status: **measured on 24 December 2026, result in [robustness-result.md](robustness-result.md)**. The rules below were fixed before the run and are unchanged. Where it differs from sections 2, 5 and 9, this section is
+valid. Starting point: [engine-comparison.md](engine-comparison.md).
+
+### Questions
+
+1. Does the default model of each language keep its advantage with noise, room, distance and accents?
+2. Does each system keep its accuracy there, with voice detection in front?
+3. Is a confidence worth keeping, or do checks without it find the same mistakes?
+4. How reliably can a wrongly selected language be noticed?
+5. Does the complete system write text when nobody speaks?
+6. What do the two candidate systems really cost in time and memory?
+
+### Who takes part
+
+| Language | Default | Challenger |
+|---|---|---|
+| Polish, English | Cohere, in transformers and in transcribe.cpp | large-v3 in CTranslate2 |
+| Turkish | Bitig in CTranslate2 | large-v3 in CTranslate2 |
+
+Turbo is out: C3 showed that it is worse in Turkish.
+
+### Data
+
+| Set | Size | Differs from section 2 |
+|---|---|---|
+| Degraded FLEURS, three languages | all 1,070 utterances in five versions | noise from RIRS_NOISES instead of MUSAN |
+| Degraded MediaSpeech, Turkish | the 419 clips of C3; noise at 5 dB, room with noise at 10 dB | **new**, because Bitig was trained on FLEURS |
+| AMI, headset and table microphone | the same 1,000 segments, and 200 shorter than a second | |
+| EdAcc | 1,000 segments, and 200 shorter than a second | |
+
+Common Voice and AZON are left out for now. Both need an account or accepted terms, which only the project owner can give.
+
+- **Noise:** the 843 point-source noises in [RIRS_NOISES](https://www.openslr.org/28/) come from MUSAN and are in the public domain. The
+  archive is 1.3 GB; MUSAN is 10 GB. Noises shorter than 5 s are not used, because repeating them sounds artificial. One utterance has
+  the same noise at every level.
+- **Rooms:** measured responses only, from the REVERB challenge and from the phone recordings of the Aachen database. First the room is
+  drawn, then the position in it, so that a room with many positions does not count more. The noise itself is not reverberated.
+- **AMI and EdAcc:** drawn in turn from every speaker, with a fixed seed. Left out: segments over 30 s, marked as not to be scored, or with
+  speech that was not transcribed (`<OVERLAP>`, `<FOREIGN>`).
+- **Scoring of conversations:** hesitations (uh, um, hmm, mm and similar) are removed from both texts, and "ok" counts as "okay". Whisper
+  leaves hesitations out on purpose. This would otherwise measure style.
+- **Numbers:** AMI, EdAcc and MediaSpeech spell them out. Every result is repeated without the utterances in which a text contains a digit.
+  Both analyses must pass, otherwise the comparison is *not decided*. *Better* counts only if both say so.
+
+### Choosing the models
+
+Six main comparisons: degraded FLEURS in Polish, English and Turkish (each pooled over its five versions), degraded MediaSpeech (pooled), AMI table
+microphone, EdAcc. Results are named as in section 5: capped WER, limit 2.0 points, 0.5 percentage points of loops.
+
+- A challenger replaces the default of its language if it is *better* in at least one of the comparisons of that language and *loss ruled out*
+  holds in all others. For Polish and English together these are four comparisons, because one model serves both.
+- If it is better somewhere and a loss is possible elsewhere, the choice is **open** and is made on the full table.
+- Otherwise the default stays. Six comparisons at 99% keep the chance of a false advantage at about 3%.
+- Groups for the intervals: the sentence in FLEURS over all its versions, the clip in MediaSpeech, the speaker in AMI and EdAcc. AMI has only 21
+  speakers, so its interval is approximate.
+
+### Choosing the system
+
+A is Cohere in transcribe.cpp, B is Cohere in transformers; both have Bitig in CTranslate2.
+
+**Accuracy.** A must not lose more than 2.0 points to B with noise and rooms. Voice detection must not cost more than 0.5 points on clean speech and
+2.0 points otherwise.
+
+**Is a confidence useful?** A text is *bad* if more than 30% of its words are wrong. Half of the sentences set the threshold: the confidence may add
+false alarms on at most 5% of the good texts. The other half tests it. It is useful if it finds at least 20% more of the bad texts than
+the checks alone, with an interval above zero, and adds false alarms on at most 7.5%. With fewer than 20 bad texts the question is *not
+decided*. For Cohere it is asked on four sets: FLEURS in Polish and in English, AMI table microphone and EdAcc. It is useful if two of them say so, and
+not decided if fewer than two can answer.
+
+**Language check.** Whisper's language detection, limited to our three languages, with Whisper small and with the loaded Bitig. It passes if it
+notices at least 95% of the wrong selections and raises a false alarm for at most 2% of clean and 5% of difficult recordings (noise, rooms, EdAcc). Recordings
+under one second are left out.
+
+**Text without speech.** At most 2% of the clips, for generated and for recorded sounds separately, through the complete pipeline. 150 noises
+and 50 room recordings are drawn.
+
+**Known before the run:** the functional check in CI already ran the voice detection on these 200 recordings. It takes **4 of them for speech**, all
+from the 150 noises. The model never receives the other 196, so at most 2.0% can produce text and this rule cannot fail for recorded sounds. That is a
+property of the voice detection, not a success of a model. The 95% interval of 4 of 200 reaches 5%, so a rate below 2% is **not shown**
+either. C1 tells what the models write for the four clips, and what they would write without voice detection.
+
+| Confidence for Cohere is | Language check | Proposal |
+|---|---|---|
+| not useful | any | A |
+| useful | any | B. Its waiting time is within the limits, and a user is better served by a warning than by 0.7 s |
+| not decided | passes | A |
+| not decided | fails | B |
+
+The table counts only if A and B both meet the limits for accuracy and time. Otherwise the one that does is proposed.
+
+### Reported, without deciding
+
+Loss against the clean version of the same utterance, by version. Worst accent group with at least 100 words. Segments under one second.
+Beginnings lost: utterances whose first three or more words are missing, after the finding on MediaSpeech. Confidence of the right
+language in noise.
+
+### Cost
+
+About 4.5 hours on one T4 (*estimated* from the times of C3), free on Kaggle, 8 GB of public data. No training, no test split, no recordings of our own.

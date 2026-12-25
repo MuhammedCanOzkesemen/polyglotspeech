@@ -10,10 +10,14 @@ on:
       - "src/polyglotspeech/asr/**"
       - "src/polyglotspeech/cli.py"
       - "src/polyglotspeech/eval/system.py"
+      - "src/polyglotspeech/data/acoustics.py"
+      - "src/polyglotspeech/data/conversations.py"
       - "src/polyglotspeech/data/mediaspeech.py"
+      - "src/polyglotspeech/eval/conditions.py"
       - "requirements/engines.txt"
       - "scripts/smoke_engines.py"
       - "scripts/smoke_pipeline.py"
+      - "scripts/smoke_robustness.py"
       - ".github/workflows/pipeline-smoke.yml"
       - "uv.lock"
 
@@ -106,3 +110,50 @@ jobs:
         run: >-
           uv run --no-sync python -m polyglotspeech bench
           --lang tr --model large-v3-turbo --limit 1 --repeats 1 --output report/bench.json
+
+  # The public data of experiment C1 (8 GB) and its commands with real models.
+  robustness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Read conversations, noises and rooms
+        run: uv run --no-sync python scripts/smoke_robustness.py
+
+      - name: Transcribe a conversation with voice detection
+        run: >-
+          uv run --no-sync python -m polyglotspeech eval
+          --lang en --split validation --dataset ami-table --limit 4 --confidence
+          --voice-detection --output-dir report/ami
+
+      - name: Transcribe the same speech clean, with noise and in a room
+        run: >-
+          uv run --no-sync python -m polyglotspeech eval
+          --lang pl --split validation --limit 4 --confidence
+          --condition clean noise-0 room-noise-10 --output-dir report/pl
+
+      - name: Detect the language
+        run: >-
+          uv run --no-sync python -m polyglotspeech detect-language
+          --lang pl --condition clean room-noise-10 --limit 8 --output report/language.json
+
+      - name: Look for invented text through the pipeline
+        run: >-
+          uv run --no-sync python -m polyglotspeech nonspeech
+          --recorded --voice-detection --output report/nonspeech.json
