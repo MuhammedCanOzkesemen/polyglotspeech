@@ -27,7 +27,8 @@ Bitig on a GPU **for the same recordings, without those that contain digits**, b
 | **seda-v0.2 *balanced*** | **0.9 s** | **0.1 s** | 2.3 [1.4, 3.2] | 0.9 [-0.9, 2.7] | **28** | **2** |
 | **seda-v0.2 *final*** | **1.5 s** | **0.3 s** | 1.1 [0.3, 2.0] | 0.0 [-1.9, 1.7] | 27 | 3 |
 
-- **8 bits halve the time and change next to nothing** in the text.
+- **8 bits halve the time and change next to nothing** in the text. On another processor (AMD EPYC 7763, short window, 60 recordings), they were 1.7 times faster. How fast a codespace
+  gets is not measured.
 - **C++ does not help by itself.** CTranslate2 is C++ already, and whisper.cpp with 8 bits is about as fast. 5 bits are slower on this processor.
 - **A short window is a trap.** Sentences survive, but Bitig then repeats "Evet. Evet. Evet." up to the limit of the text.
 - **The architecture is what helps.** seda is a transducer with 66 million parameters. It may write nothing for a sound, where Whisper has to write something.
