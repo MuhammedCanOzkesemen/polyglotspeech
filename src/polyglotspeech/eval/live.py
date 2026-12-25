@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from itertools import pairwise
+from typing import Any
 
 GRID_SECONDS = 0.5  # distance of the measured beginnings
 
@@ -146,3 +147,21 @@ def word_delays(shown: Sequence[Shown], onset: float, end: float) -> list[float]
         same_before = same
     heard = [onset + (place + 1) / len(last) * (end - onset) for place in range(len(last))]
     return [at - spoken for at, spoken in zip(since, heard, strict=True)]
+
+
+def failed_limits(ours: Mapping[str, Any], streaming: Mapping[str, Any]) -> list[str]:
+    """The limits of docs/live-preview.md that a setting misses, by the names of the summary.
+
+    The limits were fixed before the measurement, for one attempt every second. For any other
+    interval the answer says what the numbers are, and does not turn it into the planned test.
+    """
+    calm = ours["changes_per_word"] <= 0.2  # otherwise only fixed words are shown
+    median, late = ours["first_text" if calm else "first_fixed_text"]
+    kept = {
+        "wrong_in_preview": ours["wrong_in_preview"] <= streaming["wrong_in_preview"] / 2,
+        "first_text": median <= 2.0 and late <= 3.0,
+        "fixed_but_changed": ours["fixed_but_changed"] <= 2.0,
+        "real_time_factor_preview": ours["real_time_factor_preview"] <= 0.7,
+        "waits_for_preview": ours["waits_for_preview"][0] <= 0.5,
+    }
+    return [name for name, passed in kept.items() if not passed]

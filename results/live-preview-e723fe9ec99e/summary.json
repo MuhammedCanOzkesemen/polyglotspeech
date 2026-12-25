@@ -1,0 +1,7600 @@
+{
+ "machines": {
+  "en, 1120": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 1.23,
+   "gpu_reserved_gb": 1.26,
+   "memory_gb": 4.31,
+   "loading_seconds": 4.9,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "en, 320": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 1.23,
+   "gpu_reserved_gb": 1.26,
+   "memory_gb": 4.31,
+   "loading_seconds": 4.9,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "en, 560": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 1.23,
+   "gpu_reserved_gb": 1.26,
+   "memory_gb": 4.31,
+   "loading_seconds": 5.1,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "en, cohere": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 4.14,
+   "gpu_reserved_gb": 5.28,
+   "memory_gb": 8.91,
+   "loading_seconds": 8.2,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "pl, 1120": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 1.23,
+   "gpu_reserved_gb": 1.26,
+   "memory_gb": 4.31,
+   "loading_seconds": 4.9,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "pl, 320": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 1.23,
+   "gpu_reserved_gb": 1.26,
+   "memory_gb": 4.31,
+   "loading_seconds": 4.9,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "pl, 560": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 1.23,
+   "gpu_reserved_gb": 1.26,
+   "memory_gb": 4.31,
+   "loading_seconds": 5.0,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  },
+  "pl, cohere": {
+   "device": "Tesla T4",
+   "precision": "fp16",
+   "gpu_memory_gb": 4.12,
+   "gpu_reserved_gb": 4.86,
+   "memory_gb": 8.91,
+   "loading_seconds": 8.0,
+   "torch": "2.11.0+cu130",
+   "commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+   "limit": null
+  }
+ },
+ "results": [
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "all",
+   "recordings": 280,
+   "wrong_in_preview": 16.99,
+   "wrong_interval": [
+    14.2,
+    19.8
+   ],
+   "final_wer": 9.04,
+   "own_wer": 18.86,
+   "first_text": [
+    1.1,
+    2.24
+   ],
+   "first_fixed_text": [
+    1.42,
+    3.06
+   ],
+   "first_right_word": [
+    1.1,
+    2.2
+   ],
+   "without_preview": 44,
+   "word_delay": [
+    0.12,
+    1.63
+   ],
+   "changes_per_word": 0.513,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 14.17,
+   "real_time_factor_preview": 0.043,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 7.8,
+   "attempts_per_recording": 5.3,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.51,
+    1.17
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "read",
+   "recordings": 80,
+   "wrong_in_preview": 13.0,
+   "wrong_interval": [
+    9.6,
+    16.4
+   ],
+   "final_wer": 5.01,
+   "own_wer": 11.12,
+   "first_text": [
+    1.45,
+    2.29
+   ],
+   "first_fixed_text": [
+    1.72,
+    3.04
+   ],
+   "first_right_word": [
+    1.47,
+    2.37
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.08,
+    1.6
+   ],
+   "changes_per_word": 0.456,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 9.95,
+   "real_time_factor_preview": 0.044,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 7.0,
+   "attempts_per_recording": 8.0,
+   "waits_for_preview": [
+    0.0,
+    0.01
+   ],
+   "final_after": [
+    0.65,
+    1.16
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "5 to 10 s",
+   "recordings": 113,
+   "wrong_in_preview": 14.29,
+   "wrong_interval": [
+    11.4,
+    17.3
+   ],
+   "final_wer": 6.88,
+   "own_wer": 15.14,
+   "first_text": [
+    1.35,
+    2.23
+   ],
+   "first_fixed_text": [
+    1.56,
+    3.29
+   ],
+   "first_right_word": [
+    1.34,
+    2.23
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.15,
+    1.46
+   ],
+   "changes_per_word": 0.459,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 12.27,
+   "real_time_factor_preview": 0.043,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 7.5,
+   "attempts_per_recording": 6.1,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.55,
+    0.88
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "read, telephone",
+   "recordings": 40,
+   "wrong_in_preview": 20.73,
+   "wrong_interval": [
+    14.3,
+    26.6
+   ],
+   "final_wer": 6.52,
+   "own_wer": 21.05,
+   "first_text": [
+    1.42,
+    2.3
+   ],
+   "first_fixed_text": [
+    1.59,
+    2.81
+   ],
+   "first_right_word": [
+    1.42,
+    2.07
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.09,
+    1.52
+   ],
+   "changes_per_word": 0.572,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 18.14,
+   "real_time_factor_preview": 0.044,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 7.1,
+   "attempts_per_recording": 7.7,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.59,
+    1.07
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "up to 5 s",
+   "recordings": 118,
+   "wrong_in_preview": 25.13,
+   "wrong_interval": [
+    18.6,
+    32.1
+   ],
+   "final_wer": 16.36,
+   "own_wer": 29.71,
+   "first_text": [
+    1.07,
+    2.21
+   ],
+   "first_fixed_text": [
+    1.07,
+    2.23
+   ],
+   "first_right_word": [
+    1.07,
+    2.16
+   ],
+   "without_preview": 44,
+   "word_delay": [
+    0.3,
+    1.3
+   ],
+   "changes_per_word": 0.313,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 16.36,
+   "real_time_factor_preview": 0.037,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 11.3,
+   "attempts_per_recording": 1.6,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.31,
+    0.56
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "over 10 s",
+   "recordings": 49,
+   "wrong_in_preview": 17.87,
+   "wrong_interval": [
+    13.9,
+    22.4
+   ],
+   "final_wer": 8.23,
+   "own_wer": 18.27,
+   "first_text": [
+    1.42,
+    3.57
+   ],
+   "first_fixed_text": [
+    1.73,
+    3.57
+   ],
+   "first_right_word": [
+    1.29,
+    2.2
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.01,
+    1.96
+   ],
+   "changes_per_word": 0.667,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 15.72,
+   "real_time_factor_preview": 0.044,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 7.0,
+   "attempts_per_recording": 12.7,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.97,
+    1.67
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "meetings",
+   "recordings": 80,
+   "wrong_in_preview": 19.97,
+   "wrong_interval": [
+    13.6,
+    27.5
+   ],
+   "final_wer": 14.8,
+   "own_wer": 25.73,
+   "first_text": [
+    1.07,
+    2.2
+   ],
+   "first_fixed_text": [
+    1.07,
+    2.21
+   ],
+   "first_right_word": [
+    1.07,
+    2.16
+   ],
+   "without_preview": 21,
+   "word_delay": [
+    0.13,
+    1.21
+   ],
+   "changes_per_word": 0.383,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 16.36,
+   "real_time_factor_preview": 0.04,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 9.8,
+   "attempts_per_recording": 2.6,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.37,
+    0.73
+   ]
+  },
+  {
+   "language": "en",
+   "system": "1120",
+   "set": "accents",
+   "recordings": 80,
+   "wrong_in_preview": 19.18,
+   "wrong_interval": [
+    13.5,
+    26.7
+   ],
+   "final_wer": 12.64,
+   "own_wer": 23.68,
+   "first_text": [
+    1.08,
+    3.14
+   ],
+   "first_fixed_text": [
+    1.1,
+    3.31
+   ],
+   "first_right_word": [
+    1.07,
+    2.23
+   ],
+   "without_preview": 23,
+   "word_delay": [
+    0.2,
+    1.89
+   ],
+   "changes_per_word": 0.637,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 16.95,
+   "real_time_factor_preview": 0.041,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 8.7,
+   "attempts_per_recording": 4.2,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.37,
+    1.49
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "all",
+   "recordings": 280,
+   "wrong_in_preview": 17.55,
+   "wrong_interval": [
+    14.7,
+    20.5
+   ],
+   "final_wer": 9.04,
+   "own_wer": 19.46,
+   "first_text": [
+    0.91,
+    2.15
+   ],
+   "first_fixed_text": [
+    1.2,
+    2.51
+   ],
+   "first_right_word": [
+    0.91,
+    1.87
+   ],
+   "without_preview": 36,
+   "word_delay": [
+    -0.1,
+    1.19
+   ],
+   "changes_per_word": 0.542,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 14.35,
+   "real_time_factor_preview": 0.145,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 14.0,
+   "attempts_per_recording": 19.9,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.51,
+    1.17
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "read",
+   "recordings": 80,
+   "wrong_in_preview": 13.55,
+   "wrong_interval": [
+    10.1,
+    16.9
+   ],
+   "final_wer": 5.01,
+   "own_wer": 11.67,
+   "first_text": [
+    0.91,
+    2.0
+   ],
+   "first_fixed_text": [
+    1.23,
+    2.51
+   ],
+   "first_right_word": [
+    0.91,
+    1.87
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.21,
+    1.18
+   ],
+   "changes_per_word": 0.497,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 10.9,
+   "real_time_factor_preview": 0.146,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 13.1,
+   "attempts_per_recording": 29.2,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.65,
+    1.16
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "5 to 10 s",
+   "recordings": 113,
+   "wrong_in_preview": 15.43,
+   "wrong_interval": [
+    12.4,
+    18.5
+   ],
+   "final_wer": 6.88,
+   "own_wer": 16.06,
+   "first_text": [
+    0.88,
+    2.19
+   ],
+   "first_fixed_text": [
+    1.2,
+    2.56
+   ],
+   "first_right_word": [
+    0.91,
+    1.88
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.08,
+    1.06
+   ],
+   "changes_per_word": 0.478,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 12.97,
+   "real_time_factor_preview": 0.145,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 13.6,
+   "attempts_per_recording": 22.6,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.55,
+    0.88
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "read, telephone",
+   "recordings": 40,
+   "wrong_in_preview": 21.23,
+   "wrong_interval": [
+    15.5,
+    26.0
+   ],
+   "final_wer": 6.52,
+   "own_wer": 24.31,
+   "first_text": [
+    0.79,
+    2.42
+   ],
+   "first_fixed_text": [
+    1.23,
+    2.99
+   ],
+   "first_right_word": [
+    0.9,
+    1.89
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    -0.21,
+    1.11
+   ],
+   "changes_per_word": 0.576,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 18.42,
+   "real_time_factor_preview": 0.144,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 13.1,
+   "attempts_per_recording": 28.2,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.59,
+    1.07
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "up to 5 s",
+   "recordings": 118,
+   "wrong_in_preview": 23.99,
+   "wrong_interval": [
+    18.0,
+    30.8
+   ],
+   "final_wer": 16.36,
+   "own_wer": 29.19,
+   "first_text": [
+    0.92,
+    1.86
+   ],
+   "first_fixed_text": [
+    0.95,
+    1.98
+   ],
+   "first_right_word": [
+    0.91,
+    1.74
+   ],
+   "without_preview": 36,
+   "word_delay": [
+    0.1,
+    0.89
+   ],
+   "changes_per_word": 0.345,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 15.25,
+   "real_time_factor_preview": 0.142,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 17.6,
+   "attempts_per_recording": 6.6,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.31,
+    0.56
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "over 10 s",
+   "recordings": 49,
+   "wrong_in_preview": 18.27,
+   "wrong_interval": [
+    14.3,
+    22.9
+   ],
+   "final_wer": 8.23,
+   "own_wer": 19.0,
+   "first_text": [
+    0.97,
+    2.14
+   ],
+   "first_fixed_text": [
+    1.37,
+    2.7
+   ],
+   "first_right_word": [
+    1.02,
+    2.22
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.25,
+    1.49
+   ],
+   "changes_per_word": 0.709,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 15.64,
+   "real_time_factor_preview": 0.146,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 13.1,
+   "attempts_per_recording": 45.5,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.97,
+    1.67
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "meetings",
+   "recordings": 80,
+   "wrong_in_preview": 20.34,
+   "wrong_interval": [
+    14.1,
+    27.7
+   ],
+   "final_wer": 14.8,
+   "own_wer": 26.0,
+   "first_text": [
+    0.91,
+    1.8
+   ],
+   "first_fixed_text": [
+    0.94,
+    1.89
+   ],
+   "first_right_word": [
+    0.9,
+    1.7
+   ],
+   "without_preview": 19,
+   "word_delay": [
+    0.01,
+    0.77
+   ],
+   "changes_per_word": 0.417,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 15.58,
+   "real_time_factor_preview": 0.144,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 16.1,
+   "attempts_per_recording": 10.1,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.37,
+    0.73
+   ]
+  },
+  {
+   "language": "en",
+   "system": "320",
+   "set": "accents",
+   "recordings": 80,
+   "wrong_in_preview": 19.91,
+   "wrong_interval": [
+    14.1,
+    28.6
+   ],
+   "final_wer": 12.64,
+   "own_wer": 22.76,
+   "first_text": [
+    0.94,
+    2.28
+   ],
+   "first_fixed_text": [
+    1.21,
+    2.88
+   ],
+   "first_right_word": [
+    0.94,
+    1.97
+   ],
+   "without_preview": 16,
+   "word_delay": [
+    -0.0,
+    1.48
+   ],
+   "changes_per_word": 0.666,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 16.24,
+   "real_time_factor_preview": 0.145,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 14.9,
+   "attempts_per_recording": 16.1,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.37,
+    1.5
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "all",
+   "recordings": 280,
+   "wrong_in_preview": 18.11,
+   "wrong_interval": [
+    15.0,
+    21.2
+   ],
+   "final_wer": 9.04,
+   "own_wer": 19.98,
+   "first_text": [
+    1.07,
+    2.2
+   ],
+   "first_fixed_text": [
+    1.11,
+    2.74
+   ],
+   "first_right_word": [
+    1.07,
+    2.18
+   ],
+   "without_preview": 36,
+   "word_delay": [
+    -0.06,
+    1.32
+   ],
+   "changes_per_word": 0.535,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 14.99,
+   "real_time_factor_preview": 0.084,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 10.3,
+   "attempts_per_recording": 11.1,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.51,
+    1.17
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "read",
+   "recordings": 80,
+   "wrong_in_preview": 14.42,
+   "wrong_interval": [
+    10.5,
+    18.4
+   ],
+   "final_wer": 5.01,
+   "own_wer": 13.08,
+   "first_text": [
+    1.04,
+    2.21
+   ],
+   "first_fixed_text": [
+    1.33,
+    2.76
+   ],
+   "first_right_word": [
+    1.01,
+    2.2
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.12,
+    1.37
+   ],
+   "changes_per_word": 0.486,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 11.26,
+   "real_time_factor_preview": 0.086,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 9.5,
+   "attempts_per_recording": 16.5,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.66,
+    1.16
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "5 to 10 s",
+   "recordings": 113,
+   "wrong_in_preview": 16.0,
+   "wrong_interval": [
+    12.7,
+    19.5
+   ],
+   "final_wer": 6.88,
+   "own_wer": 17.07,
+   "first_text": [
+    1.07,
+    2.2
+   ],
+   "first_fixed_text": [
+    1.21,
+    2.75
+   ],
+   "first_right_word": [
+    1.06,
+    2.2
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.04,
+    1.12
+   ],
+   "changes_per_word": 0.473,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 13.13,
+   "real_time_factor_preview": 0.085,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 10.0,
+   "attempts_per_recording": 12.7,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.55,
+    0.88
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "read, telephone",
+   "recordings": 40,
+   "wrong_in_preview": 22.69,
+   "wrong_interval": [
+    15.9,
+    28.8
+   ],
+   "final_wer": 6.52,
+   "own_wer": 23.93,
+   "first_text": [
+    1.03,
+    2.27
+   ],
+   "first_fixed_text": [
+    1.28,
+    2.27
+   ],
+   "first_right_word": [
+    1.07,
+    2.07
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.16,
+    1.3
+   ],
+   "changes_per_word": 0.577,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 20.17,
+   "real_time_factor_preview": 0.086,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 9.6,
+   "attempts_per_recording": 15.9,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.61,
+    1.07
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "up to 5 s",
+   "recordings": 118,
+   "wrong_in_preview": 24.84,
+   "wrong_interval": [
+    18.6,
+    31.6
+   ],
+   "final_wer": 16.36,
+   "own_wer": 29.06,
+   "first_text": [
+    1.07,
+    2.12
+   ],
+   "first_fixed_text": [
+    1.08,
+    2.18
+   ],
+   "first_right_word": [
+    1.07,
+    2.02
+   ],
+   "without_preview": 36,
+   "word_delay": [
+    0.15,
+    1.04
+   ],
+   "changes_per_word": 0.324,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 15.51,
+   "real_time_factor_preview": 0.078,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 13.7,
+   "attempts_per_recording": 3.5,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.31,
+    0.56
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "over 10 s",
+   "recordings": 49,
+   "wrong_in_preview": 18.8,
+   "wrong_interval": [
+    14.4,
+    23.7
+   ],
+   "final_wer": 8.23,
+   "own_wer": 19.24,
+   "first_text": [
+    1.07,
+    3.0
+   ],
+   "first_fixed_text": [
+    1.34,
+    3.4
+   ],
+   "first_right_word": [
+    1.04,
+    2.19
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.18,
+    1.73
+   ],
+   "changes_per_word": 0.704,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 16.92,
+   "real_time_factor_preview": 0.086,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 9.5,
+   "attempts_per_recording": 25.7,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.97,
+    1.68
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "meetings",
+   "recordings": 80,
+   "wrong_in_preview": 23.43,
+   "wrong_interval": [
+    15.9,
+    32.3
+   ],
+   "final_wer": 14.8,
+   "own_wer": 26.53,
+   "first_text": [
+    1.07,
+    2.04
+   ],
+   "first_fixed_text": [
+    1.08,
+    1.73
+   ],
+   "first_right_word": [
+    1.07,
+    1.9
+   ],
+   "without_preview": 17,
+   "word_delay": [
+    0.04,
+    0.9
+   ],
+   "changes_per_word": 0.429,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 17.35,
+   "real_time_factor_preview": 0.081,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 12.3,
+   "attempts_per_recording": 5.5,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.37,
+    0.73
+   ]
+  },
+  {
+   "language": "en",
+   "system": "560",
+   "set": "accents",
+   "recordings": 80,
+   "wrong_in_preview": 18.84,
+   "wrong_interval": [
+    12.6,
+    26.0
+   ],
+   "final_wer": 12.64,
+   "own_wer": 22.68,
+   "first_text": [
+    1.08,
+    2.53
+   ],
+   "first_fixed_text": [
+    1.11,
+    2.83
+   ],
+   "first_right_word": [
+    1.07,
+    2.17
+   ],
+   "without_preview": 19,
+   "word_delay": [
+    0.03,
+    1.54
+   ],
+   "changes_per_word": 0.643,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 15.77,
+   "real_time_factor_preview": 0.083,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 11.1,
+   "attempts_per_recording": 8.9,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.37,
+    1.49
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "all",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 280,
+   "wrong_in_preview": 10.61,
+   "wrong_interval": [
+    9.0,
+    12.3
+   ],
+   "final_wer": 9.04,
+   "own_wer": null,
+   "first_text": [
+    0.7,
+    1.69
+   ],
+   "first_fixed_text": [
+    1.27,
+    2.55
+   ],
+   "first_right_word": [
+    0.72,
+    2.02
+   ],
+   "without_preview": 18,
+   "word_delay": [
+    0.17,
+    1.74
+   ],
+   "changes_per_word": 0.46,
+   "own_changes_per_word": 0.192,
+   "fixed_but_changed": 3.21,
+   "real_time_factor_preview": 0.75,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 50.3,
+   "attempts_per_recording": 10.2,
+   "waits_for_preview": [
+    0.2,
+    0.75
+   ],
+   "final_after": [
+    0.77,
+    1.79
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 7.84,
+   "wrong_interval": [
+    5.8,
+    10.1
+   ],
+   "final_wer": 5.01,
+   "own_wer": null,
+   "first_text": [
+    0.9,
+    2.18
+   ],
+   "first_fixed_text": [
+    1.48,
+    2.74
+   ],
+   "first_right_word": [
+    0.92,
+    2.21
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.02,
+    1.43
+   ],
+   "changes_per_word": 0.391,
+   "own_changes_per_word": 0.17,
+   "fixed_but_changed": 2.44,
+   "real_time_factor_preview": 0.759,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 49.9,
+   "attempts_per_recording": 14.6,
+   "waits_for_preview": [
+    0.33,
+    0.75
+   ],
+   "final_after": [
+    0.92,
+    1.74
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 113,
+   "wrong_in_preview": 9.66,
+   "wrong_interval": [
+    7.3,
+    12.3
+   ],
+   "final_wer": 6.88,
+   "own_wer": null,
+   "first_text": [
+    0.76,
+    1.56
+   ],
+   "first_fixed_text": [
+    1.33,
+    2.57
+   ],
+   "first_right_word": [
+    0.79,
+    1.87
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.07,
+    1.27
+   ],
+   "changes_per_word": 0.37,
+   "own_changes_per_word": 0.191,
+   "fixed_but_changed": 2.42,
+   "real_time_factor_preview": 0.715,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 47.7,
+   "attempts_per_recording": 12.3,
+   "waits_for_preview": [
+    0.3,
+    0.64
+   ],
+   "final_after": [
+    0.85,
+    1.42
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 10.93,
+   "wrong_interval": [
+    7.6,
+    14.1
+   ],
+   "final_wer": 6.52,
+   "own_wer": null,
+   "first_text": [
+    0.83,
+    2.05
+   ],
+   "first_fixed_text": [
+    1.41,
+    3.13
+   ],
+   "first_right_word": [
+    0.9,
+    2.61
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.02,
+    1.37
+   ],
+   "changes_per_word": 0.582,
+   "own_changes_per_word": 0.269,
+   "fixed_but_changed": 3.58,
+   "real_time_factor_preview": 0.742,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 49.0,
+   "attempts_per_recording": 14.1,
+   "waits_for_preview": [
+    0.28,
+    0.79
+   ],
+   "final_after": [
+    0.88,
+    1.58
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 118,
+   "wrong_in_preview": 19.38,
+   "wrong_interval": [
+    13.4,
+    25.9
+   ],
+   "final_wer": 16.36,
+   "own_wer": null,
+   "first_text": [
+    0.69,
+    0.78
+   ],
+   "first_fixed_text": [
+    1.23,
+    1.81
+   ],
+   "first_right_word": [
+    0.69,
+    1.26
+   ],
+   "without_preview": 18,
+   "word_delay": [
+    0.29,
+    1.16
+   ],
+   "changes_per_word": 0.476,
+   "own_changes_per_word": 0.259,
+   "fixed_but_changed": 5.49,
+   "real_time_factor_preview": 0.551,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 42.1,
+   "attempts_per_recording": 3.9,
+   "waits_for_preview": [
+    0.08,
+    0.45
+   ],
+   "final_after": [
+    0.4,
+    0.97
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 49,
+   "wrong_in_preview": 10.22,
+   "wrong_interval": [
+    7.9,
+    12.7
+   ],
+   "final_wer": 8.23,
+   "own_wer": null,
+   "first_text": [
+    0.82,
+    2.53
+   ],
+   "first_fixed_text": [
+    1.36,
+    3.22
+   ],
+   "first_right_word": [
+    0.83,
+    2.55
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.22,
+    2.35
+   ],
+   "changes_per_word": 0.561,
+   "own_changes_per_word": 0.163,
+   "fixed_but_changed": 3.36,
+   "real_time_factor_preview": 0.863,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 56.1,
+   "attempts_per_recording": 20.3,
+   "waits_for_preview": [
+    0.52,
+    1.08
+   ],
+   "final_after": [
+    1.42,
+    2.88
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "meetings",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 15.25,
+   "wrong_interval": [
+    9.5,
+    22.7
+   ],
+   "final_wer": 14.8,
+   "own_wer": null,
+   "first_text": [
+    0.69,
+    0.78
+   ],
+   "first_fixed_text": [
+    1.23,
+    1.78
+   ],
+   "first_right_word": [
+    0.69,
+    1.23
+   ],
+   "without_preview": 7,
+   "word_delay": [
+    0.27,
+    1.23
+   ],
+   "changes_per_word": 0.452,
+   "own_changes_per_word": 0.243,
+   "fixed_but_changed": 3.65,
+   "real_time_factor_preview": 0.674,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 47.9,
+   "attempts_per_recording": 5.9,
+   "waits_for_preview": [
+    0.14,
+    0.49
+   ],
+   "final_after": [
+    0.52,
+    1.21
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "accents",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 13.14,
+   "wrong_interval": [
+    10.6,
+    17.0
+   ],
+   "final_wer": 12.64,
+   "own_wer": null,
+   "first_text": [
+    0.67,
+    0.75
+   ],
+   "first_fixed_text": [
+    1.21,
+    1.82
+   ],
+   "first_right_word": [
+    0.69,
+    1.25
+   ],
+   "without_preview": 11,
+   "word_delay": [
+    0.36,
+    2.43
+   ],
+   "changes_per_word": 0.479,
+   "own_changes_per_word": 0.135,
+   "fixed_but_changed": 3.9,
+   "real_time_factor_preview": 0.789,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 53.5,
+   "attempts_per_recording": 7.9,
+   "waits_for_preview": [
+    0.14,
+    0.94
+   ],
+   "final_after": [
+    0.47,
+    2.39
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "all",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 280,
+   "wrong_in_preview": 11.15,
+   "wrong_interval": [
+    9.6,
+    12.8
+   ],
+   "final_wer": 9.04,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.08
+   ],
+   "first_fixed_text": [
+    1.24,
+    2.49
+   ],
+   "first_right_word": [
+    0.7,
+    2.01
+   ],
+   "without_preview": 18,
+   "word_delay": [
+    0.13,
+    1.61
+   ],
+   "changes_per_word": 0.5,
+   "own_changes_per_word": 0.219,
+   "fixed_but_changed": 3.42,
+   "real_time_factor_preview": 0.763,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 51.0,
+   "attempts_per_recording": 10.9,
+   "waits_for_preview": [
+    0.19,
+    0.68
+   ],
+   "final_after": [
+    0.77,
+    1.63
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 8.45,
+   "wrong_interval": [
+    6.4,
+    10.6
+   ],
+   "final_wer": 5.01,
+   "own_wer": null,
+   "first_text": [
+    0.52,
+    1.73
+   ],
+   "first_fixed_text": [
+    1.43,
+    2.73
+   ],
+   "first_right_word": [
+    0.9,
+    2.21
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.04,
+    1.42
+   ],
+   "changes_per_word": 0.451,
+   "own_changes_per_word": 0.212,
+   "fixed_but_changed": 2.71,
+   "real_time_factor_preview": 0.782,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 51.3,
+   "attempts_per_recording": 16.3,
+   "waits_for_preview": [
+    0.3,
+    0.7
+   ],
+   "final_after": [
+    0.93,
+    1.62
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 113,
+   "wrong_in_preview": 10.64,
+   "wrong_interval": [
+    8.3,
+    13.2
+   ],
+   "final_wer": 6.88,
+   "own_wer": null,
+   "first_text": [
+    0.59,
+    1.2
+   ],
+   "first_fixed_text": [
+    1.28,
+    2.57
+   ],
+   "first_right_word": [
+    0.75,
+    1.9
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.06,
+    1.3
+   ],
+   "changes_per_word": 0.44,
+   "own_changes_per_word": 0.237,
+   "fixed_but_changed": 2.7,
+   "real_time_factor_preview": 0.736,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 49.0,
+   "attempts_per_recording": 13.5,
+   "waits_for_preview": [
+    0.3,
+    0.62
+   ],
+   "final_after": [
+    0.85,
+    1.41
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 12.37,
+   "wrong_interval": [
+    9.2,
+    15.4
+   ],
+   "final_wer": 6.52,
+   "own_wer": null,
+   "first_text": [
+    0.21,
+    1.1
+   ],
+   "first_fixed_text": [
+    1.37,
+    2.77
+   ],
+   "first_right_word": [
+    0.88,
+    2.61
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.01,
+    1.34
+   ],
+   "changes_per_word": 0.667,
+   "own_changes_per_word": 0.315,
+   "fixed_but_changed": 4.1,
+   "real_time_factor_preview": 0.771,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 50.7,
+   "attempts_per_recording": 15.9,
+   "waits_for_preview": [
+    0.29,
+    0.76
+   ],
+   "final_after": [
+    0.89,
+    1.55
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 118,
+   "wrong_in_preview": 19.65,
+   "wrong_interval": [
+    13.7,
+    26.1
+   ],
+   "final_wer": 16.36,
+   "own_wer": null,
+   "first_text": [
+    0.68,
+    0.76
+   ],
+   "first_fixed_text": [
+    1.22,
+    1.81
+   ],
+   "first_right_word": [
+    0.69,
+    1.25
+   ],
+   "without_preview": 18,
+   "word_delay": [
+    0.28,
+    1.15
+   ],
+   "changes_per_word": 0.485,
+   "own_changes_per_word": 0.268,
+   "fixed_but_changed": 5.48,
+   "real_time_factor_preview": 0.548,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 41.9,
+   "attempts_per_recording": 3.9,
+   "waits_for_preview": [
+    0.08,
+    0.44
+   ],
+   "final_after": [
+    0.4,
+    0.96
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 49,
+   "wrong_in_preview": 10.43,
+   "wrong_interval": [
+    8.1,
+    12.9
+   ],
+   "final_wer": 8.23,
+   "own_wer": null,
+   "first_text": [
+    0.62,
+    2.26
+   ],
+   "first_fixed_text": [
+    1.25,
+    3.06
+   ],
+   "first_right_word": [
+    0.71,
+    2.55
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.11,
+    2.09
+   ],
+   "changes_per_word": 0.578,
+   "own_changes_per_word": 0.176,
+   "fixed_but_changed": 3.58,
+   "real_time_factor_preview": 0.872,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 56.6,
+   "attempts_per_recording": 22.0,
+   "waits_for_preview": [
+    0.34,
+    1.04
+   ],
+   "final_after": [
+    1.34,
+    2.76
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "meetings",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 15.09,
+   "wrong_interval": [
+    9.3,
+    22.6
+   ],
+   "final_wer": 14.8,
+   "own_wer": null,
+   "first_text": [
+    0.68,
+    0.76
+   ],
+   "first_fixed_text": [
+    1.22,
+    1.77
+   ],
+   "first_right_word": [
+    0.68,
+    1.22
+   ],
+   "without_preview": 7,
+   "word_delay": [
+    0.27,
+    1.3
+   ],
+   "changes_per_word": 0.47,
+   "own_changes_per_word": 0.261,
+   "fixed_but_changed": 3.65,
+   "real_time_factor_preview": 0.667,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 47.5,
+   "attempts_per_recording": 6.0,
+   "waits_for_preview": [
+    0.14,
+    0.48
+   ],
+   "final_after": [
+    0.52,
+    1.18
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "accents",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 13.15,
+   "wrong_interval": [
+    10.6,
+    17.1
+   ],
+   "final_wer": 12.64,
+   "own_wer": null,
+   "first_text": [
+    0.67,
+    0.75
+   ],
+   "first_fixed_text": [
+    1.21,
+    1.81
+   ],
+   "first_right_word": [
+    0.68,
+    1.25
+   ],
+   "without_preview": 11,
+   "word_delay": [
+    0.3,
+    2.11
+   ],
+   "changes_per_word": 0.473,
+   "own_changes_per_word": 0.135,
+   "fixed_but_changed": 3.91,
+   "real_time_factor_preview": 0.781,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 53.0,
+   "attempts_per_recording": 8.0,
+   "waits_for_preview": [
+    0.1,
+    0.76
+   ],
+   "final_after": [
+    0.47,
+    2.25
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "all",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 280,
+   "wrong_in_preview": 9.48,
+   "wrong_interval": [
+    8.0,
+    11.1
+   ],
+   "final_wer": 9.04,
+   "own_wer": null,
+   "first_text": [
+    1.2,
+    2.17
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.36
+   ],
+   "first_right_word": [
+    1.22,
+    2.31
+   ],
+   "without_preview": 25,
+   "word_delay": [
+    0.34,
+    2.06
+   ],
+   "changes_per_word": 0.314,
+   "own_changes_per_word": 0.141,
+   "fixed_but_changed": 1.67,
+   "real_time_factor_preview": 0.473,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 33.6,
+   "attempts_per_recording": 5.6,
+   "waits_for_preview": [
+    0.04,
+    0.86
+   ],
+   "final_after": [
+    0.59,
+    2.03
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 7.19,
+   "wrong_interval": [
+    4.8,
+    9.8
+   ],
+   "final_wer": 5.01,
+   "own_wer": null,
+   "first_text": [
+    1.15,
+    2.26
+   ],
+   "first_fixed_text": [
+    2.29,
+    3.36
+   ],
+   "first_right_word": [
+    1.19,
+    2.28
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.18,
+    1.62
+   ],
+   "changes_per_word": 0.228,
+   "own_changes_per_word": 0.1,
+   "fixed_but_changed": 1.38,
+   "real_time_factor_preview": 0.478,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 33.0,
+   "attempts_per_recording": 8.3,
+   "waits_for_preview": [
+    0.18,
+    0.92
+   ],
+   "final_after": [
+    0.84,
+    1.99
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 113,
+   "wrong_in_preview": 8.72,
+   "wrong_interval": [
+    6.5,
+    11.2
+   ],
+   "final_wer": 6.88,
+   "own_wer": null,
+   "first_text": [
+    1.2,
+    2.03
+   ],
+   "first_fixed_text": [
+    2.31,
+    3.3
+   ],
+   "first_right_word": [
+    1.22,
+    2.25
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.29,
+    1.77
+   ],
+   "changes_per_word": 0.273,
+   "own_changes_per_word": 0.148,
+   "fixed_but_changed": 1.29,
+   "real_time_factor_preview": 0.395,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 28.6,
+   "attempts_per_recording": 6.4,
+   "waits_for_preview": [
+    0.12,
+    0.53
+   ],
+   "final_after": [
+    0.71,
+    1.37
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 10.53,
+   "wrong_interval": [
+    7.1,
+    13.3
+   ],
+   "final_wer": 6.52,
+   "own_wer": null,
+   "first_text": [
+    1.07,
+    2.2
+   ],
+   "first_fixed_text": [
+    2.36,
+    3.68
+   ],
+   "first_right_word": [
+    1.32,
+    2.72
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.24,
+    2.07
+   ],
+   "changes_per_word": 0.474,
+   "own_changes_per_word": 0.242,
+   "fixed_but_changed": 2.6,
+   "real_time_factor_preview": 0.46,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 32.1,
+   "attempts_per_recording": 7.9,
+   "waits_for_preview": [
+    0.14,
+    0.84
+   ],
+   "final_after": [
+    0.79,
+    1.73
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 118,
+   "wrong_in_preview": 18.33,
+   "wrong_interval": [
+    12.7,
+    24.2
+   ],
+   "final_wer": 16.36,
+   "own_wer": null,
+   "first_text": [
+    1.2,
+    1.3
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.07
+   ],
+   "first_right_word": [
+    1.22,
+    2.22
+   ],
+   "without_preview": 25,
+   "word_delay": [
+    0.47,
+    1.63
+   ],
+   "changes_per_word": 0.225,
+   "own_changes_per_word": 0.136,
+   "fixed_but_changed": 1.74,
+   "real_time_factor_preview": 0.254,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 24.3,
+   "attempts_per_recording": 1.7,
+   "waits_for_preview": [
+    0.0,
+    0.32
+   ],
+   "final_after": [
+    0.34,
+    0.71
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 49,
+   "wrong_in_preview": 9.12,
+   "wrong_interval": [
+    7.0,
+    11.5
+   ],
+   "final_wer": 8.23,
+   "own_wer": null,
+   "first_text": [
+    1.21,
+    2.74
+   ],
+   "first_fixed_text": [
+    2.35,
+    4.03
+   ],
+   "first_right_word": [
+    1.22,
+    2.94
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.35,
+    2.48
+   ],
+   "changes_per_word": 0.404,
+   "own_changes_per_word": 0.134,
+   "fixed_but_changed": 2.09,
+   "real_time_factor_preview": 0.641,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 42.8,
+   "attempts_per_recording": 13.0,
+   "waits_for_preview": [
+    0.62,
+    1.15
+   ],
+   "final_after": [
+    1.59,
+    2.9
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "meetings",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 13.49,
+   "wrong_interval": [
+    8.0,
+    20.8
+   ],
+   "final_wer": 14.8,
+   "own_wer": null,
+   "first_text": [
+    1.22,
+    1.32
+   ],
+   "first_fixed_text": [
+    2.32,
+    2.48
+   ],
+   "first_right_word": [
+    1.22,
+    2.19
+   ],
+   "without_preview": 10,
+   "word_delay": [
+    0.52,
+    2.08
+   ],
+   "changes_per_word": 0.315,
+   "own_changes_per_word": 0.19,
+   "fixed_but_changed": 1.86,
+   "real_time_factor_preview": 0.351,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 28.5,
+   "attempts_per_recording": 2.9,
+   "waits_for_preview": [
+    0.0,
+    0.44
+   ],
+   "final_after": [
+    0.43,
+    1.11
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "accents",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 10.81,
+   "wrong_interval": [
+    8.7,
+    14.1
+   ],
+   "final_wer": 12.64,
+   "own_wer": null,
+   "first_text": [
+    1.21,
+    1.28
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.34
+   ],
+   "first_right_word": [
+    1.22,
+    2.25
+   ],
+   "without_preview": 15,
+   "word_delay": [
+    0.53,
+    2.53
+   ],
+   "changes_per_word": 0.324,
+   "own_changes_per_word": 0.095,
+   "fixed_but_changed": 1.3,
+   "real_time_factor_preview": 0.552,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 39.3,
+   "attempts_per_recording": 4.5,
+   "waits_for_preview": [
+    0.0,
+    0.96
+   ],
+   "final_after": [
+    0.42,
+    2.8
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "all",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 280,
+   "wrong_in_preview": 9.62,
+   "wrong_interval": [
+    8.1,
+    11.2
+   ],
+   "final_wer": 9.04,
+   "own_wer": null,
+   "first_text": [
+    1.17,
+    2.17
+   ],
+   "first_fixed_text": [
+    2.3,
+    3.36
+   ],
+   "first_right_word": [
+    1.21,
+    2.31
+   ],
+   "without_preview": 25,
+   "word_delay": [
+    0.31,
+    2.01
+   ],
+   "changes_per_word": 0.318,
+   "own_changes_per_word": 0.145,
+   "fixed_but_changed": 1.67,
+   "real_time_factor_preview": 0.474,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 33.7,
+   "attempts_per_recording": 5.9,
+   "waits_for_preview": [
+    0.04,
+    0.83
+   ],
+   "final_after": [
+    0.59,
+    1.93
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 7.45,
+   "wrong_interval": [
+    5.1,
+    10.1
+   ],
+   "final_wer": 5.01,
+   "own_wer": null,
+   "first_text": [
+    0.97,
+    2.25
+   ],
+   "first_fixed_text": [
+    2.21,
+    3.35
+   ],
+   "first_right_word": [
+    1.14,
+    2.28
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.16,
+    1.62
+   ],
+   "changes_per_word": 0.237,
+   "own_changes_per_word": 0.108,
+   "fixed_but_changed": 1.38,
+   "real_time_factor_preview": 0.483,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 33.3,
+   "attempts_per_recording": 8.9,
+   "waits_for_preview": [
+    0.18,
+    0.91
+   ],
+   "final_after": [
+    0.83,
+    1.94
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 113,
+   "wrong_in_preview": 8.88,
+   "wrong_interval": [
+    6.7,
+    11.4
+   ],
+   "final_wer": 6.88,
+   "own_wer": null,
+   "first_text": [
+    1.13,
+    1.84
+   ],
+   "first_fixed_text": [
+    2.29,
+    3.3
+   ],
+   "first_right_word": [
+    1.21,
+    2.25
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.28,
+    1.77
+   ],
+   "changes_per_word": 0.28,
+   "own_changes_per_word": 0.155,
+   "fixed_but_changed": 1.29,
+   "real_time_factor_preview": 0.399,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 28.8,
+   "attempts_per_recording": 6.8,
+   "waits_for_preview": [
+    0.11,
+    0.52
+   ],
+   "final_after": [
+    0.7,
+    1.36
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 10.72,
+   "wrong_interval": [
+    7.4,
+    13.5
+   ],
+   "final_wer": 6.52,
+   "own_wer": null,
+   "first_text": [
+    0.83,
+    2.19
+   ],
+   "first_fixed_text": [
+    2.27,
+    3.67
+   ],
+   "first_right_word": [
+    1.31,
+    2.71
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.23,
+    2.06
+   ],
+   "changes_per_word": 0.483,
+   "own_changes_per_word": 0.251,
+   "fixed_but_changed": 2.6,
+   "real_time_factor_preview": 0.464,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 32.3,
+   "attempts_per_recording": 8.5,
+   "waits_for_preview": [
+    0.13,
+    0.66
+   ],
+   "final_after": [
+    0.79,
+    1.7
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 118,
+   "wrong_in_preview": 18.33,
+   "wrong_interval": [
+    12.7,
+    24.2
+   ],
+   "final_wer": 16.36,
+   "own_wer": null,
+   "first_text": [
+    1.2,
+    1.3
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.07
+   ],
+   "first_right_word": [
+    1.22,
+    2.21
+   ],
+   "without_preview": 25,
+   "word_delay": [
+    0.47,
+    1.62
+   ],
+   "changes_per_word": 0.225,
+   "own_changes_per_word": 0.136,
+   "fixed_but_changed": 1.74,
+   "real_time_factor_preview": 0.251,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 24.1,
+   "attempts_per_recording": 1.7,
+   "waits_for_preview": [
+    0.0,
+    0.31
+   ],
+   "final_after": [
+    0.34,
+    0.7
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 49,
+   "wrong_in_preview": 9.25,
+   "wrong_interval": [
+    7.1,
+    11.6
+   ],
+   "final_wer": 8.23,
+   "own_wer": null,
+   "first_text": [
+    1.04,
+    2.74
+   ],
+   "first_fixed_text": [
+    2.29,
+    4.02
+   ],
+   "first_right_word": [
+    1.21,
+    2.93
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.28,
+    2.4
+   ],
+   "changes_per_word": 0.406,
+   "own_changes_per_word": 0.138,
+   "fixed_but_changed": 2.1,
+   "real_time_factor_preview": 0.64,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 42.7,
+   "attempts_per_recording": 13.6,
+   "waits_for_preview": [
+    0.57,
+    1.12
+   ],
+   "final_after": [
+    1.57,
+    2.79
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "meetings",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 13.44,
+   "wrong_interval": [
+    8.0,
+    20.8
+   ],
+   "final_wer": 14.8,
+   "own_wer": null,
+   "first_text": [
+    1.22,
+    1.31
+   ],
+   "first_fixed_text": [
+    2.31,
+    2.47
+   ],
+   "first_right_word": [
+    1.22,
+    2.19
+   ],
+   "without_preview": 10,
+   "word_delay": [
+    0.52,
+    2.07
+   ],
+   "changes_per_word": 0.315,
+   "own_changes_per_word": 0.19,
+   "fixed_but_changed": 1.86,
+   "real_time_factor_preview": 0.347,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 28.3,
+   "attempts_per_recording": 2.9,
+   "waits_for_preview": [
+    0.0,
+    0.43
+   ],
+   "final_after": [
+    0.43,
+    1.1
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "accents",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 10.81,
+   "wrong_interval": [
+    8.7,
+    14.1
+   ],
+   "final_wer": 12.64,
+   "own_wer": null,
+   "first_text": [
+    1.2,
+    1.28
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.34
+   ],
+   "first_right_word": [
+    1.22,
+    2.25
+   ],
+   "without_preview": 15,
+   "word_delay": [
+    0.45,
+    2.48
+   ],
+   "changes_per_word": 0.32,
+   "own_changes_per_word": 0.095,
+   "fixed_but_changed": 1.3,
+   "real_time_factor_preview": 0.546,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 38.9,
+   "attempts_per_recording": 4.5,
+   "waits_for_preview": [
+    0.0,
+    0.9
+   ],
+   "final_after": [
+    0.42,
+    2.62
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "all",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 280,
+   "wrong_in_preview": 9.16,
+   "wrong_interval": [
+    7.6,
+    10.9
+   ],
+   "final_wer": 9.04,
+   "own_wer": null,
+   "first_text": [
+    2.18,
+    2.45
+   ],
+   "first_fixed_text": [
+    4.19,
+    4.73
+   ],
+   "first_right_word": [
+    2.18,
+    2.59
+   ],
+   "without_preview": 60,
+   "word_delay": [
+    0.79,
+    2.86
+   ],
+   "changes_per_word": 0.196,
+   "own_changes_per_word": 0.073,
+   "fixed_but_changed": 1.29,
+   "real_time_factor_preview": 0.251,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 20.3,
+   "attempts_per_recording": 2.7,
+   "waits_for_preview": [
+    0.0,
+    0.62
+   ],
+   "final_after": [
+    0.53,
+    1.6
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 7.07,
+   "wrong_interval": [
+    4.9,
+    9.5
+   ],
+   "final_wer": 5.01,
+   "own_wer": null,
+   "first_text": [
+    1.75,
+    2.31
+   ],
+   "first_fixed_text": [
+    3.93,
+    4.84
+   ],
+   "first_right_word": [
+    1.78,
+    2.62
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.68,
+    2.56
+   ],
+   "changes_per_word": 0.148,
+   "own_changes_per_word": 0.068,
+   "fixed_but_changed": 1.1,
+   "real_time_factor_preview": 0.252,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 19.5,
+   "attempts_per_recording": 4.2,
+   "waits_for_preview": [
+    0.0,
+    0.63
+   ],
+   "final_after": [
+    0.77,
+    1.58
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 113,
+   "wrong_in_preview": 8.59,
+   "wrong_interval": [
+    6.3,
+    11.4
+   ],
+   "final_wer": 6.88,
+   "own_wer": null,
+   "first_text": [
+    1.91,
+    2.34
+   ],
+   "first_fixed_text": [
+    4.11,
+    4.57
+   ],
+   "first_right_word": [
+    1.93,
+    2.37
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.69,
+    2.44
+   ],
+   "changes_per_word": 0.159,
+   "own_changes_per_word": 0.071,
+   "fixed_but_changed": 1.1,
+   "real_time_factor_preview": 0.199,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 16.8,
+   "attempts_per_recording": 3.1,
+   "waits_for_preview": [
+    0.0,
+    0.43
+   ],
+   "final_after": [
+    0.62,
+    1.07
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 10.41,
+   "wrong_interval": [
+    6.6,
+    13.5
+   ],
+   "final_wer": 6.52,
+   "own_wer": null,
+   "first_text": [
+    1.62,
+    2.2
+   ],
+   "first_fixed_text": [
+    3.8,
+    4.99
+   ],
+   "first_right_word": [
+    1.63,
+    3.75
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.68,
+    2.79
+   ],
+   "changes_per_word": 0.261,
+   "own_changes_per_word": 0.105,
+   "fixed_but_changed": 2.55,
+   "real_time_factor_preview": 0.245,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 19.1,
+   "attempts_per_recording": 4.0,
+   "waits_for_preview": [
+    0.0,
+    0.55
+   ],
+   "final_after": [
+    0.72,
+    1.71
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 118,
+   "wrong_in_preview": 17.18,
+   "wrong_interval": [
+    10.9,
+    23.8
+   ],
+   "final_wer": 16.36,
+   "own_wer": null,
+   "first_text": [
+    2.32,
+    2.44
+   ],
+   "first_fixed_text": [
+    4.48,
+    4.55
+   ],
+   "first_right_word": [
+    2.32,
+    2.46
+   ],
+   "without_preview": 60,
+   "word_delay": [
+    0.77,
+    2.07
+   ],
+   "changes_per_word": 0.09,
+   "own_changes_per_word": 0.016,
+   "fixed_but_changed": 0.0,
+   "real_time_factor_preview": 0.106,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 15.4,
+   "attempts_per_recording": 0.6,
+   "waits_for_preview": [
+    0.0,
+    0.24
+   ],
+   "final_after": [
+    0.31,
+    0.67
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 49,
+   "wrong_in_preview": 8.84,
+   "wrong_interval": [
+    6.8,
+    11.3
+   ],
+   "final_wer": 8.23,
+   "own_wer": null,
+   "first_text": [
+    2.11,
+    3.71
+   ],
+   "first_fixed_text": [
+    4.25,
+    6.16
+   ],
+   "first_right_word": [
+    2.11,
+    4.03
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.93,
+    3.41
+   ],
+   "changes_per_word": 0.288,
+   "own_changes_per_word": 0.101,
+   "fixed_but_changed": 1.53,
+   "real_time_factor_preview": 0.364,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 26.2,
+   "attempts_per_recording": 6.9,
+   "waits_for_preview": [
+    0.33,
+    0.98
+   ],
+   "final_after": [
+    1.32,
+    2.78
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "meetings",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 14.1,
+   "wrong_interval": [
+    7.3,
+    23.6
+   ],
+   "final_wer": 14.8,
+   "own_wer": null,
+   "first_text": [
+    2.31,
+    2.44
+   ],
+   "first_fixed_text": [
+    4.51,
+    4.59
+   ],
+   "first_right_word": [
+    2.32,
+    2.47
+   ],
+   "without_preview": 27,
+   "word_delay": [
+    0.85,
+    2.73
+   ],
+   "changes_per_word": 0.186,
+   "own_changes_per_word": 0.069,
+   "fixed_but_changed": 1.49,
+   "real_time_factor_preview": 0.16,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 17.1,
+   "attempts_per_recording": 1.2,
+   "waits_for_preview": [
+    0.0,
+    0.41
+   ],
+   "final_after": [
+    0.39,
+    1.07
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "accents",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 9.8,
+   "wrong_interval": [
+    7.7,
+    13.5
+   ],
+   "final_wer": 12.64,
+   "own_wer": null,
+   "first_text": [
+    2.31,
+    2.45
+   ],
+   "first_fixed_text": [
+    4.49,
+    4.7
+   ],
+   "first_right_word": [
+    2.31,
+    2.47
+   ],
+   "without_preview": 33,
+   "word_delay": [
+    1.08,
+    3.36
+   ],
+   "changes_per_word": 0.224,
+   "own_changes_per_word": 0.061,
+   "fixed_but_changed": 0.58,
+   "real_time_factor_preview": 0.314,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 25.0,
+   "attempts_per_recording": 2.1,
+   "waits_for_preview": [
+    0.0,
+    0.83
+   ],
+   "final_after": [
+    0.4,
+    2.39
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "all",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 280,
+   "wrong_in_preview": 9.2,
+   "wrong_interval": [
+    7.6,
+    10.9
+   ],
+   "final_wer": 9.04,
+   "own_wer": null,
+   "first_text": [
+    2.17,
+    2.44
+   ],
+   "first_fixed_text": [
+    4.18,
+    4.72
+   ],
+   "first_right_word": [
+    2.18,
+    2.58
+   ],
+   "without_preview": 60,
+   "word_delay": [
+    0.77,
+    2.8
+   ],
+   "changes_per_word": 0.195,
+   "own_changes_per_word": 0.073,
+   "fixed_but_changed": 1.29,
+   "real_time_factor_preview": 0.248,
+   "real_time_factor_final": 0.088,
+   "computing_seconds_per_minute": 20.2,
+   "attempts_per_recording": 2.7,
+   "waits_for_preview": [
+    0.0,
+    0.61
+   ],
+   "final_after": [
+    0.53,
+    1.59
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 7.03,
+   "wrong_interval": [
+    4.8,
+    9.5
+   ],
+   "final_wer": 5.01,
+   "own_wer": null,
+   "first_text": [
+    1.75,
+    2.3
+   ],
+   "first_fixed_text": [
+    3.93,
+    4.84
+   ],
+   "first_right_word": [
+    1.77,
+    2.62
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.67,
+    2.55
+   ],
+   "changes_per_word": 0.148,
+   "own_changes_per_word": 0.068,
+   "fixed_but_changed": 1.1,
+   "real_time_factor_preview": 0.249,
+   "real_time_factor_final": 0.073,
+   "computing_seconds_per_minute": 19.3,
+   "attempts_per_recording": 4.2,
+   "waits_for_preview": [
+    0.0,
+    0.61
+   ],
+   "final_after": [
+    0.76,
+    1.57
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 113,
+   "wrong_in_preview": 8.52,
+   "wrong_interval": [
+    6.2,
+    11.3
+   ],
+   "final_wer": 6.88,
+   "own_wer": null,
+   "first_text": [
+    1.91,
+    2.34
+   ],
+   "first_fixed_text": [
+    4.1,
+    4.56
+   ],
+   "first_right_word": [
+    1.93,
+    2.36
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.68,
+    2.44
+   ],
+   "changes_per_word": 0.159,
+   "own_changes_per_word": 0.071,
+   "fixed_but_changed": 1.1,
+   "real_time_factor_preview": 0.197,
+   "real_time_factor_final": 0.081,
+   "computing_seconds_per_minute": 16.7,
+   "attempts_per_recording": 3.1,
+   "waits_for_preview": [
+    0.0,
+    0.42
+   ],
+   "final_after": [
+    0.62,
+    1.07
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 10.41,
+   "wrong_interval": [
+    6.6,
+    13.5
+   ],
+   "final_wer": 6.52,
+   "own_wer": null,
+   "first_text": [
+    1.62,
+    2.19
+   ],
+   "first_fixed_text": [
+    3.79,
+    4.98
+   ],
+   "first_right_word": [
+    1.63,
+    3.75
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.67,
+    2.78
+   ],
+   "changes_per_word": 0.261,
+   "own_changes_per_word": 0.105,
+   "fixed_but_changed": 2.55,
+   "real_time_factor_preview": 0.242,
+   "real_time_factor_final": 0.074,
+   "computing_seconds_per_minute": 18.9,
+   "attempts_per_recording": 4.1,
+   "waits_for_preview": [
+    0.0,
+    0.54
+   ],
+   "final_after": [
+    0.71,
+    1.7
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 118,
+   "wrong_in_preview": 17.18,
+   "wrong_interval": [
+    10.9,
+    23.8
+   ],
+   "final_wer": 16.36,
+   "own_wer": null,
+   "first_text": [
+    2.31,
+    2.44
+   ],
+   "first_fixed_text": [
+    4.48,
+    4.54
+   ],
+   "first_right_word": [
+    2.31,
+    2.45
+   ],
+   "without_preview": 60,
+   "word_delay": [
+    0.76,
+    2.06
+   ],
+   "changes_per_word": 0.09,
+   "own_changes_per_word": 0.016,
+   "fixed_but_changed": 0.0,
+   "real_time_factor_preview": 0.105,
+   "real_time_factor_final": 0.151,
+   "computing_seconds_per_minute": 15.4,
+   "attempts_per_recording": 0.6,
+   "waits_for_preview": [
+    0.0,
+    0.24
+   ],
+   "final_after": [
+    0.31,
+    0.66
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 49,
+   "wrong_in_preview": 8.94,
+   "wrong_interval": [
+    6.9,
+    11.4
+   ],
+   "final_wer": 8.23,
+   "own_wer": null,
+   "first_text": [
+    2.1,
+    3.71
+   ],
+   "first_fixed_text": [
+    4.25,
+    6.15
+   ],
+   "first_right_word": [
+    2.1,
+    4.02
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.91,
+    3.26
+   ],
+   "changes_per_word": 0.286,
+   "own_changes_per_word": 0.101,
+   "fixed_but_changed": 1.53,
+   "real_time_factor_preview": 0.36,
+   "real_time_factor_final": 0.072,
+   "computing_seconds_per_minute": 25.9,
+   "attempts_per_recording": 6.9,
+   "waits_for_preview": [
+    0.32,
+    0.97
+   ],
+   "final_after": [
+    1.31,
+    2.75
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "meetings",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 13.98,
+   "wrong_interval": [
+    7.2,
+    23.5
+   ],
+   "final_wer": 14.8,
+   "own_wer": null,
+   "first_text": [
+    2.31,
+    2.44
+   ],
+   "first_fixed_text": [
+    4.5,
+    4.59
+   ],
+   "first_right_word": [
+    2.32,
+    2.47
+   ],
+   "without_preview": 27,
+   "word_delay": [
+    0.84,
+    2.72
+   ],
+   "changes_per_word": 0.186,
+   "own_changes_per_word": 0.069,
+   "fixed_but_changed": 1.49,
+   "real_time_factor_preview": 0.158,
+   "real_time_factor_final": 0.124,
+   "computing_seconds_per_minute": 17.0,
+   "attempts_per_recording": 1.2,
+   "waits_for_preview": [
+    0.0,
+    0.4
+   ],
+   "final_after": [
+    0.39,
+    1.06
+   ]
+  },
+  {
+   "language": "en",
+   "system": "cohere",
+   "set": "accents",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 9.98,
+   "wrong_interval": [
+    7.8,
+    13.7
+   ],
+   "final_wer": 12.64,
+   "own_wer": null,
+   "first_text": [
+    2.3,
+    2.44
+   ],
+   "first_fixed_text": [
+    4.49,
+    4.7
+   ],
+   "first_right_word": [
+    2.3,
+    2.46
+   ],
+   "without_preview": 33,
+   "word_delay": [
+    1.05,
+    3.15
+   ],
+   "changes_per_word": 0.222,
+   "own_changes_per_word": 0.061,
+   "fixed_but_changed": 0.58,
+   "real_time_factor_preview": 0.31,
+   "real_time_factor_final": 0.103,
+   "computing_seconds_per_minute": 24.8,
+   "attempts_per_recording": 2.1,
+   "waits_for_preview": [
+    0.0,
+    0.82
+   ],
+   "final_after": [
+    0.4,
+    2.36
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "all",
+   "recordings": 400,
+   "wrong_in_preview": 22.11,
+   "wrong_interval": [
+    20.8,
+    24.1
+   ],
+   "final_wer": 4.45,
+   "own_wer": 20.75,
+   "first_text": [
+    1.24,
+    2.15
+   ],
+   "first_fixed_text": [
+    1.66,
+    2.23
+   ],
+   "first_right_word": [
+    1.35,
+    2.07
+   ],
+   "without_preview": 12,
+   "word_delay": [
+    0.28,
+    1.33
+   ],
+   "changes_per_word": 0.655,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 19.86,
+   "real_time_factor_preview": 0.043,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 9.3,
+   "attempts_per_recording": 5.4,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.53,
+    1.73
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "read",
+   "recordings": 80,
+   "wrong_in_preview": 20.35,
+   "wrong_interval": [
+    17.9,
+    23.0
+   ],
+   "final_wer": 2.79,
+   "own_wer": 17.81,
+   "first_text": [
+    1.18,
+    1.9
+   ],
+   "first_fixed_text": [
+    1.55,
+    2.22
+   ],
+   "first_right_word": [
+    1.35,
+    1.91
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.31,
+    1.27
+   ],
+   "changes_per_word": 0.651,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 17.54,
+   "real_time_factor_preview": 0.045,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 9.6,
+   "attempts_per_recording": 7.7,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.97,
+    1.51
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "over 10 s",
+   "recordings": 85,
+   "wrong_in_preview": 20.55,
+   "wrong_interval": [
+    19.0,
+    22.2
+   ],
+   "final_wer": 2.99,
+   "own_wer": 18.76,
+   "first_text": [
+    1.2,
+    1.96
+   ],
+   "first_fixed_text": [
+    1.73,
+    2.24
+   ],
+   "first_right_word": [
+    1.24,
+    1.95
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.31,
+    1.41
+   ],
+   "changes_per_word": 0.778,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 17.6,
+   "real_time_factor_preview": 0.046,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 9.1,
+   "attempts_per_recording": 12.1,
+   "waits_for_preview": [
+    0.0,
+    0.01
+   ],
+   "final_after": [
+    1.43,
+    2.2
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "read, telephone",
+   "recordings": 40,
+   "wrong_in_preview": 26.94,
+   "wrong_interval": [
+    23.0,
+    31.9
+   ],
+   "final_wer": 3.91,
+   "own_wer": 25.14,
+   "first_text": [
+    1.22,
+    1.86
+   ],
+   "first_fixed_text": [
+    1.38,
+    2.21
+   ],
+   "first_right_word": [
+    1.22,
+    1.86
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.3,
+    1.34
+   ],
+   "changes_per_word": 0.799,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 26.09,
+   "real_time_factor_preview": 0.045,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 9.4,
+   "attempts_per_recording": 8.1,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.95,
+    1.93
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "up to 5 s",
+   "recordings": 214,
+   "wrong_in_preview": 31.28,
+   "wrong_interval": [
+    26.7,
+    36.4
+   ],
+   "final_wer": 6.7,
+   "own_wer": 26.35,
+   "first_text": [
+    1.19,
+    2.16
+   ],
+   "first_fixed_text": [
+    1.68,
+    2.22
+   ],
+   "first_right_word": [
+    1.36,
+    2.15
+   ],
+   "without_preview": 12,
+   "word_delay": [
+    0.15,
+    1.17
+   ],
+   "changes_per_word": 0.418,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 22.81,
+   "real_time_factor_preview": 0.039,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 9.6,
+   "attempts_per_recording": 2.6,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.39,
+    0.66
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "5 to 10 s",
+   "recordings": 101,
+   "wrong_in_preview": 24.97,
+   "wrong_interval": [
+    21.5,
+    28.6
+   ],
+   "final_wer": 5.35,
+   "own_wer": 19.75,
+   "first_text": [
+    1.31,
+    2.36
+   ],
+   "first_fixed_text": [
+    1.42,
+    3.0
+   ],
+   "first_right_word": [
+    1.39,
+    2.18
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.3,
+    1.23
+   ],
+   "changes_per_word": 0.619,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 22.73,
+   "real_time_factor_preview": 0.044,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 9.1,
+   "attempts_per_recording": 5.6,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.77,
+    1.04
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "short commands",
+   "recordings": 80,
+   "wrong_in_preview": 35.61,
+   "wrong_interval": [
+    27.8,
+    43.2
+   ],
+   "final_wer": 13.73,
+   "own_wer": 28.43,
+   "first_text": [
+    1.12,
+    2.22
+   ],
+   "first_fixed_text": [
+    1.66,
+    2.27
+   ],
+   "first_right_word": [
+    1.56,
+    2.22
+   ],
+   "without_preview": 8,
+   "word_delay": [
+    -0.17,
+    0.95
+   ],
+   "changes_per_word": 0.224,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 19.28,
+   "real_time_factor_preview": 0.037,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 8.6,
+   "attempts_per_recording": 2.1,
+   "waits_for_preview": [
+    0.0,
+    0.01
+   ],
+   "final_after": [
+    0.31,
+    0.41
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "commands",
+   "recordings": 80,
+   "wrong_in_preview": 24.35,
+   "wrong_interval": [
+    19.9,
+    29.0
+   ],
+   "final_wer": 5.51,
+   "own_wer": 18.82,
+   "first_text": [
+    1.09,
+    2.22
+   ],
+   "first_fixed_text": [
+    1.65,
+    2.23
+   ],
+   "first_right_word": [
+    1.1,
+    2.19
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.12,
+    1.17
+   ],
+   "changes_per_word": 0.427,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 19.11,
+   "real_time_factor_preview": 0.041,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 9.2,
+   "attempts_per_recording": 3.2,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.46,
+    0.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "commands, telephone",
+   "recordings": 80,
+   "wrong_in_preview": 31.43,
+   "wrong_interval": [
+    25.6,
+    37.7
+   ],
+   "final_wer": 7.6,
+   "own_wer": 28.9,
+   "first_text": [
+    1.57,
+    2.16
+   ],
+   "first_fixed_text": [
+    1.68,
+    2.29
+   ],
+   "first_right_word": [
+    1.57,
+    2.08
+   ],
+   "without_preview": 4,
+   "word_delay": [
+    0.19,
+    1.25
+   ],
+   "changes_per_word": 0.513,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 27.84,
+   "real_time_factor_preview": 0.041,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 9.2,
+   "attempts_per_recording": 3.2,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.44,
+    0.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "1120",
+   "set": "books",
+   "recordings": 40,
+   "wrong_in_preview": 20.05,
+   "wrong_interval": [
+    18.2,
+    21.0
+   ],
+   "final_wer": 3.39,
+   "own_wer": 17.83,
+   "first_text": [
+    1.26,
+    1.97
+   ],
+   "first_fixed_text": [
+    1.79,
+    2.01
+   ],
+   "first_right_word": [
+    1.31,
+    1.95
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.35,
+    1.43
+   ],
+   "changes_per_word": 0.789,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 16.75,
+   "real_time_factor_preview": 0.045,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 9.1,
+   "attempts_per_recording": 13.2,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    1.63,
+    2.29
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "all",
+   "recordings": 400,
+   "wrong_in_preview": 25.59,
+   "wrong_interval": [
+    24.0,
+    27.7
+   ],
+   "final_wer": 4.45,
+   "own_wer": 23.35,
+   "first_text": [
+    0.83,
+    1.57
+   ],
+   "first_fixed_text": [
+    1.22,
+    1.92
+   ],
+   "first_right_word": [
+    0.94,
+    1.52
+   ],
+   "without_preview": 6,
+   "word_delay": [
+    0.07,
+    0.92
+   ],
+   "changes_per_word": 0.722,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 22.34,
+   "real_time_factor_preview": 0.142,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 15.2,
+   "attempts_per_recording": 20.0,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.53,
+    1.73
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "read",
+   "recordings": 80,
+   "wrong_in_preview": 23.7,
+   "wrong_interval": [
+    20.7,
+    26.8
+   ],
+   "final_wer": 2.79,
+   "own_wer": 19.53,
+   "first_text": [
+    0.71,
+    1.22
+   ],
+   "first_fixed_text": [
+    1.1,
+    1.73
+   ],
+   "first_right_word": [
+    0.94,
+    1.66
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.06,
+    0.79
+   ],
+   "changes_per_word": 0.727,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 19.38,
+   "real_time_factor_preview": 0.142,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 15.4,
+   "attempts_per_recording": 27.9,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.97,
+    1.51
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "over 10 s",
+   "recordings": 85,
+   "wrong_in_preview": 24.34,
+   "wrong_interval": [
+    22.5,
+    26.6
+   ],
+   "final_wer": 2.99,
+   "own_wer": 20.95,
+   "first_text": [
+    0.83,
+    1.34
+   ],
+   "first_fixed_text": [
+    1.22,
+    1.89
+   ],
+   "first_right_word": [
+    0.94,
+    1.5
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.11,
+    1.11
+   ],
+   "changes_per_word": 0.828,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 20.14,
+   "real_time_factor_preview": 0.143,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 15.0,
+   "attempts_per_recording": 43.5,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    1.43,
+    2.2
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "read, telephone",
+   "recordings": 40,
+   "wrong_in_preview": 30.64,
+   "wrong_interval": [
+    26.2,
+    35.5
+   ],
+   "final_wer": 3.91,
+   "own_wer": 27.37,
+   "first_text": [
+    0.86,
+    1.22
+   ],
+   "first_fixed_text": [
+    1.22,
+    1.57
+   ],
+   "first_right_word": [
+    0.98,
+    1.42
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.08,
+    0.86
+   ],
+   "changes_per_word": 0.877,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 27.33,
+   "real_time_factor_preview": 0.143,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 15.3,
+   "attempts_per_recording": 29.4,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.96,
+    1.98
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "up to 5 s",
+   "recordings": 214,
+   "wrong_in_preview": 35.47,
+   "wrong_interval": [
+    30.6,
+    41.0
+   ],
+   "final_wer": 6.7,
+   "own_wer": 30.35,
+   "first_text": [
+    0.84,
+    1.57
+   ],
+   "first_fixed_text": [
+    1.22,
+    1.9
+   ],
+   "first_right_word": [
+    0.92,
+    1.37
+   ],
+   "without_preview": 5,
+   "word_delay": [
+    0.02,
+    0.61
+   ],
+   "changes_per_word": 0.514,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 26.77,
+   "real_time_factor_preview": 0.14,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 15.6,
+   "attempts_per_recording": 10.3,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.39,
+    0.66
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "5 to 10 s",
+   "recordings": 101,
+   "wrong_in_preview": 26.83,
+   "wrong_interval": [
+    23.1,
+    31.0
+   ],
+   "final_wer": 5.35,
+   "own_wer": 21.89,
+   "first_text": [
+    0.79,
+    1.58
+   ],
+   "first_fixed_text": [
+    1.21,
+    2.1
+   ],
+   "first_right_word": [
+    0.97,
+    1.59
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    0.05,
+    0.74
+   ],
+   "changes_per_word": 0.692,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 23.81,
+   "real_time_factor_preview": 0.142,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 15.0,
+   "attempts_per_recording": 20.9,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.77,
+    1.04
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "short commands",
+   "recordings": 80,
+   "wrong_in_preview": 39.95,
+   "wrong_interval": [
+    33.5,
+    47.4
+   ],
+   "final_wer": 13.73,
+   "own_wer": 33.82,
+   "first_text": [
+    0.84,
+    1.38
+   ],
+   "first_fixed_text": [
+    1.29,
+    2.07
+   ],
+   "first_right_word": [
+    1.04,
+    1.61
+   ],
+   "without_preview": 3,
+   "word_delay": [
+    -0.13,
+    0.53
+   ],
+   "changes_per_word": 0.383,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 27.43,
+   "real_time_factor_preview": 0.138,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 14.7,
+   "attempts_per_recording": 8.9,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.32,
+    0.41
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "commands",
+   "recordings": 80,
+   "wrong_in_preview": 25.49,
+   "wrong_interval": [
+    21.3,
+    30.0
+   ],
+   "final_wer": 5.51,
+   "own_wer": 20.34,
+   "first_text": [
+    0.78,
+    1.57
+   ],
+   "first_fixed_text": [
+    1.16,
+    1.8
+   ],
+   "first_right_word": [
+    0.85,
+    1.34
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    -0.03,
+    0.66
+   ],
+   "changes_per_word": 0.463,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 20.24,
+   "real_time_factor_preview": 0.14,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 15.2,
+   "attempts_per_recording": 12.5,
+   "waits_for_preview": [
+    0.0,
+    0.05
+   ],
+   "final_after": [
+    0.46,
+    0.68
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "commands, telephone",
+   "recordings": 80,
+   "wrong_in_preview": 36.5,
+   "wrong_interval": [
+    30.3,
+    43.9
+   ],
+   "final_wer": 7.6,
+   "own_wer": 34.98,
+   "first_text": [
+    0.96,
+    1.9
+   ],
+   "first_fixed_text": [
+    1.24,
+    2.11
+   ],
+   "first_right_word": [
+    0.91,
+    1.26
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    0.0,
+    0.66
+   ],
+   "changes_per_word": 0.602,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 33.92,
+   "real_time_factor_preview": 0.14,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 15.2,
+   "attempts_per_recording": 12.5,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.44,
+    0.68
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "320",
+   "set": "books",
+   "recordings": 40,
+   "wrong_in_preview": 23.54,
+   "wrong_interval": [
+    21.4,
+    25.8
+   ],
+   "final_wer": 3.39,
+   "own_wer": 20.17,
+   "first_text": [
+    0.92,
+    3.38
+   ],
+   "first_fixed_text": [
+    1.23,
+    3.38
+   ],
+   "first_right_word": [
+    0.93,
+    1.51
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.18,
+    1.34
+   ],
+   "changes_per_word": 0.829,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 19.28,
+   "real_time_factor_preview": 0.144,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 15.0,
+   "attempts_per_recording": 47.2,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    1.63,
+    2.29
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "all",
+   "recordings": 400,
+   "wrong_in_preview": 23.71,
+   "wrong_interval": [
+    22.3,
+    25.9
+   ],
+   "final_wer": 4.45,
+   "own_wer": 21.79,
+   "first_text": [
+    0.98,
+    1.65
+   ],
+   "first_fixed_text": [
+    1.28,
+    1.86
+   ],
+   "first_right_word": [
+    1.08,
+    1.66
+   ],
+   "without_preview": 8,
+   "word_delay": [
+    0.14,
+    0.99
+   ],
+   "changes_per_word": 0.678,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 20.8,
+   "real_time_factor_preview": 0.084,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 11.7,
+   "attempts_per_recording": 11.2,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.53,
+    1.73
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "read",
+   "recordings": 80,
+   "wrong_in_preview": 21.66,
+   "wrong_interval": [
+    18.6,
+    25.0
+   ],
+   "final_wer": 2.79,
+   "own_wer": 18.45,
+   "first_text": [
+    0.79,
+    1.3
+   ],
+   "first_fixed_text": [
+    1.21,
+    1.86
+   ],
+   "first_right_word": [
+    1.08,
+    1.68
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.15,
+    0.94
+   ],
+   "changes_per_word": 0.674,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 18.07,
+   "real_time_factor_preview": 0.085,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 12.0,
+   "attempts_per_recording": 15.7,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.97,
+    1.51
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "over 10 s",
+   "recordings": 85,
+   "wrong_in_preview": 22.42,
+   "wrong_interval": [
+    20.7,
+    24.6
+   ],
+   "final_wer": 2.99,
+   "own_wer": 19.83,
+   "first_text": [
+    0.89,
+    1.39
+   ],
+   "first_fixed_text": [
+    1.29,
+    1.85
+   ],
+   "first_right_word": [
+    1.08,
+    1.41
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.19,
+    1.08
+   ],
+   "changes_per_word": 0.781,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 18.49,
+   "real_time_factor_preview": 0.085,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 11.5,
+   "attempts_per_recording": 24.7,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    1.43,
+    2.2
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "read, telephone",
+   "recordings": 40,
+   "wrong_in_preview": 29.9,
+   "wrong_interval": [
+    25.7,
+    35.3
+   ],
+   "final_wer": 3.91,
+   "own_wer": 26.26,
+   "first_text": [
+    0.9,
+    1.35
+   ],
+   "first_fixed_text": [
+    1.32,
+    1.8
+   ],
+   "first_right_word": [
+    1.07,
+    1.59
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.19,
+    0.99
+   ],
+   "changes_per_word": 0.805,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 26.8,
+   "real_time_factor_preview": 0.085,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 11.8,
+   "attempts_per_recording": 16.6,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.95,
+    1.93
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "up to 5 s",
+   "recordings": 214,
+   "wrong_in_preview": 32.29,
+   "wrong_interval": [
+    27.2,
+    38.0
+   ],
+   "final_wer": 6.7,
+   "own_wer": 27.93,
+   "first_text": [
+    1.02,
+    1.65
+   ],
+   "first_fixed_text": [
+    1.28,
+    1.8
+   ],
+   "first_right_word": [
+    1.07,
+    1.65
+   ],
+   "without_preview": 8,
+   "word_delay": [
+    0.04,
+    0.75
+   ],
+   "changes_per_word": 0.461,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 24.33,
+   "real_time_factor_preview": 0.08,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 12.1,
+   "attempts_per_recording": 5.6,
+   "waits_for_preview": [
+    0.0,
+    0.03
+   ],
+   "final_after": [
+    0.39,
+    0.66
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "5 to 10 s",
+   "recordings": 101,
+   "wrong_in_preview": 25.72,
+   "wrong_interval": [
+    22.1,
+    29.7
+   ],
+   "final_wer": 5.35,
+   "own_wer": 20.25,
+   "first_text": [
+    0.97,
+    1.9
+   ],
+   "first_fixed_text": [
+    1.28,
+    2.36
+   ],
+   "first_right_word": [
+    1.08,
+    1.87
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.15,
+    0.94
+   ],
+   "changes_per_word": 0.664,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 23.18,
+   "real_time_factor_preview": 0.084,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 11.6,
+   "attempts_per_recording": 11.7,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    0.77,
+    1.04
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "short commands",
+   "recordings": 80,
+   "wrong_in_preview": 37.84,
+   "wrong_interval": [
+    32.0,
+    44.7
+   ],
+   "final_wer": 13.73,
+   "own_wer": 32.84,
+   "first_text": [
+    1.04,
+    1.65
+   ],
+   "first_fixed_text": [
+    1.34,
+    2.07
+   ],
+   "first_right_word": [
+    1.13,
+    1.66
+   ],
+   "without_preview": 4,
+   "word_delay": [
+    -0.21,
+    0.52
+   ],
+   "changes_per_word": 0.352,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 26.67,
+   "real_time_factor_preview": 0.08,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 11.2,
+   "attempts_per_recording": 4.8,
+   "waits_for_preview": [
+    0.0,
+    0.04
+   ],
+   "final_after": [
+    0.31,
+    0.41
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "commands",
+   "recordings": 80,
+   "wrong_in_preview": 23.75,
+   "wrong_interval": [
+    19.9,
+    28.1
+   ],
+   "final_wer": 5.51,
+   "own_wer": 17.87,
+   "first_text": [
+    0.93,
+    1.67
+   ],
+   "first_fixed_text": [
+    1.25,
+    1.81
+   ],
+   "first_right_word": [
+    0.96,
+    1.65
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.02,
+    0.79
+   ],
+   "changes_per_word": 0.444,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 19.29,
+   "real_time_factor_preview": 0.081,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 11.7,
+   "attempts_per_recording": 6.9,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.46,
+    0.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "commands, telephone",
+   "recordings": 80,
+   "wrong_in_preview": 33.58,
+   "wrong_interval": [
+    27.4,
+    40.3
+   ],
+   "final_wer": 7.6,
+   "own_wer": 31.75,
+   "first_text": [
+    1.11,
+    1.76
+   ],
+   "first_fixed_text": [
+    1.27,
+    1.87
+   ],
+   "first_right_word": [
+    1.1,
+    1.58
+   ],
+   "without_preview": 4,
+   "word_delay": [
+    0.04,
+    0.82
+   ],
+   "changes_per_word": 0.583,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 31.03,
+   "real_time_factor_preview": 0.081,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 11.6,
+   "attempts_per_recording": 6.9,
+   "waits_for_preview": [
+    0.0,
+    0.02
+   ],
+   "final_after": [
+    0.44,
+    0.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "560",
+   "set": "books",
+   "recordings": 40,
+   "wrong_in_preview": 21.51,
+   "wrong_interval": [
+    20.0,
+    22.9
+   ],
+   "final_wer": 3.39,
+   "own_wer": 18.81,
+   "first_text": [
+    1.03,
+    1.41
+   ],
+   "first_fixed_text": [
+    1.29,
+    1.84
+   ],
+   "first_right_word": [
+    1.11,
+    1.38
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.23,
+    1.18
+   ],
+   "changes_per_word": 0.791,
+   "own_changes_per_word": 0.0,
+   "fixed_but_changed": 17.19,
+   "real_time_factor_preview": 0.085,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 11.5,
+   "attempts_per_recording": 26.9,
+   "waits_for_preview": [
+    0.0,
+    0.0
+   ],
+   "final_after": [
+    1.63,
+    2.29
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "all",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 400,
+   "wrong_in_preview": 8.27,
+   "wrong_interval": [
+    7.1,
+    9.8
+   ],
+   "final_wer": 4.45,
+   "own_wer": null,
+   "first_text": [
+    0.79,
+    1.45
+   ],
+   "first_fixed_text": [
+    1.57,
+    2.48
+   ],
+   "first_right_word": [
+    1.01,
+    1.81
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    0.35,
+    2.06
+   ],
+   "changes_per_word": 0.345,
+   "own_changes_per_word": 0.216,
+   "fixed_but_changed": 1.81,
+   "real_time_factor_preview": 0.752,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 51.8,
+   "attempts_per_recording": 8.6,
+   "waits_for_preview": [
+    0.24,
+    1.08
+   ],
+   "final_after": [
+    0.76,
+    2.73
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 7.18,
+   "wrong_interval": [
+    5.4,
+    9.0
+   ],
+   "final_wer": 2.79,
+   "own_wer": null,
+   "first_text": [
+    0.75,
+    1.4
+   ],
+   "first_fixed_text": [
+    1.51,
+    2.48
+   ],
+   "first_right_word": [
+    0.94,
+    1.7
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.43,
+    1.77
+   ],
+   "changes_per_word": 0.339,
+   "own_changes_per_word": 0.213,
+   "fixed_but_changed": 2.22,
+   "real_time_factor_preview": 0.819,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 56.0,
+   "attempts_per_recording": 11.7,
+   "waits_for_preview": [
+    0.47,
+    1.19
+   ],
+   "final_after": [
+    1.45,
+    2.62
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 85,
+   "wrong_in_preview": 6.38,
+   "wrong_interval": [
+    5.1,
+    7.7
+   ],
+   "final_wer": 2.99,
+   "own_wer": null,
+   "first_text": [
+    0.8,
+    1.1
+   ],
+   "first_fixed_text": [
+    1.52,
+    2.24
+   ],
+   "first_right_word": [
+    0.96,
+    1.53
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.63,
+    2.41
+   ],
+   "changes_per_word": 0.31,
+   "own_changes_per_word": 0.154,
+   "fixed_but_changed": 1.52,
+   "real_time_factor_preview": 0.911,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 61.0,
+   "attempts_per_recording": 16.5,
+   "waits_for_preview": [
+    0.78,
+    1.54
+   ],
+   "final_after": [
+    2.26,
+    3.39
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 9.45,
+   "wrong_interval": [
+    6.6,
+    12.9
+   ],
+   "final_wer": 3.91,
+   "own_wer": null,
+   "first_text": [
+    0.85,
+    1.44
+   ],
+   "first_fixed_text": [
+    1.8,
+    2.6
+   ],
+   "first_right_word": [
+    1.24,
+    1.81
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.45,
+    1.99
+   ],
+   "changes_per_word": 0.508,
+   "own_changes_per_word": 0.272,
+   "fixed_but_changed": 2.27,
+   "real_time_factor_preview": 0.815,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 55.6,
+   "attempts_per_recording": 11.9,
+   "waits_for_preview": [
+    0.51,
+    0.99
+   ],
+   "final_after": [
+    1.5,
+    2.84
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 214,
+   "wrong_in_preview": 13.97,
+   "wrong_interval": [
+    11.7,
+    16.8
+   ],
+   "final_wer": 6.7,
+   "own_wer": null,
+   "first_text": [
+    0.77,
+    1.29
+   ],
+   "first_fixed_text": [
+    1.57,
+    2.36
+   ],
+   "first_right_word": [
+    1.04,
+    1.8
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    0.02,
+    0.91
+   ],
+   "changes_per_word": 0.412,
+   "own_changes_per_word": 0.303,
+   "fixed_but_changed": 2.07,
+   "real_time_factor_preview": 0.525,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 38.7,
+   "attempts_per_recording": 5.0,
+   "waits_for_preview": [
+    0.14,
+    0.42
+   ],
+   "final_after": [
+    0.53,
+    1.06
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 101,
+   "wrong_in_preview": 9.94,
+   "wrong_interval": [
+    7.5,
+    12.5
+   ],
+   "final_wer": 5.35,
+   "own_wer": null,
+   "first_text": [
+    0.82,
+    1.75
+   ],
+   "first_fixed_text": [
+    1.68,
+    2.68
+   ],
+   "first_right_word": [
+    1.09,
+    2.12
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.27,
+    1.35
+   ],
+   "changes_per_word": 0.354,
+   "own_changes_per_word": 0.262,
+   "fixed_but_changed": 2.14,
+   "real_time_factor_preview": 0.714,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 49.4,
+   "attempts_per_recording": 9.5,
+   "waits_for_preview": [
+    0.34,
+    0.79
+   ],
+   "final_after": [
+    1.17,
+    1.74
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "short commands",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 21.48,
+   "wrong_interval": [
+    17.0,
+    26.5
+   ],
+   "final_wer": 13.73,
+   "own_wer": null,
+   "first_text": [
+    0.75,
+    1.33
+   ],
+   "first_fixed_text": [
+    1.65,
+    2.37
+   ],
+   "first_right_word": [
+    1.11,
+    1.9
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    -0.19,
+    0.68
+   ],
+   "changes_per_word": 0.469,
+   "own_changes_per_word": 0.383,
+   "fixed_but_changed": 3.85,
+   "real_time_factor_preview": 0.402,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 30.5,
+   "attempts_per_recording": 4.1,
+   "waits_for_preview": [
+    0.06,
+    0.3
+   ],
+   "final_after": [
+    0.38,
+    0.68
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 10.77,
+   "wrong_interval": [
+    8.1,
+    13.8
+   ],
+   "final_wer": 5.51,
+   "own_wer": null,
+   "first_text": [
+    0.78,
+    1.78
+   ],
+   "first_fixed_text": [
+    1.55,
+    2.37
+   ],
+   "first_right_word": [
+    0.97,
+    1.78
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.05,
+    0.88
+   ],
+   "changes_per_word": 0.282,
+   "own_changes_per_word": 0.208,
+   "fixed_but_changed": 0.82,
+   "real_time_factor_preview": 0.591,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 42.3,
+   "attempts_per_recording": 6.3,
+   "waits_for_preview": [
+    0.18,
+    0.5
+   ],
+   "final_after": [
+    0.63,
+    1.1
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands, telephone",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 12.4,
+   "wrong_interval": [
+    9.7,
+    15.6
+   ],
+   "final_wer": 7.6,
+   "own_wer": null,
+   "first_text": [
+    0.85,
+    1.46
+   ],
+   "first_fixed_text": [
+    1.71,
+    2.51
+   ],
+   "first_right_word": [
+    1.13,
+    1.93
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    -0.03,
+    1.12
+   ],
+   "changes_per_word": 0.421,
+   "own_changes_per_word": 0.332,
+   "fixed_but_changed": 1.46,
+   "real_time_factor_preview": 0.578,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 41.4,
+   "attempts_per_recording": 6.1,
+   "waits_for_preview": [
+    0.19,
+    0.48
+   ],
+   "final_after": [
+    0.62,
+    1.09
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "books",
+   "interval": 0.5,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 6.31,
+   "wrong_interval": [
+    4.6,
+    8.0
+   ],
+   "final_wer": 3.39,
+   "own_wer": null,
+   "first_text": [
+    0.81,
+    1.0
+   ],
+   "first_fixed_text": [
+    1.48,
+    2.12
+   ],
+   "first_right_word": [
+    0.93,
+    1.44
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.75,
+    2.56
+   ],
+   "changes_per_word": 0.238,
+   "own_changes_per_word": 0.122,
+   "fixed_but_changed": 1.36,
+   "real_time_factor_preview": 0.947,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 63.2,
+   "attempts_per_recording": 17.8,
+   "waits_for_preview": [
+    0.97,
+    1.66
+   ],
+   "final_after": [
+    2.49,
+    3.65
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "all",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 400,
+   "wrong_in_preview": 8.56,
+   "wrong_interval": [
+    7.4,
+    10.1
+   ],
+   "final_wer": 4.45,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.38
+   ],
+   "first_fixed_text": [
+    1.56,
+    2.45
+   ],
+   "first_right_word": [
+    0.99,
+    1.8
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    0.36,
+    2.13
+   ],
+   "changes_per_word": 0.366,
+   "own_changes_per_word": 0.238,
+   "fixed_but_changed": 1.68,
+   "real_time_factor_preview": 0.787,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 53.9,
+   "attempts_per_recording": 10.1,
+   "waits_for_preview": [
+    0.24,
+    1.11
+   ],
+   "final_after": [
+    0.76,
+    2.79
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 7.36,
+   "wrong_interval": [
+    5.6,
+    9.2
+   ],
+   "final_wer": 2.79,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.38
+   ],
+   "first_fixed_text": [
+    1.5,
+    2.47
+   ],
+   "first_right_word": [
+    0.93,
+    1.69
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.43,
+    1.81
+   ],
+   "changes_per_word": 0.351,
+   "own_changes_per_word": 0.23,
+   "fixed_but_changed": 1.97,
+   "real_time_factor_preview": 0.851,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 57.9,
+   "attempts_per_recording": 13.7,
+   "waits_for_preview": [
+    0.5,
+    1.18
+   ],
+   "final_after": [
+    1.49,
+    2.74
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 85,
+   "wrong_in_preview": 6.47,
+   "wrong_interval": [
+    5.2,
+    7.7
+   ],
+   "final_wer": 2.99,
+   "own_wer": null,
+   "first_text": [
+    0.57,
+    0.97
+   ],
+   "first_fixed_text": [
+    1.52,
+    2.18
+   ],
+   "first_right_word": [
+    0.95,
+    1.51
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.66,
+    2.5
+   ],
+   "changes_per_word": 0.323,
+   "own_changes_per_word": 0.169,
+   "fixed_but_changed": 1.32,
+   "real_time_factor_preview": 0.929,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 62.1,
+   "attempts_per_recording": 18.2,
+   "waits_for_preview": [
+    0.8,
+    1.57
+   ],
+   "final_after": [
+    2.22,
+    3.51
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 9.85,
+   "wrong_interval": [
+    7.0,
+    13.4
+   ],
+   "final_wer": 3.91,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.2
+   ],
+   "first_fixed_text": [
+    1.79,
+    2.59
+   ],
+   "first_right_word": [
+    1.24,
+    1.8
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.45,
+    1.92
+   ],
+   "changes_per_word": 0.535,
+   "own_changes_per_word": 0.298,
+   "fixed_but_changed": 2.28,
+   "real_time_factor_preview": 0.852,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 57.8,
+   "attempts_per_recording": 14.2,
+   "waits_for_preview": [
+    0.48,
+    0.96
+   ],
+   "final_after": [
+    1.46,
+    2.79
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 214,
+   "wrong_in_preview": 15.02,
+   "wrong_interval": [
+    12.6,
+    17.8
+   ],
+   "final_wer": 6.7,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.29
+   ],
+   "first_fixed_text": [
+    1.56,
+    2.36
+   ],
+   "first_right_word": [
+    1.02,
+    1.8
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    0.01,
+    0.91
+   ],
+   "changes_per_word": 0.446,
+   "own_changes_per_word": 0.337,
+   "fixed_but_changed": 2.07,
+   "real_time_factor_preview": 0.574,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 41.7,
+   "attempts_per_recording": 6.2,
+   "waits_for_preview": [
+    0.13,
+    0.4
+   ],
+   "final_after": [
+    0.52,
+    1.05
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 101,
+   "wrong_in_preview": 10.32,
+   "wrong_interval": [
+    7.9,
+    12.9
+   ],
+   "final_wer": 5.35,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.52
+   ],
+   "first_fixed_text": [
+    1.68,
+    2.68
+   ],
+   "first_right_word": [
+    1.08,
+    2.11
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.28,
+    1.35
+   ],
+   "changes_per_word": 0.382,
+   "own_changes_per_word": 0.289,
+   "fixed_but_changed": 2.04,
+   "real_time_factor_preview": 0.764,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 52.4,
+   "attempts_per_recording": 11.8,
+   "waits_for_preview": [
+    0.39,
+    0.76
+   ],
+   "final_after": [
+    1.15,
+    1.72
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "short commands",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 22.59,
+   "wrong_interval": [
+    18.1,
+    27.5
+   ],
+   "final_wer": 13.73,
+   "own_wer": null,
+   "first_text": [
+    0.7,
+    1.33
+   ],
+   "first_fixed_text": [
+    1.64,
+    2.36
+   ],
+   "first_right_word": [
+    1.11,
+    1.89
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    -0.22,
+    0.68
+   ],
+   "changes_per_word": 0.505,
+   "own_changes_per_word": 0.418,
+   "fixed_but_changed": 3.85,
+   "real_time_factor_preview": 0.468,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 34.5,
+   "attempts_per_recording": 5.4,
+   "waits_for_preview": [
+    0.06,
+    0.3
+   ],
+   "final_after": [
+    0.38,
+    0.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 11.27,
+   "wrong_interval": [
+    8.6,
+    14.3
+   ],
+   "final_wer": 5.51,
+   "own_wer": null,
+   "first_text": [
+    0.68,
+    1.77
+   ],
+   "first_fixed_text": [
+    1.48,
+    2.37
+   ],
+   "first_right_word": [
+    0.88,
+    1.78
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    -0.07,
+    0.86
+   ],
+   "changes_per_word": 0.303,
+   "own_changes_per_word": 0.23,
+   "fixed_but_changed": 0.82,
+   "real_time_factor_preview": 0.636,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 45.0,
+   "attempts_per_recording": 7.5,
+   "waits_for_preview": [
+    0.18,
+    0.48
+   ],
+   "final_after": [
+    0.62,
+    1.08
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands, telephone",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 13.42,
+   "wrong_interval": [
+    10.6,
+    16.7
+   ],
+   "final_wer": 7.6,
+   "own_wer": null,
+   "first_text": [
+    0.66,
+    1.46
+   ],
+   "first_fixed_text": [
+    1.71,
+    2.51
+   ],
+   "first_right_word": [
+    1.11,
+    1.92
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    -0.03,
+    1.11
+   ],
+   "changes_per_word": 0.466,
+   "own_changes_per_word": 0.377,
+   "fixed_but_changed": 1.46,
+   "real_time_factor_preview": 0.63,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 44.6,
+   "attempts_per_recording": 7.5,
+   "waits_for_preview": [
+    0.18,
+    0.47
+   ],
+   "final_after": [
+    0.62,
+    1.06
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "books",
+   "interval": 0.5,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 6.37,
+   "wrong_interval": [
+    4.7,
+    8.0
+   ],
+   "final_wer": 3.39,
+   "own_wer": null,
+   "first_text": [
+    0.43,
+    0.78
+   ],
+   "first_fixed_text": [
+    1.45,
+    1.99
+   ],
+   "first_right_word": [
+    0.89,
+    1.34
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.82,
+    2.74
+   ],
+   "changes_per_word": 0.256,
+   "own_changes_per_word": 0.136,
+   "fixed_but_changed": 1.17,
+   "real_time_factor_preview": 0.959,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 63.9,
+   "attempts_per_recording": 18.9,
+   "waits_for_preview": [
+    0.9,
+    1.67
+   ],
+   "final_after": [
+    2.51,
+    3.59
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "all",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 400,
+   "wrong_in_preview": 6.98,
+   "wrong_interval": [
+    6.1,
+    8.2
+   ],
+   "final_wer": 4.45,
+   "own_wer": null,
+   "first_text": [
+    1.08,
+    1.8
+   ],
+   "first_fixed_text": [
+    2.34,
+    3.41
+   ],
+   "first_right_word": [
+    1.25,
+    2.32
+   ],
+   "without_preview": 5,
+   "word_delay": [
+    0.54,
+    2.2
+   ],
+   "changes_per_word": 0.225,
+   "own_changes_per_word": 0.152,
+   "fixed_but_changed": 1.01,
+   "real_time_factor_preview": 0.538,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 38.9,
+   "attempts_per_recording": 5.2,
+   "waits_for_preview": [
+    0.09,
+    1.1
+   ],
+   "final_after": [
+    0.67,
+    2.71
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 5.79,
+   "wrong_interval": [
+    4.2,
+    7.5
+   ],
+   "final_wer": 2.79,
+   "own_wer": null,
+   "first_text": [
+    1.14,
+    1.74
+   ],
+   "first_fixed_text": [
+    2.39,
+    4.36
+   ],
+   "first_right_word": [
+    1.27,
+    2.13
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.63,
+    2.06
+   ],
+   "changes_per_word": 0.239,
+   "own_changes_per_word": 0.157,
+   "fixed_but_changed": 1.33,
+   "real_time_factor_preview": 0.6,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 42.9,
+   "attempts_per_recording": 7.4,
+   "waits_for_preview": [
+    0.39,
+    1.1
+   ],
+   "final_after": [
+    1.4,
+    2.48
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 85,
+   "wrong_in_preview": 5.64,
+   "wrong_interval": [
+    4.4,
+    6.7
+   ],
+   "final_wer": 2.99,
+   "own_wer": null,
+   "first_text": [
+    0.99,
+    1.52
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.4
+   ],
+   "first_right_word": [
+    1.19,
+    2.19
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.73,
+    2.56
+   ],
+   "changes_per_word": 0.23,
+   "own_changes_per_word": 0.133,
+   "fixed_but_changed": 1.01,
+   "real_time_factor_preview": 0.755,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 51.7,
+   "attempts_per_recording": 11.7,
+   "waits_for_preview": [
+    0.79,
+    1.63
+   ],
+   "final_after": [
+    2.24,
+    3.54
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 7.17,
+   "wrong_interval": [
+    4.7,
+    10.2
+   ],
+   "final_wer": 3.91,
+   "own_wer": null,
+   "first_text": [
+    1.23,
+    1.92
+   ],
+   "first_fixed_text": [
+    2.51,
+    4.49
+   ],
+   "first_right_word": [
+    1.38,
+    2.76
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.69,
+    2.29
+   ],
+   "changes_per_word": 0.357,
+   "own_changes_per_word": 0.198,
+   "fixed_but_changed": 1.1,
+   "real_time_factor_preview": 0.623,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 44.0,
+   "attempts_per_recording": 7.7,
+   "waits_for_preview": [
+    0.54,
+    1.35
+   ],
+   "final_after": [
+    1.45,
+    2.94
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 214,
+   "wrong_in_preview": 14.05,
+   "wrong_interval": [
+    11.8,
+    16.9
+   ],
+   "final_wer": 6.7,
+   "own_wer": null,
+   "first_text": [
+    1.01,
+    1.76
+   ],
+   "first_fixed_text": [
+    2.25,
+    3.13
+   ],
+   "first_right_word": [
+    1.22,
+    2.33
+   ],
+   "without_preview": 5,
+   "word_delay": [
+    0.2,
+    1.44
+   ],
+   "changes_per_word": 0.24,
+   "own_changes_per_word": 0.186,
+   "fixed_but_changed": 1.25,
+   "real_time_factor_preview": 0.272,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 23.6,
+   "attempts_per_recording": 2.6,
+   "waits_for_preview": [
+    0.0,
+    0.45
+   ],
+   "final_after": [
+    0.42,
+    1.03
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 101,
+   "wrong_in_preview": 8.29,
+   "wrong_interval": [
+    5.9,
+    10.9
+   ],
+   "final_wer": 5.35,
+   "own_wer": null,
+   "first_text": [
+    1.28,
+    2.1
+   ],
+   "first_fixed_text": [
+    2.52,
+    4.13
+   ],
+   "first_right_word": [
+    1.38,
+    2.48
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.51,
+    1.81
+   ],
+   "changes_per_word": 0.203,
+   "own_changes_per_word": 0.161,
+   "fixed_but_changed": 0.86,
+   "real_time_factor_preview": 0.441,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 33.0,
+   "attempts_per_recording": 5.3,
+   "waits_for_preview": [
+    0.21,
+    0.9
+   ],
+   "final_after": [
+    0.91,
+    1.86
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "short commands",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 23.36,
+   "wrong_interval": [
+    17.8,
+    29.3
+   ],
+   "final_wer": 13.73,
+   "own_wer": null,
+   "first_text": [
+    1.0,
+    1.73
+   ],
+   "first_fixed_text": [
+    2.23,
+    2.93
+   ],
+   "first_right_word": [
+    1.23,
+    2.1
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    0.01,
+    0.99
+   ],
+   "changes_per_word": 0.26,
+   "own_changes_per_word": 0.189,
+   "fixed_but_changed": 4.21,
+   "real_time_factor_preview": 0.21,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 18.9,
+   "attempts_per_recording": 2.1,
+   "waits_for_preview": [
+    0.0,
+    0.28
+   ],
+   "final_after": [
+    0.34,
+    0.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 9.96,
+   "wrong_interval": [
+    7.7,
+    12.7
+   ],
+   "final_wer": 5.51,
+   "own_wer": null,
+   "first_text": [
+    1.13,
+    2.2
+   ],
+   "first_fixed_text": [
+    2.31,
+    3.34
+   ],
+   "first_right_word": [
+    1.2,
+    2.39
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.16,
+    1.43
+   ],
+   "changes_per_word": 0.162,
+   "own_changes_per_word": 0.139,
+   "fixed_but_changed": 0.27,
+   "real_time_factor_preview": 0.305,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 25.1,
+   "attempts_per_recording": 3.1,
+   "waits_for_preview": [
+    0.0,
+    0.53
+   ],
+   "final_after": [
+    0.5,
+    1.08
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands, telephone",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 13.03,
+   "wrong_interval": [
+    10.0,
+    16.5
+   ],
+   "final_wer": 7.6,
+   "own_wer": null,
+   "first_text": [
+    1.07,
+    1.76
+   ],
+   "first_fixed_text": [
+    2.34,
+    3.23
+   ],
+   "first_right_word": [
+    1.28,
+    2.52
+   ],
+   "without_preview": 3,
+   "word_delay": [
+    0.21,
+    1.56
+   ],
+   "changes_per_word": 0.25,
+   "own_changes_per_word": 0.219,
+   "fixed_but_changed": 0.29,
+   "real_time_factor_preview": 0.299,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 24.7,
+   "attempts_per_recording": 3.1,
+   "waits_for_preview": [
+    0.0,
+    0.51
+   ],
+   "final_after": [
+    0.5,
+    1.11
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "books",
+   "interval": 1.0,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 5.87,
+   "wrong_interval": [
+    4.2,
+    7.1
+   ],
+   "final_wer": 3.39,
+   "own_wer": null,
+   "first_text": [
+    0.95,
+    1.43
+   ],
+   "first_fixed_text": [
+    2.16,
+    3.13
+   ],
+   "first_right_word": [
+    1.01,
+    2.01
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.75,
+    2.65
+   ],
+   "changes_per_word": 0.149,
+   "own_changes_per_word": 0.095,
+   "fixed_but_changed": 0.82,
+   "real_time_factor_preview": 0.79,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 53.8,
+   "attempts_per_recording": 12.9,
+   "waits_for_preview": [
+    0.72,
+    1.64
+   ],
+   "final_after": [
+    2.33,
+    3.56
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "all",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 400,
+   "wrong_in_preview": 7.11,
+   "wrong_interval": [
+    6.2,
+    8.4
+   ],
+   "final_wer": 4.45,
+   "own_wer": null,
+   "first_text": [
+    0.98,
+    1.72
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.4
+   ],
+   "first_right_word": [
+    1.23,
+    2.31
+   ],
+   "without_preview": 5,
+   "word_delay": [
+    0.52,
+    2.15
+   ],
+   "changes_per_word": 0.23,
+   "own_changes_per_word": 0.16,
+   "fixed_but_changed": 0.93,
+   "real_time_factor_preview": 0.546,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 39.4,
+   "attempts_per_recording": 5.7,
+   "waits_for_preview": [
+    0.09,
+    1.11
+   ],
+   "final_after": [
+    0.66,
+    2.62
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 5.87,
+   "wrong_interval": [
+    4.3,
+    7.6
+   ],
+   "final_wer": 2.79,
+   "own_wer": null,
+   "first_text": [
+    0.95,
+    1.74
+   ],
+   "first_fixed_text": [
+    2.37,
+    4.36
+   ],
+   "first_right_word": [
+    1.26,
+    2.13
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.62,
+    2.05
+   ],
+   "changes_per_word": 0.24,
+   "own_changes_per_word": 0.17,
+   "fixed_but_changed": 1.07,
+   "real_time_factor_preview": 0.61,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 43.5,
+   "attempts_per_recording": 8.2,
+   "waits_for_preview": [
+    0.41,
+    1.12
+   ],
+   "final_after": [
+    1.39,
+    2.84
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 85,
+   "wrong_in_preview": 5.65,
+   "wrong_interval": [
+    4.5,
+    6.7
+   ],
+   "final_wer": 2.99,
+   "own_wer": null,
+   "first_text": [
+    0.95,
+    1.36
+   ],
+   "first_fixed_text": [
+    2.26,
+    3.4
+   ],
+   "first_right_word": [
+    1.12,
+    2.18
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.71,
+    2.53
+   ],
+   "changes_per_word": 0.229,
+   "own_changes_per_word": 0.139,
+   "fixed_but_changed": 0.87,
+   "real_time_factor_preview": 0.757,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 51.8,
+   "attempts_per_recording": 12.3,
+   "waits_for_preview": [
+    0.75,
+    1.51
+   ],
+   "final_after": [
+    2.22,
+    3.38
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 7.43,
+   "wrong_interval": [
+    5.0,
+    10.5
+   ],
+   "final_wer": 3.91,
+   "own_wer": null,
+   "first_text": [
+    0.9,
+    1.55
+   ],
+   "first_fixed_text": [
+    2.51,
+    4.49
+   ],
+   "first_right_word": [
+    1.38,
+    2.75
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.68,
+    2.23
+   ],
+   "changes_per_word": 0.369,
+   "own_changes_per_word": 0.209,
+   "fixed_but_changed": 1.1,
+   "real_time_factor_preview": 0.633,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 44.7,
+   "attempts_per_recording": 8.6,
+   "waits_for_preview": [
+    0.52,
+    1.32
+   ],
+   "final_after": [
+    1.44,
+    2.88
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 214,
+   "wrong_in_preview": 14.32,
+   "wrong_interval": [
+    12.0,
+    17.1
+   ],
+   "final_wer": 6.7,
+   "own_wer": null,
+   "first_text": [
+    0.99,
+    1.69
+   ],
+   "first_fixed_text": [
+    2.24,
+    3.12
+   ],
+   "first_right_word": [
+    1.2,
+    2.33
+   ],
+   "without_preview": 5,
+   "word_delay": [
+    0.2,
+    1.44
+   ],
+   "changes_per_word": 0.244,
+   "own_changes_per_word": 0.191,
+   "fixed_but_changed": 1.25,
+   "real_time_factor_preview": 0.281,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 24.1,
+   "attempts_per_recording": 2.8,
+   "waits_for_preview": [
+    0.0,
+    0.44
+   ],
+   "final_after": [
+    0.42,
+    1.03
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 101,
+   "wrong_in_preview": 8.76,
+   "wrong_interval": [
+    6.4,
+    11.3
+   ],
+   "final_wer": 5.35,
+   "own_wer": null,
+   "first_text": [
+    1.13,
+    1.93
+   ],
+   "first_fixed_text": [
+    2.48,
+    4.13
+   ],
+   "first_right_word": [
+    1.34,
+    2.47
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.5,
+    1.8
+   ],
+   "changes_per_word": 0.218,
+   "own_changes_per_word": 0.176,
+   "fixed_but_changed": 0.86,
+   "real_time_factor_preview": 0.46,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 34.1,
+   "attempts_per_recording": 6.2,
+   "waits_for_preview": [
+    0.2,
+    0.88
+   ],
+   "final_after": [
+    0.9,
+    1.85
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "short commands",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 23.74,
+   "wrong_interval": [
+    18.1,
+    29.7
+   ],
+   "final_wer": 13.73,
+   "own_wer": null,
+   "first_text": [
+    0.95,
+    1.73
+   ],
+   "first_fixed_text": [
+    2.22,
+    2.93
+   ],
+   "first_right_word": [
+    1.23,
+    2.1
+   ],
+   "without_preview": 2,
+   "word_delay": [
+    0.0,
+    0.99
+   ],
+   "changes_per_word": 0.265,
+   "own_changes_per_word": 0.194,
+   "fixed_but_changed": 4.21,
+   "real_time_factor_preview": 0.225,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 19.8,
+   "attempts_per_recording": 2.4,
+   "waits_for_preview": [
+    0.0,
+    0.27
+   ],
+   "final_after": [
+    0.34,
+    0.66
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 10.19,
+   "wrong_interval": [
+    7.9,
+    12.9
+   ],
+   "final_wer": 5.51,
+   "own_wer": null,
+   "first_text": [
+    1.07,
+    1.86
+   ],
+   "first_fixed_text": [
+    2.29,
+    3.31
+   ],
+   "first_right_word": [
+    1.19,
+    2.39
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.15,
+    1.41
+   ],
+   "changes_per_word": 0.168,
+   "own_changes_per_word": 0.145,
+   "fixed_but_changed": 0.27,
+   "real_time_factor_preview": 0.317,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 25.8,
+   "attempts_per_recording": 3.5,
+   "waits_for_preview": [
+    0.0,
+    0.51
+   ],
+   "final_after": [
+    0.5,
+    1.07
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands, telephone",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 13.51,
+   "wrong_interval": [
+    10.4,
+    17.1
+   ],
+   "final_wer": 7.6,
+   "own_wer": null,
+   "first_text": [
+    0.99,
+    1.44
+   ],
+   "first_fixed_text": [
+    2.32,
+    3.22
+   ],
+   "first_right_word": [
+    1.26,
+    2.52
+   ],
+   "without_preview": 3,
+   "word_delay": [
+    0.19,
+    1.55
+   ],
+   "changes_per_word": 0.262,
+   "own_changes_per_word": 0.231,
+   "fixed_but_changed": 0.29,
+   "real_time_factor_preview": 0.314,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 25.6,
+   "attempts_per_recording": 3.5,
+   "waits_for_preview": [
+    0.0,
+    0.51
+   ],
+   "final_after": [
+    0.5,
+    1.1
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "books",
+   "interval": 1.0,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 5.9,
+   "wrong_interval": [
+    4.3,
+    7.1
+   ],
+   "final_wer": 3.39,
+   "own_wer": null,
+   "first_text": [
+    0.93,
+    1.28
+   ],
+   "first_fixed_text": [
+    2.14,
+    3.12
+   ],
+   "first_right_word": [
+    0.97,
+    2.0
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.7,
+    2.56
+   ],
+   "changes_per_word": 0.149,
+   "own_changes_per_word": 0.097,
+   "fixed_but_changed": 0.81,
+   "real_time_factor_preview": 0.787,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 53.6,
+   "attempts_per_recording": 13.1,
+   "waits_for_preview": [
+    0.74,
+    1.52
+   ],
+   "final_after": [
+    2.4,
+    3.36
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "all",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 400,
+   "wrong_in_preview": 6.36,
+   "wrong_interval": [
+    5.5,
+    7.5
+   ],
+   "final_wer": 4.45,
+   "own_wer": null,
+   "first_text": [
+    1.8,
+    2.47
+   ],
+   "first_fixed_text": [
+    4.01,
+    5.4
+   ],
+   "first_right_word": [
+    1.85,
+    3.16
+   ],
+   "without_preview": 16,
+   "word_delay": [
+    0.96,
+    2.77
+   ],
+   "changes_per_word": 0.133,
+   "own_changes_per_word": 0.065,
+   "fixed_but_changed": 0.58,
+   "real_time_factor_preview": 0.317,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 25.7,
+   "attempts_per_recording": 2.8,
+   "waits_for_preview": [
+    0.0,
+    1.09
+   ],
+   "final_after": [
+    0.6,
+    2.67
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 5.27,
+   "wrong_interval": [
+    3.8,
+    7.0
+   ],
+   "final_wer": 2.79,
+   "own_wer": null,
+   "first_text": [
+    1.46,
+    2.17
+   ],
+   "first_fixed_text": [
+    3.76,
+    5.46
+   ],
+   "first_right_word": [
+    1.55,
+    3.52
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.0,
+    2.66
+   ],
+   "changes_per_word": 0.124,
+   "own_changes_per_word": 0.079,
+   "fixed_but_changed": 0.21,
+   "real_time_factor_preview": 0.349,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 27.8,
+   "attempts_per_recording": 4.0,
+   "waits_for_preview": [
+    0.2,
+    1.09
+   ],
+   "final_after": [
+    1.12,
+    2.71
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 85,
+   "wrong_in_preview": 5.38,
+   "wrong_interval": [
+    4.2,
+    6.4
+   ],
+   "final_wer": 2.99,
+   "own_wer": null,
+   "first_text": [
+    1.6,
+    2.26
+   ],
+   "first_fixed_text": [
+    4.05,
+    5.44
+   ],
+   "first_right_word": [
+    1.79,
+    3.18
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.26,
+    3.05
+   ],
+   "changes_per_word": 0.166,
+   "own_changes_per_word": 0.073,
+   "fixed_but_changed": 0.73,
+   "real_time_factor_preview": 0.473,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 34.7,
+   "attempts_per_recording": 6.6,
+   "waits_for_preview": [
+    0.76,
+    1.81
+   ],
+   "final_after": [
+    2.1,
+    3.98
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 6.97,
+   "wrong_interval": [
+    4.6,
+    10.1
+   ],
+   "final_wer": 3.91,
+   "own_wer": null,
+   "first_text": [
+    1.37,
+    2.75
+   ],
+   "first_fixed_text": [
+    3.76,
+    5.62
+   ],
+   "first_right_word": [
+    1.51,
+    3.41
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.07,
+    3.09
+   ],
+   "changes_per_word": 0.247,
+   "own_changes_per_word": 0.118,
+   "fixed_but_changed": 0.83,
+   "real_time_factor_preview": 0.37,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 28.9,
+   "attempts_per_recording": 4.2,
+   "waits_for_preview": [
+    0.22,
+    1.24
+   ],
+   "final_after": [
+    1.25,
+    2.96
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 214,
+   "wrong_in_preview": 11.0,
+   "wrong_interval": [
+    8.6,
+    14.0
+   ],
+   "final_wer": 6.7,
+   "own_wer": null,
+   "first_text": [
+    1.87,
+    2.38
+   ],
+   "first_fixed_text": [
+    4.02,
+    4.54
+   ],
+   "first_right_word": [
+    1.89,
+    2.43
+   ],
+   "without_preview": 16,
+   "word_delay": [
+    0.57,
+    1.92
+   ],
+   "changes_per_word": 0.095,
+   "own_changes_per_word": 0.043,
+   "fixed_but_changed": 0.0,
+   "real_time_factor_preview": 0.145,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 16.0,
+   "attempts_per_recording": 1.2,
+   "waits_for_preview": [
+    0.0,
+    0.45
+   ],
+   "final_after": [
+    0.4,
+    1.03
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 101,
+   "wrong_in_preview": 7.97,
+   "wrong_interval": [
+    5.4,
+    10.9
+   ],
+   "final_wer": 5.35,
+   "own_wer": null,
+   "first_text": [
+    1.54,
+    2.65
+   ],
+   "first_fixed_text": [
+    3.96,
+    5.59
+   ],
+   "first_right_word": [
+    1.79,
+    3.52
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.74,
+    2.37
+   ],
+   "changes_per_word": 0.099,
+   "own_changes_per_word": 0.07,
+   "fixed_but_changed": 0.31,
+   "real_time_factor_preview": 0.226,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 20.1,
+   "attempts_per_recording": 2.7,
+   "waits_for_preview": [
+    0.0,
+    0.71
+   ],
+   "final_after": [
+    0.82,
+    1.63
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "short commands",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 14.88,
+   "wrong_interval": [
+    8.9,
+    21.8
+   ],
+   "final_wer": 13.73,
+   "own_wer": null,
+   "first_text": [
+    1.76,
+    2.35
+   ],
+   "first_fixed_text": [
+    3.56,
+    5.24
+   ],
+   "first_right_word": [
+    1.77,
+    2.67
+   ],
+   "without_preview": 12,
+   "word_delay": [
+    0.18,
+    1.28
+   ],
+   "changes_per_word": 0.097,
+   "own_changes_per_word": 0.02,
+   "fixed_but_changed": 0.0,
+   "real_time_factor_preview": 0.101,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 12.4,
+   "attempts_per_recording": 1.0,
+   "waits_for_preview": [
+    0.0,
+    0.24
+   ],
+   "final_after": [
+    0.33,
+    0.58
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 9.16,
+   "wrong_interval": [
+    6.4,
+    12.7
+   ],
+   "final_wer": 5.51,
+   "own_wer": null,
+   "first_text": [
+    1.95,
+    2.49
+   ],
+   "first_fixed_text": [
+    4.07,
+    4.66
+   ],
+   "first_right_word": [
+    1.96,
+    2.54
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    0.52,
+    1.85
+   ],
+   "changes_per_word": 0.064,
+   "own_changes_per_word": 0.025,
+   "fixed_but_changed": 0.63,
+   "real_time_factor_preview": 0.162,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 16.5,
+   "attempts_per_recording": 1.5,
+   "waits_for_preview": [
+    0.0,
+    0.5
+   ],
+   "final_after": [
+    0.47,
+    1.01
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands, telephone",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 80,
+   "wrong_in_preview": 11.44,
+   "wrong_interval": [
+    8.0,
+    15.6
+   ],
+   "final_wer": 7.6,
+   "own_wer": null,
+   "first_text": [
+    1.88,
+    2.46
+   ],
+   "first_fixed_text": [
+    3.99,
+    4.63
+   ],
+   "first_right_word": [
+    1.9,
+    2.73
+   ],
+   "without_preview": 3,
+   "word_delay": [
+    0.53,
+    1.92
+   ],
+   "changes_per_word": 0.097,
+   "own_changes_per_word": 0.043,
+   "fixed_but_changed": 0.68,
+   "real_time_factor_preview": 0.158,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 16.3,
+   "attempts_per_recording": 1.5,
+   "waits_for_preview": [
+    0.0,
+    0.51
+   ],
+   "final_after": [
+    0.46,
+    1.1
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "books",
+   "interval": 2.0,
+   "gate": true,
+   "recordings": 40,
+   "wrong_in_preview": 5.48,
+   "wrong_interval": [
+    3.7,
+    6.6
+   ],
+   "final_wer": 3.39,
+   "own_wer": null,
+   "first_text": [
+    2.01,
+    2.34
+   ],
+   "first_fixed_text": [
+    4.24,
+    4.68
+   ],
+   "first_right_word": [
+    2.01,
+    2.34
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.29,
+    3.06
+   ],
+   "changes_per_word": 0.126,
+   "own_changes_per_word": 0.054,
+   "fixed_but_changed": 0.77,
+   "real_time_factor_preview": 0.496,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 36.1,
+   "attempts_per_recording": 7.1,
+   "waits_for_preview": [
+    0.73,
+    1.57
+   ],
+   "final_after": [
+    2.26,
+    3.54
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "all",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 400,
+   "wrong_in_preview": 6.39,
+   "wrong_interval": [
+    5.5,
+    7.6
+   ],
+   "final_wer": 4.45,
+   "own_wer": null,
+   "first_text": [
+    1.79,
+    2.43
+   ],
+   "first_fixed_text": [
+    4.0,
+    5.39
+   ],
+   "first_right_word": [
+    1.84,
+    3.16
+   ],
+   "without_preview": 16,
+   "word_delay": [
+    0.95,
+    2.76
+   ],
+   "changes_per_word": 0.133,
+   "own_changes_per_word": 0.066,
+   "fixed_but_changed": 0.58,
+   "real_time_factor_preview": 0.315,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 25.5,
+   "attempts_per_recording": 2.8,
+   "waits_for_preview": [
+    0.0,
+    1.08
+   ],
+   "final_after": [
+    0.6,
+    2.66
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 5.27,
+   "wrong_interval": [
+    3.8,
+    7.0
+   ],
+   "final_wer": 2.79,
+   "own_wer": null,
+   "first_text": [
+    1.46,
+    2.17
+   ],
+   "first_fixed_text": [
+    3.76,
+    5.45
+   ],
+   "first_right_word": [
+    1.55,
+    3.52
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.0,
+    2.65
+   ],
+   "changes_per_word": 0.124,
+   "own_changes_per_word": 0.079,
+   "fixed_but_changed": 0.21,
+   "real_time_factor_preview": 0.347,
+   "real_time_factor_final": 0.114,
+   "computing_seconds_per_minute": 27.7,
+   "attempts_per_recording": 4.1,
+   "waits_for_preview": [
+    0.19,
+    1.08
+   ],
+   "final_after": [
+    1.12,
+    2.7
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "over 10 s",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 85,
+   "wrong_in_preview": 5.38,
+   "wrong_interval": [
+    4.2,
+    6.4
+   ],
+   "final_wer": 2.99,
+   "own_wer": null,
+   "first_text": [
+    1.6,
+    2.26
+   ],
+   "first_fixed_text": [
+    4.05,
+    5.43
+   ],
+   "first_right_word": [
+    1.78,
+    3.18
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.25,
+    3.04
+   ],
+   "changes_per_word": 0.166,
+   "own_changes_per_word": 0.073,
+   "fixed_but_changed": 0.73,
+   "real_time_factor_preview": 0.469,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 34.5,
+   "attempts_per_recording": 6.6,
+   "waits_for_preview": [
+    0.75,
+    1.78
+   ],
+   "final_after": [
+    2.09,
+    3.94
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "read, telephone",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 7.09,
+   "wrong_interval": [
+    4.7,
+    10.2
+   ],
+   "final_wer": 3.91,
+   "own_wer": null,
+   "first_text": [
+    1.33,
+    2.52
+   ],
+   "first_fixed_text": [
+    3.75,
+    5.61
+   ],
+   "first_right_word": [
+    1.5,
+    3.4
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.07,
+    3.07
+   ],
+   "changes_per_word": 0.249,
+   "own_changes_per_word": 0.121,
+   "fixed_but_changed": 0.83,
+   "real_time_factor_preview": 0.369,
+   "real_time_factor_final": 0.111,
+   "computing_seconds_per_minute": 28.8,
+   "attempts_per_recording": 4.3,
+   "waits_for_preview": [
+    0.21,
+    1.22
+   ],
+   "final_after": [
+    1.24,
+    2.94
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "up to 5 s",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 214,
+   "wrong_in_preview": 11.03,
+   "wrong_interval": [
+    8.6,
+    14.1
+   ],
+   "final_wer": 6.7,
+   "own_wer": null,
+   "first_text": [
+    1.87,
+    2.38
+   ],
+   "first_fixed_text": [
+    4.01,
+    4.53
+   ],
+   "first_right_word": [
+    1.88,
+    2.43
+   ],
+   "without_preview": 16,
+   "word_delay": [
+    0.56,
+    1.91
+   ],
+   "changes_per_word": 0.095,
+   "own_changes_per_word": 0.043,
+   "fixed_but_changed": 0.0,
+   "real_time_factor_preview": 0.144,
+   "real_time_factor_final": 0.121,
+   "computing_seconds_per_minute": 15.9,
+   "attempts_per_recording": 1.3,
+   "waits_for_preview": [
+    0.0,
+    0.44
+   ],
+   "final_after": [
+    0.4,
+    1.03
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "5 to 10 s",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 101,
+   "wrong_in_preview": 8.13,
+   "wrong_interval": [
+    5.6,
+    11.0
+   ],
+   "final_wer": 5.35,
+   "own_wer": null,
+   "first_text": [
+    1.5,
+    2.63
+   ],
+   "first_fixed_text": [
+    3.94,
+    5.59
+   ],
+   "first_right_word": [
+    1.77,
+    3.51
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    0.73,
+    2.37
+   ],
+   "changes_per_word": 0.102,
+   "own_changes_per_word": 0.073,
+   "fixed_but_changed": 0.31,
+   "real_time_factor_preview": 0.228,
+   "real_time_factor_final": 0.109,
+   "computing_seconds_per_minute": 20.2,
+   "attempts_per_recording": 2.9,
+   "waits_for_preview": [
+    0.0,
+    0.7
+   ],
+   "final_after": [
+    0.81,
+    1.62
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "short commands",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 15.06,
+   "wrong_interval": [
+    9.0,
+    22.0
+   ],
+   "final_wer": 13.73,
+   "own_wer": null,
+   "first_text": [
+    1.75,
+    2.34
+   ],
+   "first_fixed_text": [
+    3.56,
+    5.24
+   ],
+   "first_right_word": [
+    1.77,
+    2.66
+   ],
+   "without_preview": 12,
+   "word_delay": [
+    0.17,
+    1.28
+   ],
+   "changes_per_word": 0.097,
+   "own_changes_per_word": 0.02,
+   "fixed_but_changed": 0.0,
+   "real_time_factor_preview": 0.101,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 12.4,
+   "attempts_per_recording": 1.0,
+   "waits_for_preview": [
+    0.0,
+    0.23
+   ],
+   "final_after": [
+    0.33,
+    0.57
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 9.14,
+   "wrong_interval": [
+    6.4,
+    12.6
+   ],
+   "final_wer": 5.51,
+   "own_wer": null,
+   "first_text": [
+    1.94,
+    2.48
+   ],
+   "first_fixed_text": [
+    4.06,
+    4.65
+   ],
+   "first_right_word": [
+    1.94,
+    2.49
+   ],
+   "without_preview": 1,
+   "word_delay": [
+    0.51,
+    1.8
+   ],
+   "changes_per_word": 0.064,
+   "own_changes_per_word": 0.025,
+   "fixed_but_changed": 0.62,
+   "real_time_factor_preview": 0.162,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 16.5,
+   "attempts_per_recording": 1.6,
+   "waits_for_preview": [
+    0.0,
+    0.5
+   ],
+   "final_after": [
+    0.47,
+    1.01
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "commands, telephone",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 80,
+   "wrong_in_preview": 11.6,
+   "wrong_interval": [
+    8.2,
+    15.8
+   ],
+   "final_wer": 7.6,
+   "own_wer": null,
+   "first_text": [
+    1.85,
+    2.44
+   ],
+   "first_fixed_text": [
+    3.99,
+    4.62
+   ],
+   "first_right_word": [
+    1.89,
+    2.73
+   ],
+   "without_preview": 3,
+   "word_delay": [
+    0.53,
+    1.92
+   ],
+   "changes_per_word": 0.099,
+   "own_changes_per_word": 0.045,
+   "fixed_but_changed": 0.68,
+   "real_time_factor_preview": 0.16,
+   "real_time_factor_final": 0.113,
+   "computing_seconds_per_minute": 16.3,
+   "attempts_per_recording": 1.6,
+   "waits_for_preview": [
+    0.0,
+    0.51
+   ],
+   "final_after": [
+    0.46,
+    1.09
+   ]
+  },
+  {
+   "language": "pl",
+   "system": "cohere",
+   "set": "books",
+   "interval": 2.0,
+   "gate": false,
+   "recordings": 40,
+   "wrong_in_preview": 5.48,
+   "wrong_interval": [
+    3.7,
+    6.6
+   ],
+   "final_wer": 3.39,
+   "own_wer": null,
+   "first_text": [
+    2.0,
+    2.34
+   ],
+   "first_fixed_text": [
+    4.23,
+    4.68
+   ],
+   "first_right_word": [
+    2.0,
+    2.34
+   ],
+   "without_preview": 0,
+   "word_delay": [
+    1.28,
+    3.06
+   ],
+   "changes_per_word": 0.126,
+   "own_changes_per_word": 0.054,
+   "fixed_but_changed": 0.77,
+   "real_time_factor_preview": 0.492,
+   "real_time_factor_final": 0.106,
+   "computing_seconds_per_minute": 35.9,
+   "attempts_per_recording": 7.1,
+   "waits_for_preview": [
+    0.71,
+    1.55
+   ],
+   "final_after": [
+    2.24,
+    3.53
+   ]
+  }
+ ]
+}

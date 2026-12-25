@@ -1,0 +1,35 @@
+{
+  "code_commit": "e723fe9ec99ea670dc429328e78598dff2ae9a20",
+  "usable": true,
+  "reused_measurements": 0,
+  "problems": [],
+  "checks": {
+    "every part is complete": true,
+    "every part ran on a T4 with FP16": true,
+    "mistakes are within 0.5 points of the first study": true
+  },
+  "languages": {
+    "pl": {
+      "passed": {
+        "at most half of the wrong words of Nemotron": true,
+        "first text early enough": false,
+        "fixed words stay": true,
+        "fast enough": true,
+        "final text hardly later": true
+      },
+      "shown": "only fixed words",
+      "candidate": "none from this test"
+    },
+    "en": {
+      "passed": {
+        "at most half of the wrong words of Nemotron": false,
+        "first text early enough": false,
+        "fixed words stay": true,
+        "fast enough": true,
+        "final text hardly later": true
+      },
+      "shown": "only fixed words",
+      "candidate": "none from this test"
+    }
+  }
+}

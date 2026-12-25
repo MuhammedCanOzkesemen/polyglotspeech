@@ -1,6 +1,6 @@
 # Live text from Cohere itself: plan
 
-Status: **prepared, not run yet.** Needs one session on a free Kaggle T4 (about 2 to 3 hours, *estimate*). Nothing is trained, nothing is connected to the product, and the reference system stays as it is.
+Status: **measured on 25 December 2026, see the [result](live-preview-result.md).** The plan below is unchanged since before the run. Nothing is trained, nothing is connected to the product, and the reference system stays as it is.
 
 ## 1. The question
 
