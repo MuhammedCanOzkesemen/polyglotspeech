@@ -112,6 +112,24 @@ FLEURS is demonstrated (-1.21 points, -1.79 to -0.66) and MLS does not get worse
 This was measured on development data and is not adopted; it shows that E1 moved too far from the base
 model: [docs/e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md#6-result).
 
+## The product: speak and read
+
+```bash
+polyglotspeech serve --route tr=bitig-large-v1@ctranslate2 --route pl=cohere-transcribe-2 --route en=cohere-transcribe-2
+```
+
+This opens a page on `http://127.0.0.1:8000/`: choose a language, press the button, speak, and correct the text. It needs the optional `asr` extra,
+[requirements/engines.txt](requirements/engines.txt) for Turkish, and a GPU to be fast. On Linux, `bash scripts/trial.sh pl en` installs
+and starts it; [docs/voice-trial.md](docs/voice-trial.md) has test sentences and the waiting time without a GPU.
+
+- **Nothing is stored.** Recordings stay in memory, and neither audio nor text reaches a log.
+- **It warns** about very short answers, missing or invented words and uncertain texts, and says so when it heard no speech.
+- **It shows no confidence value.** On clean speech, 293 of 297 texts with exactly one wrong word had a confidence of at least 0.90. The page therefore
+  always asks for a look at the text and plays the recording again.
+- There is no login. It listens only on the computer it runs on; a public address needs TLS and access control in front of it.
+
+CI uses it like a person: a real Chrome, a microphone that plays a public recording, and the real models ([tools/check-app.mjs](tools/check-app.mjs)).
+
 ## Live demo
 
 *Pending (day 8).*

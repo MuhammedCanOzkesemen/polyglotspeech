@@ -1,0 +1,60 @@
+# How long one user waits without a GPU, with the formats of the product and with smaller ones.
+# Public data and no training.
+name: CPU speed study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/cpu_speed_study.py"
+      - ".github/workflows/cpu-speed.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpu-speed-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - tr-ctranslate2-fp32
+          - tr-ctranslate2-int8
+          - pl-transformers-fp32
+          - pl-transcribe-cpp-f16
+          - pl-transcribe-cpp-q8
+          - en-transformers-fp32
+          - en-transcribe-cpp-q8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Measure
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread"
+          uv run --no-sync python scripts/cpu_speed_study.py ${{ matrix.variant }} report/${{ matrix.variant }}.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cpu-speed-${{ matrix.variant }}
+          path: report
