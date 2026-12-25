@@ -1,0 +1,82 @@
+# Live text in Polish and English: errors, waiting time and memory on a processor, next to the
+# reference on the same recordings. Public validation data and no training.
+name: Streaming study
+
+on:
+  workflow_dispatch:
+  # Not on every push: it takes many machines and up to an hour.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths:
+      - "scripts/streaming_study.py"
+      - ".github/workflows/streaming-study.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: streaming-study-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [pl, en]
+        system: ["320", "560", "1120", reference]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Transcribe
+        run: >-
+          uv run --no-sync python scripts/streaming_study.py run ${{ matrix.language }} ${{ matrix.system }}
+          report/${{ matrix.language }}-${{ matrix.system }}.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: streaming-${{ matrix.language }}-${{ matrix.system }}
+          path: report
+
+  compare:
+    needs: run
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: streaming-*
+          path: rows
+
+      - name: Compare
+        run: uv run --no-sync python scripts/streaming_study.py compare rows report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: summary
+          path: report
