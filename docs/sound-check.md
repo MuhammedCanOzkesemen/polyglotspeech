@@ -51,7 +51,7 @@ for each; short speech of real microphones; 40 sentences. [Script](../scripts/re
 
 - The same 70 words and 84 sounds are repeated for each microphone. The numbers are not 280 independent words. In Polish only 8 different sounds produced text at all.
 - The microphones are simulated. The real recordings are cut close to the speech and contain no coughs.
-- **Licence:** the weights of CED are Apache 2.0. The converted files that we load name no licence of their own; the code repository of CED is GPL 3.0 and is not used.
+- **Licence:** Apache 2.0. The converted files name none of their own, but contain the published weights: [model-licences.md](model-licences.md).
 - It needs sherpa-onnx, an optional dependency ([requirements/engines.txt](../requirements/engines.txt)).
 
 **Decided on 25 December 2026:** English gets the sound check, Polish keeps the reference. The option names the language, `serve --sound-check en`, and stays off
