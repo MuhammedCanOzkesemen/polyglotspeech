@@ -12,6 +12,7 @@ const RECORDINGS_KEPT = 10; // of earlier texts; a minute can be 6 MB
 let words = TEXTS.en;
 let status = ["loading", {}]; // said again when the language of the page changes
 let maxSeconds = 59;
+let live; // { languages, every_seconds, until_seconds } if the server shows text while somebody speaks
 let microphone; // while recording: { stream, context, blocks, samples, ... }
 let unsent; // the last recording, while it has no answer: { recording, language, limited }
 let waiting; // ends the waiting for an answer
@@ -35,6 +36,7 @@ function enter(state) {
   $("cancel").hidden = state !== "waiting";
   $("again").hidden = state !== "ready" || !unsent;
   $("clock").classList.remove("ending");
+  if (["opening", "ready"].includes(state)) $("live").hidden = true;
   if (state === "ready") {
     $("clock").textContent = `0:00 / ${clock(maxSeconds)}`;
     if (document.activeElement === document.body) $("record").focus({ preventScroll: true }); // a disabled button loses it
@@ -52,6 +54,7 @@ function speakLanguage(code) {
   for (const item of document.querySelectorAll("#language input")) item.nextElementSibling.textContent = languageName(item.value);
   $("record").textContent = t(["recording", "stopping"].includes($("app").dataset.state) ? "stop" : "start");
   say(...status);
+  noteLive();
   show(shown);
 }
 
@@ -138,6 +141,39 @@ function hear(block) {
     say("seconds_left", { seconds: WARN_SECONDS });
   }
   if (seconds >= maxSeconds) stop("limit_transcribing", true);
+  else if (live?.languages.includes(spokenLanguage())) followLive(seconds);
+}
+
+const spokenLanguage = () => document.querySelector("#language input:checked").value;
+
+// ---- Text while somebody speaks. It is only shown: the final text is made from the whole recording
+
+/** One attempt at a time, each with all of the sound so far, as it was measured (docs/live-text.md). */
+function followLive(seconds) {
+  if (seconds > live.until_seconds) { microphone.liveEnded = true; noteLive(); return; }
+  if (!microphone.asking && seconds - (microphone.asked ?? 0) >= live.every_seconds) askLive(microphone, seconds);
+}
+
+async function askLive(mine, seconds) {
+  const language = spokenLanguage();
+  mine.asked = seconds;
+  mine.asking = new AbortController();
+  try {
+    const response = await fetch(`api/live?language=${language}`, { method: "POST", headers: { "Content-Type": "audio/wav" },
+      body: toWav(mine.blocks, mine.samples, mine.context.sampleRate), signal: mine.asking.signal });
+    const { text } = await response.json();
+    if (!text || microphone !== mine || $("app").dataset.state !== "recording" || language !== spokenLanguage()) return;
+    $("live-text").textContent = text;
+    $("live-text").lang = language;
+    $("live").hidden = false;
+    noteLive();
+  } catch { /* nobody needs it: the final text follows */ } finally {
+    mine.asking = undefined;
+  }
+}
+
+function noteLive() {
+  $("live-note").textContent = t(microphone?.liveEnded ? "live_ended" : "live");
 }
 
 /** The loudness of the last seconds, from -60 to 0 dB. */
@@ -157,10 +193,11 @@ function draw(bars) {
 async function stop(message = "transcribing", limited = false) {
   if ($("app").dataset.state !== "recording") return; // it is stopping already
   enter("stopping");
+  microphone.asking?.abort();
   if (!limited) await new Promise((done) => setTimeout(done, TAIL_SECONDS * 1000));
   const { context, blocks, samples } = microphone;
   const recording = toWav(blocks, samples, context.sampleRate);
-  const language = document.querySelector("#language input:checked").value;
+  const language = spokenLanguage();
   await release();
   unsent = { recording, language, limited };
   await transcribe(message);
@@ -278,6 +315,7 @@ $("delete").onclick = () => {
 };
 $("delete").onblur = () => { delete $("delete").dataset.sure; $("delete").textContent = t("delete_all"); };
 
+$("language").onchange = () => { $("live").hidden = true; };
 $("record").onclick = () => (microphone ? stop() : start());
 $("cancel").onclick = () => waiting.abort();
 $("again").onclick = () => transcribe();
@@ -292,6 +330,7 @@ speakLanguage(preferredLanguage());
 try {
   const settings = await (await fetch("api/settings")).json();
   maxSeconds = settings.max_seconds;
+  live = settings.live;
   $("language").append(...settings.languages.map((code, place) => element("label", {},
     element("input", { type: "radio", name: "language", value: code, checked: place === 0 }), element("span", { textContent: languageName(code) }))));
   if (navigator.mediaDevices && window.AudioWorkletNode) {

@@ -142,6 +142,11 @@ model received only the detected speech. Files as above, plus:
 
 Reading and limits: [docs/robustness-result.md](../docs/robustness-result.md).
 
+## Live text in the running product
+
+Produced by [notebooks/live_text_product.ipynb](../notebooks/live_text_product.ipynb) with commit `883d1b7` on a Kaggle Tesla T4. `live-text-product-883d1b7/result.json` has the
+times of 40 recordings with and without live text, and no texts. Reading: [docs/live-text.md](../docs/live-text.md).
+
 ## Settings of the voice detection
 
 Produced by [scripts/vad_study.py](../scripts/vad_study.py) in GitHub Actions with commit `5443fdc`. `voice-detection-study-5443fdc2ec87` has one file per set: missed speech

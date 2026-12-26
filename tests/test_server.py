@@ -103,7 +103,7 @@ def test_the_page_offers_only_the_loaded_languages_and_stops_before_the_limit(
     client: _Client,
 ) -> None:
     _, settings, _ = client.ask("GET", "/api/settings")
-    assert settings == {"languages": ["pl", "tr"], "max_seconds": 59.0}
+    assert settings == {"languages": ["pl", "tr"], "max_seconds": 59.0, "live": None}
 
 
 def test_the_page_has_a_text_for_every_warning_and_error() -> None:
