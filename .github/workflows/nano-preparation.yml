@@ -1,0 +1,153 @@
+# Before any training of Nano: shared texts and speakers, wrong labels, and a rehearsal of the GPU
+# trial. Free machines and public training and validation data. Nothing that is trained is kept.
+name: Nano preparation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nano-preparation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rehearsal:
+    if: github.event.action != 'labeled' || github.event.label.name == 'measure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra train --no-dev
+
+      - name: Do the GPU trial on a CPU, with less of everything
+        run: >-
+          uv run --no-sync python scripts/finetuning_trial.py report/rehearsal.json --rehearsal
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rehearsal
+          path: report
+
+  independence:
+    if: github.event.action != 'labeled' || github.event.label.name == 'measure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Choose the sentences again
+        run: |
+          mkdir -p report
+          uv run --no-sync python scripts/polish_training_data.py sentences.jsonl report/sentences.json
+          sha256sum sentences.jsonl
+
+      - name: Look for shared texts, speakers and videos
+        run: >-
+          uv run --no-sync python scripts/training_independence.py sentences.jsonl
+          report/independence.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: independence
+          path: report
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sentences
+          path: sentences.jsonl
+          retention-days: 1
+
+  labels:
+    needs: independence
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra train --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: sentences
+
+      - name: Write texts with three models
+        run: >-
+          uv run --no-sync python scripts/label_study.py run sentences.jsonl
+          ${{ matrix.part }} 6 rows/${{ matrix.part }}.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rows-${{ matrix.part }}
+          path: rows
+          retention-days: 7
+
+  compare:
+    needs: labels
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: rows-*
+          path: rows
+
+      - name: Compare the checks
+        run: uv run --no-sync python scripts/label_study.py compare rows report/labels.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: labels
+          path: report
