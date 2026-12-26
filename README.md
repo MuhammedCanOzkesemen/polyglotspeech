@@ -147,6 +147,7 @@ libraries; see [AGENTS.md](AGENTS.md).
 | Security and privacy | [security-review.md](docs/security-review.md) |
 | Trials with people | [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
 | Fine-tuning | [training-plan.md](docs/training-plan.md), [e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) |
+| What is left for version 0.1 | [release-plan.md](docs/release-plan.md) |
 | What was planned at first | [quality-roadmap.md](docs/quality-roadmap.md) |
 | Rules for AI-assisted development | [AGENTS.md](AGENTS.md) |
 

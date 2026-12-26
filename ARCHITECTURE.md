@@ -145,9 +145,9 @@ Each of these is a proposal in its own pull request. None is part of the product
 
 | Topic | State | Pull request |
 |---|---|---|
-| Live text in Polish | one setting is confirmed on new recordings; an option that is off by default, not yet tried on a GPU | [#34](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34), [#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42) |
+| Live text in Polish | one setting is confirmed on new recordings; an option that is off by default; the running product met every limit on a GPU with one user | [#34](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34), [#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42) |
 | Repairs for short Polish commands (equal loudness, second attempt) | measured on 1,859 recordings, **rejected** and removed | [#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
-| Polish fine-tuning | data chosen, training postponed | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36) |
+| Polish fine-tuning | feasible with the small Cohere model; a short GPU trial is prepared, no training yet | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36), [#44](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/44) |
 | C++ ring buffer for live sound | works and is tested; no practical gain over Python was measured | [#30](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/30) |
 | Faster Turkish without a GPU | works as an option | [#26](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/26) |
 
