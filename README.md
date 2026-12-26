@@ -99,7 +99,7 @@ polyglotspeech transcribe recording.wav --lang pl
 | Does cutting silence help? | It cost up to 2.6 points in difficult English. The detector now only decides and cuts nothing from sentences ([study](docs/voice-detection.md)) |
 | Does a second listening stop invented words? | Yes, but in a telephone band it lost more than half of the right Polish answers, 65 to 29. It was built, measured and switched off ([silence](docs/silence.md)) |
 | Which engine? | All keep the accuracy. transcribe.cpp is five times as fast in Polish, but gives no confidence ([engines](docs/engine-comparison.md)) |
-| Can names, places and dates be marked in the text? | **Not well enough.** F1 0.622 in Polish and 0.662 in English against a limit of 0.70. It exists only as an experiment that is off ([names](docs/entities.md)) |
+| Can names, places and dates be marked in the text? | **Not well enough.** F1 0.622 in Polish and 0.662 in English against a limit of 0.70. It is not in the product ([#35](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/35)) |
 | Do louder sound and a second attempt help short Polish commands? | **Not shown.** On 1,859 other recordings 17 were repaired and 11 broken, and more sounds became text. Both were removed ([#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39)) |
 
 Being worked on, **not part of the product**: live text in Polish, a C++ audio module. See the

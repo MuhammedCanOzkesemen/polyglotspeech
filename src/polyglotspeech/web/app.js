@@ -17,7 +17,6 @@ let unsent; // the last recording, while it has no answer: { recording, language
 let waiting; // ends the waiting for an answer
 let entries = []; // { text, language, made, address, answer, corrected, saved }, newest first. Only in memory
 let shown; // the entry in the editor
-let tagged = []; // languages in which names can be found
 
 const say = (key, values = {}) => { status = [key, values]; $("status").textContent = t(key, values); };
 const t = (key, values = {}) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
@@ -230,8 +229,6 @@ function show(entry) {
       [t("speech"), t("speech_of", { speech: number(answer.speech_seconds), audio: number(answer.audio_seconds) })],
       ...Object.entries(answer.stage_seconds).map(([stage, seconds]) => [words[`stage_${stage}`] ?? stage, `${number(seconds, 2)} s`])];
     $("how").replaceChildren(...facts.flatMap(([name, value]) => [element("dt", { textContent: name }), element("dd", { textContent: value })]));
-    $("entities").hidden = !tagged.includes(language);
-    showEntities();
     if (changed) {
       $("text").value = entry.text;
       $("text").lang = language;
@@ -248,36 +245,7 @@ function show(entry) {
     element("button", { type: "button", className: "plain", textContent: t("open"), onclick: () => { show(other); $("text").focus(); } }))));
 }
 
-$("text").oninput = () => {
-  Object.assign(shown, { text: $("text").value, corrected: true, saved: false, names: undefined });
-  showEntities(); // they belonged to the text before
-};
-
-function showEntities() {
-  const { entities = [], experimental = false } = shown.names ?? {};
-  $("experimental").hidden = !experimental;
-  $("found").replaceChildren(...entities.map(({ kind, text }) => element("li", {},
-    element("small", { textContent: words[`kind_${kind}`] ?? kind }), element("span", { textContent: text, lang: shown.language }))));
-}
-
-$("find").onclick = async () => {
-  const entry = shown, { text, language } = entry;
-  $("find").disabled = true;
-  say("finding");
-  try {
-    const response = await fetch(`api/entities?language=${language}`,
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
-    const answer = await response.json();
-    if (answer.error) { say(answer.code === "busy" ? "error_busy" : "not_searched"); return; }
-    if (entry.text === text) entry.names = answer; // it may have been corrected in the meantime
-    if (entry === shown) showEntities();
-    say(answer.entities.length ? "found" : "nothing_found");
-  } catch {
-    say("not_searched");
-  } finally {
-    $("find").disabled = false;
-  }
-};
+$("text").oninput = () => { shown.text = $("text").value; shown.corrected = true; shown.saved = false; };
 
 $("copy").onclick = async () => {
   try {
@@ -324,7 +292,6 @@ speakLanguage(preferredLanguage());
 try {
   const settings = await (await fetch("api/settings")).json();
   maxSeconds = settings.max_seconds;
-  tagged = settings.entities;
   $("language").append(...settings.languages.map((code, place) => element("label", {},
     element("input", { type: "radio", name: "language", value: code, checked: place === 0 }), element("span", { textContent: languageName(code) }))));
   if (navigator.mediaDevices && window.AudioWorkletNode) {

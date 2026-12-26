@@ -49,12 +49,6 @@ textarea { width: 100%; margin: .75rem 0 .4rem; padding: .8rem; border: 1px soli
 .plain { padding: .5rem 1rem; border: 1px solid var(--edge); border-radius: .6rem; background: none; cursor: pointer; }
 .plain:hover { background: var(--paper); }
 audio { flex: 1 1 15rem; min-width: 0; height: 2.75rem; }
-#entities { margin-top: .75rem; }
-#experimental { margin-top: .5rem; }
-.found { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 0; padding: 0; list-style: none; }
-.found:empty { display: none; }
-.found li { padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); overflow-wrap: anywhere; }
-.found small { margin-right: .5rem; color: var(--soft); }
 details { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 summary { cursor: pointer; min-height: 1.75rem; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1.25rem; margin: .5rem 0 0; font-variant-numeric: tabular-nums; }

@@ -15,11 +15,10 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
-from threading import BoundedSemaphore, Lock
+from threading import BoundedSemaphore
 from typing import Any, ClassVar
 from urllib.parse import parse_qs, urlsplit
 
-from polyglotspeech.entities import ACCEPTED_LANGUAGES, SHOWN_KINDS, EntityTagger
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
     DEFAULT_LIMITS,
@@ -37,7 +36,6 @@ SPARE_SECONDS = 1.0  # the page stops this long before the limit, because its cl
 MAX_WAITING = 4  # requests that may be read, or wait for a model, at the same time
 MAX_CONNECTIONS = 64  # every one is a thread
 READ_SECONDS = 120.0  # for a whole recording: a minute of sound needs 0.4 Mbit/s
-MAX_TEXT_BYTES = 20_000  # a minute of fast speech has about 1,500 characters
 _BLOCK = 64 * 1024
 # Another website can let its own name point to this computer, and then ask with that name.
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
@@ -75,8 +73,6 @@ class TranscriptionServer(ThreadingHTTPServer):
         limits: AudioLimits = DEFAULT_LIMITS,
         models: Mapping[Language, str] | None = None,
         hosts: Iterable[str] = (),
-        tagger: EntityTagger | None = None,
-        tagged: Iterable[Language] = (),
     ) -> None:
         """Prepare the server; ``serve_forever`` starts it.
 
@@ -87,8 +83,6 @@ class TranscriptionServer(ThreadingHTTPServer):
             limits: The largest recording.
             models: Names for the page, which tells how a text was made.
             hosts: Names under which the page may be opened, besides those of this computer.
-            tagger: Finds names and dates in a text that the user has read, on request.
-            tagged: The languages for which it is offered.
         """
         folder = resources.files("polyglotspeech.web")
         self.pages = {
@@ -100,9 +94,6 @@ class TranscriptionServer(ThreadingHTTPServer):
         self.limits = limits
         self.models = dict(models or {})
         self.hosts = LOCAL_HOSTS | {host.lower() for host in hosts}
-        self.tagger = tagger
-        self.tagged: frozenset[Language] = frozenset(tagged) if tagger else frozenset()
-        self.tagging = Lock()
         self.places = BoundedSemaphore(MAX_WAITING)
         self.connections = BoundedSemaphore(MAX_CONNECTIONS)
         super().__init__(address, _Handler)
@@ -161,7 +152,6 @@ class _Handler(BaseHTTPRequestHandler):
             settings = {
                 "languages": [language.value for language in self._languages],
                 "max_seconds": self.server.limits.max_seconds - SPARE_SECONDS,
-                "entities": [x.value for x in self._languages if x in self.server.tagged],
             }
             self._send_json(HTTPStatus.OK, settings)
         elif path in self.server.pages:
@@ -173,29 +163,26 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._is_for_this_server():
             return
         address = urlsplit(self.path)
-        # Another website cannot send these types without asking first, and nobody answers it.
-        if address.path == "/api/transcribe":
-            kind, most, offered = "audio/wav", self.server.limits.max_bytes, self._languages
-        elif address.path == "/api/entities" and self.server.tagged:
-            kind, most, offered = "application/json", MAX_TEXT_BYTES, tuple(self.server.tagged)
-        else:
+        if address.path != "/api/transcribe":
             self._fail(HTTPStatus.NOT_FOUND, "not_found", "There is no such page")
             return
-        if self.headers.get_content_type() != kind:
-            self._fail(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "type", f"Send {kind}")
+        # Another website cannot send this type without asking first, and nobody answers it.
+        if self.headers.get_content_type() != "audio/wav":
+            message = "Send a WAV recording as audio/wav"
+            self._fail(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "type", message)
             return
         code = parse_qs(address.query).get("language", [""])[0]
-        language = next((x for x in offered if x.value == code), None)
+        language = next((x for x in self._languages if x.value == code), None)
         if language is None:
             self._fail(HTTPStatus.BAD_REQUEST, "language", "This language is not available")
             return
         length = self.headers.get("Content-Length", "")
         if not (length.isascii() and length.isdigit()):
-            message = "The length of the content is missing"
+            message = "The length of the recording is missing"
             self._fail(HTTPStatus.LENGTH_REQUIRED, "length", message)
             return
-        if int(length) > most:
-            message = "The content is too large"
+        if int(length) > self.server.limits.max_bytes:
+            message = "The recording is too large"
             self._fail(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "too_large", message)
             return
         if not self.server.places.acquire(blocking=False):
@@ -206,11 +193,7 @@ class _Handler(BaseHTTPRequestHandler):
             self._fail(HTTPStatus.SERVICE_UNAVAILABLE, "busy", message)
             return
         try:
-            content = b"".join(self._body(int(length)))
-            if kind == "audio/wav":
-                self._transcribe(content, language)
-            else:
-                self._tag(content, language)
+            self._transcribe(b"".join(self._body(int(length))), language)
         finally:
             self.server.places.release()
 
@@ -258,27 +241,6 @@ class _Handler(BaseHTTPRequestHandler):
             self._fail(HTTPStatus.INTERNAL_SERVER_ERROR, "failed", message)
         else:
             self._send_json(HTTPStatus.OK, describe(result, self.server.models.get(language)))
-
-    def _tag(self, content: bytes, language: Language) -> None:
-        """Whatever happens here, the text of the user is already on the page."""
-        try:
-            text = json.loads(content)["text"]
-            if not isinstance(text, str):
-                raise TypeError
-        except (ValueError, KeyError, TypeError):
-            self._fail(HTTPStatus.BAD_REQUEST, "unusable", "Send a JSON object with a text")
-            return
-        tagger = self.server.tagger
-        try:
-            with self.server.tagging:
-                found = tagger.find(text, language) if tagger else []
-        except Exception as error:
-            self.log_error("tagging failed: %s", type(error).__name__)
-            self._fail(HTTPStatus.INTERNAL_SERVER_ERROR, "failed", "The names were not found")
-            return
-        entities = [{"kind": x.kind.value, "text": x.text} for x in found if x.kind in SHOWN_KINDS]
-        accepted = language in ACCEPTED_LANGUAGES
-        self._send_json(HTTPStatus.OK, {"entities": entities, "experimental": not accepted})
 
     def _fail(self, status: HTTPStatus, code: str, message: str) -> None:
         """The page translates the code. The message is for other programs."""

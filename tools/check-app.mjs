@@ -22,20 +22,6 @@ const web = new URL("../src/polyglotspeech/web/", import.meta.url);
 const file = (name) => readFileSync(new URL(name, web));
 const { TEXTS } = await import(`data:text/javascript;base64,${file("texts.js").toString("base64")}`);
 const EN = TEXTS.en;
-const NAMES = { pl: ["Jutro Anna Kowalska jedzie do Krakowa.", /Kowalska/, /Krak/], en: ["Tomorrow Anna Smith travels to London.", /Smith/, /London/] };
-
-// With the real tagger: a sentence that nobody can miss, because this checks the way and not the accuracy.
-async function findNames(page) {
-  const [sentence, person, place] = NAMES[language];
-  await page.evaluate(`{ const text = document.querySelector("#text"); text.value = ${JSON.stringify(sentence)}; text.dispatchEvent(new Event("input")); }`);
-  await page.click("find");
-  await page.until(`!document.querySelector("#find").disabled`);
-  const found = await page.evaluate(`document.querySelector("#found").textContent`);
-  console.log(JSON.stringify({ found }));
-  assert.match(found, person);
-  assert.match(found, place);
-  assert.equal((await page.look()).text, sentence);
-}
 
 // ---- What needs no browser
 
@@ -73,25 +59,16 @@ const prepared = {
   21: [ANSWER],
 };
 const received = [];
-const asked = []; // for names and dates
 const TYPES = { html: "text/html", js: "text/javascript", css: "text/css" };
 const server = createServer(async (request, response) => {
   const [, longest, path] = /^\/(\d+)(\/.*)$/.exec(new URL(request.url, "http://localhost").pathname);
-  if (path === "/api/settings") { response.end(JSON.stringify({ languages: ["pl", "tr"], max_seconds: Number(longest), entities: ["tr"] })); return; }
+  if (path === "/api/settings") { response.end(JSON.stringify({ languages: ["pl", "tr"], max_seconds: Number(longest) })); return; }
   if (path === "/api/transcribe") {
     const parts = [];
     for await (const part of request) parts.push(part);
     received.push({ url: request.url, type: request.headers["content-type"], body: Buffer.concat(parts) });
     const answer = prepared[longest].shift();
     if (answer !== NEVER) response.end(JSON.stringify(answer));
-    return;
-  }
-  if (path === "/api/entities") {
-    const parts = [];
-    for await (const part of request) parts.push(part);
-    asked.push([request.url, request.headers["content-type"], JSON.parse(Buffer.concat(parts))]);
-    response.end(JSON.stringify(asked.length > 1 ? { error: "no", code: "failed" }
-      : { experimental: true, entities: [{ kind: "person", text: "Anna <b>" }, { kind: "date", text: "yarın" }] }));
     return;
   }
   const name = path === "/" ? "index.html" : path.slice(1);
@@ -202,21 +179,6 @@ async function wholePath() {
   const opened = await page.look();
   assert.deepEqual([opened.text, opened.earlier, opened.player], ["Evet, geldim.", ["Włącz światło."], true]);
 
-  // Names are found on request, belong to one text, and a failure leaves the text alone.
-  const names = () => page.evaluate(`[...document.querySelectorAll("#found li")].map((item) => [...item.children].map((part) => part.textContent))`);
-  assert.deepEqual(await names(), []);
-  await page.click("find");
-  await page.until(`document.querySelector("#status").textContent === ${JSON.stringify(EN.found)}`);
-  assert.deepEqual(asked, [["/59/api/entities?language=tr", "application/json", { text: "Evet, geldim." }]]);
-  assert.deepEqual(await names(), [[EN.kind_person, "Anna <b>"], [EN.kind_date, "yarın"]]);
-  assert.equal(await page.evaluate(`document.querySelector("#experimental").hidden`), false);
-  await page.evaluate(`{ const text = document.querySelector("#text"); text.value = "Evet, geldim!"; text.dispatchEvent(new Event("input")); }`);
-  assert.deepEqual(await names(), []);
-  await page.click("find");
-  await page.until(`document.querySelector("#status").textContent === ${JSON.stringify(EN.not_searched)}`);
-  assert.equal((await page.look()).text, "Evet, geldim!");
-  await page.evaluate(`{ const text = document.querySelector("#text"); text.value = "Evet, geldim."; text.dispatchEvent(new Event("input")); }`);
-
   await chrome.command("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: downloads });
   await page.click("download");
   let saved;
@@ -291,7 +253,6 @@ try {
     assert.ok(first.shown && first.player, first.status);
     if (picture) await takePictures(page);
     assert.match(first.text, new RegExp(expected));
-    if (await page.evaluate(`!document.querySelector("#entities").hidden`)) await findNames(page);
   } else {
     await Promise.all([wholePath(), limit(), microphones()]);
   }

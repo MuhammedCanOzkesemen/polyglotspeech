@@ -29,14 +29,11 @@ flowchart TB
     router --> cohere[Cohere Transcribe 2<br>Polish, English]
     router --> bitig[Bitig Large 1.0<br>Turkish]
     cohere & bitig --> checks[Suspicious text? Notes<br><i>pipeline/checks.py</i>]
-    tagger[Names and dates, an experiment,<br>if switched on<br><i>entities.py</i>]
   end
   mic -- "POST api/transcribe" --> entry
   checks -- JSON --> shown
   speech -- no --> shown
   sound -- no --> shown
-  shown -. "on request: POST api/entities" .-> tagger
-  tagger -.-> shown
 ```
 
 `SpeechPipeline` ([core.py](src/polyglotspeech/pipeline/core.py)) is this path without a network. The page, the command line and the tests share it.
@@ -46,7 +43,6 @@ flowchart TB
 | Speech detection | Silero VAD. Speech counts from 0.1 s. With less than 1.5 s of speech the model gets only the speech; otherwise the whole recording. Without speech no model is called |
 | Sound check | off by default, `--sound-check en`. Judges only speech under 1.5 s |
 | Recognition | one model at a time answers; requests take turns |
-| Names and dates | an experiment below its limit (F1 0.62 and 0.66 against 0.70), off by default, `--entities`. Only after the text was shown and on request; it cannot change the text, and its failure leaves the text alone ([entities](docs/entities.md)) |
 | Checks | too few or too many words for the length, repetition, another alphabet, very short speech. A text is marked and never changed |
 
 ## 3. Models
@@ -81,7 +77,6 @@ a short answer. Whisper models stay available for comparison.
 | `asr` | models, engines, confidence, one entrance for all languages |
 | `pipeline` | from an encoded recording to a checked text |
 | `web` | the page in three languages and its server |
-| `entities` | names, places and dates in a finished text; an experiment |
 | `text` | normalisation for the evaluation |
 | `data` | readers for public data at pinned revisions |
 | `eval` | error counts, intervals, and the rules that choose models |
@@ -146,6 +141,7 @@ Each of these is a proposal in its own pull request. None is part of the product
 | Topic | State | Pull request |
 |---|---|---|
 | Live text in Polish | one setting is confirmed on new recordings; an option that is off by default; the running product met every limit on a GPU with one user | [#34](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34), [#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42) |
+| Names, places and dates in the text | measured, **below the limit**: F1 0.62 in Polish and 0.66 in English against 0.70 | [#35](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/35), [#41](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/41) |
 | Repairs for short Polish commands (equal loudness, second attempt) | measured on 1,859 recordings, **rejected** and removed | [#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
 | Polish fine-tuning | feasible with the small Cohere model; a short GPU trial is prepared, no training yet | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36), [#44](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/44) |
 | C++ ring buffer for live sound | works and is tested; no practical gain over Python was measured | [#30](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/30) |

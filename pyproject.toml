@@ -118,11 +118,6 @@ ignore_missing_imports = true
 module = ["ctranslate2", "sherpa_onnx", "transcribe_cpp", "onnx", "onnx.*"]
 ignore_missing_imports = true
 
-# The optional tagger (requirements/entities.txt).
-[[tool.mypy.overrides]]
-module = ["gliner2"]
-ignore_missing_imports = true
-
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]

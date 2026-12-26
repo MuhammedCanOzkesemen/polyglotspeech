@@ -139,7 +139,6 @@ jobs:
           - { language: tr, option: "", expected: "müzedeki yapıları" }
           - { language: pl, option: "", expected: "nowoczesne galerie handlowe" }
           - { language: pl, option: "--sound-check en", expected: "nowoczesne galerie handlowe" }
-          - { language: pl, option: "--entities pl", expected: "nowoczesne galerie handlowe" }
     steps:
       - uses: actions/checkout@v7
         with:
