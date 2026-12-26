@@ -1,0 +1,38 @@
+{
+ "2B, decoder": {
+  "parameters": 2147146103,
+  "trained": 3538944,
+  "weights_gb": 4.294292206,
+  "optimizer_and_gradients_gb": 0.056623104,
+  "1 x 10 s": 0.058642004,
+  "8 x 3 s": 0.188341124,
+  "1 x 30 s": 0.159086804
+ },
+ "2B, encoder and decoder": {
+  "parameters": 2147146103,
+  "trained": 34996224,
+  "weights_gb": 4.294292206,
+  "optimizer_and_gradients_gb": 0.559939584,
+  "1 x 10 s": 1.123325764,
+  "8 x 3 s": 2.77712986,
+  "1 x 30 s": 3.352646564
+ },
+ "nano, decoder": {
+  "parameters": 455948663,
+  "trained": 1769472,
+  "weights_gb": 0.911897326,
+  "optimizer_and_gradients_gb": 0.028311552,
+  "1 x 10 s": 0.030972404,
+  "8 x 3 s": 0.099944068,
+  "1 x 30 s": 0.083837044
+ },
+ "nano, encoder and decoder": {
+  "parameters": 455948663,
+  "trained": 11206656,
+  "weights_gb": 0.911897326,
+  "optimizer_and_gradients_gb": 0.179306496,
+  "1 x 10 s": 0.351305132,
+  "8 x 3 s": 0.87878554,
+  "1 x 30 s": 1.044687772
+ }
+}

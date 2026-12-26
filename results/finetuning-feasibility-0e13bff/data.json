@@ -1,0 +1,100 @@
+{
+ "all": {
+  "recordings": 28678,
+  "hours": 21.09,
+  "seconds_median_95": [
+   1.88,
+   7.08
+  ],
+  "one_to_three_words": 20236,
+  "hours_one_to_three_words": 8.8,
+  "videos": 4324,
+  "largest_video_percent": 0.5,
+  "different_texts": 24296,
+  "command_words": {
+   "włącz": 0,
+   "wyłącz": 3,
+   "otwórz": 5,
+   "zamknij": 5,
+   "zadzwoń": 1,
+   "wyślij": 0,
+   "usuń": 0,
+   "dodaj": 4,
+   "pokaż": 14,
+   "znajdź": 2,
+   "ustaw": 0,
+   "zatrzymaj": 2,
+   "odtwórz": 0,
+   "przypomnij": 2,
+   "sprawdź": 3,
+   "powiedz": 7,
+   "zapisz": 7,
+   "anuluj": 0,
+   "uruchom": 1,
+   "graj": 2
+  }
+ },
+ "invented": 15,
+ "selected": {
+  "recordings": 21190,
+  "hours": 14.93,
+  "seconds_median_95": [
+   1.92,
+   6.99
+  ],
+  "one_to_three_words": 15086,
+  "hours_one_to_three_words": 6.81,
+  "videos": 4124,
+  "largest_video_percent": 0.1,
+  "different_texts": 19107,
+  "command_words": {
+   "włącz": 0,
+   "wyłącz": 3,
+   "otwórz": 5,
+   "zamknij": 4,
+   "zadzwoń": 0,
+   "wyślij": 0,
+   "usuń": 0,
+   "dodaj": 3,
+   "pokaż": 11,
+   "znajdź": 1,
+   "ustaw": 0,
+   "zatrzymaj": 1,
+   "odtwórz": 0,
+   "przypomnij": 2,
+   "sprawdź": 2,
+   "powiedz": 3,
+   "zapisz": 6,
+   "anuluj": 0,
+   "uruchom": 1,
+   "graj": 2
+  }
+ },
+ "assistant_texts": {
+  "train": 11514,
+  "different_and_not_in_validation": 10761,
+  "one_to_three_words": 1714,
+  "command_words": {
+   "włącz": 234,
+   "wyłącz": 121,
+   "otwórz": 115,
+   "zamknij": 2,
+   "zadzwoń": 24,
+   "wyślij": 209,
+   "usuń": 300,
+   "dodaj": 257,
+   "pokaż": 275,
+   "znajdź": 151,
+   "ustaw": 202,
+   "zatrzymaj": 10,
+   "odtwórz": 70,
+   "przypomnij": 195,
+   "sprawdź": 138,
+   "powiedz": 226,
+   "zapisz": 45,
+   "anuluj": 15,
+   "uruchom": 6,
+   "graj": 379
+  }
+ }
+}

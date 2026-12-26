@@ -1,0 +1,262 @@
+{
+ "short": {
+  "recordings": 360,
+  "words": 901,
+  "2B": {
+   "wer": 12.43,
+   "right": 281,
+   "empty": 5,
+   "seconds_median_95": [
+    1.43,
+    2.08
+   ]
+  },
+  "nano": {
+   "wer": 24.86,
+   "right": 232,
+   "empty": 29,
+   "seconds_median_95": [
+    0.39,
+    0.58
+   ]
+  },
+  "nano_minus_2B": [
+   8.6,
+   16.6
+  ],
+  "both_agree": 262,
+  "both_agree_against_the_text": 37
+ },
+ "longer": {
+  "recordings": 240,
+  "words": 1603,
+  "2B": {
+   "wer": 6.49,
+   "right": 182,
+   "empty": 1,
+   "seconds_median_95": [
+    1.94,
+    2.94
+   ]
+  },
+  "nano": {
+   "wer": 11.35,
+   "right": 155,
+   "empty": 6,
+   "seconds_median_95": [
+    0.58,
+    0.91
+   ]
+  },
+  "nano_minus_2B": [
+   2.4,
+   8.5
+  ],
+  "both_agree": 181,
+  "both_agree_against_the_text": 29
+ },
+ "videos": {
+  "recordings": 240,
+  "words": 1132,
+  "2B": {
+   "wer": 20.49,
+   "right": 145,
+   "empty": 0,
+   "seconds_median_95": [
+    1.31,
+    3.71
+   ]
+  },
+  "nano": {
+   "wer": 22.61,
+   "right": 139,
+   "empty": 0,
+   "seconds_median_95": [
+    0.36,
+    1.12
+   ]
+  },
+  "nano_minus_2B": [
+   0.2,
+   4.1
+  ],
+  "both_agree": 161,
+  "both_agree_against_the_text": 33
+ },
+ "commands": {
+  "recordings": 600,
+  "words": 2504,
+  "2B": {
+   "wer": 8.63,
+   "right": 463,
+   "empty": 6,
+   "seconds_median_95": [
+    1.59,
+    2.61
+   ]
+  },
+  "nano": {
+   "wer": 16.21,
+   "right": 387,
+   "empty": 35,
+   "seconds_median_95": [
+    0.46,
+    0.81
+   ]
+  },
+  "nano_minus_2B": [
+   5.2,
+   10.4
+  ],
+  "both_agree": 443,
+  "both_agree_against_the_text": 66
+ },
+ "short, prepared": {
+  "2B, product": {
+   "wer": 12.43,
+   "right": 281,
+   "empty": 5,
+   "minus_2B_product": [
+    0.0,
+    0.0
+   ]
+  },
+  "2B, speech only": {
+   "wer": 12.1,
+   "right": 286,
+   "empty": 0,
+   "minus_2B_product": [
+    -2.0,
+    1.4
+   ]
+  },
+  "2B, louder": {
+   "wer": 11.54,
+   "right": 286,
+   "empty": 6,
+   "minus_2B_product": [
+    -1.8,
+    -0.1
+   ]
+  },
+  "2B, both": {
+   "wer": 12.1,
+   "right": 284,
+   "empty": 0,
+   "minus_2B_product": [
+    -1.9,
+    1.2
+   ]
+  },
+  "nano, product": {
+   "wer": 24.86,
+   "right": 232,
+   "empty": 29,
+   "minus_2B_product": [
+    8.6,
+    16.5
+   ]
+  },
+  "nano, speech only": {
+   "wer": 17.2,
+   "right": 251,
+   "empty": 2,
+   "minus_2B_product": [
+    1.9,
+    7.9
+   ]
+  },
+  "nano, louder": {
+   "wer": 26.3,
+   "right": 228,
+   "empty": 41,
+   "minus_2B_product": [
+    10.0,
+    17.6
+   ]
+  },
+  "nano, both": {
+   "wer": 16.76,
+   "right": 255,
+   "empty": 1,
+   "minus_2B_product": [
+    1.5,
+    7.3
+   ]
+  }
+ },
+ "commands, prepared": {
+  "2B, product": {
+   "wer": 8.63,
+   "right": 463,
+   "empty": 6,
+   "minus_2B_product": [
+    0.0,
+    0.0
+   ]
+  },
+  "2B, speech only": {
+   "wer": 8.31,
+   "right": 468,
+   "empty": 0,
+   "minus_2B_product": [
+    -1.2,
+    0.6
+   ]
+  },
+  "2B, louder": {
+   "wer": 8.43,
+   "right": 466,
+   "empty": 7,
+   "minus_2B_product": [
+    -0.6,
+    0.1
+   ]
+  },
+  "2B, both": {
+   "wer": 8.43,
+   "right": 467,
+   "empty": 0,
+   "minus_2B_product": [
+    -1.1,
+    0.6
+   ]
+  },
+  "nano, product": {
+   "wer": 16.21,
+   "right": 387,
+   "empty": 35,
+   "minus_2B_product": [
+    5.2,
+    10.5
+   ]
+  },
+  "nano, speech only": {
+   "wer": 12.74,
+   "right": 405,
+   "empty": 2,
+   "minus_2B_product": [
+    2.7,
+    5.8
+   ]
+  },
+  "nano, louder": {
+   "wer": 17.77,
+   "right": 376,
+   "empty": 53,
+   "minus_2B_product": [
+    6.6,
+    12.2
+   ]
+  },
+  "nano, both": {
+   "wer": 12.38,
+   "right": 409,
+   "empty": 1,
+   "minus_2B_product": [
+    2.3,
+    5.4
+   ]
+  }
+ }
+}
