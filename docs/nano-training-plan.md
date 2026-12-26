@@ -24,13 +24,21 @@ Code: [nano_training.py](../scripts/nano_training.py), [nano_evaluation.py](../s
 | Group | Share of the speech | Which label is used |
 |---|---:|---|
 | Videos | 40% | the 2B model, if at most half of the words differ from Whisper |
-| Parliament, books, sentences | 50% | the 2B model, only if it says the same as the human text |
+| Parliament, books, sentences | 50% | the 2B model, if at most a tenth of the words differs from the human text |
 | English (FLEURS) | 10% | as above |
 
 - One pass contains every usable recording of the second group. The other two are drawn up to their share, and nothing is used twice before everything was used once. There are two passes.
 - A recording with a pause of two seconds or more is left out: its text cannot be divided.
 - The label is what the 2B model wrote, with its punctuation.
-- **Open until measured:** in the rehearsal, none of 12 book recordings had a label equal to the human text. 120 more are measured. Fixed before this measurement: if fewer than a third of their hours stay, all speech with a human text gets a wider limit, at most 10% different words.
+- **Why a tenth, and not "the same" as proposed before:** in the rehearsal, none of 12 book recordings had a label equal to the human text. Then this rule was fixed, and 120 other book recordings were measured: if fewer than a third of their hours stay, the limit becomes a tenth for all speech with a human text. **22% of the hours stayed.**
+
+| Hours that stay | the same as the human text | at most a tenth different | Differing words then |
+|---|---:|---:|---:|
+| Books, 120 recordings | 22% | 65% | 3.5% |
+| Parliament, 200 (by words) | 52% | 79% | 2.1% |
+| Sentences, 100 (by words) | 71% | 95% | 1.4% |
+
+A part of the differing words are mistakes that Nano may learn. It is less than in the videos (about 4%).
 - Steps have at most 16 recordings and 96 s of sound with padding. The trial measured 112 s without a problem. Learning rate 5e-5: up during the first 5%, then down in a line.
 
 ## 3. Choice of the checkpoint
@@ -59,6 +67,8 @@ Both models hear the same recordings in the pipeline of the product, on the same
 | Sounds without speech | 190 | |
 
 - The program refuses a verdict if a single recording is missing.
+- The books have only four readers, so their interval is coarse.
+- A few telephone recordings are longer than the minute that the product accepts. Both models hear them completely.
 - **A correction:** the criterion says "all 1,864" commands, but there are 2,024. The 1,864 are the 360 short ones and the 1,504 of [an earlier confirmation](short-commands-confirmation.md). The other 160 were in the first studies of live text. The criterion keeps exactly its 1,864; the result for all 2,024 is reported next to it.
 - Also reported, but no criterion: the commands that Nano has never read, and the distance to the 2B model.
 - The final test sets stay closed.
