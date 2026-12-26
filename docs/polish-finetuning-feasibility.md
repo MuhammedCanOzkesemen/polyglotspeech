@@ -17,3 +17,7 @@ Both transcribe the 360 short commands and 240 longer ones of Speech-MASSIVE val
 | its median time is at most 0.4 of the time of the 2B model | otherwise a small model brings nothing |
 
 A third set, 240 recordings of public videos, shows how good machine-made labels are. It decides nothing.
+
+**Result: both conditions hold.** On 600 commands Nano gets 16.2% of the words wrong and the 2B model 8.6% (1.9 times as many; difference 5.2 to 10.4 points). Its median time is 0.28 of the time of the 2B model.
+
+**A second question, fixed before its measurement.** On short commands, more than half of the additional mistakes of Nano come from recordings where it writes nothing. Perhaps another preparation of the sound repairs that without training. Four preparations are compared: the product rule, only the speech, a fixed loudness, and both. The starting point for training is the best preparation of Nano. If that one no longer makes 1.3 times as many mistakes as the 2B model, or the interval includes zero, training is not worth it.

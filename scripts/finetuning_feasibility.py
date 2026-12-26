@@ -3,6 +3,7 @@
     python scripts/finetuning_feasibility.py memory OUT.json          size of adapters, memory
     python scripts/finetuning_feasibility.py data OUT.json            public short Polish speech
     python scripts/finetuning_feasibility.py run PART PARTS OUT.jsonl the 2B model and Nano
+    python scripts/finetuning_feasibility.py prepare PART PARTS OUT.jsonl  other preparations
     python scripts/finetuning_feasibility.py compare FOLDER OUT.json
 
 Method and rule: docs/polish-finetuning-feasibility.md. Texts stay in the artifact of the run.
@@ -29,6 +30,8 @@ MODELS = {
     "nano": ("CohereLabs/cohere-transcribe-2.0-nano", "d99838e261282b5198596c33d7a106ca66230ff0"),
 }
 # Linear layers of attention and feed-forward. Not the convolutions, and not the alignment head.
+# The rule of the product, only the speech without its silence, a fixed loudness, and both.
+PREPARATIONS = ("product", "speech only", "louder", "both")
 PARTS = {
     "decoder": r".*\bdecoder\.layers\..*\.(q|k|v|o|gate|up|down)_proj",
     "encoder and decoder": r".*\b(encoder|decoder)\.layers\..*\.(q|k|v|o|gate|up|down)_proj",
@@ -293,9 +296,69 @@ def _video_sample() -> list[Row]:
     return sorted(found, key=lambda row: str(row["name"]))
 
 
-def run(part: int, parts: int, output: Path) -> None:
+def prepare(part: int, parts: int, output: Path) -> None:
+    """Both models on the commands with every preparation: what helps without any training?"""
+    from dataclasses import replace
+
+    from polyglotspeech.asr.cohere import CohereTranscriber
+    from polyglotspeech.asr.whisper import ModelSpec
+    from polyglotspeech.languages import Language
+    from polyglotspeech.pipeline import (
+        DETECTION_SETTINGS,
+        DetectionMode,
+        SileroDetector,
+        SpeechPipeline,
+    )
+    from polyglotspeech.pipeline.speech import at_level
+
+    recordings = _commands()[part::parts]
+    rows = [
+        {key: row[key] for key in ("name", "set", "speaker")}
+        | {"said": _words(row["said"]), "texts": {}}
+        for row in recordings
+    ]
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    usual = SileroDetector.load(settings)
+    speech_only = SileroDetector.load(replace(settings, short_seconds=60.0))
+    for name, (repository, revision) in MODELS.items():
+        model = CohereTranscriber.from_pretrained(ModelSpec(repository, revision), device="cpu")
+        for preparation in PREPARATIONS:
+            detector = speech_only if preparation in ("speech only", "both") else usual
+            product = SpeechPipeline(model, detector)
+            for row, recording in zip(rows, recordings, strict=True):
+                audio = recording["audio"]
+                if preparation in ("louder", "both"):
+                    audio = at_level(audio, -20.0)
+                text = product.transcribe(_encoded(audio), Language.POLISH).text
+                row["texts"][f"{name}, {preparation}"] = _words(text)
+        del model, product
+        gc.collect()
+    _write_rows(output, rows)
+
+
+def _encoded(audio: Any) -> bytes:
     import soundfile as sf
 
+    file = io.BytesIO()
+    sf.write(file, audio, RATE, format="WAV", subtype="PCM_16")
+    return file.getvalue()
+
+
+def _write_rows(output: Path, rows: list[Row]) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    output.write_text("".join(lines), encoding="utf-8")
+
+
+def _read_rows(folder: Path, kind: str) -> list[Row]:
+    return [
+        json.loads(line)
+        for path in sorted(folder.rglob(f"{kind}/*.jsonl"))
+        for line in path.read_text("utf-8").splitlines()
+    ]
+
+
+def run(part: int, parts: int, output: Path) -> None:
     from polyglotspeech.asr.cohere import CohereTranscriber
     from polyglotspeech.asr.whisper import ModelSpec
     from polyglotspeech.languages import Language
@@ -318,27 +381,20 @@ def run(part: int, parts: int, output: Path) -> None:
         model = CohereTranscriber.from_pretrained(ModelSpec(repository, revision), device="cpu")
         product = SpeechPipeline(model, detector)
         for row, recording in zip(rows, recordings, strict=True):
-            file = io.BytesIO()
-            sf.write(file, recording["audio"], RATE, format="WAV", subtype="PCM_16")
+            file = _encoded(recording["audio"])
             started = time.perf_counter()
-            text = product.transcribe(file.getvalue(), Language.POLISH).text
+            text = product.transcribe(file, Language.POLISH).text
             row["time"][name] = time.perf_counter() - started
             row["texts"][name] = _words(text)
         del model, product
         gc.collect()
-    output.parent.mkdir(parents=True, exist_ok=True)
-    lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-    output.write_text("".join(lines), encoding="utf-8")
+    _write_rows(output, rows)
 
 
 def compare(folder: Path, output: Path) -> None:
     import short_commands_study as study
 
-    rows = [
-        json.loads(line)
-        for path in sorted(folder.rglob("*.jsonl"))
-        for line in path.read_text("utf-8").splitlines()
-    ]
+    rows = _read_rows(folder, "rows")
 
     def errors(row: Row, name: str) -> int:
         return sum(n for *_, n in study.mistakes(row["said"], row["texts"][name]))
@@ -367,6 +423,26 @@ def compare(folder: Path, output: Path) -> None:
             r["texts"]["2B"] == r["texts"]["nano"] != r["said"] for r in chosen
         )
         result[label] = summary
+
+    prepared = _read_rows(folder, "prepared")
+    for label, members in {"short": ["short"], "commands": ["short", "longer"]}.items():
+        chosen = [row for row in prepared if row["set"] in members]
+        words = sum(len(row["said"].split()) for row in chosen)
+        table: Row = {}
+        for name in MODELS:
+            for preparation in PREPARATIONS:
+                key = f"{name}, {preparation}"
+                table[key] = {
+                    "wer": round(100 * sum(errors(row, key) for row in chosen) / words, 2),
+                    "right": sum(row["said"] == row["texts"][key] for row in chosen),
+                    "empty": sum(not row["texts"][key] for row in chosen),
+                    "minus_2B_product": study.drawn_over_speakers(
+                        chosen,
+                        lambda r, k=key: errors(r, k) - errors(r, "2B, product"),
+                        lambda r: len(r["said"].split()),
+                    ),
+                }
+        result[f"{label}, prepared"] = table
     _write(output, result)
 
 
@@ -378,8 +454,8 @@ def _write(output: Path, result: Row) -> None:
 
 def main() -> int:
     task, *rest = sys.argv[1:]
-    if task == "run":
-        run(int(rest[0]), int(rest[1]), Path(rest[2]))
+    if task in ("run", "prepare"):
+        {"run": run, "prepare": prepare}[task](int(rest[0]), int(rest[1]), Path(rest[2]))
     elif task == "compare":
         compare(Path(rest[0]), Path(rest[1]))
     else:
