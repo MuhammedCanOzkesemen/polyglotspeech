@@ -1,0 +1,78 @@
+# What a Polish fine-tuning would have to work with: memory, data, and two models on the same commands.
+# Free machines, public training and validation data. Nothing is trained.
+name: Fine-tuning feasibility
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finetuning-feasibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  part:
+    if: github.event.action != 'labeled' || github.event.label.name == 'measure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [memory report/memory.json, data report/data.json, run 0 4 rows/0.jsonl, run 1 4 rows/1.jsonl, run 2 4 rows/2.jsonl, run 3 4 rows/3.jsonl]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --extra train --no-dev
+
+      - name: Measure
+        run: uv run --no-sync python scripts/finetuning_feasibility.py ${{ matrix.task }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ strategy.job-index }}
+          path: |
+            report
+            rows
+          retention-days: 7
+
+  compare:
+    needs: part
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          path: parts
+
+      - name: Compare both models
+        run: uv run --no-sync python scripts/finetuning_feasibility.py compare parts report/models.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: models
+          path: report
