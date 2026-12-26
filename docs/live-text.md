@@ -36,17 +36,24 @@ By replaying the measured times of a T4 on 400 recordings that no study of live 
 
 Known limits: the first text takes 2.30 s (median) if somebody speaks at once, and short commands often end before the first attempt. English missed its limits, Turkish was not measured.
 
-## What is not measured yet
+## The running product on a GPU
 
-**The option itself has not run on a GPU.** Those numbers are a replay with one user. CI uses this page with the real model, but on a processor: that tests the way, not the times.
+[notebooks/live_text_product.ipynb](../notebooks/live_text_product.ipynb) started this server on a free Kaggle T4 and played 40 public recordings (FLEURS validation, 4 to 23 seconds) in real time, each with and without live text. The limits were fixed before the run. **All are met, so the option is confirmed for one user. It stays off by default.**
 
-[notebooks/live_text_product.ipynb](../notebooks/live_text_product.ipynb) starts this server on a free Kaggle T4 and plays 40 public recordings in real time, with and without live text. Fixed before the run:
+| | Limit | Result |
+|---|---|---:|
+| Failed attempts | 0 | 0 of 150 |
+| Final texts that differ from the ones without live text | 0 | 0 of 40 |
+| First text after the first sound, median / 95% | 2 s / 3 s | 1.39 / 2.52 s |
+| Extra wait for the final text, median | 0.5 s | 0.12 s |
 
-| | Limit |
-|---|---|
-| Failed attempts | 0 |
-| Final texts that differ from the ones without live text | 0 |
-| First text after the first sound, median / 95% | 2 s / 3 s |
-| Extra wait for the final text, median | 0.5 s |
+Run on 26 December 2026 with commit `883d1b7`; [numbers](../results/live-text-product-883d1b7/result.json), without texts. All values were calculated again from the 40 rows.
 
-If one is missed, the option stays an experiment. It does not measure words again: recordings, model and settings are the ones of the studies. It sends 16 kHz sound, while a browser sends up to 48 kHz, which the server converts.
+**The price is at the slow end.** The final text came after 1.17 s instead of 1.02 s (median), but after 2.95 s instead of 1.79 s in the slowest 5%. In 15 of 40 recordings the extra wait was longer than 0.5 s, in 6 longer than 1 s, at most 1.73 s. This happens when somebody stops while an attempt is running. The limit was set for the median only.
+
+**Not measured:**
+
+- **More than one user.** The final text of one person can wait for an attempt of another.
+- The words. Recordings, model and settings are the ones of the studies, so their numbers are used.
+- Sound of a real browser on a GPU. The run sent 16 kHz; a browser sends up to 48 kHz, which the server converts.
+- Real conversations. The recordings are read sentences.
