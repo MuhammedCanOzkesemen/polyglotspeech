@@ -57,18 +57,33 @@ const prepared = {
   59: [{ ...ANSWER, warnings: ["short_speech"], uncertain: true }, { ...ANSWER, text: "", speech_found: false },
     { error: "The server is busy.", code: "busy" }, { ...ANSWER, text: "Włącz światło." }, NEVER, { ...ANSWER, text: "Trzeci." }],
   21: [ANSWER],
+  58: [ANSWER, ANSWER, ANSWER],
 };
+// The third attempt fails, and nobody may notice it.
+const LIVE = { languages: ["pl"], every_seconds: 0.5, until_seconds: 4 };
+const liveAnswers = [{ text: "" }, { text: "Dzień" }, { error: "The server is busy.", code: "busy" }, { text: "Dzień dobry <b>" }];
+const liveReceived = []; // { size, before }: before = other attempts that had no answer yet
+let liveOpen = 0;
 const received = [];
 const TYPES = { html: "text/html", js: "text/javascript", css: "text/css" };
 const server = createServer(async (request, response) => {
   const [, longest, path] = /^\/(\d+)(\/.*)$/.exec(new URL(request.url, "http://localhost").pathname);
-  if (path === "/api/settings") { response.end(JSON.stringify({ languages: ["pl", "tr"], max_seconds: Number(longest) })); return; }
+  if (path === "/api/settings") { response.end(JSON.stringify({ languages: ["pl", "tr"], max_seconds: Number(longest), live: longest === "58" ? LIVE : null })); return; }
   if (path === "/api/transcribe") {
     const parts = [];
     for await (const part of request) parts.push(part);
     received.push({ url: request.url, type: request.headers["content-type"], body: Buffer.concat(parts) });
     const answer = prepared[longest].shift();
     if (answer !== NEVER) response.end(JSON.stringify(answer));
+    return;
+  }
+  if (path === "/api/live") {
+    const parts = [], before = liveOpen++;
+    for await (const part of request) parts.push(part);
+    liveReceived.push({ url: request.url, before, seconds: (Buffer.concat(parts).length - 44) / Buffer.concat(parts).readUInt32LE(28) });
+    await new Promise((done) => setTimeout(done, 700)); // slower than the interval
+    liveOpen--;
+    response.end(JSON.stringify(liveAnswers.length > 1 ? liveAnswers.shift() : liveAnswers[0]));
     return;
   }
   const name = path === "/" ? "index.html" : path.slice(1);
@@ -230,6 +245,41 @@ async function limit() {
   assert.equal((await page.look()).status, EN.done_limit.replace("{seconds}", 21));
 }
 
+/** Text while somebody speaks: only in its language, one attempt at a time, and never instead of the final text. */
+async function liveText() {
+  const page = await open(own(58));
+  const seen = () => page.evaluate(`({ shown: !document.querySelector("#live").hidden, text: document.querySelector("#live-text").textContent,
+    note: document.querySelector("#live-note").textContent, lang: document.querySelector("#live-text").lang })`);
+  await page.record();
+  await page.until(`document.querySelector("#live-text").textContent === "Dzień"`);
+  assert.deepEqual(await seen(), { shown: true, text: "Dzień", note: EN.live, lang: "pl" });
+  await page.until(`document.querySelector("#live-text").textContent === "Dzień dobry <b>"`);
+  await page.until(`document.querySelector("#live-note").textContent === ${JSON.stringify(EN.live_ended)}`);
+  const attempts = liveReceived.length;
+  assert.ok(liveReceived.every(({ before }) => before === 0), "two attempts at the same time");
+  assert.ok(liveReceived.every(({ url }) => url === "/58/api/live?language=pl"));
+  liveReceived.forEach(({ seconds }, i) => assert.ok(seconds - (liveReceived[i - 1]?.seconds ?? 0) >= LIVE.every_seconds - 0.01, "too little new sound"));
+  assert.ok(liveReceived.at(-1).seconds <= LIVE.until_seconds + 0.2, "too much sound");
+  await new Promise((done) => setTimeout(done, 700));
+  await page.click("record");
+  await page.state("ready");
+  assert.equal(liveReceived.length, attempts, "an attempt after the end");
+  assert.equal((await seen()).shown, false);
+  assert.equal((await page.look()).text, "Evet.");
+
+  // The end does not wait for an attempt that is still running.
+  await page.record();
+  await page.until(`document.querySelector("#clock").textContent.startsWith("0:01")`);
+  await page.click("record");
+  await page.state("ready");
+  assert.equal((await seen()).shown, false);
+
+  const before = liveReceived.length;
+  await page.evaluate(`document.querySelector("#language input[value=tr]").click()`);
+  await page.speak(1);
+  assert.equal(liveReceived.length, before, "live text in a language without it");
+}
+
 /** Microphones that are forbidden, missing, or silent. */
 async function microphones() {
   const page = await open(own(59));
@@ -248,13 +298,19 @@ try {
   if (givenAddress) {
     const page = await open(givenAddress);
     await page.evaluate(`document.querySelector("#language input[value=${language}]").click()`);
+    await page.evaluate(`{ window.liveTexts = []; new MutationObserver(() => liveTexts.push(document.querySelector("#live-text").textContent))
+      .observe(document.querySelector("#live-text"), { childList: true }); }`);
     const first = await page.speak(seconds + 1);
+    const { live } = await page.evaluate(`fetch("api/settings").then((answer) => answer.json())`);
+    const liveTexts = await page.evaluate(`liveTexts`);
+    console.log(JSON.stringify({ liveTexts }));
+    assert.equal(liveTexts.length > 0, Boolean(live?.languages.includes(language)), "live text");
     console.log(JSON.stringify(first));
     assert.ok(first.shown && first.player, first.status);
     if (picture) await takePictures(page);
     assert.match(first.text, new RegExp(expected));
   } else {
-    await Promise.all([wholePath(), limit(), microphones()]);
+    await Promise.all([wholePath(), limit(), microphones(), liveText()]);
   }
   console.log("PASS");
 } finally {
