@@ -145,6 +145,8 @@ Share of wrong words in the labels that stay, on 300 recordings with a human tex
 
 ## 5. Data for the training, if it is approved
 
+**Replaced by [the plan](nano-training-plan.md):** all recordings were read since then, and books needed a wider limit for the labels. The table shows what was expected on this day.
+
 | Source | Hours | Label |
 |---|---:|---|
 | Videos | about 12.9 of 14.2 | 2B model, at most 50% different from Whisper |

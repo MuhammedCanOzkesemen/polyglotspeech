@@ -1,0 +1,55 @@
+{
+ "minutes": 3.8,
+ "gigabytes": 4.45,
+ "train, parliament": {
+  "listed": 2349,
+  "hours": 6.2,
+  "several pieces": 10,
+  "used": 2339
+ },
+ "train, books": {
+  "listed": 1246,
+  "hours": 5.09,
+  "several pieces": 1,
+  "used": 1245
+ },
+ "train, sentences": {
+  "listed": 2841,
+  "hours": 7.13,
+  "several pieces": 2,
+  "used": 2839
+ },
+ "select, parliament": {
+  "listed": 200,
+  "hours": 0.51,
+  "several pieces": 1,
+  "used": 199
+ },
+ "train, videos": {
+  "listed": 20208,
+  "hours": 12.75,
+  "no speech": 8,
+  "several pieces": 188,
+  "used": 20012
+ },
+ "select, videos": {
+  "listed": 964,
+  "hours": 0.67,
+  "no speech": 1,
+  "several pieces": 13,
+  "used": 950
+ },
+ "train, English": {
+  "listed": 2412,
+  "hours": 5.86,
+  "no speech": 1,
+  "several pieces": 4,
+  "used": 2407
+ },
+ "select, English": {
+  "listed": 190,
+  "hours": 0.45,
+  "several pieces": 1,
+  "used": 189
+ }
+}

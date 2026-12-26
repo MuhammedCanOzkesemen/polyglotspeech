@@ -73,3 +73,40 @@ Both models hear the same recordings in the pipeline of the product, on the same
 - Also reported, but no criterion: the commands that Nano has never read, and the distance to the 2B model.
 - The final test sets stay closed.
 - The transcripts of the commands (CC BY-NC-SA 4.0) stay in the private output of Kaggle. The repository gets numbers only.
+
+## 5. Expected time
+
+Measured on a T4: the speed of labels and training ([trial](nano-finetuning-preparation.md)). Measured on a GitHub machine with all recordings: 37.7 hours of speech to label, read and cut in 4 minutes.
+
+| Stage | Expected | From |
+|---|---:|---|
+| Installation and lists | 5 min | measured on GitHub |
+| Sound | 5 to 30 min | 4 minutes on GitHub; the network of Kaggle is unknown |
+| Labels | 55 min | trial: 41 to 49 s of speech per second |
+| Training | 30 min | trial: 91 to 193 s per second, two passes of about 30 hours |
+| Choice | 15 to 25 min | trial: 21 texts per second, ten runs |
+| Table | 30 to 50 min | **not measured**, estimated |
+| **Together** | **2.5 to 3.5 hours** | |
+
+Every stage has a time limit. Together they stay below the 12 hours of a Kaggle session. The free quota is 30 hours of GPU per week.
+
+## 6. After the run
+
+| Result | Then |
+|---|---|
+| No candidate is better than the start | stop, publish the negative result |
+| Criterion 1 is missed | stop, publish the negative result |
+| Criterion 1 is met, another one is missed | one change, named before a second run; the owner decides |
+| All eight are met | a second run with seed 27, with its own approval |
+
+Our estimate of the chance to meet all eight in the first run is about 40%. The reason for doubt is unchanged: there are no commands in the training data, and in parliament the 2B model has almost nothing to teach.
+
+Even after two successes Nano does not replace the 2B model by itself. That would be a separate decision.
+
+## 7. What was tried before
+
+The whole way ran on a CPU with a few recordings of every source: lists, sound, labels, 22 training steps, choice, and the table ([numbers](../results/nano-rehearsal-dc158fa), commit `dc158fa`). All evaluation sets were loaded completely and have the expected size. Such a run says nothing about quality: no candidate was better than the start, and the table refused a verdict, as it should. It found three mistakes that would have cost GPU time or a wrong table:
+
+1. The table refused to run, because "all 1,864" commands are 2,024.
+2. None of 12 book recordings had a usable label.
+3. Some telephone recordings are longer than the product accepts.
