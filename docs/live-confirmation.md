@@ -1,6 +1,6 @@
 # Live text from Cohere every 2 seconds in Polish: confirmation
 
-Status: **prepared, not run yet.** Everything below is fixed before the run. Nothing is trained, nothing is connected to the product, and the reference system stays as it is.
+Status: **run once on 25 December 2026: confirmed, see [live-confirmation-result.md](live-confirmation-result.md).** Everything below was fixed before the run and is unchanged. Nothing is trained, nothing is connected to the product, and the reference system stays as it is.
 
 ## 1. Why
 

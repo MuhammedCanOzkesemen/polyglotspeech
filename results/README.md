@@ -154,6 +154,10 @@ Produced by [notebooks/live_preview.ipynb](../notebooks/live_preview.ipynb): `li
 commit `e723fe9`. Only totals are stored; the transcripts stay out because one data set is not for
 commercial use. Reading: [docs/live-preview-result.md](../docs/live-preview-result.md).
 
+`live-confirmation-a25ee4c0737b` is the confirmation of one Polish setting on other recordings, produced by
+[notebooks/live_confirmation.ipynb](../notebooks/live_confirmation.ipynb) on a Tesla T4, commit `a25ee4c`. Reading:
+[docs/live-confirmation-result.md](../docs/live-confirmation-result.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from
