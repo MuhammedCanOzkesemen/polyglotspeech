@@ -2,7 +2,7 @@
 
 Follows [the feasibility study](polish-finetuning-feasibility.md), whose success criteria stay as they are. **No full training. The product is not changed.**
 
-Status: rules fixed on 26 December 2026, before the first measurement.
+The rules of sections 1 to 3 were fixed on 26 December 2026, before the first measurement, and were not changed. Results: section 4. [Numbers](../results/nano-preparation-a211f74), commit `a211f74`, without texts.
 
 ## 1. GPU trial: limits
 
@@ -42,3 +42,81 @@ Checks compared: confidence of the 2B model (at least 0.85, 0.90, 0.95), the sam
 A label is **useful** if the 2B model is right and Nano is wrong. Agreement between Nano and the 2B model is no candidate: it would remove exactly these.
 
 **Rule:** among all checks that keep at least 60% of the words and 60% of the useful labels, the one with the smallest share of wrong words wins. It replaces the present rule (at most 50% different from Whisper) only if this share is at least a quarter lower, and if it is also lower on the 115 commands.
+
+## 4. Results
+
+| Question | Answer |
+|---|---|
+| Is the GPU trial ready? | **Yes.** The whole way passed on a CPU. Memory and time on a T4 are still open: that is what the trial measures |
+| Do the training data touch the evaluation? | **Hardly, and no longer.** 18 of 20,226 video recordings are removed |
+| Does a stricter check of the labels help? | **Not enough.** The present rule stays |
+
+### The rehearsal on a CPU
+
+With real Nano and less of everything: the loss for 4 recordings by heart fell from 1.08 to 0.00, and all 4 texts were exact. The merged model wrote the same texts (largest difference 0.00005). Without the adapter the outputs were identical to the original. The adapter has 45 MB.
+
+### Independence
+
+| | Found | Then |
+|---|---:|---|
+| Speakers of parliament in training and in the choice of the checkpoint | 0 | |
+| Readers of books in training and in the evaluation | 0 | |
+| Eight shared words, all sources against five evaluation sets | 0 | |
+| Videos with the text of an evaluation command | 6 | removed |
+| Videos with a text of the part for the choice | 12 | removed |
+
+20,208 video recordings remain (14.2 h, 14,424 of them with one to three words). The list of 6,436 sentences was made again and has the same SHA-256 as before.
+
+**What this cannot exclude:**
+
+- The data name the video, but not the channel. One person can speak in a training video and in a video for the choice. This does not touch the final comparison.
+- Nobody outside Cohere knows whether the evaluation sets were in the training of the 2B model or of Nano. Both sides of our comparison start from the same Nano, so the comparison stays fair; the absolute numbers may be too good.
+- **600 of the 1,864 commands have been used already**, to choose the preparation of the sound. The criterion stays as it is. The result will also be reported for the 1,264 commands that Nano has never read.
+- The videos for the choice have no human text. There the choice measures closeness to the 2B model; only parliament measures correctness.
+
+### Wrong labels
+
+Share of wrong words in the labels that stay, on 300 recordings with a human text, and on the 115 commands:
+
+| Check | Wrong, 300 | Useful labels kept (of 26) | Wrong, commands | Videos kept |
+|---|---:|---:|---:|---:|
+| none | 4.62% | 100% | 5.75% | 100% |
+| **Whisper at most 50% different (present rule)** | **4.07%** | **100%** | **4.64%** | **91%** |
+| Whisper at most 20% different | 4.07% | 96% | 3.98% | 63% |
+| confidence at least 0.95 | 3.69% | 100% | 4.73% | 58% |
+| two preparations the same | 4.04% | 96% | 5.19% | 98% |
+| Whisper 20% and two preparations | 3.65% | 92% | 3.29% | 63% |
+| Whisper the same, or two preparations and confidence 0.95 | 3.61% | 96% | 4.30% | 72% |
+| Whisper the same | 2.75% | 38%: too few | 2.89% | 58% |
+
+- **The best allowed check is 11% better; the rule asked for 25%.** It would also cost a fifth of the videos.
+- **Whisper the same** finds most mistakes, but removes 6 of 10 labels from which Nano could learn.
+- A part of the "wrong" words is no mistake of the model: the human texts say *godz* where the speaker says *godzinie*, and some have typing errors.
+- The samples are small, above all the 26 useful labels.
+
+**A second measure for speech with a human text.** Parliament, books and sentences come with texts written by people. There a label is used only if the 2B model says the same as the person. In our sample this keeps 193 of 300 recordings and 59% of the words, and every useful label. Books were not measured. This is a proposal for the training and was not part of the rule.
+
+### What the numbers say about the chance of success
+
+| Words wrong | 2B | Nano |
+|---|---:|---:|
+| Parliament | 6.1% | 6.3% |
+| Sentences | 2.1% | 4.2% |
+| 115 commands (7 speakers) | 5.8% | 7.3% |
+
+- **In parliament the 2B model has almost nothing to teach.** These recordings protect what Nano can do already, more they cannot.
+- Only 26 of 300 recordings have a right label where Nano is wrong. On the videos both models differ in 63 of 180; there the lesson may be.
+- This does not raise the estimate of 40% for a success.
+
+## 5. Data for the training, if it is approved
+
+| Source | Hours | Label |
+|---|---:|---|
+| Videos | about 12.9 of 14.2 | 2B model, at most 50% different from Whisper |
+| Parliament, books, sentences | about 12 of 20.4 (books assumed like the others) | 2B model, only if equal to the human text |
+| English | 4, all from FLEURS | the same. This avoids a download of 3 GB for VoxPopuli |
+
+## 6. Next
+
+1. The owner runs the notebook on Kaggle. It needs no token and costs nothing.
+2. If every limit is met, the full training is proposed, with its own approval.

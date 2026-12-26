@@ -1,0 +1,385 @@
+{
+ "choose": {
+  "none": {
+   "kept_recordings": 300,
+   "kept_words": 1.0,
+   "wrong_words": 0.0462,
+   "useful_labels": 26,
+   "kept_useful": 1.0,
+   "worse_than_nano": 18
+  },
+  "Whisper at most 50% different": {
+   "kept_recordings": 296,
+   "kept_words": 0.995,
+   "wrong_words": 0.0407,
+   "useful_labels": 26,
+   "kept_useful": 1.0,
+   "worse_than_nano": 17
+  },
+  "Whisper at most 20% different": {
+   "kept_recordings": 292,
+   "kept_words": 0.986,
+   "wrong_words": 0.0407,
+   "useful_labels": 26,
+   "kept_useful": 0.962,
+   "worse_than_nano": 17
+  },
+  "Whisper the same": {
+   "kept_recordings": 209,
+   "kept_words": 0.655,
+   "wrong_words": 0.0275,
+   "useful_labels": 26,
+   "kept_useful": 0.385,
+   "worse_than_nano": 5
+  },
+  "confidence 0.85": {
+   "kept_recordings": 298,
+   "kept_words": 0.998,
+   "wrong_words": 0.0433,
+   "useful_labels": 26,
+   "kept_useful": 1.0,
+   "worse_than_nano": 18
+  },
+  "confidence 0.90": {
+   "kept_recordings": 296,
+   "kept_words": 0.995,
+   "wrong_words": 0.0409,
+   "useful_labels": 26,
+   "kept_useful": 1.0,
+   "worse_than_nano": 17
+  },
+  "confidence 0.95": {
+   "kept_recordings": 285,
+   "kept_words": 0.975,
+   "wrong_words": 0.0369,
+   "useful_labels": 26,
+   "kept_useful": 1.0,
+   "worse_than_nano": 13
+  },
+  "two preparations the same": {
+   "kept_recordings": 285,
+   "kept_words": 0.944,
+   "wrong_words": 0.0404,
+   "useful_labels": 26,
+   "kept_useful": 0.962,
+   "worse_than_nano": 16
+  },
+  "Whisper 20% and confidence 0.90": {
+   "kept_recordings": 290,
+   "kept_words": 0.983,
+   "wrong_words": 0.0384,
+   "useful_labels": 26,
+   "kept_useful": 0.962,
+   "worse_than_nano": 16
+  },
+  "Whisper 20% and two preparations": {
+   "kept_recordings": 278,
+   "kept_words": 0.932,
+   "wrong_words": 0.0365,
+   "useful_labels": 26,
+   "kept_useful": 0.923,
+   "worse_than_nano": 15
+  },
+  "Whisper the same, or two preparations and confidence 0.95": {
+   "kept_recordings": 281,
+   "kept_words": 0.942,
+   "wrong_words": 0.0361,
+   "useful_labels": 26,
+   "kept_useful": 0.962,
+   "worse_than_nano": 14
+  },
+  "recordings": 300,
+  "label_is_the_human_text": 193
+ },
+ "parliament": {
+  "none": {
+   "kept_recordings": 200,
+   "kept_words": 1.0,
+   "wrong_words": 0.0609,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 16
+  },
+  "Whisper at most 50% different": {
+   "kept_recordings": 196,
+   "kept_words": 0.992,
+   "wrong_words": 0.0523,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 15
+  },
+  "Whisper at most 20% different": {
+   "kept_recordings": 194,
+   "kept_words": 0.987,
+   "wrong_words": 0.0526,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 15
+  },
+  "Whisper the same": {
+   "kept_recordings": 147,
+   "kept_words": 0.694,
+   "wrong_words": 0.0341,
+   "useful_labels": 11,
+   "kept_useful": 0.455,
+   "worse_than_nano": 4
+  },
+  "confidence 0.85": {
+   "kept_recordings": 198,
+   "kept_words": 0.998,
+   "wrong_words": 0.0564,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 16
+  },
+  "confidence 0.90": {
+   "kept_recordings": 196,
+   "kept_words": 0.992,
+   "wrong_words": 0.0527,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 15
+  },
+  "confidence 0.95": {
+   "kept_recordings": 186,
+   "kept_words": 0.966,
+   "wrong_words": 0.0467,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 11
+  },
+  "two preparations the same": {
+   "kept_recordings": 196,
+   "kept_words": 0.976,
+   "wrong_words": 0.0535,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 15
+  },
+  "Whisper 20% and confidence 0.90": {
+   "kept_recordings": 192,
+   "kept_words": 0.983,
+   "wrong_words": 0.049,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 14
+  },
+  "Whisper 20% and two preparations": {
+   "kept_recordings": 191,
+   "kept_words": 0.967,
+   "wrong_words": 0.0479,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 14
+  },
+  "Whisper the same, or two preparations and confidence 0.95": {
+   "kept_recordings": 190,
+   "kept_words": 0.963,
+   "wrong_words": 0.0465,
+   "useful_labels": 11,
+   "kept_useful": 1.0,
+   "worse_than_nano": 12
+  },
+  "recordings": 200,
+  "label_is_the_human_text": 120
+ },
+ "sentences": {
+  "none": {
+   "kept_recordings": 100,
+   "kept_words": 1.0,
+   "wrong_words": 0.0211,
+   "useful_labels": 15,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "Whisper at most 50% different": {
+   "kept_recordings": 100,
+   "kept_words": 1.0,
+   "wrong_words": 0.0211,
+   "useful_labels": 15,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "Whisper at most 20% different": {
+   "kept_recordings": 98,
+   "kept_words": 0.984,
+   "wrong_words": 0.0204,
+   "useful_labels": 15,
+   "kept_useful": 0.933,
+   "worse_than_nano": 2
+  },
+  "Whisper the same": {
+   "kept_recordings": 62,
+   "kept_words": 0.589,
+   "wrong_words": 0.0143,
+   "useful_labels": 15,
+   "kept_useful": 0.333,
+   "worse_than_nano": 1
+  },
+  "confidence 0.85": {
+   "kept_recordings": 100,
+   "kept_words": 1.0,
+   "wrong_words": 0.0211,
+   "useful_labels": 15,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "confidence 0.90": {
+   "kept_recordings": 100,
+   "kept_words": 1.0,
+   "wrong_words": 0.0211,
+   "useful_labels": 15,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "confidence 0.95": {
+   "kept_recordings": 99,
+   "kept_words": 0.99,
+   "wrong_words": 0.0208,
+   "useful_labels": 15,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "two preparations the same": {
+   "kept_recordings": 89,
+   "kept_words": 0.888,
+   "wrong_words": 0.016,
+   "useful_labels": 15,
+   "kept_useful": 0.933,
+   "worse_than_nano": 1
+  },
+  "Whisper 20% and confidence 0.90": {
+   "kept_recordings": 98,
+   "kept_words": 0.984,
+   "wrong_words": 0.0204,
+   "useful_labels": 15,
+   "kept_useful": 0.933,
+   "worse_than_nano": 2
+  },
+  "Whisper 20% and two preparations": {
+   "kept_recordings": 87,
+   "kept_words": 0.872,
+   "wrong_words": 0.0151,
+   "useful_labels": 15,
+   "kept_useful": 0.867,
+   "worse_than_nano": 1
+  },
+  "Whisper the same, or two preparations and confidence 0.95": {
+   "kept_recordings": 91,
+   "kept_words": 0.907,
+   "wrong_words": 0.0174,
+   "useful_labels": 15,
+   "kept_useful": 0.933,
+   "worse_than_nano": 2
+  },
+  "recordings": 100,
+  "label_is_the_human_text": 73
+ },
+ "commands": {
+  "none": {
+   "kept_recordings": 115,
+   "kept_words": 1.0,
+   "wrong_words": 0.0575,
+   "useful_labels": 7,
+   "kept_useful": 1.0,
+   "worse_than_nano": 3
+  },
+  "Whisper at most 50% different": {
+   "kept_recordings": 112,
+   "kept_words": 0.977,
+   "wrong_words": 0.0464,
+   "useful_labels": 7,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "Whisper at most 20% different": {
+   "kept_recordings": 101,
+   "kept_words": 0.912,
+   "wrong_words": 0.0398,
+   "useful_labels": 7,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "Whisper the same": {
+   "kept_recordings": 89,
+   "kept_words": 0.785,
+   "wrong_words": 0.0289,
+   "useful_labels": 7,
+   "kept_useful": 0.714,
+   "worse_than_nano": 0
+  },
+  "confidence 0.85": {
+   "kept_recordings": 113,
+   "kept_words": 0.989,
+   "wrong_words": 0.0535,
+   "useful_labels": 7,
+   "kept_useful": 1.0,
+   "worse_than_nano": 3
+  },
+  "confidence 0.90": {
+   "kept_recordings": 108,
+   "kept_words": 0.955,
+   "wrong_words": 0.0475,
+   "useful_labels": 7,
+   "kept_useful": 1.0,
+   "worse_than_nano": 2
+  },
+  "confidence 0.95": {
+   "kept_recordings": 91,
+   "kept_words": 0.832,
+   "wrong_words": 0.0473,
+   "useful_labels": 7,
+   "kept_useful": 0.714,
+   "worse_than_nano": 2
+  },
+  "two preparations the same": {
+   "kept_recordings": 112,
+   "kept_words": 0.962,
+   "wrong_words": 0.0519,
+   "useful_labels": 7,
+   "kept_useful": 0.857,
+   "worse_than_nano": 2
+  },
+  "Whisper 20% and confidence 0.90": {
+   "kept_recordings": 98,
+   "kept_words": 0.887,
+   "wrong_words": 0.0341,
+   "useful_labels": 7,
+   "kept_useful": 1.0,
+   "worse_than_nano": 1
+  },
+  "Whisper 20% and two preparations": {
+   "kept_recordings": 98,
+   "kept_words": 0.874,
+   "wrong_words": 0.0329,
+   "useful_labels": 7,
+   "kept_useful": 0.857,
+   "worse_than_nano": 1
+  },
+  "Whisper the same, or two preparations and confidence 0.95": {
+   "kept_recordings": 104,
+   "kept_words": 0.915,
+   "wrong_words": 0.043,
+   "useful_labels": 7,
+   "kept_useful": 0.857,
+   "worse_than_nano": 2
+  },
+  "recordings": 115,
+  "label_is_the_human_text": 91
+ },
+ "videos_kept": {
+  "none": 1.0,
+  "Whisper at most 50% different": 0.911,
+  "Whisper at most 20% different": 0.633,
+  "Whisper the same": 0.583,
+  "confidence 0.85": 0.9,
+  "confidence 0.90": 0.844,
+  "confidence 0.95": 0.578,
+  "two preparations the same": 0.978,
+  "Whisper 20% and confidence 0.90": 0.6,
+  "Whisper 20% and two preparations": 0.628,
+  "Whisper the same, or two preparations and confidence 0.95": 0.722,
+  "recordings": 180
+ },
+ "chosen": "Whisper at most 50% different"
+}
