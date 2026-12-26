@@ -1,0 +1,14 @@
+{
+  "code_commit": "a25ee4c0737b5249b28c23efdacba28af213941e",
+  "usable": true,
+  "reused_measurements": 0,
+  "problems": [],
+  "checks": {
+    "every part is complete": true,
+    "every part ran on a T4 with FP16": true,
+    "mistakes are of the known size": true
+  },
+  "interval": 2.0,
+  "missed_limits": [],
+  "confirmed": true
+}

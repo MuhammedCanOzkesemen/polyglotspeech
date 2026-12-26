@@ -1,5 +1,7 @@
 # Live text from Cohere: result
 
+> **Later:** the Polish setting of 2 s was [confirmed on other recordings](live-confirmation-result.md). The text below is kept as it was written before.
+
 Measured on 25 December 2026 in one session on a free Kaggle T4 (FP16), commit `e723fe9`, on 400 Polish and 280 English recordings of public validation data. All mechanical checks passed, and both systems make as many mistakes as in the [first study](streaming-result.md). Limits and method were fixed before the run: [live-preview.md](live-preview.md). [All numbers](../results/live-preview-e723fe9ec99e/summary.json).
 
 ## Decision
