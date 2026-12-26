@@ -4,6 +4,7 @@ Rule: docs/nano-finetuning-preparation.md, section 3. No evaluation set is read.
 artifact of the run.
 
     python scripts/label_study.py run SENTENCES.jsonl PART PARTS ROWS.jsonl
+    python scripts/label_study.py whisper SENTENCES.jsonl PART PARTS ROWS.jsonl
     python scripts/label_study.py compare FOLDER OUT.json
 """
 
@@ -166,8 +167,6 @@ def _recordings(listing: Path) -> list[Row]:
 def run(listing: Path, part: int, parts: int, output: Path) -> None:
     from polyglotspeech.asr.cohere import COHERE_MODELS, CohereTranscriber
     from polyglotspeech.asr.confidence import join_hypotheses
-    from polyglotspeech.asr.engines import CTRANSLATE2, load_engine
-    from polyglotspeech.asr.whisper import WHISPER_MODELS
     from polyglotspeech.languages import Language
     from polyglotspeech.pipeline import DETECTION_SETTINGS, DetectionMode, SileroDetector
     from polyglotspeech.pipeline.speech import at_level, find_speech
@@ -200,17 +199,33 @@ def run(listing: Path, part: int, parts: int, output: Path) -> None:
     nano = CohereTranscriber.from_pretrained(NANO, "cpu")
     for row, heard in zip(rows, texts(nano), strict=True):
         row["nano"] = normalize(heard.text, polish)
-    del nano
-    gc.collect()
-    whisper = load_engine(CTRANSLATE2, WHISPER_MODELS["large-v3"], "cpu")
     for row in rows:
+        del row["audio"], row["clips"]
+    _write_rows(output, rows)
+
+
+def add_whisper(listing: Path, part: int, parts: int, output: Path) -> None:
+    """The second opinion. A process of its own: with the other models it needs over 16 GB."""
+    from polyglotspeech.asr.engines import CTRANSLATE2, load_engine
+    from polyglotspeech.asr.whisper import WHISPER_MODELS
+    from polyglotspeech.languages import Language
+    from polyglotspeech.text import normalize
+
+    polish = Language.POLISH
+    rows = [json.loads(line) for line in output.read_text("utf-8").splitlines()]
+    model = load_engine(CTRANSLATE2, WHISPER_MODELS["large-v3"], "cpu")
+    for row, recording in zip(rows, _recordings(listing)[part::parts], strict=True):
+        if row["name"] != recording["name"]:
+            raise AssertionError("The recordings are not the same")
         if row["set"] == "videos":
             row["whisper"] = row["said"]  # these texts are Whisper large-v3 already
         else:
-            row["whisper"] = normalize(whisper.transcribe([row["audio"]], polish)[0], polish)
+            row["whisper"] = normalize(model.transcribe([recording["audio"]], polish)[0], polish)
+    _write_rows(output, rows)
+
+
+def _write_rows(output: Path, rows: list[Row]) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
-    for row in rows:
-        del row["audio"], row["clips"]
     lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
     output.write_text("".join(lines), encoding="utf-8")
 
@@ -249,8 +264,10 @@ def compare(folder: Path, output: Path) -> None:
 
 def main() -> int:
     task, *rest = sys.argv[1:]
-    if task == "run":
-        run(Path(rest[0]), int(rest[1]), int(rest[2]), Path(rest[3]))
+    if task in ("run", "whisper"):
+        {"run": run, "whisper": add_whisper}[task](
+            Path(rest[0]), int(rest[1]), int(rest[2]), Path(rest[3])
+        )
     else:
         compare(Path(rest[0]), Path(rest[1]))
     return 0

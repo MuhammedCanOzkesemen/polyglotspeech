@@ -88,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -111,10 +111,15 @@ jobs:
         with:
           name: sentences
 
-      - name: Write texts with three models
+      - name: Write texts with the 2B model and Nano
         run: >-
           uv run --no-sync python scripts/label_study.py run sentences.jsonl
-          ${{ matrix.part }} 6 rows/${{ matrix.part }}.jsonl
+          ${{ matrix.part }} 8 rows/${{ matrix.part }}.jsonl
+
+      - name: Add the texts of Whisper large-v3
+        run: >-
+          uv run --no-sync python scripts/label_study.py whisper sentences.jsonl
+          ${{ matrix.part }} 8 rows/${{ matrix.part }}.jsonl
 
       - uses: actions/upload-artifact@v7
         with:
