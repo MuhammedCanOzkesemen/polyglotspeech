@@ -13,7 +13,7 @@ import argparse
 import hashlib
 import io
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import replace
 from pathlib import Path
@@ -38,6 +38,8 @@ from polyglotspeech.eval.errors import repeats_itself
 from polyglotspeech.eval.finetuning import (
     BOOKS,
     COMMANDS,
+    EARLIER,
+    EARLIER_COMMANDS,
     ENGLISH,
     EXPECTED,
     READ,
@@ -71,14 +73,26 @@ FEW = 3
 
 
 def commands() -> Iterator[Row]:
+    """All 2,024. The criterion is about 1,864: 160 were in the first studies of live text."""
     import finetuning_feasibility
     import short_commands_study as study
+    from microphone_study import evenly
 
     short = study.SHORT_WORDS
     # The 600 commands that chose the preparation. The call opens the study for longer ones too.
     known = {row["name"] for row in finetuning_feasibility._commands()}
-    for row in study.commands():
+    everything = study.commands()
+    earlier = set()
+    for file in ("0-", "1-"):  # as in docs/short-commands-confirmation.md, section 2
+        names = [
+            row["name"]
+            for row in everything
+            if row["name"].startswith(file) and len(row["said"].split()) > short
+        ]
+        earlier.update(evenly(names, EARLIER_COMMANDS // 2))
+    for row in everything:
         yield {
+            "set": EARLIER if row["name"] in earlier else COMMANDS,
             "group": row["speaker"],
             "said": row["said"],
             "audio": row["audio"],
@@ -180,13 +194,14 @@ def recordings() -> list[Row]:
                 | {"audio": encoded(at_level(audio, LEVEL))}
                 | ({"plain": encoded(audio)} if name == COMMANDS else {})
             )
-        if len(members) != EXPECTED[name]:
-            raise AssertionError(f"{name}: {len(members)} recordings, not {EXPECTED[name]}")
         if name != SOUNDS and not all(row["said"] for row in members):
             raise AssertionError(f"{name}: a recording has no text")
         groups = len({row["group"] for row in members})
         print(name, len(members), "of", groups, "groups", flush=True)
         found += members
+    counts = Counter(row["set"] for row in found)
+    if dict(counts) != EXPECTED | {EARLIER: EARLIER_COMMANDS}:
+        raise AssertionError(f"The sets are not complete: {counts}")
     return found
 
 
@@ -263,7 +278,7 @@ def main() -> int:
     lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in found)
     given.rows.write_text("".join(lines), encoding="utf-8")
 
-    spoken = [row for row in found if row["set"] == COMMANDS]
+    spoken = [row for row in found if TEACHER in row and row["set"] == COMMANDS]
     words = sum(len(row["said"].split()) for row in spoken)
     adapter = (given.adapter / "adapter_model.safetensors").read_bytes()
     result = judge(found, sizes) | {

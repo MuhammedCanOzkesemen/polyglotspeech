@@ -20,6 +20,8 @@ Rates = Mapping[str, float]
 START, TRAINED = "start", "trained"
 COMMANDS, READ, BOOKS, TELEPHONE = "commands", "sentences", "books", "telephone"
 ENGLISH, SOUNDS = "English", "sounds"
+# Commands of the first studies of live text. They were never part of the 1,864 of the criterion.
+EARLIER, EARLIER_COMMANDS = "earlier commands", 160
 # How many recordings the table needs. A smaller table must not decide anything.
 EXPECTED = {COMMANDS: 1864, READ: 338, BOOKS: 512, TELEPHONE: 562, ENGLISH: 394, SOUNDS: 190}
 SHORT_COMMANDS = 360  # of one to three words
@@ -80,6 +82,8 @@ def _not_worse(found: Row, most: float, highest: float) -> bool:
 
 def judge(rows: Sequence[Row], megabytes: Mapping[str, float]) -> Row:
     """The table of criteria. ``met`` holds the eight answers; the other values explain them."""
+    every_command = [row for row in rows if row["set"] in (COMMANDS, EARLIER)]
+    rows = [row for row in rows if row["set"] in EXPECTED]
     sets = {name: [row for row in rows if row["set"] == name] for name in EXPECTED}
     short = [row for row in sets[COMMANDS] if row["short"]]
     spoken = {name: difference(members) for name, members in sets.items() if name != SOUNDS}
@@ -116,6 +120,7 @@ def judge(rows: Sequence[Row], megabytes: Mapping[str, float]) -> Row:
         "met": met,
         "success": complete and all(met.values()),
         "sets": spoken | {"short commands": of_short},
+        "all_commands": difference(every_command),
         "commands_never_read_by_nano": difference(unread) if unread else None,
         "nothing_written": empty,
         "text_for_sounds": invented,

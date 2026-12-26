@@ -22,9 +22,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [small, complete]
+        size: [small, complete, books]
     env:
-      SMALL: ${{ matrix.size == 'small' && '--rehearsal' || '' }}
+      SMALL: ${{ matrix.size == 'small' && '--rehearsal' || matrix.size == 'books' && '--only books' || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,7 +50,7 @@ jobs:
         run: uv run --no-sync python scripts/nano_training.py sound work report $SMALL
 
       - name: Write labels
-        if: matrix.size == 'small'
+        if: matrix.size != 'complete'
         run: uv run --no-sync python scripts/nano_training.py labels work report
 
       - name: Train a few steps
@@ -72,3 +72,13 @@ jobs:
         with:
           name: ${{ matrix.size }}
           path: report
+
+      # Texts of public domain books. The lists of the other sources are never published.
+      - uses: actions/upload-artifact@v7
+        if: matrix.size == 'books'
+        with:
+          name: texts of books
+          path: |
+            work/labels.jsonl
+            work/index.jsonl
+          retention-days: 7

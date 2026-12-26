@@ -62,6 +62,7 @@ RATE_OF_LEARNING, PASSES, CHECKPOINTS = 5e-5, 2, 4
 STRENGTHS = (0.5, 1.0)
 MOST_SKIPPED = 0.02  # of the steps; FP16 skips some at the beginning
 FEW = 12  # recordings of each source in a rehearsal
+SAMPLE = 120  # recordings of one source, to see how many labels are used
 _worker: dict[str, Any] = {}
 
 
@@ -201,9 +202,19 @@ def cut(task: tuple[str, int, list[tuple[int, int]]]) -> list[tuple[int, str, An
     return found
 
 
-def sound(work: Path, folder: Path, rehearsal: bool) -> None:
+def sample(rows: Sequence[Row], source: str) -> list[Row]:
+    """Recordings of one source for the training, evenly from its whole list."""
+    members = [row for row in rows if (row["set"], row["source"]) == ("train", source)]
+    return [members[n * len(members) // SAMPLE] for n in range(SAMPLE)]
+
+
+def sound(work: Path, folder: Path, rehearsal: bool, only: str | None) -> None:
     started = time.perf_counter()
-    rows = few(listed(work)) if rehearsal else listed(work)
+    rows = listed(work)
+    if only:
+        rows = sample(rows, only)
+    elif rehearsal:
+        rows = few(rows)
     of_file: dict[str, list[Row]] = defaultdict(list)
     for row in rows:
         of_file[row["file"]].append(row)
@@ -321,8 +332,8 @@ def labels(work: Path, folder: Path) -> None:
             result[", ".join(key)] = {"listed": len(members), "kept": len(stays)}
             result[", ".join(key)]["hours"] = hours(stays)
     report(folder, "labels", result)
-    videos = result[f"train, {VIDEOS}"]
-    if videos["kept"] < (1 - MOST_LOST_VIDEOS) * videos["listed"]:
+    videos = result.get(f"train, {VIDEOS}")
+    if videos and videos["kept"] < (1 - MOST_LOST_VIDEOS) * videos["listed"]:
         raise SystemExit("STOP: more than a third of the videos is left out")
 
 
@@ -395,7 +406,7 @@ def train(work: Path, folder: Path, seed: int, rehearsal: bool) -> None:
             }
             for chosen in rounds
         ],
-        "seconds_preparing": round(preparing),
+        "seconds_preparing": round(preparing, 1),
         "minutes": round((time.perf_counter() - started) / 60, 1),
         "peak_gb": peak(),
     }
@@ -476,9 +487,10 @@ def main() -> int:
     parser.add_argument("--adapter", type=Path, help="where the chosen adapter is written")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--rehearsal", action="store_true")
+    parser.add_argument("--only", metavar="SOURCE", help="only a sample of one source")
     given = parser.parse_args()
     if given.stage == "sound":
-        sound(given.work, given.report, given.rehearsal)
+        sound(given.work, given.report, given.rehearsal, given.only)
     elif given.stage == "labels":
         labels(given.work, given.report)
     elif given.stage == "train":

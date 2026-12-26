@@ -80,6 +80,16 @@ def test_a_good_model_meets_every_criterion() -> None:
     assert result["sets"]["commands"]["interval"][1] < 0
 
 
+def test_earlier_commands_are_reported_but_decide_nothing() -> None:
+    rows = _rows()
+    bad = {"text": "nic nic nic", "loop": True, "seconds": 9.0}
+    rows += [row | {"set": "earlier commands", "trained": bad} for row in rows[400:560]]
+    result = judge(rows, SIZES)
+    assert result["success"]
+    assert result["sets"]["commands"]["recordings"] == 1864
+    assert result["all_commands"]["recordings"] == 2024
+
+
 @pytest.mark.parametrize(
     ("change", "missed"),
     [
