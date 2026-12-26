@@ -1,0 +1,180 @@
+{
+ "complete": false,
+ "met": {
+  "1 commands": false,
+  "2 short commands": true,
+  "3 nothing written": true,
+  "4 sentences and books": false,
+  "5 telephone": true,
+  "6 English": true,
+  "7 invented text": true,
+  "8 loops, speed, size": true
+ },
+ "success": false,
+ "sets": {
+  "commands": {
+   "recordings": 9,
+   "groups": 9,
+   "words": 53,
+   "wrong": [
+    9,
+    9
+   ],
+   "wer": [
+    16.98,
+    16.98
+   ],
+   "points": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  "sentences": {
+   "recordings": 3,
+   "groups": 3,
+   "words": 67,
+   "wrong": [
+    0,
+    0
+   ],
+   "wer": [
+    0.0,
+    0.0
+   ],
+   "points": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  "books": {
+   "recordings": 3,
+   "groups": 1,
+   "words": 86,
+   "wrong": [
+    5,
+    6
+   ],
+   "wer": [
+    5.81,
+    6.98
+   ],
+   "points": 1.1627906976744187,
+   "interval": [
+    1.1627906976744187,
+    1.1627906976744187
+   ]
+  },
+  "telephone": {
+   "recordings": 3,
+   "groups": 3,
+   "words": 58,
+   "wrong": [
+    14,
+    14
+   ],
+   "wer": [
+    24.14,
+    24.14
+   ],
+   "points": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  "English": {
+   "recordings": 3,
+   "groups": 3,
+   "words": 69,
+   "wrong": [
+    6,
+    6
+   ],
+   "wer": [
+    8.7,
+    8.7
+   ],
+   "points": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  "short commands": {
+   "recordings": 3,
+   "groups": 3,
+   "words": 7,
+   "wrong": [
+    1,
+    1
+   ],
+   "wer": [
+    14.29,
+    14.29
+   ],
+   "points": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "all_commands": {
+  "recordings": 15,
+  "groups": 15,
+  "words": 87,
+  "wrong": [
+   13,
+   13
+  ],
+  "wer": [
+   14.94,
+   14.94
+  ],
+  "points": 0.0,
+  "interval": [
+   0.0,
+   0.0
+  ]
+ },
+ "commands_never_read_by_nano": {
+  "recordings": 3,
+  "groups": 3,
+  "words": 25,
+  "wrong": [
+   7,
+   7
+  ],
+  "wer": [
+   28.0,
+   28.0
+  ],
+  "points": 0.0,
+  "interval": [
+   0.0,
+   0.0
+  ]
+ },
+ "nothing_written": [
+  0,
+  0
+ ],
+ "text_for_sounds": [
+  0,
+  0
+ ],
+ "new_loops": 0,
+ "median_seconds": [
+  0.61,
+  0.625
+ ],
+ "megabytes": {
+  "start": 1823.9,
+  "trained": 1823.9
+ },
+ "commands_wer_of_2B": 15.09,
+ "adapter_sha256": "c8c431e6de8a78b03b12b426d82437af30bb15f46fbbd7a20b8dc827bfa0177b",
+ "device": "cpu"
+}

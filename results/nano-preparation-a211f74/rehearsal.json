@@ -1,0 +1,69 @@
+{
+ "device": "cpu",
+ "torch": "2.16.0+cpu",
+ "training": {
+  "right_before": 0,
+  "trained_numbers": 11206656,
+  "sizes": {
+   "2 x 3 s": {
+    "peak_gb": null,
+    "seconds_per_step": 0.809,
+    "speech_seconds_per_second": 6.2,
+    "losses": [
+     2.114,
+     1.758,
+     1.457,
+     1.231
+    ],
+    "skipped": 0
+   },
+   "1 x 12 s": {
+    "peak_gb": null,
+    "seconds_per_step": 1.168,
+    "speech_seconds_per_second": 9.5,
+    "losses": [
+     0.908,
+     0.695,
+     0.55,
+     0.434
+    ],
+    "skipped": 0
+   }
+  },
+  "by_heart": {
+   "recordings": 4,
+   "loss": [
+    1.0764,
+    0.0
+   ],
+   "right": 4
+  },
+  "original_difference": 0.0,
+  "statistics_unchanged": true,
+  "adapter_mb": 44.9,
+  "merged_difference": 5.14984130859375e-05,
+  "merged_same_texts": true,
+  "nano_texts_per_second": 3.7
+ },
+ "labels": {
+  "speech_seconds_per_second": {
+   "short": 2.9,
+   "long": 3.4
+  },
+  "peak_gb": null
+ },
+ "projected_hours": {
+  "labels": 12.31,
+  "training": 9.94,
+  "together": 22.26
+ },
+ "limits": {
+  "memory at most 13 GB": false,
+  "losses are numbers, at most 3 steps skipped": true,
+  "learns by heart": true,
+  "merged model is the same": true,
+  "original stays": true,
+  "labels and training at most 10 hours": false
+ },
+ "minutes": 1.8
+}

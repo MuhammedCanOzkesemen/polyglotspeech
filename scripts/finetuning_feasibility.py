@@ -14,14 +14,17 @@ from __future__ import annotations
 import gc
 import io
 import json
-import re
 import sys
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+
+from polyglotspeech.data.videos import INVENTED, read_texts, useful, with_sound
+from polyglotspeech.train.cohere import LORA_TARGETS as PARTS
+from polyglotspeech.train.cohere import add_adapter
 
 Row = dict[str, Any]
 RATE = 16_000
@@ -29,15 +32,8 @@ MODELS = {
     "2B": ("CohereLabs/cohere-transcribe-2.0", "e7a14c47621a0b2f905fe22e42f601ac0e218201"),
     "nano": ("CohereLabs/cohere-transcribe-2.0-nano", "d99838e261282b5198596c33d7a106ca66230ff0"),
 }
-# Linear layers of attention and feed-forward. Not the convolutions, and not the alignment head.
 # The rule of the product, only the speech without its silence, a fixed loudness, and both.
 PREPARATIONS = ("product", "speech only", "louder", "both")
-PARTS = {
-    "decoder": r".*\bdecoder\.layers\..*\.(q|k|v|o|gate|up|down)_proj",
-    "encoder and decoder": r".*\b(encoder|decoder)\.layers\..*\.(q|k|v|o|gate|up|down)_proj",
-}
-VIDEOS = ("espnet/yodas-granary", "969944574ea3f37890beaf67ea651e160cfaf043")
-VIDEO_FILES = "data/pl000/asr_only/"
 ASSISTANT = ("AmazonScience/massive", "ed58ac423a2f4121720918bf5301577edce4ffd3")
 # General words for a device, not taken from the mistakes of any model.
 COMMAND_WORDS = (
@@ -62,30 +58,7 @@ COMMAND_WORDS = (
     "uruchom",
     "graj",
 )
-# What Whisper is known to write for music and silence at the end of a video.
-INVENTED = ("dzięki za oglądanie", "dziękuję za oglądanie", "napisy stworzone", "amara org")
 SEED = 26
-
-
-def add_adapter(model: Any, targets: str, rank: int = 16) -> Any:
-    """LoRA on a frozen model. The running statistics of BatchNorm are frozen as well."""
-    from peft import LoraConfig, get_peft_model
-
-    adapted = get_peft_model(
-        model, LoraConfig(r=rank, lora_alpha=rank, lora_dropout=0.0, target_modules=targets)
-    )
-    adapted.train()
-    freeze_statistics(adapted)
-    return adapted
-
-
-def freeze_statistics(model: Any) -> None:
-    """They are no weights, so an adapter file would not contain a change of them."""
-    import torch
-
-    for module in model.modules():
-        if isinstance(module, torch.nn.BatchNorm1d):
-            module.eval()
 
 
 def _configuration(name: str) -> Any:
@@ -164,45 +137,6 @@ def _words(text: str) -> str:
     return normalize(text, Language.POLISH)
 
 
-def videos() -> list[Row]:
-    """Text and length of every short recording, without the sound."""
-    import pyarrow.parquet as pq
-    from huggingface_hub import HfFileSystem
-
-    repository, revision = VIDEOS
-    files = HfFileSystem()
-    rows: list[Row] = []
-    for path in sorted(files.glob(f"datasets/{repository}@{revision}/{VIDEO_FILES}*.parquet")):
-        with files.open(path, "rb") as stream:
-            table = pq.read_table(stream, columns=["duration", "text", "original_audio_id"])
-        for number, row in enumerate(table.to_pylist()):
-            row |= {"file": path, "row": number, "words": _words(row["text"] or "")}
-            rows.append(row)
-    return rows
-
-
-def useful(rows: list[Row], per_video: int = 20, per_text: int = 5) -> list[Row]:
-    """Spoken sentences of many videos: no number, no known invention, nothing too fast or slow."""
-    order = np.random.default_rng(SEED).permutation(len(rows))
-    of_video: Counter[str] = Counter()
-    of_text: Counter[str] = Counter()
-    kept = []
-    for place in order:
-        row = rows[place]
-        words, seconds = row["words"].split(), row["duration"]
-        if not words or not 0.4 <= seconds <= 30 or not 0.5 <= len(words) / seconds <= 5:
-            continue
-        if re.search(r"\d", row["words"]) or any(text in row["words"] for text in INVENTED):
-            continue
-        video = row["original_audio_id"]
-        if of_video[video] >= per_video or of_text[row["words"]] >= per_text:
-            continue
-        of_video[video] += 1
-        of_text[row["words"]] += 1
-        kept.append(row)
-    return kept
-
-
 def _describe(rows: list[Row]) -> Row:
     seconds = np.array([row["duration"] for row in rows])
     sizes = np.array([len(row["words"].split()) for row in rows])
@@ -225,7 +159,7 @@ def data(output: Path) -> None:
     import pyarrow.parquet as pq
     from huggingface_hub import hf_hub_download
 
-    rows = videos()
+    rows = read_texts()
     invented = sum(any(text in row["words"] for text in INVENTED) for row in rows)
     result: Row = {"all": _describe(rows), "invented": invented}
     result["selected"] = _describe(useful(rows))
@@ -263,36 +197,11 @@ def _commands() -> list[Row]:
 
 def _video_sample() -> list[Row]:
     """240 recordings, at most two of a video. Their texts were written by a machine."""
-    import pyarrow.parquet as pq
-    from huggingface_hub import HfFileSystem
-
-    from polyglotspeech.pipeline.audio import AudioLimits, read_recording
-
-    chosen: dict[str, list[Row]] = defaultdict(list)
-    for row in useful(videos(), per_video=2)[:240]:
-        chosen[row["file"]].append(row)
-    found = []
-    for path, rows in chosen.items():
-        wanted = {row["row"]: row for row in rows}
-        with HfFileSystem().open(path, "rb") as stream:
-            file, start = pq.ParquetFile(stream), 0
-            for group in range(file.num_row_groups):
-                size = file.metadata.row_group(group).num_rows
-                places = [n for n in wanted if start <= n < start + size]
-                if places:
-                    sounds = file.read_row_group(group, columns=["audio"])["audio"]
-                    for n in places:
-                        row = wanted[n]
-                        audio = read_recording(
-                            sounds[n - start].as_py()["bytes"], AudioLimits(max_seconds=60)
-                        )
-                        common = {"name": f"video-{path[-12:-8]}-{n}", "set": "videos"}
-                        found.append(
-                            common
-                            | {"speaker": row["original_audio_id"], "said": row["text"]}
-                            | {"audio": audio}
-                        )
-                start += size
+    found = [
+        {"name": f"video-{row['file'][-12:-8]}-{row['row']}", "set": "videos"}
+        | {"speaker": row["original_audio_id"], "said": row["text"], "audio": row["audio"]}
+        for row in with_sound(useful(read_texts(), per_video=2)[:240])
+    ]
     return sorted(found, key=lambda row: str(row["name"]))
 
 

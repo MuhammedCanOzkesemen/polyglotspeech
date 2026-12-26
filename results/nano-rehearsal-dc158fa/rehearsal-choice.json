@@ -1,0 +1,63 @@
+{
+ "recordings": 33,
+ "start": {
+  "English": 3.7656903765690375,
+  "parliament": 5.2631578947368425,
+  "videos": 20.454545454545453
+ },
+ "candidates": {
+  "checkpoint 1, strength 0.5": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 1, strength 1": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 2, strength 0.5": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 2, strength 1": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 3, strength 0.5": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 3, strength 1": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 4, strength 0.5": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  },
+  "checkpoint 4, strength 1": {
+   "English": 3.7656903765690375,
+   "parliament": 5.2631578947368425,
+   "videos": 20.454545454545453
+  }
+ },
+ "scores": {
+  "checkpoint 1, strength 0.5": 1.0,
+  "checkpoint 1, strength 1": 1.0,
+  "checkpoint 2, strength 0.5": 1.0,
+  "checkpoint 2, strength 1": 1.0,
+  "checkpoint 3, strength 0.5": 1.0,
+  "checkpoint 3, strength 1": 1.0,
+  "checkpoint 4, strength 0.5": 1.0,
+  "checkpoint 4, strength 1": 1.0
+ },
+ "chosen": "checkpoint 4, strength 0.5",
+ "adapter_sha256": "c8c431e6de8a78b03b12b426d82437af30bb15f46fbbd7a20b8dc827bfa0177b",
+ "minutes": 3.4
+}
