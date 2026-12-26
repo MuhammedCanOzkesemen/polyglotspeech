@@ -251,7 +251,7 @@ def main() -> int:
     parser.add_argument("output", type=Path)
     parser.add_argument("--rehearsal", action="store_true")
     arguments = parser.parse_args()
-    if CUDA == arguments.rehearsal:
+    if arguments.rehearsal == CUDA:
         parser.error("The trial needs a GPU, the rehearsal must not have one")
     torch.manual_seed(26)
 
