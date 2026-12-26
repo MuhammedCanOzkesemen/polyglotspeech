@@ -7,13 +7,14 @@ stay as they are.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
 
-from polyglotspeech.asr.cohere import TRANSCRIPT_MODE
-from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, ModelSpec
+from polyglotspeech.asr.cohere import TRANSCRIPT_MODE, CohereTranscriber
+from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, ModelSpec, resolve_dtype
 from polyglotspeech.languages import Language
 
 NANO = ModelSpec(
@@ -51,6 +52,61 @@ def freeze_statistics(model: Any) -> None:
     for module in model.modules():
         if isinstance(module, torch.nn.BatchNorm1d):
             module.eval()
+
+
+def load_original(device: str) -> tuple[Any, Any]:
+    """Nano with 32-bit weights, as training and merging need it, and its processor."""
+    import torch
+    from transformers import CohereAsrV2ForConditionalGeneration, CohereAsrV2Processor
+
+    source: dict[str, Any] = {"revision": NANO.revision, "trust_remote_code": False}
+    processor = CohereAsrV2Processor.from_pretrained(NANO.repo_id, **source)
+    model = CohereAsrV2ForConditionalGeneration.from_pretrained(
+        NANO.repo_id, dtype=torch.float32, use_safetensors=True, use_kernels=False, **source
+    )
+    return model.to(device), processor
+
+
+def require_ordinary_weights(model: Any) -> None:
+    """Every weight has 32 bits, and every adapted layer is the usual one of PEFT.
+
+    PEFT warns that the torchao of Kaggle is too old, and then does without it. That concerns
+    quantised weights only. Here are none, and this check proves it.
+
+    Raises:
+        TypeError: If a weight or a layer is of another kind.
+    """
+    import torch
+    from peft.tuners.lora import Linear, LoraLayer
+
+    layers = {type(m) for m in model.modules() if isinstance(m, LoraLayer)}
+    weights = {(type(p), p.dtype) for p in model.parameters()}
+    if layers != {Linear} or weights != {(torch.nn.Parameter, torch.float32)}:
+        raise TypeError(f"Unexpected layers or weights: {layers}, {weights}")
+
+
+def scaled_configuration(adapter: Path, strength: float) -> Any:
+    """The configuration of an adapter whose effect is multiplied by ``strength``."""
+    from peft import PeftConfig
+
+    configuration = PeftConfig.from_pretrained(str(adapter))
+    configuration.lora_alpha *= strength
+    return configuration
+
+
+def load_trained(adapter: Path, device: str, strength: float = 1.0) -> CohereTranscriber:
+    """Nano with a merged adapter, in the precision of use. Afterwards it is an ordinary model."""
+    from peft import PeftModel
+
+    model, processor = load_original(device)
+    adapted = PeftModel.from_pretrained(
+        model,
+        str(adapter),
+        config=scaled_configuration(adapter, strength),
+        use_safetensors=True,
+    )
+    merged = adapted.merge_and_unload().to(resolve_dtype(None, device)).eval()
+    return CohereTranscriber(merged, processor, NANO, device)
 
 
 def training_inputs(

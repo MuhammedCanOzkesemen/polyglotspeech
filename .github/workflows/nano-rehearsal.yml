@@ -1,0 +1,74 @@
+# The training of Nano on a CPU with very little of everything, and all of its recordings read once.
+# Free machines, public training and validation data. Nothing that is trained is kept.
+name: Nano rehearsal
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nano-rehearsal-${{ github.ref }}-${{ github.event.label.name }}
+  cancel-in-progress: true
+
+jobs:
+  stages:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'rehearse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [small, complete]
+    env:
+      SMALL: ${{ matrix.size == 'small' && '--rehearsal' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra train --no-dev
+
+      - name: List the recordings
+        run: |
+          mkdir -p work report
+          uv run --no-sync python scripts/polish_training_data.py work/sentences.jsonl \
+            report/sentences.json
+          uv run --no-sync python scripts/training_independence.py work/sentences.jsonl \
+            report/independence.json work/videos.jsonl
+
+      - name: Read them and keep the speech
+        run: uv run --no-sync python scripts/nano_training.py sound work report $SMALL
+
+      - name: Write labels
+        if: matrix.size == 'small'
+        run: uv run --no-sync python scripts/nano_training.py labels work report
+
+      - name: Train a few steps
+        if: matrix.size == 'small'
+        run: uv run --no-sync python scripts/nano_training.py train work report --rehearsal
+
+      - name: Choose a checkpoint
+        if: matrix.size == 'small'
+        run: uv run --no-sync python scripts/nano_training.py choose work report --rehearsal
+
+      - name: Fill the table for a few recordings of every set
+        if: matrix.size == 'small'
+        run: >-
+          uv run --no-sync python scripts/nano_evaluation.py work/adapter work/rows.jsonl
+          report/evaluation.json --rehearsal
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.size }}
+          path: report

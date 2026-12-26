@@ -3,9 +3,10 @@
 Rules: docs/nano-finetuning-preparation.md, section 2. Reads texts and names of speakers, no sound
 and no test file. The lists stay out of the repository.
 
-    python scripts/training_independence.py SENTENCES.jsonl OUT.json [KEPT_VIDEOS.jsonl]
+    python scripts/training_independence.py SENTENCES.jsonl OUT.json [VIDEOS.jsonl]
 
-SENTENCES.jsonl is the list of scripts/polish_training_data.py.
+SENTENCES.jsonl is the list of scripts/polish_training_data.py. VIDEOS.jsonl gets the videos of both
+sets, for the training and for the choice of the checkpoint.
 """
 
 from __future__ import annotations
@@ -168,7 +169,9 @@ def main() -> int:
     Path(sys.argv[2]).parent.mkdir(parents=True, exist_ok=True)
     Path(sys.argv[2]).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     if len(sys.argv) > 3:
-        lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in kept)
+        both = [{"set": "train"} | row for row in kept]
+        both += [{"set": "select"} | row for row in choice]
+        lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in both)
         Path(sys.argv[3]).write_text("".join(lines), encoding="utf-8")
     return 0
 
