@@ -37,7 +37,7 @@ The [tests of the server](../tests/test_server.py) check that every warning and 
 | A native speaker reads the Polish texts | needs a person; one minute after the trial is enough |
 | Example recordings for a visitor without a microphone | needs recordings with a licence that allows showing them, and their check |
 | *Stop waiting* also stops the model | the model cannot be interrupted safely; the server finishes and forgets the answer |
-| Live text while speaking | [not confirmed yet](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34) |
+| Live text while speaking | confirmed for Polish on a GPU, in [its own pull request](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42) |
 
 Three questions for the end of the trial: Was it clear when to speak and when it was finished? Did you read the note above the text? Which words of the page would you say differently in Polish?
 

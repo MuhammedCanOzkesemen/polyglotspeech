@@ -1,7 +1,37 @@
 # Quality roadmap: from Whisper-small to a system people can rely on
 
-Status: experiments A, B and B2 are done; **E2 and E3 are postponed**; the rest
-is a proposal. No training, no new model in use. Written on 22 December 2026 (project day 4). Numbers marked *estimate* have not been measured.
+Status: section 0 is the current state. Sections 1 to 8 were written on 22 December 2026 (project day 4) and show the plan of that day.
+Numbers marked *estimate* have not been measured.
+
+## 0. State on 25 December 2026, and what comes next
+
+**System B is chosen:** Cohere Transcribe 2 for Polish and English in transformers, Bitig large for Turkish in CTranslate2, and voice detection as a gate
+that only decides whether somebody speaks. The targets of section 3 belong to Whisper; sections 1 to 8 are kept as they were planned.
+
+| Work | State | Result |
+|---|---|---|
+| A, B, B2: which model? | done | [models](model-comparison-plan.md#8-result), [Cohere](cohere-comparison-plan.md#8-result) |
+| C1: noise, rooms, accents | done | [robustness-result.md](robustness-result.md) |
+| C3: engines and waiting time | done | [engine-comparison.md](engine-comparison.md) |
+| C1b, D: voice detection | done; the gate was chosen | [voice-detection.md](voice-detection.md) |
+| C2: own microphones | first trial done: 4 recordings of 2 Turkish sentences by one speaker. No accuracy can be derived from it | [microphone-test.md](microphone-test.md) |
+| Short answers ("yes", "nie", "evet") | [#21](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/21), waits for the trial | speech from 0.1 s, always with a warning |
+| First product: a page with a microphone button | [#22](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/22), waits for the trial | ran in CI with real models in Turkish and Polish |
+| E1, E2, E3: fine-tuning | stopped or postponed | no need shown so far |
+
+**Next, in this order:**
+
+1. **Try the product by voice** in a free, private codespace: [codespaces-plan.md](codespaces-plan.md). Needs approval before it starts.
+2. Merge #21 and #22 if the trial succeeds.
+3. Bring README and ARCHITECTURE.md up to date: both still describe Whisper-small.
+4. **Final test, once** (G). The rule, the data and the system are written down before it runs. Needs approval.
+5. **Find doubtful words** (contribution 1): the mean confidence of a text hides one wrong word. In clean speech of C1, 293 of 297 texts with exactly
+   one wrong word had a confidence of at least 0.90. The least certain word is compared with the mean on validation data.
+6. Public demo: ZeroGPU is possible from 2 January 2027 at the earliest, and its rules are checked again first.
+7. After that: names, language analysis, and a faster engine for processors.
+
+**Known risks:** 19 instead of 4 of 257 sounds without speech reach the model with the rule for short answers; a "nie" was once written as "Tak.". A short
+answer must therefore never start an action without a confirmation.
 
 ## 1. Conclusion
 
