@@ -16,7 +16,7 @@ from polyglotspeech.languages import Language
 VIDEOS, SENTENCES, ENGLISH = "videos", "sentences", "English"
 # Shares of the speech in one pass, fixed in docs/polish-finetuning-feasibility.md, section 7.
 SHARES = {VIDEOS: 0.4, SENTENCES: 0.5, ENGLISH: 0.1}
-MOST_DIFFERENT = 0.5
+MOST_DIFFERENT = {VIDEOS: 0.5, SENTENCES: 0.1, ENGLISH: 0.1}  # words, of the longer text
 WARM_UP = 0.05
 
 
@@ -34,14 +34,12 @@ def usable_label(group: str, known: str, label: str) -> bool:
     """Whether a label of the 2B model is used, by normalised texts.
 
     The known text of a video was written by Whisper, so the label may differ from up to half of
-    it. The other texts were written by people: there the label has to say the same.
+    it. The other texts were written by people: there it may differ from a tenth.
     """
     if not label:
         return False
-    if group != VIDEOS:
-        return label == known
     longer = max(len(known.split()), len(label.split()))
-    return word_errors(known, label).errors <= MOST_DIFFERENT * longer
+    return word_errors(known, label).errors <= MOST_DIFFERENT[group] * longer
 
 
 def passes(clips: Sequence[Clip], count: int, rng: np.random.Generator) -> list[list[Clip]]:

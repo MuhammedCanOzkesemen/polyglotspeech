@@ -67,7 +67,8 @@ RATE = 16_000
 LEVEL = -20.0
 POLISH = Language.POLISH
 TEACHER = "2B"
-LIMITS = AudioLimits(max_seconds=60)
+# Some telephone recordings are longer than the minute that the product allows. None is left out.
+LIMITS = AudioLimits(max_seconds=600)
 SOUNDS_PER_CLASS, ROOMS = 25, 40
 FEW = 3
 
@@ -250,7 +251,7 @@ def main() -> int:
         TRAINED: load_trained(given.adapter, device),
     }
     sizes = {name: megabytes(model) for name, model in models.items()}
-    pipelines = {name: SpeechPipeline(model, speech_only) for name, model in models.items()}
+    pipelines = {name: SpeechPipeline(model, speech_only, LIMITS) for name, model in models.items()}
     for pipeline in pipelines.values():
         heard(pipeline, everything[0]["audio"], everything[0]["language"])  # the first is slower
     rows = []

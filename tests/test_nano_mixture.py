@@ -34,6 +34,9 @@ def _clips() -> list[Clip]:
     [
         (SENTENCES, "mam dwa koty", "mam dwa koty", True),
         (SENTENCES, "mam dwa koty", "mam dwa psy", False),
+        (SENTENCES, "a b c d e f g h i j", "a b c d e f g h i k", True),  # exactly a tenth
+        (SENTENCES, "a b c d e f g h i", "a b c d e f g h k", False),
+        (SENTENCES, "tak", "", False),
         (ENGLISH, "two cats", "two cat", False),
         (VIDEOS, "mam dwa koty i psa", "mam dwa kota i psa", True),
         (VIDEOS, "mam dwa", "mam trzy", True),  # exactly half
