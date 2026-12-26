@@ -59,6 +59,7 @@ from polyglotspeech.asr.whisper import (
     Recognizer,
     Transcriber,
     WhisperTranscriber,
+    default_device,
 )
 from polyglotspeech.data import (
     AMI_HEADSET,
@@ -525,6 +526,15 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="LANG",
         help="tell short speech in this language, pl or en, from coughs and keys; can be repeated",
     )
+    serve.add_argument(
+        "--live",
+        type=parse_language,
+        choices=(Language.POLISH,),
+        action="append",
+        default=[],
+        metavar="LANG",
+        help="show text while somebody still speaks; only pl, and only with a GPU",
+    )
     serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
     serve.add_argument("--port", type=int, default=8000)
     serve.add_argument(
@@ -626,6 +636,19 @@ def _usable_route(args: argparse.Namespace) -> dict[Language, Choice] | None:
         print(f"error: {args.output} already exists", file=sys.stderr)
         return None
     return route
+
+
+def _allows_live_text(args: argparse.Namespace, route: Mapping[Language, Choice]) -> bool:
+    """Live text was confirmed with one model on a GPU (docs/live-text.md). Prints the reason."""
+    from polyglotspeech.pipeline.live import LIVE_MODEL
+
+    if any(route.get(language) != Choice(LIVE_MODEL) for language in args.live):
+        print(f"error: --live needs --route pl={LIVE_MODEL}", file=sys.stderr)
+        return False
+    if not (args.device or default_device()).startswith("cuda"):
+        print("error: --live needs a GPU: without one an attempt takes seconds", file=sys.stderr)
+        return False
+    return True
 
 
 def _device_name(device: str) -> str | None:
@@ -1351,6 +1374,7 @@ def _serve(args: argparse.Namespace) -> int:
     from polyglotspeech.pipeline import (
         DETECTION_SETTINGS,
         DetectionMode,
+        LiveText,
         SileroDetector,
         SoundCheck,
         SpeechPipeline,
@@ -1372,6 +1396,8 @@ def _serve(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
     try:
+        if args.live and not _allows_live_text(args, route):
+            return EXIT_USAGE_ERROR
         models = {
             choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
             for choice in dict.fromkeys(route.values())
@@ -1388,9 +1414,15 @@ def _serve(args: argparse.Namespace) -> int:
         sound_check = SoundCheck.load()
     detector = SileroDetector.load(settings)
     pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
+    live_text = None
+    if args.live:
+        gate = SileroDetector.load(DETECTION_SETTINGS[DetectionMode.GATE])
+        live_text = LiveText(router, gate)
     names = {language: choice.model.repo_id for language, choice in route.items()}
     hosts = [*args.allow_host, *_codespace_hosts(args.port)]
-    with TranscriptionServer(address, pipeline, list(route), models=names, hosts=hosts) as server:
+    with TranscriptionServer(
+        address, pipeline, list(route), models=names, hosts=hosts, live_text=live_text
+    ) as server:
         signal.signal(signal.SIGTERM, signal.default_int_handler)  # what a container sends
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:
