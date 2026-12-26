@@ -47,9 +47,44 @@ A label is **useful** if the 2B model is right and Nano is wrong. Agreement betw
 
 | Question | Answer |
 |---|---|
-| Is the GPU trial ready? | **Yes.** The whole way passed on a CPU. Memory and time on a T4 are still open: that is what the trial measures |
+| Does the training fit on a free GPU? | **Yes.** Every limit of section 1 is met |
 | Do the training data touch the evaluation? | **Hardly, and no longer.** 18 of 20,226 video recordings are removed |
 | Does a stricter check of the labels help? | **Not enough.** The present rule stays |
+
+### The trial on a T4
+
+Run by the owner on Kaggle on 26 December 2026, commit `70f2e57`, 2.2 minutes. [Numbers](../results/nano-trial-70f2e57/result.json). The limits and the projected hours were calculated again from these numbers, with the same result.
+
+| Batch | Memory | Speech per second | Loss, 12 steps |
+|---|---:|---:|---|
+| 16 recordings of 3 s | 4.62 GB | 91 s | 0.85 to 0.15 |
+| 8 of 12 s | 5.83 GB | 193 s | 0.47 to 0.07 |
+| 4 of 28 s | 6.42 GB | 220 s | 0.18 to 0.01 |
+
+| Limit | Measured |
+|---|---|
+| Memory at most 13 GB | 6.42 GB in training, 5.42 GB for the labels |
+| At most 3 of 12 steps skipped | none |
+| 8 recordings by heart | 8 of 8 texts exact, before the training 2 of 8 |
+| Merged model the same | same texts, largest difference 0.00008 |
+| Original unchanged | difference 0, statistics unchanged |
+| At most 10 hours | 1.47 hours projected for labels and training |
+
+**What it does not show:**
+
+- **The model learned by heart before that test began.** The steps for the speed used overlapping recordings, so the loss of the test already started at 0.013. The proof that learning works is the fall of the loss in the table above, together with 2 and 8 exact texts.
+- **1.47 hours is not the length of the real run.** Reading and cutting the recordings, preparing each batch, the choice of the checkpoint and the evaluation were not measured. [The plan](nano-training-plan.md) counts them.
+- Learning eight recordings says nothing about new ones.
+
+### The warning about torchao
+
+PEFT 0.22.0 wrote that the torchao 0.10.0 of Kaggle is too old and that its support is disabled. **It has no effect here, and nothing has to be installed.**
+
+- torchao is for quantised weights. We train ordinary 32-bit weights.
+- PEFT decides on purpose to warn and not to stop, because Colab and Kaggle bring an old torchao that most programs never use. It then only skips the layer type for torchao.
+- The trial confirms it: the model learned, and the merged and the original model gave the expected outputs.
+- A newer torchao would need another PyTorch than the one of Kaggle. That would be a real risk to remove a harmless warning.
+- The training checks it anyway: `require_ordinary_weights` stops if a weight does not have 32 bits, or if a layer is not the usual one of PEFT.
 
 ### The rehearsal on a CPU
 
@@ -71,7 +106,7 @@ With real Nano and less of everything: the loss for 4 recordings by heart fell f
 
 - The data name the video, but not the channel. One person can speak in a training video and in a video for the choice. This does not touch the final comparison.
 - Nobody outside Cohere knows whether the evaluation sets were in the training of the 2B model or of Nano. Both sides of our comparison start from the same Nano, so the comparison stays fair; the absolute numbers may be too good.
-- **600 of the 1,864 commands have been used already**, to choose the preparation of the sound. The criterion stays as it is. The result will also be reported for the 1,264 commands that Nano has never read.
+- **600 of the 1,864 commands have been used already**, to choose the preparation of the sound. The criterion stays as it is. The result will also be reported for the commands that Nano has never read.
 - The videos for the choice have no human text. There the choice measures closeness to the 2B model; only parliament measures correctness.
 
 ### Wrong labels
@@ -118,5 +153,4 @@ Share of wrong words in the labels that stay, on 300 recordings with a human tex
 
 ## 6. Next
 
-1. The owner runs the notebook on Kaggle. It needs no token and costs nothing.
-2. If every limit is met, the full training is proposed, with its own approval.
+Every limit is met, so the full training is proposed: [plan, rules and time](nano-training-plan.md). It needs its own approval.

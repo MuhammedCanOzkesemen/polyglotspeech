@@ -1,0 +1,107 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "training": {
+  "right_before": 2,
+  "trained_numbers": 11206656,
+  "sizes": {
+   "16 x 3 s": {
+    "peak_gb": 4.62,
+    "seconds_per_step": 0.382,
+    "speech_seconds_per_second": 91.3,
+    "losses": [
+     0.854,
+     0.723,
+     0.62,
+     0.536,
+     0.461,
+     0.401,
+     0.346,
+     0.294,
+     0.247,
+     0.208,
+     0.177,
+     0.149
+    ],
+    "skipped": 0
+   },
+   "8 x 12 s": {
+    "peak_gb": 5.83,
+    "seconds_per_step": 0.425,
+    "speech_seconds_per_second": 193.0,
+    "losses": [
+     0.474,
+     0.385,
+     0.318,
+     0.265,
+     0.223,
+     0.187,
+     0.157,
+     0.133,
+     0.112,
+     0.094,
+     0.079,
+     0.066
+    ],
+    "skipped": 0
+   },
+   "4 x 28 s": {
+    "peak_gb": 6.42,
+    "seconds_per_step": 0.488,
+    "speech_seconds_per_second": 219.5,
+    "losses": [
+     0.178,
+     0.139,
+     0.113,
+     0.091,
+     0.073,
+     0.059,
+     0.048,
+     0.038,
+     0.03,
+     0.023,
+     0.018,
+     0.014
+    ],
+    "skipped": 0
+   }
+  },
+  "by_heart": {
+   "recordings": 8,
+   "loss": [
+    0.0128,
+    0.0
+   ],
+   "right": 8
+  },
+  "original_difference": 0.0,
+  "statistics_unchanged": true,
+  "adapter_mb": 44.9,
+  "merged_difference": 8.20159912109375e-05,
+  "merged_same_texts": true,
+  "nano_texts_per_second": 20.8
+ },
+ "labels": {
+  "speech_seconds_per_second": {
+   "short": 49.0,
+   "long": 41.3
+  },
+  "peak_gb": 5.42
+ },
+ "projected_hours": {
+  "labels": 0.89,
+  "training": 0.58,
+  "together": 1.47
+ },
+ "limits": {
+  "memory at most 13 GB": true,
+  "losses are numbers, at most 3 steps skipped": true,
+  "learns by heart": true,
+  "merged model is the same": true,
+  "original stays": true,
+  "labels and training at most 10 hours": true
+ },
+ "minutes": 2.2,
+ "commit": "70f2e5739a7915d85bacf964f5f715ec646ad656",
+ "gpu": "Tesla T4, 15360 MiB, 580.178.04"
+}
