@@ -21,7 +21,7 @@ from polyglotspeech.train.mixture import (
 def _clips() -> list[Clip]:
     rng = np.random.default_rng(1)
     plan = [(VIDEOS, 400, 3.0), (SENTENCES, 100, 10.0), (ENGLISH, 60, 9.0)]
-    clips = []
+    clips: list[Clip] = []
     for group, count, longest in plan:
         language = Language.ENGLISH if group == ENGLISH else Language.POLISH
         for seconds in rng.uniform(1, longest, count):

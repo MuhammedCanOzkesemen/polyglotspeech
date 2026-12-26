@@ -89,7 +89,7 @@ def scaled_configuration(adapter: Path, strength: float) -> Any:
     """The configuration of an adapter whose effect is multiplied by ``strength``."""
     from peft import PeftConfig
 
-    configuration = PeftConfig.from_pretrained(str(adapter))
+    configuration: Any = PeftConfig.from_pretrained(str(adapter))
     configuration.lora_alpha *= strength
     return configuration
 
