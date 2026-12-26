@@ -126,6 +126,7 @@ and starts it; [docs/voice-trial.md](docs/voice-trial.md) has test sentences and
 - **It warns** about very short answers, missing or invented words and uncertain texts, and says so when it heard no speech.
 - **It shows no confidence value.** On clean speech, 293 of 297 texts with exactly one wrong word had a confidence of at least 0.90. The page therefore
   always asks for a look at the text and plays the recording again.
+- **Live text in Polish** is an option that is off by default and needs a GPU: `--live pl` ([docs/live-text.md](docs/live-text.md)).
 - There is no login. It listens only on the computer it runs on; a public address needs TLS and access control in front of it.
 
 CI uses it like a person: a real Chrome, a microphone that plays a public recording, and the real models ([tools/check-app.mjs](tools/check-app.mjs)).
