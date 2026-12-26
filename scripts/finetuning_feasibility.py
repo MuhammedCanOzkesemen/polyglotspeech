@@ -38,9 +38,27 @@ VIDEO_FILES = "data/pl000/asr_only/"
 ASSISTANT = ("AmazonScience/massive", "ed58ac423a2f4121720918bf5301577edce4ffd3")
 # General words for a device, not taken from the mistakes of any model.
 COMMAND_WORDS = (
-    "włącz wyłącz otwórz zamknij zadzwoń wyślij usuń dodaj pokaż znajdź ustaw zatrzymaj "
-    "odtwórz przypomnij sprawdź powiedz zapisz anuluj uruchom graj"
-).split()
+    "włącz",
+    "wyłącz",
+    "otwórz",
+    "zamknij",
+    "zadzwoń",
+    "wyślij",
+    "usuń",
+    "dodaj",
+    "pokaż",
+    "znajdź",
+    "ustaw",
+    "zatrzymaj",
+    "odtwórz",
+    "przypomnij",
+    "sprawdź",
+    "powiedz",
+    "zapisz",
+    "anuluj",
+    "uruchom",
+    "graj",
+)
 # What Whisper is known to write for music and silence at the end of a video.
 INVENTED = ("dzięki za oglądanie", "dziękuję za oglądanie", "napisy stworzone", "amara org")
 SEED = 26
