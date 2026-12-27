@@ -14,13 +14,14 @@ const modest = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMem
 export function createWave(canvas, { recording, light, settled }) {
   const pen = canvas.getContext("2d");
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = lessMotion.matches || modest;
+  let less = lessMotion.matches; // kept, because Chrome sends no "change" when `matches` was read just before it
+  let paused = less || modest;
   let stopped = false; // by the person, with the button
   let width = 0, height = 0, paintedLight;
   let scrolling = false, visible = true, settling, resizing, breath;
   let scale = 1, lastLevel = 0;
 
-  const isStill = () => paused && (stopped || lessMotion.matches);
+  const isStill = () => paused && (stopped || less);
 
   function curve(x, line, layer) {
     const v = x * 2 * PI, edge = sin(PI * x) ** 1.2;
@@ -112,6 +113,6 @@ export function createWave(canvas, { recording, light, settled }) {
     get paused() { return paused; },
     toggle() { paused = !paused; stopped = paused; sync(); },
     /** Calls `changed` when the person changes the wish for less motion in the system. */
-    watch(changed) { lessMotion.addEventListener("change", () => { paused = lessMotion.matches || modest; sync(); changed(); }); },
+    watch(changed) { lessMotion.addEventListener("change", () => { less = lessMotion.matches; paused = less || modest; sync(); changed(); }); },
   };
 }
