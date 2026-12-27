@@ -1,0 +1,37 @@
+{
+ "seed": 26,
+ "recordings": 25294,
+ "steps": 3832,
+ "saved_after": [
+  958,
+  1916,
+  2874,
+  3832
+ ],
+ "skipped": 5,
+ "losses": [
+  0.1016,
+  0.0969,
+  0.0955,
+  0.0903,
+  0.0522,
+  0.0533,
+  0.0542,
+  0.0501
+ ],
+ "hours_of_speech": [
+  {
+   "videos": 11.45,
+   "sentences": 15.37,
+   "English": 3.08
+  },
+  {
+   "videos": 11.45,
+   "sentences": 15.37,
+   "English": 3.07
+  }
+ ],
+ "seconds_preparing": 223.5,
+ "minutes": 29.4,
+ "peak_gb": 6.97
+}

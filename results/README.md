@@ -148,6 +148,17 @@ Produced by [scripts/vad_study.py](../scripts/vad_study.py) in GitHub Actions wi
 per setting, and agreement with the texts of C1. `sounds.json` counts sounds that are taken for speech. Reading:
 [docs/voice-detection.md](../docs/voice-detection.md).
 
+## Training of Nano
+
+Produced by [notebooks/nano_training.ipynb](../notebooks/nano_training.ipynb), one file per stage. `evaluation.json` is the table of the eight criteria. `analysis.json` is a second calculation
+with [scripts/nano_result_analysis.mjs](../scripts/nano_result_analysis.mjs), with the causes. No texts.
+
+| Run | Outcome | Hardware | Code commit |
+|---|---|---|---|
+| `nano-training-dc158fa` | not a success: criteria 1, 7 and 8 missed | Kaggle, Tesla T4 | `dc158fa` |
+
+Reading: [docs/nano-training-result.md](../docs/nano-training-result.md).
+
 ## Licences
 
 Reference transcriptions (`reference`, `reference_normalized`) come from

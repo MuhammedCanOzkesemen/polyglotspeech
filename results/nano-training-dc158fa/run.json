@@ -1,0 +1,16 @@
+{
+ "commit": "dc158faa73f6fad84275308fe979c9a46681fa60",
+ "gpu": "Tesla T4, 15360 MiB, 580.178.04",
+ "seed": 26,
+ "state": "COMPLETE",
+ "minutes": {
+  "sentences": 1.1,
+  "independence": 4.1,
+  "sound": 6.8,
+  "labels": 46.4,
+  "train": 29.5,
+  "choose": 10.0,
+  "evaluate": 72.7
+ },
+ "adapter_from_input": false
+}

@@ -1,0 +1,72 @@
+{
+ "evaluation": {
+  "commands": 2033,
+  "books": 512,
+  "telephone": 562,
+  "sentences": 338,
+  "English": 394
+ },
+ "speakers in both": {
+  "parliament, training and choice": 0,
+  "books, training and evaluation": 0
+ },
+ "sentences": {
+  "recordings": 6436,
+  "found": {
+   "commands": {},
+   "books": {},
+   "telephone": {},
+   "sentences": {},
+   "English": {}
+  }
+ },
+ "videos": {
+  "recordings": 20226,
+  "found": {
+   "commands": {
+    "same text": 6
+   },
+   "books": {},
+   "telephone": {},
+   "sentences": {},
+   "English": {}
+  },
+  "choice": 964,
+  "found in choice": {
+   "commands": {},
+   "books": {},
+   "telephone": {},
+   "sentences": {},
+   "English": {}
+  }
+ },
+ "videos after the rules": {
+  "recordings": 20208,
+  "hours": 14.16,
+  "one_to_three_words": 14424,
+  "in choice as well": 12,
+  "found": {
+   "commands": {},
+   "books": {},
+   "telephone": {},
+   "sentences": {},
+   "English": {}
+  }
+ },
+ "English of FLEURS": {
+  "recordings": 2602,
+  "found": {
+   "English": {}
+  }
+ },
+ "115 commands for the labels": {
+  "same speakers as the evaluation": 0,
+  "speakers": 7,
+  "found": {
+   "commands": {
+    "same text": 7,
+    "shares eight words": 1
+   }
+  }
+ }
+}

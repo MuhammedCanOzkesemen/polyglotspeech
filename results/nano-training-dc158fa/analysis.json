@@ -1,0 +1,330 @@
+{
+ "criteria": {
+  "commands": {
+   "recordings": 1864,
+   "words": 10707,
+   "wrong": [
+    1065,
+    980
+   ],
+   "wer": [
+    9.95,
+    9.15
+   ],
+   "points": -0.79,
+   "points_interval": [
+    -1.31,
+    -0.32
+   ],
+   "fewer_percent": 8,
+   "fewer_interval": [
+    3.46,
+    12.33
+   ],
+   "recordings_better": 117,
+   "recordings_worse": 74
+  },
+  "short commands": {
+   "recordings": 360,
+   "words": 901,
+   "wrong": [
+    151,
+    116
+   ],
+   "wer": [
+    16.76,
+    12.87
+   ],
+   "points": -3.88,
+   "points_interval": [
+    -6.23,
+    -1.71
+   ],
+   "fewer_percent": 23.2,
+   "fewer_interval": [
+    11.73,
+    33.56
+   ],
+   "recordings_better": 36,
+   "recordings_worse": 12
+  },
+  "nothing written": [
+   1,
+   0
+  ],
+  "sentences": {
+   "recordings": 338,
+   "words": 5936,
+   "wrong": [
+    370,
+    321
+   ],
+   "wer": [
+    6.23,
+    5.41
+   ],
+   "points": -0.83,
+   "points_interval": [
+    -1.33,
+    -0.33
+   ],
+   "fewer_percent": 13.2,
+   "fewer_interval": [
+    5.63,
+    20.33
+   ],
+   "recordings_better": 55,
+   "recordings_worse": 27
+  },
+  "books": {
+   "recordings": 512,
+   "words": 16228,
+   "wrong": [
+    984,
+    984
+   ],
+   "wer": [
+    6.06,
+    6.06
+   ],
+   "points": 0,
+   "points_interval": [
+    -0.17,
+    0.15
+   ],
+   "fewer_percent": 0,
+   "fewer_interval": [
+    -2.2,
+    3.54
+   ],
+   "recordings_better": 71,
+   "recordings_worse": 79
+  },
+  "telephone": {
+   "recordings": 562,
+   "words": 10187,
+   "wrong": [
+    2402,
+    2364
+   ],
+   "wer": [
+    23.58,
+    23.21
+   ],
+   "points": -0.37,
+   "points_interval": [
+    -0.97,
+    0.2
+   ],
+   "fewer_percent": 1.6,
+   "fewer_interval": [
+    -0.89,
+    4.04
+   ],
+   "recordings_better": 80,
+   "recordings_worse": 68
+  },
+  "English": {
+   "recordings": 394,
+   "words": 8229,
+   "wrong": [
+    481,
+    434
+   ],
+   "wer": [
+    5.85,
+    5.27
+   ],
+   "points": -0.57,
+   "points_interval": [
+    -0.91,
+    -0.25
+   ],
+   "fewer_percent": 9.8,
+   "fewer_interval": [
+    4.49,
+    14.94
+   ],
+   "recordings_better": 33,
+   "recordings_worse": 9
+  },
+  "text for sounds": [
+   24,
+   44
+  ],
+  "new loops": 4,
+  "median seconds": [
+   0.307,
+   0.302
+  ]
+ },
+ "commands_by_length": {
+  "1 to 3 words": {
+   "recordings": 360,
+   "wrong": [
+    151,
+    116,
+    112
+   ],
+   "wrong_numbers_as_words": [
+    151,
+    116,
+    112
+   ]
+  },
+  "4 to 5 words": {
+   "recordings": 594,
+   "wrong": [
+    302,
+    253,
+    180
+   ],
+   "wrong_numbers_as_words": [
+    297,
+    248,
+    178
+   ]
+  },
+  "6 or more words": {
+   "recordings": 910,
+   "wrong": [
+    612,
+    611,
+    454
+   ],
+   "wrong_numbers_as_words": [
+    542,
+    514,
+    380
+   ]
+  }
+ },
+ "numbers": {
+  "commands_with_digits": [
+   35,
+   50,
+   33
+  ],
+  "wrong": [
+   1065,
+   980,
+   746
+  ],
+  "wrong_numbers_as_words": [
+   990,
+   878,
+   670
+  ],
+  "difference_numbers_as_words": {
+   "recordings": 1864,
+   "words": 10707,
+   "wrong": [
+    990,
+    878
+   ],
+   "wer": [
+    9.25,
+    8.2
+   ],
+   "points": -1.05,
+   "points_interval": [
+    -1.56,
+    -0.56
+   ],
+   "fewer_percent": 11.3,
+   "fewer_interval": [
+    6.59,
+    15.66
+   ],
+   "recordings_better": 118,
+   "recordings_worse": 59
+  }
+ },
+ "short_commands": {
+  "better": 36,
+  "better_and_equal_to_2B": 30,
+  "speakers_better": 29,
+  "exactly_right": [
+   255,
+   274,
+   281
+  ]
+ },
+ "sounds": {
+  "heard_by_the_model": 101,
+  "text_disappeared": 0,
+  "by_class": {
+   "cough": {
+    "recordings": 25,
+    "heard": 14,
+    "text": [
+     1,
+     3
+    ],
+    "new_loops": 0
+   },
+   "sigh": {
+    "recordings": 25,
+    "heard": 13,
+    "text": [
+     3,
+     7
+    ],
+    "new_loops": 0
+   },
+   "throat": {
+    "recordings": 25,
+    "heard": 18,
+    "text": [
+     4,
+     8
+    ],
+    "new_loops": 1
+   },
+   "sneeze": {
+    "recordings": 25,
+    "heard": 19,
+    "text": [
+     9,
+     14
+    ],
+    "new_loops": 0
+   },
+   "laughter": {
+    "recordings": 25,
+    "heard": 24,
+    "text": [
+     6,
+     10
+    ],
+    "new_loops": 3
+   },
+   "sniff": {
+    "recordings": 25,
+    "heard": 13,
+    "text": [
+     1,
+     2
+    ],
+    "new_loops": 0
+   },
+   "empty room": {
+    "recordings": 40,
+    "heard": 0,
+    "text": [
+     0,
+     0
+    ],
+    "new_loops": 0
+   }
+  }
+ },
+ "loops_in_speech": {
+  "recordings": 3670,
+  "loops": [
+   5,
+   4
+  ],
+  "new": 0
+ }
+}

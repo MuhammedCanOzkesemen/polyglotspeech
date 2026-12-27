@@ -1,0 +1,33 @@
+{
+ "minutes": 46.3,
+ "train, parliament": {
+  "listed": 2349,
+  "kept": 1949,
+  "hours": 5.17
+ },
+ "train, books": {
+  "listed": 1246,
+  "kept": 843,
+  "hours": 3.47
+ },
+ "train, sentences": {
+  "listed": 2841,
+  "kept": 2678,
+  "hours": 6.73
+ },
+ "train, videos": {
+  "listed": 20208,
+  "kept": 17756,
+  "hours": 11.45
+ },
+ "select, videos": {
+  "listed": 964,
+  "kept": 829,
+  "hours": 0.59
+ },
+ "train, English": {
+  "listed": 2412,
+  "kept": 2068,
+  "hours": 4.92
+ }
+}

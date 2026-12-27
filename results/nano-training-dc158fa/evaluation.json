@@ -1,0 +1,180 @@
+{
+ "complete": true,
+ "met": {
+  "1 commands": false,
+  "2 short commands": true,
+  "3 nothing written": true,
+  "4 sentences and books": true,
+  "5 telephone": true,
+  "6 English": true,
+  "7 invented text": false,
+  "8 loops, speed, size": false
+ },
+ "success": false,
+ "sets": {
+  "commands": {
+   "recordings": 1864,
+   "groups": 104,
+   "words": 10707,
+   "wrong": [
+    1065,
+    980
+   ],
+   "wer": [
+    9.95,
+    9.15
+   ],
+   "points": -0.7938731670869524,
+   "interval": [
+    -1.3165348205848382,
+    -0.3255162945598625
+   ]
+  },
+  "sentences": {
+   "recordings": 338,
+   "groups": 338,
+   "words": 5936,
+   "wrong": [
+    370,
+    321
+   ],
+   "wer": [
+    6.23,
+    5.41
+   ],
+   "points": -0.8254716981132075,
+   "interval": [
+    -1.3497155053088226,
+    -0.33178500331785005
+   ]
+  },
+  "books": {
+   "recordings": 512,
+   "groups": 4,
+   "words": 16228,
+   "wrong": [
+    984,
+    984
+   ],
+   "wer": [
+    6.06,
+    6.06
+   ],
+   "points": 0.0,
+   "interval": [
+    -0.1687289088863892,
+    0.15171367491897111
+   ]
+  },
+  "telephone": {
+   "recordings": 562,
+   "groups": 562,
+   "words": 10187,
+   "wrong": [
+    2402,
+    2364
+   ],
+   "wer": [
+    23.58,
+    23.21
+   ],
+   "points": -0.3730244429174438,
+   "interval": [
+    -0.9744523232872793,
+    0.23878828804772317
+   ]
+  },
+  "English": {
+   "recordings": 394,
+   "groups": 394,
+   "words": 8229,
+   "wrong": [
+    481,
+    434
+   ],
+   "wer": [
+    5.85,
+    5.27
+   ],
+   "points": -0.5711508081176327,
+   "interval": [
+    -0.9247845921211716,
+    -0.24900579530808573
+   ]
+  },
+  "short commands": {
+   "recordings": 360,
+   "groups": 103,
+   "words": 901,
+   "wrong": [
+    151,
+    116
+   ],
+   "wer": [
+    16.76,
+    12.87
+   ],
+   "points": -3.8845726970033296,
+   "interval": [
+    -6.175621142585852,
+    -1.787495296273243
+   ]
+  }
+ },
+ "all_commands": {
+  "recordings": 2024,
+  "groups": 104,
+  "words": 11721,
+  "wrong": [
+   1159,
+   1066
+  ],
+  "wer": [
+   9.89,
+   9.09
+  ],
+  "points": -0.7934476580496544,
+  "interval": [
+   -1.2779558128934945,
+   -0.35796594848318997
+  ]
+ },
+ "commands_never_read_by_nano": {
+  "recordings": 1289,
+  "groups": 104,
+  "words": 8370,
+  "wrong": [
+   766,
+   715
+  ],
+  "wer": [
+   9.15,
+   8.54
+  ],
+  "points": -0.6093189964157706,
+  "interval": [
+   -1.1560044172080568,
+   -0.11895746227830756
+  ]
+ },
+ "nothing_written": [
+  1,
+  0
+ ],
+ "text_for_sounds": [
+  24,
+  44
+ ],
+ "new_loops": 4,
+ "median_seconds": [
+  0.307,
+  0.302
+ ],
+ "megabytes": {
+  "start": 938.9,
+  "trained": 912.0
+ },
+ "commands_wer_of_2B": 6.97,
+ "adapter_sha256": "d59fea27d4399698157d5da2814c9a198a3e68ff6d2244d30645e5f10d387c44",
+ "device": "Tesla T4"
+}
