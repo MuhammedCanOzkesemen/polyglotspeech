@@ -81,6 +81,7 @@ try {
   await ask("POST", "/url", { url: address(59) });
   await run(`await state("ready");`);
   await show("start", 1000);
+  console.log(await run("return [navigator.hardwareConcurrency, navigator.deviceMemory, innerWidth, innerHeight, $(\"motion\").ariaLabel].join(\", \");"));
   await run(`window.asked = 0; window.confirm = () => { window.asked++; return true; };
     $("page-language").value = "en"; $("page-language").onchange({ target: $("page-language") });`);
 

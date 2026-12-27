@@ -283,6 +283,7 @@ async function files() {
   await page.state("sample");
   await page.state("ready", 15_000);
   const sample = await page.look();
+  assert.ok(await page.evaluate(`document.querySelector("#text").scrollHeight <= document.querySelector("#text").clientHeight`), "the text is cut off");
   assert.match(sample.text, /^Jutro o dziewiątej .* prezentację\.$/);
   assert.deepEqual([sample.model, sample.player, sent(58).length], [`Polish  ·  ${EN.example}`, false, 3]);
 }
@@ -316,9 +317,13 @@ async function servers() {
 async function realProduct() {
   const page = await open(givenAddress);
   await page.speakIn(language);
-  const first = await page.speak(seconds + 1);
+  await page.size(1280, 900);
+  await page.speak(seconds + 1);
+  await page.evaluate(`document.querySelector("#metrics").open = true`);
+  const first = await page.look();
   console.log(JSON.stringify(first));
   assert.ok(first.player, first.status);
+  await page.evaluate(`document.querySelector("#metrics").open = false`);
   if (picture) await takePictures(page);
   assert.match(first.text, new RegExp(expected));
   if (!folder) return;

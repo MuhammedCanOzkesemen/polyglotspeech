@@ -317,11 +317,19 @@ function keep(entry) {
   show(entry);
 }
 
+/** A long text makes its field higher, up to the limit in the style, so that it can be read at once. */
+function fit() {
+  const field = $("text");
+  field.style.height = "";
+  if (field.scrollHeight > field.clientHeight) field.style.height = `${field.scrollHeight}px`;
+}
+
 function show(entry) {
   shown = entry;
   seconds = entry?.seconds ?? 0;
   $("text").value = entry?.text ?? "";
   $("text").lang = entry?.language ?? "";
+  fit();
   $("audio").pause();
   $("playback").hidden = !entry?.address;
   if (entry?.address) $("audio").src = $("wav").href = entry.address;
@@ -362,6 +370,7 @@ $("text").oninput = () => {
     listEntries();
   }
   Object.assign(shown, { text: $("text").value, corrected: true, saved: false });
+  fit();
   refresh();
 };
 
@@ -419,7 +428,7 @@ $("sample").onclick = () => {
   let said = 0;
   const next = () => {
     shown.text = $("text").value = all.slice(0, ++said).join(" ");
-    $("text").scrollTop = $("text").scrollHeight;
+    fit();
     seconds = said * SAMPLE_WORD_SECONDS;
     refresh();
     if (said === all.length) endSample();
