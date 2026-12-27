@@ -81,8 +81,9 @@ def main() -> int:
                     if levels:
                         # In a room, the cut is one of the recording: nothing follows the word.
                         whole = in_room(part, *levels, 700 + number, library)
-                        first, last = RATE, RATE + part.size
-                        part = whole[first if side == "start" else 0 : last if side == "end" and cut else None]
+                        first = RATE if side == "start" else 0
+                        last = RATE + part.size if side == "end" and cut else None
+                        part = whole[first:last]
                     text = write(part)
                     row = {"recording": name, "room": room, "side": side, "cut": cut}
                     # The longer one goes on with another line, which stays out of the output.

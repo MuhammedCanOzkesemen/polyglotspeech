@@ -18,31 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # One machine asks the server of Wikimedia, slowly; the others take the copy.
-  words:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/cache@v5
-        id: words
-        with:
-          path: words
-          key: short-words-${{ hashFiles('scripts/short_words.tsv') }}
-      - uses: actions/setup-python@v6
-        if: steps.words.outputs.cache-hit != 'true'
-        with:
-          python-version: "3.12"
-      - name: Download the words
-        if: steps.words.outputs.cache-hit != 'true'
-        run: |
-          pip install --quiet numpy
-          python scripts/short_words_study.py fetch scripts/short_words.tsv words
-
   cause:
-    needs: words
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -67,11 +43,15 @@ jobs:
           uv pip install --constraint requirements/notebook-constraints.txt
           --requirement requirements/engines.txt
 
-      - uses: actions/cache/restore@v5
+      - uses: actions/cache@v5
         with:
           path: words
-          key: short-words-${{ hashFiles('scripts/short_words.tsv') }}
-          fail-on-cache-miss: true
+          key: words-cause-${{ matrix.part }}-${{ hashFiles('scripts/short_words.tsv') }}
+
+      - name: Download the words
+        run: >-
+          uv run --no-sync python scripts/short_words_study.py fetch scripts/short_words.tsv words
+          cause ${{ matrix.part }} 10
 
       - name: Transcribe a tenth of the words
         run: >-

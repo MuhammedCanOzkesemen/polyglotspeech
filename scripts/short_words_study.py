@@ -3,7 +3,7 @@
 Plan and rules: docs/short-words.md, fixed before each run. The recordings are single words that
 people spoke on their own (Lingua Libre, CC BY-SA 4.0 or CC0), played into recorded rooms.
 
-    python scripts/short_words_study.py fetch MANIFEST FOLDER
+    python scripts/short_words_study.py fetch MANIFEST FOLDER HALF PART PARTS
     python scripts/short_words_study.py cause MANIFEST FOLDER PART PARTS ROWS.jsonl
     python scripts/short_words_study.py report FOLDER SUMMARY.json
 """
@@ -299,7 +299,9 @@ def report(folder: Path, output: Path) -> None:
 def main() -> int:
     task, *rest = sys.argv[1:]
     if task == "fetch":
-        fetch(manifest(Path(rest[0])), Path(rest[1]))
+        part, parts = int(rest[3]), int(rest[4])
+        entries = [entry for entry in manifest(Path(rest[0])) if entry["half"] == rest[2]]
+        fetch(entries[part::parts], Path(rest[1]))
     elif task == "cause":
         part, parts = int(rest[2]), int(rest[3])
         entries = [entry for entry in manifest(Path(rest[0])) if entry["half"] == "cause"]
