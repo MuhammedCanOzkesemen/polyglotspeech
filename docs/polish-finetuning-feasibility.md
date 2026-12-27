@@ -2,6 +2,8 @@
 
 26 December 2026. **Nothing was trained.** Measured on free GitHub machines, commit `0e13bff`, public training and validation data, no test split. [Numbers](../results/finetuning-feasibility-0e13bff), without texts. The product is not changed.
 
+**Afterwards:** the training was done on 27 December 2026 and missed criteria 1, 7 and 8 ([result](nano-training-result.md)). This document, with its criteria, is unchanged.
+
 ## 1. Answer
 
 1. **Feasible on a free Kaggle T4, by the numbers.** The small model needs about 3 GB during training, the large one 7 to 8 GB, of 16 GB. This is calculated from the architecture; a trial on the GPU has to confirm it.

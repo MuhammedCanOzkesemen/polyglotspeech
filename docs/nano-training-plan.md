@@ -1,6 +1,6 @@
 # Nano: plan of the full training
 
-**Status: prepared, not started. The owner decides.** The product and its models are not changed, whatever the result.
+**Status: done once, on 27 December 2026. Not a success: [result](nano-training-result.md).** The text below is the plan as it was before the run. The product and its models are not changed, whatever the result.
 
 The [success criteria](polish-finetuning-feasibility.md) are unchanged. This document fixes what they left open: the exact data, the choice of the checkpoint, and when to stop. It was written before the first training. Steps before it: [GPU trial, clean data, labels](nano-finetuning-preparation.md).
 

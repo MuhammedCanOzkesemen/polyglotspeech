@@ -156,3 +156,5 @@ Share of wrong words in the labels that stay, on 300 recordings with a human tex
 ## 6. Next
 
 Every limit is met, so the full training is proposed: [plan, rules and time](nano-training-plan.md). It needs its own approval.
+
+**Done on 27 December 2026, and not a success:** [result](nano-training-result.md).
