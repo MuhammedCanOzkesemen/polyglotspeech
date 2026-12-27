@@ -59,3 +59,13 @@ Only if section 3 finds a remedy. Its exact form is written here before the run.
 6. **Second attempts:** at least half of the texts that they add are right.
 
 The limits of the trial do not change either: 13 of 20 words and 4 of 4 sentences.
+
+## 5. The tongue twister: cut off, or not recognised?
+
+Two people say this sentence in [recordings of Wikimedia Commons](https://commons.wikimedia.org/?curid=1160149) (CC BY-SA 3.0; the [other one](https://commons.wikimedia.org/?curid=846769) goes on with a second line).
+Both go through the whole pipeline: as they are, in a recorded room at two loudnesses, and with 0.05 to 0.4 s cut off at the start or at the end.
+
+- **Cut off** is likely if the complete recordings are right and only the cut ones lose the first or the last word.
+- **Not recognised** is likely if complete recordings already have mistakes. The microphone does not matter then.
+
+The limit of the trial is "first and last word right in 4 of 4 sentences". How often ordinary sentences reach this is measured with 120 sentences of the FLEURS validation set. The limit does not change, whatever comes out.
