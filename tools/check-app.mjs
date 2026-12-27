@@ -244,7 +244,14 @@ async function wholePath() {
 /** The recording ends at the limit, with a warning before and a message after it. */
 async function limit() {
   const page = await open(own(21));
+  await page.front();
   await page.record();
+  const height = () => page.evaluate(`document.querySelector("#wave").style.transform`);
+  await page.until(`document.querySelector("#wave").style.transform.startsWith("scaleY(")`); // also on a modest computer, where it rests before
+  if (!(await page.evaluate(`document.querySelector("#motion").ariaLabel === ${JSON.stringify(EN.resume_animation)}`))) await page.click("motion");
+  else { await page.click("motion"); await page.click("motion"); }
+  await new Promise((done) => setTimeout(done, 300));
+  assert.equal(await height(), "", "the wave moves although it was stopped");
   await page.status(EN.seconds_left.replace("{seconds}", 10), 15_000);
   assert.match(await page.evaluate(`document.querySelector(".timer").textContent`), /^00:1\d\s+\/ 00:21$/);
   await page.state("ready", 20_000);

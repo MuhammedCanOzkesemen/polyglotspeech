@@ -1,6 +1,7 @@
 // The wave behind the title. It is painted once per size and theme. After that the browser only scales the
 // finished picture, which costs a phone almost nothing. It stands still while the page scrolls, while it is not
-// visible, for people who prefer less motion, and on modest devices until somebody starts it.
+// visible, for people who prefer less motion, and on modest devices until somebody starts it. While recording it
+// also follows the voice on modest devices, up to ten times in a second: it shows that the microphone works.
 const PERIOD_MS = 10_000; // of one breath; 15% faster than the 11.5 s of the first design
 const COLOURS = ["#1b43f000", "#215eff", "#0cacff", "#74eeff", "#3663ff", "#a778ff", "#804eff", "#196aff", "#0169fc00"];
 const SETTLE_MS = 190; // without a scroll event before the wave moves again
@@ -14,9 +15,12 @@ export function createWave(canvas, { recording, light, settled }) {
   const pen = canvas.getContext("2d");
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let paused = lessMotion.matches || modest;
+  let stopped = false; // by the person, with the button
   let width = 0, height = 0, paintedLight;
   let scrolling = false, visible = true, settling, resizing, breath;
   let scale = 1, lastLevel = 0;
+
+  const isStill = () => paused && (stopped || lessMotion.matches);
 
   function curve(x, line, layer) {
     const v = x * 2 * PI, edge = sin(PI * x) ** 1.2;
@@ -74,7 +78,7 @@ export function createWave(canvas, { recording, light, settled }) {
     if (recording()) breath.cancel();
     else if (scrolling || !visible || document.hidden || paused) breath.pause();
     else if (breath.playState !== "running") breath.play();
-    if (!recording() || paused) {
+    if (!recording() || isStill()) {
       canvas.style.transform = "";
       scale = 0.3; // where the next recording begins
     }
@@ -82,7 +86,7 @@ export function createWave(canvas, { recording, light, settled }) {
 
   /** While recording, the height follows the voice: `level` from 0 to 1. */
   function follow(level) {
-    if (scrolling || !visible || paused || document.hidden || !recording()) return;
+    if (scrolling || !visible || isStill() || document.hidden || !recording()) return;
     const now = performance.now();
     if (now - lastLevel < (modest ? 100 : 60)) return;
     lastLevel = now;
@@ -106,7 +110,7 @@ export function createWave(canvas, { recording, light, settled }) {
   return {
     paint, sync, follow,
     get paused() { return paused; },
-    toggle() { paused = !paused; sync(); },
+    toggle() { paused = !paused; stopped = paused; sync(); },
     /** Calls `changed` when the person changes the wish for less motion in the system. */
     watch(changed) { lessMotion.addEventListener("change", () => { paused = lessMotion.matches || modest; sync(); changed(); }); },
   };
