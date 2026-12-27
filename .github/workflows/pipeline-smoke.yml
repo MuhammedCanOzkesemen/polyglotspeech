@@ -140,7 +140,7 @@ jobs:
           - { language: tr, option: "", expected: "müzedeki yapıları" }
           - { language: pl, option: "", expected: "nowoczesne galerie handlowe" }
           - { language: pl, option: "--sound-check en", expected: "nowoczesne galerie handlowe" }
-          - { language: en, option: "--sound-check", expected: "[a-z]+ [a-z]+ [a-z]+" }
+          - { language: en, option: "--sound-check", expected: "thousands of miles away" }
     steps:
       - uses: actions/checkout@v7
         with:

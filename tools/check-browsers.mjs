@@ -5,7 +5,7 @@
 // The browser is driven through its own WebDriver, so no package is needed. FOLDER holds a tone of 300 Hz as WAV, MP3
 // and M4A; PICTURES is a folder for screenshots. What Chrome shows is checked in check-app.mjs; this finds what other browsers do differently.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { ANSWER, readTexts, servePage } from "./page-server.mjs";
@@ -56,8 +56,10 @@ const CHOOSE = `const [name, content] = values, all = new DataTransfer();
 /** A picture of what is on the screen. A page that works but shows nothing makes a small file. */
 async function show(name, wait) {
   await run(`await new Promise((next) => setTimeout(next, values[0]));`, wait);
-  const image = Buffer.from(await ask("GET", "/screenshot"), "base64");
-  writeFileSync(join(pictures, `${browser}-${name}.png`), image);
+  const file = join(pictures, `${browser}-${name}.png`);
+  if (browser === "iphone") execFileSync("xcrun", ["simctl", "io", "booted", "screenshot", file]); // the whole screen, as a person sees it
+  else writeFileSync(file, Buffer.from(await ask("GET", "/screenshot"), "base64"));
+  const image = readFileSync(file);
   console.log(`${name}: a picture of ${image.length} bytes`);
   if (image.length < 45_000) empty.push(name);
 }
@@ -74,7 +76,10 @@ try {
   for (let i = 0; ; i++) { // until the driver listens
     try { await fetch(`http://127.0.0.1:${PORT}/status`); break; } catch (error) { if (i > 100) throw error; await new Promise((done) => setTimeout(done, 100)); }
   }
-  const made = await ask("POST", "", { capabilities: { alwaysMatch: capabilities } });
+  let made;
+  for (let i = 1; !made; i++) { // the first Safari of a new simulator can need longer than the driver waits
+    try { made = await ask("POST", "", { capabilities: { alwaysMatch: capabilities } }); } catch (error) { console.log(`attempt ${i}: ${error.message}`); if (i === 4) throw error; }
+  }
   session = `/${made.sessionId}`;
   console.log(`${made.capabilities.browserName} ${made.capabilities.browserVersion}, ${made.capabilities.platformName}`);
   await ask("POST", "/timeouts", { script: 60_000 });

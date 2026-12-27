@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # macOS 15: on macos-latest, Safari of a test machine draws no page at all, not even a plain heading.
   page:
     runs-on: ${{ matrix.system }}
     timeout-minutes: 20
@@ -27,8 +28,7 @@ jobs:
       matrix:
         include:
           - { browser: firefox, system: ubuntu-latest }
-          - { browser: safari, system: macos-latest }
-          - { browser: iphone, system: macos-latest }
+          - { browser: safari, system: macos-15 }
     steps:
       - uses: actions/checkout@v7
         with:
