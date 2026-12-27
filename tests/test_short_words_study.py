@@ -43,7 +43,7 @@ def test_less_room_and_the_same_word(study: ModuleType) -> None:
     room = rng.normal(0, 0.01, 2 * rate).astype(np.float32)
     word = np.zeros_like(room)
     word[rate : rate + 8000] = 0.2 * np.sin(np.arange(8000) * 0.3)
-    clean = study.cleaner(room + word, [Piece(rate - 1000, rate + 9000)])
+    clean = study.cleaner(room + word, [Piece(rate - 1000, rate + 9000, 0.5)])
     assert clean.size == room.size
     assert np.std(clean[2000:12000]) < 0.5 * np.std(room)
     assert abs(np.std(clean[rate : rate + 8000]) / np.std(word[rate : rate + 8000]) - 1) < 0.1
