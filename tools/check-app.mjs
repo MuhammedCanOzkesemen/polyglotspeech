@@ -100,10 +100,12 @@ async function open(address) {
   };
   const size = (width, height) => command("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   const front = () => command("Page.bringToFront");
+  const lessMotion = (yes) => command("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: yes ? "reduce" : "no-preference" }] });
+  await lessMotion(false); // some test machines ask for it
   await state("ready");
   await pageLanguage("en");
   await answer(true);
-  return { front, evaluate, photo, until, state, status, click, speakIn, pageLanguage, look, answer, record, speak, choose, size };
+  return { front, lessMotion, evaluate, photo, until, state, status, click, speakIn, pageLanguage, look, answer, record, speak, choose, size };
 }
 
 async function takePictures(page) {
@@ -247,11 +249,15 @@ async function limit() {
   await page.front();
   await page.record();
   const height = () => page.evaluate(`document.querySelector("#wave").style.transform`);
+  const rests = async (why) => { await new Promise((done) => setTimeout(done, 300)); assert.equal(await height(), "", `the wave moves ${why}`); };
+  await page.lessMotion(true);
+  await rests("for somebody who prefers less motion");
+  await page.lessMotion(false);
+  console.log(`cores, hidden, button: ${await page.evaluate(`[navigator.hardwareConcurrency, document.hidden, document.querySelector("#motion").ariaLabel]`)}`);
   await page.until(`document.querySelector("#wave").style.transform.startsWith("scaleY(")`); // also on a modest computer, where it rests before
-  if (!(await page.evaluate(`document.querySelector("#motion").ariaLabel === ${JSON.stringify(EN.resume_animation)}`))) await page.click("motion");
-  else { await page.click("motion"); await page.click("motion"); }
-  await new Promise((done) => setTimeout(done, 300));
-  assert.equal(await height(), "", "the wave moves although it was stopped");
+  while ((await page.evaluate(`document.querySelector("#motion").ariaLabel`)) === EN.resume_animation) await page.click("motion");
+  await page.click("motion");
+  await rests("although it was stopped");
   await page.status(EN.seconds_left.replace("{seconds}", 10), 15_000);
   assert.match(await page.evaluate(`document.querySelector(".timer").textContent`), /^00:1\d\s+\/ 00:21$/);
   await page.state("ready", 20_000);
