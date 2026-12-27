@@ -475,6 +475,10 @@ $("theme").onclick = () => {
 };
 $("motion").onclick = () => { wave.toggle(); showMotion(); };
 wave.watch(showMotion);
+let width = innerWidth;
+addEventListener("resize", () => { // a phone was turned. Its address bar only changes the height, while somebody scrolls
+  if (innerWidth !== width) { width = innerWidth; fit(); }
+}, { passive: true });
 
 // A phone takes the microphone away from a page in the background. On a computer, people read from another window.
 document.addEventListener("visibilitychange", () => { if (document.hidden && matchMedia("(pointer: coarse)").matches) stop(); });

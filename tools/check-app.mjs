@@ -291,6 +291,9 @@ async function files() {
   await page.state("ready", 15_000);
   const sample = await page.look();
   assert.ok(await page.evaluate(`document.querySelector("#text").scrollHeight <= document.querySelector("#text").clientHeight`), "the text is cut off");
+  await page.size(320, 700);
+  await page.evaluate(`dispatchEvent(new Event("resize"))`); // Chrome keeps it back while another page is in front
+  await page.until(`document.querySelector("#text").scrollHeight <= document.querySelector("#text").clientHeight`); // a phone is turned
   assert.match(sample.text, /^Jutro o dziewiątej .* prezentację\.$/);
   assert.deepEqual([sample.model, sample.player, sent(58).length], [`Polish  ·  ${EN.example}`, false, 3]);
 }
