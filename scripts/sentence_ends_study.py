@@ -37,10 +37,7 @@ def recordings() -> dict[str, Audio]:
     address = f"{SOURCE}&prop=imageinfo&iiprop=url&pageids={'|'.join(PAGES.values())}"
     pages = json.loads(ask(address))["query"]["pages"]
     found = {str(page["pageid"]): page["imageinfo"][0]["url"] for page in pages}
-    return {
-        name: spoken_part(read_recording(ask(found[page])))
-        for name, page in PAGES.items()
-    }
+    return {name: spoken_part(read_recording(ask(found[page]))) for name, page in PAGES.items()}
 
 
 def main() -> int:

@@ -102,7 +102,7 @@ Because one person carried the last result, the gain must also stay above zero w
 **The second look fails.** [Run](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/runs/52189618408): 12 answers won, 4 lost of 366, which is 2.2 points and not 3. No remedy reaches the confirmation, so there was none, and
 the 137 words of the other 25 people were not transcribed.
 
-**Why nothing is written.** All 27 empty answers are the same: a space, then the end, with a confidence of 0.65 to 0.95. The model does not fail there, it decides that there is no word. This is the behaviour that also keeps
+**Why nothing is written.** All 27 empty answers are the same: a space, then the end, with a confidence between 0.37 and 0.95 (median 0.74). The model decides that there is no word. This is the behaviour that also keeps
 coughs and empty rooms without text, so forcing a text would work against the limits for silence and sounds.
 
 **The tongue twister** ([run](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/runs/52181776498)): the first and the last word are right in every complete recording, also at 15 dB over the room. They change only after a cut:
