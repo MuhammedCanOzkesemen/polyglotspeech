@@ -36,7 +36,9 @@ jobs:
 
       - name: Install an encoder on Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /dev/null
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg pulseaudio > /dev/null
+          pulseaudio --start --load="module-null-sink"  # without a sound card, Firefox plays and hears nothing
 
       - name: Install an encoder on macOS
         if: runner.os == 'macOS'
@@ -50,7 +52,7 @@ jobs:
       - name: Use the page
         run: |
           mkdir report
-          node tools/check-browsers.mjs ${{ matrix.browser }} files report/${{ matrix.browser }}.png
+          node tools/check-browsers.mjs ${{ matrix.browser }} files report
 
       - uses: actions/upload-artifact@v7
         if: always()

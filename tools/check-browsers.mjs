@@ -1,16 +1,17 @@
 // Uses the page in Safari, Safari on a simulated iPhone, or Firefox, with prepared answers instead of a model.
 //
-//   node tools/check-browsers.mjs safari|iphone|firefox FOLDER PICTURE.png
+//   node tools/check-browsers.mjs safari|iphone|firefox FOLDER PICTURES
 //
 // The browser is driven through its own WebDriver, so no package is needed. FOLDER holds a tone of 300 Hz as WAV, MP3
-// and M4A. What Chrome shows is checked in check-app.mjs; this finds what other browsers do differently.
+// and M4A; PICTURES is a folder for screenshots. What Chrome shows is checked in check-app.mjs; this finds what other browsers do differently.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { ANSWER, readTexts, servePage } from "./page-server.mjs";
 
-const [browser, folder, picture] = process.argv.slice(2);
+const [browser, folder, pictures] = process.argv.slice(2);
+const empty = []; // pictures without the page
 const PORT = 4567;
 const DRIVERS = {
   safari: ["safaridriver", ["-p", PORT], { browserName: "Safari" }],
@@ -52,6 +53,15 @@ const CHOOSE = `const [name, content] = values, all = new DataTransfer();
   $("file").files = all.files; $("file").dispatchEvent(new Event("change", { bubbles: true }));
   await new Promise((next) => setTimeout(next, 100)); await state("ready"); await until(() => $("audio").duration > 0 || values[2], "player");`;
 
+/** A picture of what is on the screen. A page that works but shows nothing makes a small file. */
+async function show(name, wait) {
+  await run(`await new Promise((next) => setTimeout(next, values[0]));`, wait);
+  const image = Buffer.from(await ask("GET", "/screenshot"), "base64");
+  writeFileSync(join(pictures, `${browser}-${name}.png`), image);
+  console.log(`${name}: a picture of ${image.length} bytes`);
+  if (image.length < 45_000) empty.push(name);
+}
+
 /** How much of the sound is the tone of 300 Hz, from 0 to 1. */
 function toneShare(wav) {
   const rate = wav.readUInt32LE(24), values = new Int16Array(wav.buffer.slice(wav.byteOffset + 44, wav.byteOffset + 44 + 2 * rate)); // a second
@@ -69,7 +79,9 @@ try {
   console.log(`${made.capabilities.browserName} ${made.capabilities.browserVersion}, ${made.capabilities.platformName}`);
   await ask("POST", "/timeouts", { script: 60_000 });
   await ask("POST", "/url", { url: address(59) });
-  await run(`await state("ready"); window.asked = 0; window.confirm = () => { window.asked++; return true; };
+  await run(`await state("ready");`);
+  await show("start", 1000);
+  await run(`window.asked = 0; window.confirm = () => { window.asked++; return true; };
     $("page-language").value = "en"; $("page-language").onchange({ target: $("page-language") });`);
 
   for (const name of files) {
@@ -81,6 +93,7 @@ try {
     if (extname(name) !== ".wav") assert.equal(rate, 16_000);
     assert.ok(Math.abs(seconds - 2) < 0.2 && toneShare(body) > 0.9, name);
   }
+  await show("text", 1000);
   const broken = await run(`${CHOOSE} ${LOOK}`, "broken.m4a", Buffer.from("0000ftypM4A nothing").toString("base64"), true);
   assert.equal(broken.status, EN.unreadable);
   assert.equal(await run(`return window.asked;`), 1);
@@ -103,8 +116,10 @@ try {
     return [innerWidth, Math.max(...found), getComputedStyle(document.body).backgroundColor];`);
   assert.ok(wide <= width, `the page needs ${wide} of ${width} pixels`);
   assert.equal(policy, "rgb(9, 12, 21)", "the style is missing");
-  await run(`document.querySelectorAll("details").forEach((item) => { item.open = false; }); scrollTo(0, 0); await new Promise((next) => setTimeout(next, 600));`);
-  writeFileSync(picture, Buffer.from(await ask("GET", "/screenshot"), "base64"));
+  await run(`document.querySelectorAll("details").forEach((item) => { item.open = false; }); scrollTo(0, 0);`);
+  await show("top", 1000);
+  await show("later", 4000);
+  assert.deepEqual(empty, []);
   console.log(`PASS at ${width} pixels`);
 } finally {
   if (session) await ask("DELETE", "").catch(() => {});
