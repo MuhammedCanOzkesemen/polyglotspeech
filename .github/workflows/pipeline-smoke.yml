@@ -140,7 +140,7 @@ jobs:
           - { language: tr, option: "", expected: "müzedeki yapıları" }
           - { language: pl, option: "", expected: "nowoczesne galerie handlowe" }
           - { language: pl, option: "--sound-check en", expected: "nowoczesne galerie handlowe" }
-          - { language: en, option: "--sound-check en", expected: "[a-z]+ [a-z]+ [a-z]+" }
+          - { language: en, option: "--sound-check", expected: "[a-z]+ [a-z]+ [a-z]+" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -177,7 +177,8 @@ jobs:
       - name: Speak to the real product
         run: |
           bash scripts/trial.sh ${{ matrix.option }} ${{ matrix.language }} > server.log 2>&1 & # as in a codespace
-          timeout 600 sh -c "until grep -q '^Ready: http' server.log; do sleep 2; done" || { cat server.log; exit 1; }
+          server=$!
+          timeout 600 sh -c "until grep -q '^Ready: http' server.log; do kill -0 $server && sleep 2 || exit 1; done" || { cat server.log; exit 1; }
           mkdir report
           node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
             http://localhost:8000/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png --files files
