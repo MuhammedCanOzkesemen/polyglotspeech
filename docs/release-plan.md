@@ -50,13 +50,13 @@ Useful, and free: protect `main` in the settings of GitHub, so that nothing gets
 | #41 names and dates on the page | **below the limit** | stays open as an experiment, until a model meets the limit. Its commits are in the history of #38, where its code is removed. A new version therefore needs a new branch |
 | #39 short commands | finished | none |
 | #28, #32 plans | finished | none |
-| #31, #36, #43, #44 fine-tuning | the GPU trial of Nano is waiting | after the decision about the training |
+| #31, #36, #43, #44 fine-tuning | finished. The training of Nano missed three of eight criteria, and the owner ended it on 27 December 2026 (#44) | none; kept as results, no part of the product |
 | #30 C++ ring buffer | works, no measured gain | stays an experiment |
 | #25, #26 Turkish hybrid | optional | conflicts in nine files. Turkish has the lowest priority |
 
 ## 5. Not needed for 0.1, but to be said openly
 
-- **All published numbers come from validation data**, which also chose the models. The final test is opened once, best after the decision about Nano: then it measures the system that stays.
+- **All published numbers come from validation data**, which also chose the models. The decision about Nano is made: the 2B model stays. The final test is opened once, for this system, and needs its own approval.
 - One user at one computer: no login and no encryption, on purpose ([operation](deployment.md)).
 - 16 GB of memory. Without a GPU a Polish sentence takes seconds.
 - Tested in Chrome only, not in Firefox, Safari or on phones.
