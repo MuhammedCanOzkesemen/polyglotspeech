@@ -82,6 +82,8 @@ So the miss of number 1 comes from the way of counting, by the best estimate. **
 
 The rule says: *number 1 fails: stop, and publish the negative result.*
 
+**Decided by the owner on 27 December 2026:** the training of Nano ends here. The results are kept, the 2B model stays the reference, and the work goes on with version 0.1.0.
+
 1. **Stop. No second run, and Nano does not go into the product.** The 2B model remains the reference for Polish. It still makes 24% fewer mistakes than the trained Nano, by either way of counting.
 2. **Do not loosen the criteria.** The adapter stays in the private output of Kaggle as evidence.
 3. **First the product:** the trial with a real microphone and version 0.1 with the 2B model.
