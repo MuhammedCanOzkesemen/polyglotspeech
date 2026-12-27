@@ -66,13 +66,15 @@ The 3 points are the price of a wave that shows the voice on these devices.
 | Chrome | prepared answers: whole path, limit, files, microphones, busy and slow servers, three languages (`tools/check-app.mjs`) | passed |
 | Firefox 162 | prepared answers, microphone and files (`tools/check-browsers.mjs`) | passed |
 | Safari 27.2 on a Mac | prepared answers, files (`tools/check-browsers.mjs`) | passed |
+| Safari on a simulated iPhone 16 Pro, iOS 26.2 | the same | passed |
 
 One recording for each language shows that the parts work together. It says nothing about accuracy, which is measured in [robustness-result.md](robustness-result.md).
 
 Not tested, and to be said openly:
 
-- **No real phone.** Phones were only simulated in Chrome.
+- **No real phone.** The iPhone was a simulator, and Android was only simulated in Chrome.
 - **No voice in Safari.** Its driver has no microphone.
-- **The wave in Safari was not seen by a test of the whole page.** The test machine has no graphics card, and its Safari does not show even a plain rectangle that a page draws with one.
+- **The wave in Safari on a Mac, as it is painted for users.** The test machine does not show anything that a page paints with the graphics card, not even a plain rectangle.
+  Painted by the processor instead, the wave was right there, and on the simulated iPhone it was right without any change.
 - **Nobody who speaks Polish has read the Polish texts.**
 - A phone cannot use the microphone at all over plain HTTP: browsers allow it only on the computer itself or with HTTPS, and the server has no HTTPS on purpose.

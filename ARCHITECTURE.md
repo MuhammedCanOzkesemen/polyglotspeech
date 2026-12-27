@@ -131,7 +131,7 @@ Recordings of our own voices are never uploaded and never committed. Datasets wi
 - Wrong single words are not detected.
 - All Polish sentences measured so far are read aloud. Spontaneous Polish is not measured.
 - One request at a time is transcribed, so waiting times grow with the number of users.
-- The page was tested in Chrome with real models, and in Safari and Firefox with prepared answers; not on real phones, and not with a voice in Safari ([page](docs/web-studio.md)).
+- The page was tested in Chrome with real models, and in Firefox, in Safari and on a simulated iPhone with prepared answers; not on a real phone, and not with a voice in Safari ([page](docs/web-studio.md)).
 - Without a GPU, Cohere needs up to 13.5 GB of memory.
 
 ## 9. Not built yet
