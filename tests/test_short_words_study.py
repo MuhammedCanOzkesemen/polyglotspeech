@@ -47,3 +47,21 @@ def test_less_room_and_the_same_word(study: ModuleType) -> None:
     assert clean.size == room.size
     assert np.std(clean[2000:12000]) < 0.5 * np.std(room)
     assert abs(np.std(clean[rate : rate + 8000]) / np.std(word[rate : rate + 8000]) - 1) < 0.1
+
+
+def test_the_second_look_counts_people(study: ModuleType) -> None:
+    def row(speaker: str, first: str, sure: float, second: str) -> dict[str, object]:
+        texts = {
+            "product": {"text": first, "sure": sure},
+            "silence around": {"text": second, "sure": 0.8},
+        }
+        return {"speaker": speaker, "word": "kot", "conditions": {"voice -40": texts}}
+
+    rows = [
+        row("a", "kod", 0.5, "kot"),
+        row("a", "kod", 0.6, "kot"),
+        row("b", "kod", 0.95, "kot"),  # sure enough, so it is not read again
+        row("b", "kot", 0.7, "kod"),
+    ]
+    found = study.second_look_counts(rows, ("voice -40",))
+    assert found == {"won": 2, "lost": 1, "points": 25.0, "net_without_the_best_speaker": -1}

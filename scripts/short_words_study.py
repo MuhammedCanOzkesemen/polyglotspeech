@@ -42,6 +42,8 @@ CONDITIONS = {
     "voice -48": (-48.0, -60.0),
     "voice -54": (-54.0, -60.0),
 }
+DECIDING = ("volume -30", "volume -42", "voice -40")
+UNSURE = 0.9  # the page marks texts below it
 DIGITS = {"0": "zero", "1": "jeden", "5": "pięć", "10": "dziesięć"}  # no mistakes in the trial
 Row = dict[str, Any]
 Audio = Any
@@ -314,13 +316,43 @@ def second_look(entries: list[Row], folder: Path, output: Path) -> None:
     print(len(rows), "words")
 
 
+def surer(found: Row) -> str:
+    """Section 7: an unsure text is read again, and the surer one stays."""
+    first, second = found["product"], found["silence around"]
+    chosen = second if first["sure"] < UNSURE and second["sure"] > first["sure"] else first
+    return str(chosen["text"])
+
+
+def second_look_counts(rows: list[Row], conditions: tuple[str, ...] = DECIDING) -> Row:
+    change: dict[str, int] = defaultdict(int)
+    won = lost = 0
+    for row in rows:
+        for name in conditions:
+            if found := row["conditions"].get(name):
+                before = found["product"]["text"] == plain(row["word"])
+                after = surer(found) == plain(row["word"])
+                won += after and not before
+                lost += before and not after
+                change[row["speaker"]] += after - before
+    return {
+        "won": won,
+        "lost": lost,
+        "points": round(100 * (won - lost) / (len(rows) * len(conditions)), 1),
+        "net_without_the_best_speaker": won - lost - max(change.values(), default=0),
+    }
+
+
 def report(folder: Path, output: Path) -> None:
-    rows = [
+    everything = [
         json.loads(line)
         for path in sorted(folder.rglob("*.jsonl"))
         for line in path.read_text("utf-8").splitlines()
     ]
+    rows = [row for row in everything if "studio" in row]
     result: Row = {}
+    if again := [row for row in everything if "studio" not in row]:
+        result["second look"] = second_look_counts(again)
+        print("SECOND LOOK", result["second look"])
     for group in sorted({row["group"] for row in rows}):
         ours = [row for row in rows if row["group"] == group]
         summary: Row = {

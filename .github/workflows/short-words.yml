@@ -1,14 +1,9 @@
 # Why Polish words disappear at a normal loudness (docs/short-words.md). Public recordings and no training.
 name: Short words
 
+# The runs of 27 December 2026 are linked in the document.
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/short-words]
-    paths:
-      - "scripts/short_words_study.py"
-      - "scripts/short_words.tsv"
-      - ".github/workflows/short-words.yml"
 
 permissions:
   contents: read
@@ -20,7 +15,7 @@ concurrency:
 jobs:
   cause:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -54,13 +49,44 @@ jobs:
           cause ${{ matrix.part }} 10
 
       - name: Transcribe a tenth of the words
-        run: >-
-          uv run --no-sync python scripts/short_words_study.py second scripts/short_words.tsv words
-          ${{ matrix.part }} 10 rows/part-${{ matrix.part }}.jsonl
+        run: |
+          for task in cause second; do
+            uv run --no-sync python scripts/short_words_study.py "$task" scripts/short_words.tsv words \
+              ${{ matrix.part }} 10 "rows/$task-${{ matrix.part }}.jsonl"
+          done
 
       - uses: actions/upload-artifact@v7
         with:
-          name: second-${{ matrix.part }}
+          name: rows-${{ matrix.part }}
           path: rows
           retention-days: 7
 
+  report:
+    needs: cause
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: rows-*
+          path: rows
+
+      - name: Report
+        run: uv run --no-sync python scripts/short_words_study.py report rows report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: summary
+          path: report
