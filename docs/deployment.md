@@ -25,6 +25,11 @@ Turkish has its own model: `docker compose run --service-ports polyglotspeech --
 
 [CI](../.github/workflows/container.yml) builds it, speaks Polish to it in a real browser, and starts it again without a network.
 
+## Live text in Polish
+
+`polyglotspeech serve --route pl=cohere-transcribe-2 --live pl` shows text while somebody speaks. It is off by default, refuses to start without
+a GPU, and leaves the final text as it is: [live-text.md](live-text.md).
+
 ## A public address
 
 The product has **no login and no encryption**, on purpose: it is made for one computer. Before anybody else can reach it, a proxy in front of it has to provide:

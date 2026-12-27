@@ -15,7 +15,7 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock, get_ident
 from typing import Any, ClassVar
 from urllib.parse import parse_qs, urlsplit
 
@@ -24,8 +24,14 @@ from polyglotspeech.pipeline import (
     DEFAULT_LIMITS,
     AudioError,
     AudioLimits,
+    LiveText,
     SpeechPipeline,
     Transcription,
+)
+from polyglotspeech.pipeline.live import (
+    LIVE_EVERY_SECONDS,
+    LIVE_LANGUAGES,
+    LIVE_UNTIL_SECONDS,
 )
 
 # Texts under it are marked. Experiment C1 chose 0.89 to 0.95 per data set for clearly wrong texts.
@@ -73,6 +79,7 @@ class TranscriptionServer(ThreadingHTTPServer):
         limits: AudioLimits = DEFAULT_LIMITS,
         models: Mapping[Language, str] | None = None,
         hosts: Iterable[str] = (),
+        live_text: LiveText | None = None,
     ) -> None:
         """Prepare the server; ``serve_forever`` starts it.
 
@@ -83,6 +90,7 @@ class TranscriptionServer(ThreadingHTTPServer):
             limits: The largest recording.
             models: Names for the page, which tells how a text was made.
             hosts: Names under which the page may be opened, besides those of this computer.
+            live_text: Shows text while somebody speaks; needs a GPU. Without it, nobody sees any.
         """
         folder = resources.files("polyglotspeech.web")
         self.pages = {
@@ -94,6 +102,10 @@ class TranscriptionServer(ThreadingHTTPServer):
         self.limits = limits
         self.models = dict(models or {})
         self.hosts = LOCAL_HOSTS | {host.lower() for host in hosts}
+        self.live_text = live_text
+        self.live_languages = [x for x in LIVE_LANGUAGES if live_text and x in self.languages]
+        self.live_turn = Lock()
+        self.finals: set[int] = set()  # threads that work on a final text
         self.places = BoundedSemaphore(MAX_WAITING)
         self.connections = BoundedSemaphore(MAX_CONNECTIONS)
         super().__init__(address, _Handler)
@@ -152,6 +164,7 @@ class _Handler(BaseHTTPRequestHandler):
             settings = {
                 "languages": [language.value for language in self._languages],
                 "max_seconds": self.server.limits.max_seconds - SPARE_SECONDS,
+                "live": self._live_settings(),
             }
             self._send_json(HTTPStatus.OK, settings)
         elif path in self.server.pages:
@@ -163,7 +176,8 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._is_for_this_server():
             return
         address = urlsplit(self.path)
-        if address.path != "/api/transcribe":
+        is_live = address.path == "/api/live" and bool(self.server.live_languages)
+        if address.path != "/api/transcribe" and not is_live:
             self._fail(HTTPStatus.NOT_FOUND, "not_found", "There is no such page")
             return
         # Another website cannot send this type without asking first, and nobody answers it.
@@ -172,7 +186,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._fail(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "type", message)
             return
         code = parse_qs(address.query).get("language", [""])[0]
-        language = next((x for x in self._languages if x.value == code), None)
+        offered = self.server.live_languages if is_live else self._languages
+        language = next((x for x in offered if x.value == code), None)
         if language is None:
             self._fail(HTTPStatus.BAD_REQUEST, "language", "This language is not available")
             return
@@ -185,17 +200,59 @@ class _Handler(BaseHTTPRequestHandler):
             message = "The recording is too large"
             self._fail(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "too_large", message)
             return
-        if not self.server.places.acquire(blocking=False):
-            # A browser that is still sending would not read the answer.
-            for _ in self._body(int(length)):
-                pass
-            message = "The server is busy. Please try again."
-            self._fail(HTTPStatus.SERVICE_UNAVAILABLE, "busy", message)
+        if is_live:
+            self._show_live_text(int(length), language)
             return
+        if not self.server.places.acquire(blocking=False):
+            self._refuse_as_busy(int(length))
+            return
+        self.server.finals.add(get_ident())
         try:
             self._transcribe(b"".join(self._body(int(length))), language)
         finally:
+            self.server.finals.discard(get_ident())
             self.server.places.release()
+
+    def _show_live_text(self, length: int, language: Language) -> None:
+        """The text so far. It never waits: a final text and another live text go first."""
+        server = self.server
+        live_text = server.live_text
+        if live_text is None or server.finals or not server.live_turn.acquire(blocking=False):
+            self._refuse_as_busy(length)
+            return
+        try:
+            recording = b"".join(self._body(length))
+            if server.finals:  # one arrived in the meantime
+                self._refuse_as_busy(0)
+                return
+            text = live_text.read(recording, language)
+        except AudioError as error:
+            self._fail(HTTPStatus.BAD_REQUEST, "unusable", str(error))
+        except (ConnectionError, TimeoutError):
+            raise
+        except Exception as error:
+            self.log_error("live text failed: %s", type(error).__name__)
+            self._fail(HTTPStatus.INTERNAL_SERVER_ERROR, "failed", "There is no live text")
+        else:
+            self._send_json(HTTPStatus.OK, {"text": text})
+        finally:
+            server.live_turn.release()
+
+    def _live_settings(self) -> dict[str, Any] | None:
+        if not self.server.live_languages:
+            return None
+        return {
+            "languages": [language.value for language in self.server.live_languages],
+            "every_seconds": LIVE_EVERY_SECONDS,
+            "until_seconds": LIVE_UNTIL_SECONDS,
+        }
+
+    def _refuse_as_busy(self, unread: int) -> None:
+        # A browser that is still sending would not read the answer.
+        for _ in self._body(unread):
+            pass
+        message = "The server is busy. Please try again."
+        self._fail(HTTPStatus.SERVICE_UNAVAILABLE, "busy", message)
 
     @property
     def _languages(self) -> tuple[Language, ...]:

@@ -22,6 +22,8 @@ on:
       - "src/polyglotspeech/web/**"
       - "tools/check-app.mjs"
       - "tools/chrome.mjs"
+      - "scripts/check_live.py"
+      - "scripts/smoke_live.py"
       - "scripts/smoke_pipeline.py"
       - "scripts/smoke_robustness.py"
       - ".github/workflows/pipeline-smoke.yml"
@@ -177,6 +179,42 @@ jobs:
         with:
           name: product-${{ matrix.language }}${{ matrix.option }}
           path: report
+
+  # Live text needs a GPU, which CI does not have. This tests the way with the real model; the times mean nothing.
+  live-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Prepare public recordings
+        run: uv run --no-sync python scripts/smoke_microphone.py session pl
+
+      - name: Without a GPU the option is refused
+        run: |
+          if uv run --no-sync python -m polyglotspeech serve --route pl=cohere-transcribe-2 --live pl 2> refused.log; then exit 1; fi
+          grep "needs a GPU" refused.log
+
+      - name: Speak and see the text while speaking
+        run: |
+          uv run --no-sync python scripts/smoke_live.py > server.log 2>&1 &
+          timeout 600 sh -c "until grep -q '^Ready: http' server.log; do sleep 2; done" || { cat server.log; exit 1; }
+          node tools/check-app.mjs "$(command -v google-chrome)" session/pl-sentence-01.headset.wav \
+            http://localhost:8000/ pl "nowoczesne galerie handlowe"
+          uv run --no-sync python scripts/check_live.py live.json 2
+          jq -e ".recordings == 2 and .failed_attempts == 0 and .different_final_texts == 0" live.json
+          if grep -q "galerie" server.log live.json; then echo "A file contains the text"; exit 1; fi
+          cat server.log
 
   # The public data of experiment C1 (8 GB) and its commands with real models.
   robustness:

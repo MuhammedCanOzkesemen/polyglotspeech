@@ -38,6 +38,8 @@ fieldset input:focus-visible + span { outline: 3px solid var(--accent); outline-
 #cancel, #again { grid-column: 1 / -1; justify-self: start; }
 #level { display: none; width: 100%; height: 3.5rem; margin-top: 1rem; color: var(--accent); }
 [data-state=recording] #level, [data-state=stopping] #level { display: block; }
+#live { margin-top: 1rem; padding-left: .9rem; border-left: 3px solid var(--accent); }
+#live-text { min-height: 3.5rem; font-size: 1.15rem; overflow-wrap: anywhere; }
 
 .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; }
 .soft { color: var(--soft); font-size: .92rem; }
