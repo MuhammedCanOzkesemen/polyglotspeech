@@ -67,7 +67,7 @@ a short answer. Whisper models stay available for comparison.
 | No fine-tuned model in use | the adapter of E1 | worse on audiobooks by 2.61 points ([analysis](docs/evaluation-results.md)) |
 | Server from the standard library | FastAPI | one page and two calls need no framework and no further dependency. To be revised for a public service |
 | Texts stay on the page, in memory | a history on the server | nobody loses a correction, and nothing has to be protected or deleted |
-| Page without a framework | React and a build | five small files, strict security headers, tested in a real browser |
+| Page without a framework | React and a build | eight small files, strict security headers, tested in real browsers |
 
 ## 5. Code
 
@@ -131,7 +131,7 @@ Recordings of our own voices are never uploaded and never committed. Datasets wi
 - Wrong single words are not detected.
 - All Polish sentences measured so far are read aloud. Spontaneous Polish is not measured.
 - One request at a time is transcribed, so waiting times grow with the number of users.
-- The page was tested in Chrome only.
+- The page was tested in Chrome with real models, and in Safari and Firefox with prepared answers; not on real phones, and not with a voice in Safari ([page](docs/web-studio.md)).
 - Without a GPU, Cohere needs up to 13.5 GB of memory.
 
 ## 9. Not built yet

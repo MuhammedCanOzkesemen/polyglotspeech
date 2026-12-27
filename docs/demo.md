@@ -13,9 +13,9 @@ For a person who has never seen it, on the presenter's own computer. No account 
 
 | | Do | What it shows |
 |---|---|---|
-| 1 | Polish: *Jutro o dziewiątej spotkamy się w biurze i omówimy nowy projekt.* | the text with capitals and punctuation; the clock and the level while speaking |
-| 2 | Open *How this text was made* | model, speech found, and the time of every stage: the engineering behind the text |
-| 3 | Correct a word, then record: *Zatrzymaj muzykę.* | the corrected text is kept under *Earlier texts* and can be opened again |
+| 1 | Polish: *Jutro o dziewiątej spotkamy się w biurze i omówimy nowy projekt.* | the text with capitals and punctuation; the clock and the wave that follows the voice |
+| 2 | Open *Recording details* | model, speech found, and the time of every stage: the engineering behind the text |
+| 3 | Correct a word, then record: *Zatrzymaj muzykę.* | the corrected text is kept in the list *Session* and can be opened again |
 | 4 | Press the button and say nothing for three seconds | **no invented text.** The detector decides before the model is asked |
 | 5 | Say only *Tak.* | a single word is written, with the note "Very short" |
 | 6 | English: *Please move the meeting with Anna to Thursday afternoon.* | the same model, another language, chosen by the user |

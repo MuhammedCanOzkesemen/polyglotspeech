@@ -1,6 +1,6 @@
 # The page: what was wrong, what is built, what is left
 
-Status: **steps 1 to 3 are built and tested on this branch**. Not merged: the trial with a Polish speaker uses the page before this change, and the owner decides afterwards.
+Status: **steps 1 to 3 are built and tested**. The page has a new design since 27 December 2026: [web-studio.md](web-studio.md) describes the present one, and this file the reasons. Not merged: the trial with a Polish speaker uses the page before this change, and the owner decides afterwards.
 
 ## 1. Problems of the page before, and the answer
 

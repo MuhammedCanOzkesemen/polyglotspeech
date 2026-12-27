@@ -1,6 +1,6 @@
 # PolyglotSpeech
 
-Speech recognition for **Polish, English and Turkish**: speak into a web page, get a checked text, correct it, copy or download it.
+Speech recognition for **Polish, English and Turkish**: speak into a web page or open a recording, get a checked text, correct it, copy or download it.
 The project measures before it decides. Every number here links to a stored run, and results that failed are reported too.
 
 > **Status:** version 0.1, work in progress. The page works and has been tried with a real microphone in English and Turkish; Polish follows
@@ -56,10 +56,10 @@ flowchart LR
 - **Short answers are kept.** "Tak" in a quiet room was often lost. The reason was found and repaired ([short answers](docs/short-answers.md)).
 - **Nothing is stored.** Sound and text stay in memory and never reach a log.
 - **Notes instead of a score.** A text that looks incomplete, repeated or uncertain gets a note. It is never changed.
-- **No text is lost on the page.** It is available in Polish, English and Turkish. Corrections survive a new recording, a busy server and a wrong button
-  ([page](docs/web-interface-plan.md)).
+- **No text is lost on the page.** It is available in Polish, English and Turkish. Corrections survive a new recording, a busy server and a wrong button.
+  It takes WAV, MP3 and M4A files as well, and works in Chrome, Safari and Firefox ([page](docs/web-studio.md)).
 
-<p align="center"><img src="docs/web/page.png" width="640" alt="The page with a transcribed Polish sentence, a player, and buttons to copy and download the text"></p>
+<p align="center"><img src="docs/web/page.png" width="640" alt="The page with a wave, a button to record, a button to open a file, and a transcribed Polish sentence"></p>
 
 Design, reasons and limits: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -143,7 +143,7 @@ libraries; see [AGENTS.md](AGENTS.md).
 |---|---|
 | Design | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | How results are judged | [evaluation-plan.md](docs/evaluation-plan.md), [robustness-plan.md](docs/robustness-plan.md) |
-| Page, demo, operation | [web-interface-plan.md](docs/web-interface-plan.md), [demo.md](docs/demo.md), [deployment.md](docs/deployment.md) |
+| Page, demo, operation | [web-studio.md](docs/web-studio.md), [demo.md](docs/demo.md), [deployment.md](docs/deployment.md) |
 | Security and privacy | [security-review.md](docs/security-review.md) |
 | Trials with people | [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
 | Fine-tuning | [training-plan.md](docs/training-plan.md), [e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) |
