@@ -246,22 +246,30 @@ async function wholePath() {
 /** The recording ends at the limit, with a warning before and a message after it. */
 async function limit() {
   const page = await open(own(21));
+  await page.record();
+  await page.status(EN.seconds_left.replace("{seconds}", 10), 15_000);
+  assert.match(await page.evaluate(`document.querySelector(".timer").textContent`), /^00:1\d\s+\/ 00:21$/);
+  await page.state("ready", 20_000);
+  assert.equal((await page.look()).status, EN.done_limit.replace("{seconds}", 21));
+}
+
+/** The wave follows the voice. Alone, after the other checks: it rests on purpose while another page is in front. */
+async function wave() {
+  const page = await open(own(21));
   await page.front();
+  await page.until(`!document.hidden`);
   await page.record();
   const height = () => page.evaluate(`document.querySelector("#wave").style.transform`);
   const rests = async (why) => { await new Promise((done) => setTimeout(done, 300)); assert.equal(await height(), "", `the wave moves ${why}`); };
   await page.lessMotion(true);
   await rests("for somebody who prefers less motion");
   await page.lessMotion(false);
-  console.log(`cores, hidden, button: ${await page.evaluate(`[navigator.hardwareConcurrency, document.hidden, document.querySelector("#motion").ariaLabel]`)}`);
   await page.until(`document.querySelector("#wave").style.transform.startsWith("scaleY(")`); // also on a modest computer, where it rests before
   while ((await page.evaluate(`document.querySelector("#motion").ariaLabel`)) === EN.resume_animation) await page.click("motion");
   await page.click("motion");
   await rests("although it was stopped");
-  await page.status(EN.seconds_left.replace("{seconds}", 10), 15_000);
-  assert.match(await page.evaluate(`document.querySelector(".timer").textContent`), /^00:1\d\s+\/ 00:21$/);
+  await page.click("record");
   await page.state("ready", 20_000);
-  assert.equal((await page.look()).status, EN.done_limit.replace("{seconds}", 21));
 }
 
 /** Files that can be used, and those that cannot. */
@@ -356,6 +364,7 @@ async function realProduct() {
 
 try {
   await (givenAddress ? realProduct() : Promise.all([wholePath(), limit(), files(), microphones(), servers()]));
+  if (!givenAddress) await wave();
   console.log("PASS");
 } finally {
   await chrome.close();

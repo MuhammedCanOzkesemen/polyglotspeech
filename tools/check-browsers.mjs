@@ -74,7 +74,7 @@ function toneShare(wav) {
 
 try {
   for (let i = 0; ; i++) { // until the driver listens
-    try { await fetch(`http://127.0.0.1:${PORT}/status`); break; } catch (error) { if (i > 100) throw error; await new Promise((done) => setTimeout(done, 100)); }
+    try { await fetch(`http://127.0.0.1:${PORT}/status`); break; } catch (error) { if (i > 120) throw error; await new Promise((done) => setTimeout(done, 500)); }
   }
   let made;
   for (let i = 1; !made; i++) { // the first Safari of a new simulator can need longer than the driver waits
