@@ -22,6 +22,7 @@ on:
       - "src/polyglotspeech/web/**"
       - "tools/check-app.mjs"
       - "tools/chrome.mjs"
+      - "tools/page-server.mjs"
       - "scripts/smoke_pipeline.py"
       - "scripts/smoke_robustness.py"
       - ".github/workflows/pipeline-smoke.yml"
@@ -139,6 +140,7 @@ jobs:
           - { language: tr, option: "", expected: "müzedeki yapıları" }
           - { language: pl, option: "", expected: "nowoczesne galerie handlowe" }
           - { language: pl, option: "--sound-check en", expected: "nowoczesne galerie handlowe" }
+          - { language: en, option: "--sound-check en", expected: "[a-z]+ [a-z]+ [a-z]+" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -160,6 +162,15 @@ jobs:
       - name: Prepare public recordings
         run: uv run --no-sync python scripts/smoke_microphone.py session ${{ matrix.language }}
 
+      # The same speech as a person would have it in a file.
+      - name: Prepare files
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /dev/null
+          mkdir files
+          cp session/${{ matrix.language }}-sentence-01.laptop.wav files/speech.wav
+          ffmpeg -loglevel error -i files/speech.wav -ar 44100 -b:a 128k files/speech.mp3
+          ffmpeg -loglevel error -i files/speech.wav -ar 48000 -b:a 96k files/speech.m4a
+
       - name: Use the page with prepared answers
         run: node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.headset.wav
 
@@ -169,7 +180,7 @@ jobs:
           timeout 600 sh -c "until grep -q '^Ready: http' server.log; do sleep 2; done" || { cat server.log; exit 1; }
           mkdir report
           node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
-            http://localhost:8000/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png
+            http://localhost:8000/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png --files files
           if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
           cat server.log
 
