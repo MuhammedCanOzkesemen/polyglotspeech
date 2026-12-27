@@ -5,6 +5,7 @@ people spoke on their own (Lingua Libre, CC BY-SA 4.0 or CC0), played into recor
 
     python scripts/short_words_study.py fetch MANIFEST FOLDER HALF PART PARTS
     python scripts/short_words_study.py cause MANIFEST FOLDER PART PARTS ROWS.jsonl
+    python scripts/short_words_study.py second MANIFEST FOLDER PART PARTS ROWS.jsonl
     python scripts/short_words_study.py report FOLDER SUMMARY.json
 """
 
@@ -256,6 +257,63 @@ def cause(entries: list[Row], folder: Path, output: Path) -> None:
     print(len(rows), "words")
 
 
+def second_look(entries: list[Row], folder: Path, output: Path) -> None:
+    """What the model writes when no word is left, and how sure it is with silence around."""
+    import torch
+
+    from polyglotspeech.asr.cohere import COHERE_MODELS, TRANSCRIPT_MODE
+    from polyglotspeech.asr.confidence import ConfidenceRecorder
+    from polyglotspeech.asr.engines import TRANSFORMERS
+    from polyglotspeech.cli import _load_transcriber
+    from polyglotspeech.data import load_acoustics
+    from polyglotspeech.pipeline import DETECTION_SETTINGS, DetectionMode, SileroDetector
+    from polyglotspeech.pipeline.audio import read_recording
+    from polyglotspeech.pipeline.speech import find_speech, is_short
+
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    detector, library = SileroDetector.load(settings), load_acoustics()
+    transcriber = _load_transcriber(
+        "cpu", None, COHERE_MODELS["cohere-transcribe-2"], None, TRANSFORMERS
+    )
+    model, processor = transcriber._model, transcriber._processor
+
+    def write(clip: Audio) -> Row:
+        inputs = processor.apply_transcription_request(
+            [clip], language="pl", transcript_mode=TRANSCRIPT_MODE
+        ).to("cpu", dtype=model.dtype)
+        recorder = ConfidenceRecorder(model.generation_config.eos_token_id)
+        with torch.inference_mode():
+            tokens = model.generate(
+                **inputs,
+                do_sample=False,
+                max_new_tokens=transcriber.decoding.max_new_tokens,
+                logits_processor=[recorder],
+            )
+        raw = processor.tokenizer.decode(tokens[0], skip_special_tokens=False)
+        text = processor.tokenizer.decode(tokens[0], skip_special_tokens=True)
+        return {"raw": raw, "text": plain(text), "sure": round(recorder.confidences()[0], 4)}
+
+    rows = []
+    for entry in entries:
+        word = spoken_part(read_recording((folder / f"{entry['sha1']}.wav").read_bytes()))
+        row: Row = {key: entry[key] for key in ("group", "speaker", "word")} | {"conditions": {}}
+        for name, (speech, quiet) in CONDITIONS.items():
+            audio = in_room(word, speech, quiet, int(entry["number"]), library)
+            pieces = find_speech(detector, audio)
+            if len(pieces) != 1 or not is_short(pieces, settings):
+                continue
+            clip = audio[pieces[0].start : pieces[0].end]
+            row["conditions"][name] = {
+                "product": write(clip),
+                "silence around": write(np.pad(clip, RATE // 2)),
+            }
+        rows.append(row)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    lines = (json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    output.write_text("".join(lines), encoding="utf-8")
+    print(len(rows), "words")
+
+
 def report(folder: Path, output: Path) -> None:
     rows = [
         json.loads(line)
@@ -302,10 +360,11 @@ def main() -> int:
         part, parts = int(rest[3]), int(rest[4])
         entries = [entry for entry in manifest(Path(rest[0])) if entry["half"] == rest[2]]
         fetch(entries[part::parts], Path(rest[1]))
-    elif task == "cause":
+    elif task in {"cause", "second"}:
         part, parts = int(rest[2]), int(rest[3])
         entries = [entry for entry in manifest(Path(rest[0])) if entry["half"] == "cause"]
-        cause(entries[part::parts], Path(rest[1]), Path(rest[4]))
+        study = cause if task == "cause" else second_look
+        study(entries[part::parts], Path(rest[1]), Path(rest[4]))
     else:
         report(Path(rest[0]), Path(rest[1]))
     return 0

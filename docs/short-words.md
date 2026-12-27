@@ -69,3 +69,29 @@ Both go through the whole pipeline: as they are, in a recorded room at two loudn
 - **Not recognised** is likely if complete recordings already have mistakes. The microphone does not matter then.
 
 The limit of the trial is "first and last word right in 4 of 4 sentences". How often ordinary sentences reach this is measured with 120 sentences of the FLEURS validation set. The limit does not change, whatever comes out.
+
+## 6. Result of the first run
+
+[Run](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/runs/52183960848) of 27 December 2026. Right answers of 122 words, with the pipeline of the product:
+
+| Speech over the room | 40 dB | 20 dB | 12 dB | 6 dB |
+|---|---:|---:|---:|---:|
+| Right | 82 | 76 | 62 | 52 |
+| Heard, but nothing written | 0 | 1 | 6 | 17 |
+
+| Volume, always 30 dB over the room | -20 | -30 | -42 | -55 dBFS |
+|---|---:|---:|---:|---:|
+| Right | 83 | 83 | 80 | 74 |
+| Heard, but nothing written | 0 | 0 | 1 | 2 |
+
+- **The room is the cause.** A voice closer to the noise of the room loses 16 points from 40 to 12 dB. Empty answers appear at 12 dB and below. In the trial, 7 of 40 words were empty and 21 right, which looks like this range.
+- **The volume matters only when it is very low.** By the rule it is a cause too (7 points), but all but 3 of these points are lost at -55 dBFS, where a 16-bit recording has few steps left for the sound.
+- **The detector is not the cause.** It missed 1 of 122 words and cut none.
+- **No remedy is worth a confirmation.** The best one, half a second of digital silence around the word, wins 31 and loses 16 of 366 answers: 4.1 points more, but more than a third is lost again, and one person has 12 of the 15.
+  Five beams change nothing (+0.3), less noise and another cut make it worse. Forbidding an empty answer changes nothing either: the model does not end at once, it writes something without a word.
+
+## 7. One more look, fixed before its run
+
+What does the model write when no word is left? And one last remedy, chosen after section 6 on the same recordings: **if the speech is short and the text is unsure (confidence below 0.9, the limit of the page), the word is read again
+with half a second of silence around it, and the surer text stays.** The rule of section 3 decides again, for *volume -30*, *volume -42* and *voice -40*: at least 3 points more, and fewer than a third lost.
+Because one person carried the last result, the gain must also stay above zero without the person who gains most. If this fails, there is no confirmation, and the other half of the words stays unheard for a later idea.

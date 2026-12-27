@@ -55,41 +55,12 @@ jobs:
 
       - name: Transcribe a tenth of the words
         run: >-
-          uv run --no-sync python scripts/short_words_study.py cause scripts/short_words.tsv words
+          uv run --no-sync python scripts/short_words_study.py second scripts/short_words.tsv words
           ${{ matrix.part }} 10 rows/part-${{ matrix.part }}.jsonl
 
       - uses: actions/upload-artifact@v7
         with:
-          name: cause-${{ matrix.part }}
+          name: second-${{ matrix.part }}
           path: rows
           retention-days: 7
 
-  report:
-    needs: cause
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - uses: astral-sh/setup-uv@v7
-        with:
-          python-version: "3.12"
-          enable-cache: true
-
-      - name: Install locked dependencies
-        run: uv sync --locked --no-dev
-
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: cause-*
-          path: rows
-
-      - name: Report
-        run: uv run --no-sync python scripts/short_words_study.py report rows report/summary.json
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: summary
-          path: report
