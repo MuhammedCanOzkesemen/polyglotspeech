@@ -66,7 +66,7 @@ The 3 points are the price of a wave that shows the voice on these devices.
 | Chrome | prepared answers: whole path, limit, files, microphones, busy and slow servers, three languages (`tools/check-app.mjs`) | passed |
 | Firefox 162 | prepared answers, microphone and files (`tools/check-browsers.mjs`) | passed |
 | Safari 27.2 on a Mac | prepared answers, files (`tools/check-browsers.mjs`) | passed |
-| Safari on a simulated iPhone 16 Pro, iOS 26.2 | the same | passed |
+| Safari on a simulated iPhone 16 Pro, iOS 26.2 | the same, **once by hand** on 27 December 2026 | passed. Not repeated on every change: in the other tries its Safari did not start, so the page was never opened |
 
 One recording for each language shows that the parts work together. It says nothing about accuracy, which is measured in [robustness-result.md](robustness-result.md).
 

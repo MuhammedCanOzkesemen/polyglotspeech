@@ -1,4 +1,4 @@
-# The page in the browsers of iPhones, Macs and Firefox, with prepared answers. Chrome with real models: pipeline-smoke.yml.
+# The page in Safari on a Mac and in Firefox, with prepared answers. Chrome with real models: pipeline-smoke.yml.
 name: Browsers
 
 on:
@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # No simulated iPhone: it passed once, but mostly its Safari does not start on these machines (docs/web-studio.md).
   # macOS 15: on macos-latest, Safari of a test machine draws no page at all, not even a plain heading.
   page:
     runs-on: ${{ matrix.system }}
@@ -29,7 +30,6 @@ jobs:
         include:
           - { browser: firefox, system: ubuntu-latest }
           - { browser: safari, system: macos-15 }
-          - { browser: iphone, system: macos-15 }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,14 +44,6 @@ jobs:
       - name: Install an encoder on macOS
         if: runner.os == 'macOS'
         run: brew install --quiet ffmpeg && sudo safaridriver --enable
-
-      - name: Start a simulated iPhone
-        if: matrix.browser == 'iphone'
-        run: |
-          device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]*' | sed 's/ *$//')
-          xcrun simctl boot "$device"
-          xcrun simctl bootstatus "$device" > /dev/null  # two minutes the first time
-          sleep 20
 
       - name: Make a tone in every format
         run: |
