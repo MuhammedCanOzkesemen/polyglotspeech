@@ -36,5 +36,5 @@ The product is released only if all five are met. If one is missed, the result i
 - The laptop is used with the sound effects of Windows as they are for its owner. Their state is written down.
 - Only counts leave the form. Neither sound nor text of a speaker is stored.
 
-**What ten sentences can show:** about 90 words for each combination, so one wrong word is about 1.1 points. A system that gets 5% of the words wrong passes one combination almost always, one with 8% in about four of five
+**What ten sentences can show:** 87 words in Polish, 101 in English and 75 in Turkish for each device, so one wrong word is 1.0 to 1.3 points. A system that gets 5% of the words wrong passes one combination almost always, one with 8% in about four of five
 cases, if mistakes were independent. K2 finds a clearly broken combination. It is no precise measurement; that is K1.

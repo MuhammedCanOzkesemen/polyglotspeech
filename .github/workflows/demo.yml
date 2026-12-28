@@ -69,7 +69,7 @@ jobs:
           mkdir report files
           cp session/${{ matrix.language }}-sentence-01.laptop.wav files/speech.wav
           node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
-            http://localhost:7860/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png --files files || { cat server.log; exit 1; }
+            http://localhost:7860/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png || { cat server.log; exit 1; }
           node tools/check-demo.mjs "$(command -v google-chrome)" http://localhost:7860/ files/speech.wav ${{ matrix.language }} || { cat server.log; exit 1; }
           cat server.log
           if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
