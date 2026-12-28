@@ -75,6 +75,13 @@ jobs:
           if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
           if find / -name "*.wav" -newer "$RUNNER_TEMP/demo/requirements.txt" -not -path "$PWD/*" -not -path "/proc/*" 2>/dev/null | grep .; then echo "A recording was stored"; exit 1; fi
 
+      # The packages are the same in every job, so one is enough. ci.yml checks those of the product.
+      - name: Known vulnerabilities
+        if: ${{ !cancelled() && matrix.language == 'tr' }}
+        run: |
+          "$RUNNER_TEMP/venv/bin/pip" freeze | grep -v "^polyglotspeech" | sed -E 's/^(torch==[0-9.]+)\+cpu/\1/' > demo-audit.txt
+          uv run pip-audit --strict --disable-pip --no-deps --requirement demo-audit.txt
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: demo-${{ matrix.language }}

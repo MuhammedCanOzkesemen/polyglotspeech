@@ -1,6 +1,6 @@
 # Review of security, privacy and errors
 
-25 December 2026, of the server and the page. Read in the code; every repair has a test. It is a review by the developer and not a penetration test.
+25 December 2026, of the server and the page; 28 December 2026, of the public demo and the workflows. Read in the code. It is a review by the developer and not a penetration test.
 
 ## Repaired
 
@@ -17,6 +17,19 @@
 
 Added: `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`; a warning when the server listens on more than this computer.
 
+## The public demo and the workflows
+
+| Found | Consequence | Now |
+|---|---|---|
+| Gradio keeps every run in the browser of the visitor | recordings and texts would stay on a shared computer | switched off; a check looks into the browser after a transcription |
+| Gradio opens addresses for uploads, files and statistics | foreign files on the disk of the demo | only the seven addresses of a transcription are open, everything else is 404 |
+| A question to Gradio has no useful limit of size | memory runs out | refused by its length before it is read |
+| ZeroGPU prints errors of the program | an error could contain what was said | the program catches them and prints only their type |
+| The actions in the workflows were named by version | whoever takes over an action could change what runs here | pinned to a commit |
+| Finished studies ran again on changes | more code from others than needed | started only by hand |
+
+CodeQL reads the Python, the JavaScript and the workflows on every pull request. Its first run on 28 December 2026 had no finding.
+
 ## Checked, nothing to do
 
 - The recording: size and signature before decoding, at most 60 s are decoded, damaged and compressed files are refused.
@@ -29,6 +42,9 @@ Added: `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`; a warnin
 
 | | |
 |---|---|
+| Anybody can use the public demo | wanted. Hugging Face provides the encryption and counts the GPU time of each visitor; there is no other limit |
+| The demo runs on PyTorch 2.13, the product on 2.16 | ZeroGPU offers nothing newer. Its packages are checked for known vulnerabilities when it is built |
+| Settings of the repository | only the owner can change them ([list](release-plan.md#4-settings-of-the-repository)) |
 | Login, encryption, limit for each user | belongs in front of the server and only matters for a public address ([deployment](deployment.md)) |
 | A model that hangs keeps its place | not seen so far; a time limit would need a separate process |
 | Memory can hold a recording for a while after the answer | Python frees it, but does not overwrite it |

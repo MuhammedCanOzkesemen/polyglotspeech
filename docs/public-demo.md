@@ -36,9 +36,9 @@ Two things differ, and are said openly:
 
 Owner, about 15 minutes, after the approval:
 
-1. `bash scripts/build_demo.sh FOLDER COMMIT` collects ten files. The job *Public demo* does the same.
+1. `bash scripts/build_demo.sh FOLDER COMMIT` collects nine files. The job *Public demo* does the same.
 2. On Hugging Face: *New Space*, name `polyglotspeech`, SDK *Gradio*, hardware *ZeroGPU*, **private** first.
-3. *Files → Upload files*: the ten files. The first start installs packages and downloads 7.4 GB.
+3. *Files → Upload files*: the nine files. The first start installs packages and downloads 7.4 GB.
 4. Try each language with one sentence. Then make it public.
 
 To take it offline: *Settings → Pause*, or set it to private.
