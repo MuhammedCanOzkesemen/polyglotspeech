@@ -4,12 +4,6 @@ name: Reference comparison
 
 on:
   workflow_dispatch:
-  # Not on every push: it takes half an hour on many machines.
-  pull_request:
-    types: [opened, reopened, ready_for_review]
-    paths:
-      - "scripts/reference_comparison.py"
-      - ".github/workflows/reference-comparison.yml"
 
 permissions:
   contents: read
@@ -33,11 +27,11 @@ jobs:
           - { language: en, microphone: ami-table }
           - { language: en, microphone: edacc }
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           python-version: "3.12"
           enable-cache: true
@@ -55,7 +49,7 @@ jobs:
           uv run --no-sync python scripts/reference_comparison.py run ${{ matrix.language }} ${{ matrix.microphone }}
           report/${{ matrix.language }}-${{ matrix.microphone }}.jsonl
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reference-${{ matrix.language }}-${{ matrix.microphone }}
           path: report
@@ -65,11 +59,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           python-version: "3.12"
           enable-cache: true
@@ -80,7 +74,7 @@ jobs:
       - name: Repeat the choice of the weights
         run: uv run --no-sync python scripts/microphone_study.py fit results/sound-check-choice
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: reference-*
           path: rows
@@ -88,7 +82,7 @@ jobs:
       - name: Compare
         run: uv run --no-sync python scripts/reference_comparison.py compare rows report/summary.json
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: summary
           path: report

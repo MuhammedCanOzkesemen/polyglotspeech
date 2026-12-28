@@ -4,10 +4,6 @@ name: Short answers study
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "scripts/short_answers_study.py"
-      - ".github/workflows/short-answers.yml"
 
 permissions:
   contents: read
@@ -31,11 +27,11 @@ jobs:
           - { task: texts tr, word: tamam }
           - { task: texts tr, word: yok }
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           python-version: "3.12"
           enable-cache: true
@@ -58,7 +54,7 @@ jobs:
         id: name
         run: echo "name=$(echo '${{ matrix.task }} ${{ strategy.job-index }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: short-answers-${{ steps.name.outputs.name }}
           path: report
