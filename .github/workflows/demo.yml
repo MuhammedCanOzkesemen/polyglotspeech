@@ -63,6 +63,7 @@ jobs:
           DEMO_LANGUAGES: ${{ matrix.languages }}
           HF_HUB_DISABLE_TELEMETRY: "1"
         run: |
+          touch "$RUNNER_TEMP/started"
           (cd "$RUNNER_TEMP/demo" && exec "$RUNNER_TEMP/venv/bin/python" app.py) > server.log 2>&1 &
           server=$!
           timeout 900 sh -c "until curl -sf http://localhost:7860/api/health > /dev/null; do kill -0 $server && sleep 2 || exit 1; done" || { cat server.log; exit 1; }
@@ -73,7 +74,8 @@ jobs:
           node tools/check-demo.mjs "$(command -v google-chrome)" http://localhost:7860/ files/speech.wav ${{ matrix.language }} || { cat server.log; exit 1; }
           cat server.log
           if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
-          if find / -name "*.wav" -newer "$RUNNER_TEMP/demo/requirements.txt" -not -path "$PWD/*" -not -path "/proc/*" 2>/dev/null | grep .; then echo "A recording was stored"; exit 1; fi
+          # No file written since the start may contain a WAV recording, as it is or in base64.
+          bash scripts/find-recordings.sh "$RUNNER_TEMP/started" "$PWD"
 
       # The packages are the same in every job, so one is enough. ci.yml checks those of the product.
       - name: Known vulnerabilities
