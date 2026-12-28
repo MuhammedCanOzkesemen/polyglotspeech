@@ -39,17 +39,18 @@ READ_SECONDS = 120.0  # for a whole recording: a minute of sound needs 0.4 Mbit/
 _BLOCK = 64 * 1024
 # Another website can let its own name point to this computer, and then ask with that name.
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
-_FILES = {
+PAGE_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/audio.js": ("audio.js", "text/javascript; charset=utf-8"),
+    "/connection.js": ("connection.js", "text/javascript; charset=utf-8"),
     "/icons.js": ("icons.js", "text/javascript; charset=utf-8"),
     "/texts.js": ("texts.js", "text/javascript; charset=utf-8"),
     "/wave.js": ("wave.js", "text/javascript; charset=utf-8"),
     "/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
-_HEADERS = {
+PAGE_HEADERS = {
     "Cache-Control": "no-store",
     "Content-Security-Policy": (
         "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
@@ -89,11 +90,7 @@ class TranscriptionServer(ThreadingHTTPServer):
             hosts: Names under which the page may be opened, besides those of this computer.
             device: What the models run on, for the page.
         """
-        folder = resources.files("polyglotspeech.web")
-        self.pages = {
-            path: (folder.joinpath(name).read_bytes(), kind)
-            for path, (name, kind) in _FILES.items()
-        }
+        self.pages = read_pages()
         self.pipeline = pipeline
         self.languages = tuple(languages)
         self.limits = limits
@@ -125,6 +122,15 @@ class TranscriptionServer(ThreadingHTTPServer):
         error = sys.exception()
         if not isinstance(error, ConnectionError | TimeoutError):  # the visitor went away
             print(f"A request failed: {type(error).__name__}", file=sys.stderr)
+
+
+def read_pages() -> dict[str, tuple[bytes, str]]:
+    """The files of the page, by their address, each with its type."""
+    folder = resources.files("polyglotspeech.web")
+    return {
+        path: (folder.joinpath(name).read_bytes(), kind)
+        for path, (name, kind) in PAGE_FILES.items()
+    }
 
 
 def describe(result: Transcription, model: str | None = None) -> dict[str, Any]:
@@ -260,7 +266,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _send(self, status: HTTPStatus, body: bytes, kind: str) -> None:
         self.send_response(status)
-        for name, value in _HEADERS.items():
+        for name, value in PAGE_HEADERS.items():
             self.send_header(name, value)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))

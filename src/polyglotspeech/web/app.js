@@ -1,4 +1,5 @@
 import { FileProblem, readFile, toWav } from "./audio.js";
+import { CONSENT, readSettings, transcribe as ask } from "./connection.js";
 import { icon } from "./icons.js";
 import { SAMPLES, TEXTS } from "./texts.js";
 import { createWave } from "./wave.js";
@@ -164,7 +165,7 @@ function markSection() {
 
 /** Sound only leaves the page after a yes. Without a server it stays here, and nobody is asked. */
 function mayUse() {
-  agreed ||= isServed(speech) && confirm(t("consent"));
+  agreed ||= isServed(speech) && confirm(t(CONSENT));
   return agreed || !isServed(speech);
 }
 
@@ -287,12 +288,10 @@ async function transcribe(message = "transcribing") {
   const timer = setInterval(() => { $("waited").textContent = ` ${Math.floor(passed())} s`; }, 1000);
   waiting = new AbortController();
   try {
-    const response = await fetch(`api/transcribe?language=${speech}`,
-      { method: "POST", headers: { "Content-Type": "audio/wav" }, body: entry.recording, signal: waiting.signal });
-    const answer = await response.json();
+    const answer = await ask(entry.recording, speech, waiting.signal);
     if (answer.error) {
       const known = `error_${answer.code}` in words ? answer.code : "other";
-      entry.refused = !["busy", "failed"].includes(known); // another attempt would not help
+      entry.refused = !["busy", "failed", "quota"].includes(known); // another attempt would not help
       entry.status = [`error_${known}`];
     } else {
       Object.assign(entry, { answer, text: answer.text, response: passed() });
@@ -499,7 +498,7 @@ useTheme(remembered("theme") === "light");
 speakLanguage([remembered("page-language"), ...navigator.languages.map((name) => name.slice(0, 2))].find((code) => code in TEXTS) ?? "en");
 wave.paint();
 try {
-  settings = await (await fetch("api/settings")).json();
+  settings = await readSettings();
   maxSeconds = Math.min(LONGEST_SECONDS, settings.max_seconds);
   if (!isServed(speech)) [speech] = settings.languages;
 } catch {
