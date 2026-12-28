@@ -108,9 +108,9 @@ def transcribe(recording: str, language: str) -> dict[str, Any]:
 def pages() -> dict[str, tuple[bytes, str]]:
     """The page of the product, with the connection to Gradio."""
     here = Path(__file__).parent
-    script = "text/javascript; charset=utf-8"
-    ours = {f"/{name}": ((here / name).read_bytes(), script) for name in ("connection.js", "gradio.js")}
-    return read_pages() | ours
+    kind = "text/javascript; charset=utf-8"
+    ours = ("connection.js", "gradio.js")
+    return read_pages() | {f"/{name}": ((here / name).read_bytes(), kind) for name in ours}
 
 
 def build() -> Server:
