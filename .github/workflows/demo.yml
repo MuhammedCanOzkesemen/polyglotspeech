@@ -23,6 +23,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Gradio brings packages that the product does not have; ci.yml checks those of the product.
+  # A finding is judged in docs/security-review.md.
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Known vulnerabilities in the packages of the demo
+        run: |
+          bash scripts/build_demo.sh "$RUNNER_TEMP/demo"
+          { cat "$RUNNER_TEMP/demo/requirements.txt"; printf '%s\n' "gradio[oauth,mcp]==6.34.0" "spaces==0.53.0"; } > wanted.txt
+          uv pip compile --quiet --no-annotate --no-header wanted.txt | grep -v "^polyglotspeech" > installed.txt
+          wc -l installed.txt
+          uv run pip-audit --strict --disable-pip --no-deps --requirement installed.txt
+
   use:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -77,12 +100,6 @@ jobs:
           # No file written since the start may contain a WAV recording, as it is or in base64.
           bash scripts/find-recordings.sh "$RUNNER_TEMP/started" "$PWD"
 
-      # The packages are the same in every job, so one is enough. ci.yml checks those of the product.
-      - name: Known vulnerabilities
-        if: ${{ !cancelled() && matrix.language == 'tr' }}
-        run: |
-          "$RUNNER_TEMP/venv/bin/pip" freeze | grep -v "^polyglotspeech" | sed -E 's/^(torch==[0-9.]+)\+cpu/\1/' > demo-audit.txt
-          uv run pip-audit --strict --disable-pip --no-deps --requirement demo-audit.txt
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

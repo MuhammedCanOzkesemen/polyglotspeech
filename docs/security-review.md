@@ -43,7 +43,8 @@ CodeQL reads the Python, the JavaScript and the workflows on every pull request.
 | | |
 |---|---|
 | Anybody can use the public demo | wanted. Hugging Face provides the encryption and counts the GPU time of each visitor; there is no other limit |
-| The demo runs on PyTorch 2.13, the product on 2.16 | ZeroGPU offers nothing newer. Its packages are checked for known vulnerabilities when it is built |
+| **Pillow 13.0.0 in the demo**, [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) | Gradio needs Pillow, and there is no repaired version yet. A prepared TIFF image can crash a program that divides it with `ImageMath`. The demo opens no images and closes the address for uploads, so this way does not exist in it. The check stays red until the owner accepts this reason or Pillow is repaired. The product itself does not contain Pillow |
+| The demo runs on PyTorch 2.13, the product on 2.16 | ZeroGPU offers nothing newer. The job *Public demo* checks its packages for known vulnerabilities |
 | Settings of the repository | only the owner can change them ([list](release-plan.md#4-settings-of-the-repository)) |
 | Login, encryption, limit for each user | belongs in front of the server and only matters for a public address ([deployment](deployment.md)) |
 | A model that hangs keeps its place | not seen so far; a time limit would need a separate process |
