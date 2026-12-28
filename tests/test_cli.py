@@ -867,7 +867,7 @@ def test_eval_writes_one_run_per_condition(
     assert cli.main(argv) == cli.EXIT_USAGE_ERROR
 
 
-@pytest.mark.parametrize("mode", ["trim", "leveled", "gate"])
+@pytest.mark.parametrize("mode", ["trim", "leveled", "gate", "answers"])
 def test_eval_with_voice_detection(
     system_models: dict[tuple[str, str], ScriptedTranscriber], tmp_path: Path, mode: str
 ) -> None:

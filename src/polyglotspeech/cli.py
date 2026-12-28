@@ -779,10 +779,11 @@ def _add_voice_detection(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--detection-mode",
-        choices=_DETECTION_MODES,
+        choices=(*_DETECTION_MODES, "answers"),
         default="trim",
         help="trim: only detected speech reaches the model, leveled: the same, but the detector "
-        "hears every recording equally loud, gate: a recording with speech stays whole",
+        "hears every recording equally loud, gate: a recording with speech stays whole, "
+        "answers: the gate of the product, which also keeps short answers",
     )
 
 
