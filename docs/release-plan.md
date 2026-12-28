@@ -8,7 +8,7 @@ As of 27 December 2026. 24 pull requests are open, all are drafts, and nothing i
 
 | | Who | Why |
 |---|---|---|
-| **Trial with a native Polish speaker**, [limits fixed before](polish-trial.md) | owner | **The gate.** If one limit is missed, nothing is merged. **27 December: two limits missed, nothing merged.** [Why, and the short repeat](short-words.md) |
+| **Trial with a native Polish speaker**, [limits fixed before](polish-trial.md) | owner | **The gate.** If one limit is missed, nothing is merged. **Missed on 27 December 2026 and again in the repeat: single words and one of four sentences.** [Both trials](short-words.md#10-the-second-trial) |
 | The same speaker reads the Polish texts of the page | owner | nobody who speaks Polish has read them |
 | Approval of each merge | owner | |
 

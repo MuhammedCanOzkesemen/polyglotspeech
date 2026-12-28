@@ -1,6 +1,7 @@
 # Single Polish words at a normal loudness
 
-Status: **measured on 27 and 28 December 2026. The cause is known, no repair passed, and nothing changes in the product.** Sections 3 to 5 and 7 were written before their runs.
+Status: **both trials with a native speaker missed the same two limits; nothing is merged because of them.** The study shows that noise hides short words, but **the second trial does not support noise of the room as the reason
+in our trials** (section 10). No repair passed, and the product is unchanged. Sections 3 to 5 and 7 were written before their runs.
 No training, no final test set. The model, the reference and the branch of the trial stay as they are.
 
 ## 1. What happened
@@ -85,7 +86,7 @@ The limit of the trial is "first and last word right in 4 of 4 sentences". How o
 | Right | 83 | 83 | 80 | 74 |
 | Heard, but nothing written | 0 | 0 | 1 | 2 |
 
-- **The room is the cause.** A voice closer to the noise of the room loses 16 points from 40 to 12 dB. Empty answers appear at 12 dB and below. In the trial, 7 of 40 words were empty and 21 right, which looks like this range.
+- **In this study the room is the cause.** A voice closer to the noise of the room loses 16 points from 40 to 12 dB. Empty answers appear at 12 dB and below. In the trial, 7 of 40 words were empty and 21 right, which looks like this range.
 - **The volume matters only when it is very low.** By the rule it is a cause too (7 points), but only 2 of these points are lost down to -42 dBFS. The rest is lost at -55 dBFS, where a 16-bit recording has few steps left for the sound.
 - **The detector is not the cause.** It missed 1 of 122 words and cut none.
 - **No remedy is worth a confirmation.** The best one, half a second of digital silence around the word, wins 31 and loses 16 of 366 answers: 4.1 points more, but more than a third is lost again, and one person has 12 of the 15.
@@ -120,7 +121,7 @@ The page and the detector cut nothing off a sentence. Only sound from before the
 
 ## 9. What follows
 
-- **The product does not change.** Louder speech helps because it is further from the noise of the room. A microphone closer to the mouth does the same.
+- **The product does not change.** In the study, louder speech helps because it is further from the noise of the room. A microphone closer to the mouth does the same.
 - **What the trial cannot tell:** how far the voice was over the room. The next one measures it first.
 
 **The short repeat, about 5 minutes for each microphone.** Same branch, same command, same limits.
@@ -132,3 +133,33 @@ The page and the detector cut nothing off a sentence. Only sound from before the
 4. The native speaker reads the five corrected texts of the page.
 
 Commands, sounds and English met their limits with this version and are not repeated. **If the headset is over 20 dB and still misses the 13 words, the room was not the reason in the trial,** and the next step is the model and not the microphone.
+
+## 10. The second trial
+
+The same speaker, branch, words, sentences and limits as in the first one. Reported by the owner on 28 December 2026 as counts.
+
+| | Headset, first | Headset, second | Laptop, first | Laptop, second | Limit |
+|---|---:|---:|---:|---:|---:|
+| Right words of 20 | 10 | **8** | 11 | **13** | 13 |
+| Wrong without a note | 0 | 0 | 0 | 0 | 0 |
+| Nothing written | 4 | 1 | 3 | 1 | counted |
+| First and last word, of 4 sentences | 3 | **3** | 3 | **3** | 4 |
+| Commands, of 8 | 8 | not repeated | 8 | not repeated | 6 |
+| Voice over the room | not measured | 74 dB | not measured | 68 dB | |
+
+**The trial is not passed.** One limit is now met on the laptop, two are missed on the headset, and one on the laptop. The limits are not changed afterwards.
+
+**What it says**
+
+- **Single words: 21 of 40 right, both times.** The differences between the microphones, 8 to 13, can be chance. This is close to the 150 of 280 with simulated microphones ([sound-check.md](sound-check.md)). It is a limit of the
+  system and no accident. All wrong words had a note.
+- **Our explanation was not confirmed.** Section 9 said: if the headset is over 20 dB and still misses the words, the room was not the reason. That is the case.
+- **The measured room cannot be real.** It was -119 and -115 dBFS. One step of 16 bits is about -90 dBFS, and rooms are far louder. Something silences the microphone between words before the browser gets the sound. The page
+  asks the browser for unprocessed sound, but it cannot switch off what Windows does. On the computer of the trial, Windows lists a noise suppression of the maker (*Elevoc Audio Effects*) for the built-in microphone.
+
+**The tongue twister** became *„Głyszczył się nie chrząszyliśmy w szczecinie."*, marked as uncertain. The owner heard in the recording itself that a part was missing, on both microphones.
+
+- **It is lost before our program.** The page plays exactly the sound that it sends. It keeps every block from the opening of the microphone to 0.3 s after the button.
+- **Pressing too early or too late is unlikely.** The recording has 6.0 s, and the sentence takes about 3 s.
+- **Likely, not proven:** the noise suppression takes the soft hissing sounds (*w, sz, cz, trz*) for noise. It would also explain why louder words are recognised. The proof is one comparison: the same sentence with the sound effects of
+  Windows switched off. It is a diagnosis and no third trial.
