@@ -1,7 +1,7 @@
 """Rehearses notebooks/final_test.ipynb without a GPU, and without the test split.
 
-The notebook's own code and ``polyglotspeech compare`` are real. Stored validation runs of experiment
-B play the results; those of large-v3-turbo play the product.
+The notebook's own code and ``polyglotspeech compare`` are real. Stored validation runs of
+experiment B play the results; those of large-v3-turbo play the product.
 """
 
 from __future__ import annotations
