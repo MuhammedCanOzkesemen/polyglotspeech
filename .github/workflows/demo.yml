@@ -42,7 +42,8 @@ jobs:
         run: |
           bash scripts/build_demo.sh "$RUNNER_TEMP/demo"
           { cat "$RUNNER_TEMP/demo/requirements.txt"; printf '%s\n' "gradio[oauth,mcp]==6.34.0" "spaces==0.53.0"; } > wanted.txt
-          uv pip compile --quiet --no-annotate --no-header wanted.txt | grep -v "^polyglotspeech" > installed.txt
+          uv pip compile --quiet --no-annotate --no-header wanted.txt | grep -v "^polyglotspeech" \
+            | sed -E 's/^(torch==[0-9.]+)\+cpu/\1/' > installed.txt # PyPI knows only the plain version
           wc -l installed.txt
           uv run pip-audit --strict --disable-pip --no-deps --requirement installed.txt
 
