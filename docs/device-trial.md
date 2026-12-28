@@ -24,7 +24,7 @@ written down, without a name; stopping is possible at any time.*
 ## 3. Measure
 
 - [ ] One sentence of your own to try it. It does not count
-- [ ] The 10 sentences of the form, each one recording. Press the button, wait for *Speak now*, speak, wait a moment, press again
+- [ ] The 10 sentences of the form, each one recording. Press the button, wait until the page says *Recording*, speak, wait a moment, press again
 - [ ] Mark wrong words in the form, or paste the text
 - [ ] Three recordings of 10 seconds without speaking
 - [ ] The other checks of the form: copy, download, file, and on the phone a locked screen and another app
