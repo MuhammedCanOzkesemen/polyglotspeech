@@ -9,7 +9,7 @@ As of 28 December 2026. Nothing is merged, closed, released or published without
 | | Who | |
 |---|---|---|
 | Try the public demo in private, then decide about publishing it | owner | [public-demo.md](public-demo.md). It can come before the release, but is then called a **preview** |
-| K2 and K3: ten sentences for each language on an iPhone and a laptop | owner and a native Polish speaker | [form](../tools/device-trial.html), about 10 minutes for each of six combinations |
+| K2 and K3: ten sentences for each language on an iPhone and a laptop | owner and a native Polish speaker | [step by step](device-trial.md), about 10 minutes for each of six combinations |
 | A native speaker reads the Polish texts of the page, also the new ones about the demo | owner | nobody who speaks Polish has read them |
 | K1: the final test | owner starts it after the approval | [notebook](../notebooks/final_test.ipynb): first the rehearsal, then once with `FINAL = True` |
 | Fill in the [release notes](release-notes-v0.1.0.md) and the README | | only with measured numbers |
