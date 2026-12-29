@@ -1,11 +1,30 @@
 # PolyglotSpeech
 
+[![CI](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml)
+
 Speech recognition for **Polish, English and Turkish**: speak into a web page or open a recording, get a checked text, correct it, copy or download it.
 The project measures before it decides. Every number here links to a stored run, and results that failed are reported too.
+
+<p align="center"><img src="docs/web/page.png" width="640" alt="The page with a wave, a button to record, a button to open a file, and a transcribed Polish sentence"></p>
 
 > **Status:** version 0.1.0 is being prepared and not released. It is made for sentences. Two trials with a native Polish speaker **missed their limits**:
 > 21 of 40 single words were right, and one of four sentences was incomplete ([trials](docs/short-words.md#10-the-second-trial)). The final test has not been opened yet
 > ([criteria](docs/acceptance-v0.1.0.md)).
+
+## What was built here
+
+The two speech models are open models of [Cohere](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and
+[turkish-sa-asr](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0). They were **chosen and not trained** by this project. Its own work is what surrounds them:
+
+| Work | What came of it |
+|---|---|
+| **Evaluation** with rules written down before each run, one text normaliser, paired bootstrap intervals and a locked test split | two models chosen out of six by their errors, and changes rejected that looked good at first ([method](docs/evaluation-plan.md), [all experiments](docs/experiments.md)) |
+| **Speech detection before the model** | the Turkish model wrote a text for all 257 recordings of noise and silence; now only 19 of them reach a model ([study](docs/voice-detection.md)) |
+| **Search for a cause:** why short Polish answers were lost | with 5 s of silence around them, 32 instead of 11 of 40 words are right ([analysis](docs/short-answers.md)) |
+| **LoRA fine-tuning** of Whisper-small on a free GPU, with a diagnosis afterwards | better on its own kind of data, worse on audiobooks, so it was **rejected** ([diagnosis](docs/e1-diagnosis-plan.md)) |
+| **Product:** page in three languages, server, command line, container | used by real browsers with a recorded voice on every change ([page](docs/web-studio.md), [security review](docs/security-review.md)) |
+| **Demo** on a free GPU that goes on with the processor when the free time is used up | works in a private Space; every deployment waits for an approval, and no token is stored ([demo](docs/public-demo.md)) |
 
 ## Results in short
 
@@ -60,8 +79,6 @@ flowchart LR
 - **Notes instead of a score.** A text that looks incomplete, repeated or uncertain gets a note. It is never changed.
 - **No text is lost on the page.** It is available in Polish, English and Turkish. Corrections survive a new recording, a busy server and a wrong button.
   It takes WAV, MP3 and M4A files as well, and works in Chrome, Safari and Firefox ([page](docs/web-studio.md)).
-
-<p align="center"><img src="docs/web/page.png" width="640" alt="The page with a wave, a button to record, a button to open a file, and a transcribed Polish sentence"></p>
 
 Design, reasons and limits: [ARCHITECTURE.md](ARCHITECTURE.md).
 

@@ -88,6 +88,23 @@ The [container](Dockerfile) holds the package with the engines of all languages,
 `scripts/` holds studies that ran once, `notebooks/` the GPU runs, `results/` their numbers, `tools/` the browser test and the recorder. Notebooks contain no
 logic of their own: they install a commit and call the package.
 
+### The demo on Hugging Face
+
+The same page and the same pipeline, in a Space that is still private ([details](docs/public-demo.md)):
+
+```mermaid
+flowchart LR
+  visitor[Page] --> front[Only known addresses<br><i>demo/front.py</i>]
+  front --> gpu{Does the visitor<br>get a GPU?}
+  gpu -- yes --> zero[Pipeline on ZeroGPU<br><i>demo/app.py</i>]
+  gpu -- no --> spare[The product itself<br>on the processor<br><i>demo/spare.py</i>]
+  zero --> answer[Checked text]
+  spare --> answer
+```
+
+The processor has a process and a queue of its own. ZeroGPU changes PyTorch in the process of the demo, and visitors who wait for the processor must not
+take the places of those with GPU time. GitHub brings `main` to the Space after the approval of the owner, without a stored token.
+
 **Dependencies.** The core needs no PyTorch. `--extra asr` adds the models, `--extra train` the fine-tuning, and
 [requirements/engines.txt](requirements/engines.txt) the faster engines. Everything is locked.
 
@@ -131,19 +148,19 @@ Recordings of our own voices are never uploaded and never committed. Datasets wi
 - Wrong single words are not detected.
 - All Polish sentences measured so far are read aloud. Spontaneous Polish is not measured.
 - One request at a time is transcribed, so waiting times grow with the number of users.
-- The page was tested in Chrome with real models, and in Firefox, in Safari and on a simulated iPhone with prepared answers; not on a real phone, and not with a voice in Safari ([page](docs/web-studio.md)).
+- The page is tested in Chrome with real models, and in Firefox and Safari with prepared answers. On a real iPhone it was tried by hand, and accuracy there is not measured ([page](docs/web-studio.md)).
 - Without a GPU, Cohere needs up to 13.5 GB of memory.
 
 ## 9. Not built yet
 
-Each of these is a proposal in its own pull request. None is part of the product.
+None of these is part of the product. Live text is still an open proposal; the other pull requests are closed, and their branches stay.
 
 | Topic | State | Pull request |
 |---|---|---|
 | Live text in Polish | one setting is confirmed on new recordings; an option that is off by default; the running product met every limit on a GPU with one user | [#34](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34), [#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42) |
 | Names, places and dates in the text | measured, **below the limit**: F1 0.62 in Polish and 0.66 in English against 0.70 | [#35](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/35), [#41](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/41) |
 | Repairs for short Polish commands (equal loudness, second attempt) | measured on 1,859 recordings, **rejected** and removed | [#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
-| Polish fine-tuning | feasible with the small Cohere model; a short GPU trial is prepared, no training yet | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36), [#44](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/44) |
+| Polish fine-tuning of the small Cohere model | trained and measured, **not enough**: 8.0% fewer wrong words against a limit of 10%, and more invented text | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36), [#44](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/44) |
 | C++ ring buffer for live sound | works and is tested; no practical gain over Python was measured | [#30](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/30) |
 | Faster Turkish without a GPU | works as an option | [#26](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/26) |
 
