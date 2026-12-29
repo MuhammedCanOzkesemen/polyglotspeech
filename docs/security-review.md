@@ -45,7 +45,6 @@ CodeQL reads the Python, the JavaScript and the workflows on every pull request.
 | Anybody can use the public demo | wanted. Hugging Face provides the encryption and counts the GPU time of each visitor; there is no other limit |
 | **Pillow 13.0.0 in the demo**, CVE-2026-137940 | cannot be reached there; repaired in the next version, expected on 2 January 2027 ([below](#pillow-in-the-demo)) |
 | The demo runs on PyTorch 2.13, the product on 2.16 | ZeroGPU offers nothing newer. The job *Public demo* checks its packages for known vulnerabilities |
-| Settings of the repository | only the owner can change them ([list](release-plan.md#4-settings-of-the-repository)) |
 | Login, encryption, limit for each user | belongs in front of the server and only matters for a public address ([deployment](deployment.md)) |
 | A model that hangs keeps its place | not seen so far; a time limit would need a separate process |
 | Memory can hold a recording for a while after the answer | Python frees it, but does not overwrite it |

@@ -73,8 +73,8 @@ One recording for each language shows that the parts work together. It says noth
 
 Not tested, and to be said openly:
 
-- **No real phone.** The iPhone was a simulator, and Android was only simulated in Chrome.
-- **No voice in Safari.** Its driver has no microphone.
+- **Phones only by hand.** The owner used the demo with the microphone of a real iPhone in Safari on 29 December 2026, in all three languages ([results](public-demo.md#without-free-time-the-processor)). Accuracy on a phone is not measured, and Android was only simulated in Chrome.
+- **No voice in the automatic test of Safari.** Its driver has no microphone.
 - **The wave in Safari on a Mac, as it is painted for users.** The test machine does not show anything that a page paints with the graphics card, not even a plain rectangle.
   Painted by the processor instead, the wave was right there, and on the simulated iPhone it was right without any change.
 - **Nobody who speaks Polish has read the Polish texts.**
