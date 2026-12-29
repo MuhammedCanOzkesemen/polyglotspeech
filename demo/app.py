@@ -17,7 +17,7 @@ from typing import Any
 os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"  # read while Gradio is imported
 
 import spaces  # has to come before torch  # isort: skip
-from front import Front  # isort: skip
+from front import Front, describe_refusal  # isort: skip
 from gradio import Server
 from spaces.zero import (
     ZeroGPUException,
@@ -70,7 +70,7 @@ PIPELINE, NAMES = load()
 
 
 def log(message: str) -> None:
-    """For the owner of the demo. Never contains what was said."""
+    """For the owner of the demo. Never contains sound, text, an address or a token."""
     print(message, file=sys.stderr, flush=True)
 
 
@@ -114,10 +114,10 @@ def transcribe(recording: str, language: str) -> dict[str, Any]:
     try:
         result: dict[str, Any] = answer(sound, chosen)
     except (ZeroGPUQuotaExceeded, ZeroGPUPendingCreditsExceeded) as error:
-        log(f"No free time: {error}")  # how much was asked for and how much is left
+        log(f"No free time: {describe_refusal(error)}")
         return failure("quota", "The free GPU time is used up")
     except ZeroGPUException as error:
-        log(f"No GPU: {type(error).__name__}")
+        log(f"No GPU: {describe_refusal(error)}")
         return failure("busy", "No GPU was free")
     # The rest is the queue and, with a new GPU, moving the models to it. The latter is counted too.
     worked = sum(result.get("stage_seconds", {}).values())
