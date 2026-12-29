@@ -10,13 +10,14 @@ import base64
 import binascii
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
 os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"  # read while Gradio is imported
 
 import spaces  # has to come before torch  # isort: skip
-from front import Front  # isort: skip
+from front import Front, describe_refusal  # isort: skip
 from gradio import Server
 from spaces.zero import (
     ZeroGPUException,
@@ -41,7 +42,8 @@ from polyglotspeech.pipeline import (
 from polyglotspeech.web.server import PAGE_HEADERS, SPARE_SECONDS, describe, read_pages
 
 # The free time of a visitor is counted in GPU seconds, and this much must be left. A minute of
-# speech needed less than 10 s on a much slower GPU.
+# speech needed less than 10 s on a much slower GPU. ZeroGPU asks for 1.5 times as much on the
+# GPUs it has now, so a visitor is refused as soon as less than 30 s are left.
 GPU_SECONDS = 20
 AT_ONCE = 2  # visitors with a GPU at the same time; the others wait in a queue
 # A test on a computer with 16 GB can only load one of the two models.
@@ -67,6 +69,18 @@ def load() -> tuple[SpeechPipeline, dict[Language, str]]:
 PIPELINE, NAMES = load()
 
 
+def log(message: str) -> None:
+    """For the owner of the demo. Never contains sound, text, an address or a token."""
+    print(message, file=sys.stderr, flush=True)
+
+
+def log_machine() -> None:
+    """How much processor and memory the demo has. Hugging Face only says that it varies."""
+    limits = [Path("/sys/fs/cgroup", name) for name in ("cpu.max", "memory.max")]
+    found = [f"{path.name} {path.read_text().strip()}" for path in limits if path.is_file()]
+    log(f"Machine: {os.cpu_count()} processors; limits: {', '.join(found) or 'unknown'}")
+
+
 def failure(code: str, message: str) -> dict[str, Any]:
     """The page has a sentence for every code, in its own language."""
     return {"error": message, "code": code}
@@ -81,7 +95,7 @@ def answer(recording: bytes, language: Language) -> dict[str, Any]:
         return failure("unusable", str(error))
     except Exception as error:
         # The message of an unknown error could contain what was said.
-        print(f"The transcription failed: {type(error).__name__}", file=sys.stderr)
+        log(f"The transcription failed: {type(error).__name__}")
         return failure("failed", "The transcription failed")
 
 
@@ -96,13 +110,18 @@ def transcribe(recording: str, language: str) -> dict[str, Any]:
         return failure("unusable", "The recording is not base64")
     if len(sound) > DEFAULT_LIMITS.max_bytes:
         return failure("too_large", "The recording is too large")
+    asked = time.monotonic()
     try:
         result: dict[str, Any] = answer(sound, chosen)
-    except (ZeroGPUQuotaExceeded, ZeroGPUPendingCreditsExceeded):
+    except (ZeroGPUQuotaExceeded, ZeroGPUPendingCreditsExceeded) as error:
+        log(f"No free time: {describe_refusal(error)}")
         return failure("quota", "The free GPU time is used up")
     except ZeroGPUException as error:
-        print(f"No GPU: {type(error).__name__}", file=sys.stderr)
+        log(f"No GPU: {describe_refusal(error)}")
         return failure("busy", "No GPU was free")
+    # The rest is the queue and, with a new GPU, moving the models to it. The latter is counted too.
+    worked = sum(result.get("stage_seconds", {}).values())
+    log(f"Answered in {time.monotonic() - asked:.1f} s, of which the models {worked:.1f} s")
     return result
 
 
@@ -140,5 +159,6 @@ def build() -> Server:
 
 
 if __name__ == "__main__":
+    log_machine()
     # Without run_history=False, Gradio would keep every recording and text in the browser.
     build().launch(run_history=False, show_error=False, ssr_mode=False, enable_monitoring=False)

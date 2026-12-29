@@ -98,6 +98,10 @@ jobs:
           node tools/check-demo.mjs "$(command -v google-chrome)" http://localhost:7860/ files/speech.wav ${{ matrix.language }} || { cat server.log; exit 1; }
           cat server.log
           if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
+          if grep -v "local URL" server.log | grep -E '([0-9]{1,3}\.){3}[0-9]{1,3}|hf_[A-Za-z0-9]{10}|eyJ[A-Za-z0-9_-]{10}'; then
+            echo "The log contains an address or a token"; exit 1
+          fi
+          grep -q "Answered in" server.log
           # No file written since the start may contain a WAV recording, as it is or in base64.
           bash scripts/find-recordings.sh "$RUNNER_TEMP/started" "$PWD"
 

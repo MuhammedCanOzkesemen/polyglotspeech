@@ -2,38 +2,22 @@
 //
 //   node tools/check-browsers.mjs safari|iphone|firefox FOLDER PICTURES
 //
-// The browser is driven through its own WebDriver, so no package is needed. FOLDER holds a tone of 300 Hz as WAV, MP3
+// FOLDER holds a tone of 300 Hz as WAV, MP3
 // and M4A; PICTURES is a folder for screenshots. What Chrome shows is checked in check-app.mjs; this finds what other browsers do differently.
 import assert from "node:assert/strict";
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { ANSWER, readTexts, servePage } from "./page-server.mjs";
+import { startBrowser } from "./webdriver.mjs";
 
 const [browser, folder, pictures] = process.argv.slice(2);
 const empty = []; // pictures without the page
-const PORT = 4567;
-const DRIVERS = {
-  safari: ["safaridriver", ["-p", PORT], { browserName: "Safari" }],
-  iphone: ["safaridriver", ["-p", PORT], { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceType": "iPhone" }],
-  firefox: ["geckodriver", ["--port", PORT], { browserName: "firefox", "moz:firefoxOptions": { args: ["-headless"],
-    prefs: { "media.navigator.streams.fake": true, "media.navigator.permission.disabled": true, "media.autoplay.default": 0 } } }],
-};
 const HAS_MICROPHONE = browser === "firefox"; // Safari has none that a script may use
 const EN = (await readTexts()).en;
 const files = readdirSync(folder).sort();
 const { server, received, address } = await servePage({ 59: Array.from({ length: files.length + 1 }, () => ANSWER) });
-
-const [program, options, capabilities] = DRIVERS[browser];
-const driver = spawn(program, options.map(String), { stdio: "inherit" });
-let session = "";
-async function ask(method, path, body) {
-  const response = await fetch(`http://127.0.0.1:${PORT}/session${session}${path}`,
-    { method, body: body && JSON.stringify(body), headers: { "Content-Type": "application/json" } });
-  const { value } = await response.json();
-  if (value?.error) throw new Error(`${path || "session"}: ${value.error}: ${value.message}`);
-  return value;
-}
+const { ask, close } = await startBrowser(browser);
 
 /** Runs code in the page. It may wait; what it returns comes back. */
 async function run(code, ...values) {
@@ -73,16 +57,6 @@ function toneShare(wav) {
 }
 
 try {
-  for (let i = 0; ; i++) { // until the driver listens
-    try { await fetch(`http://127.0.0.1:${PORT}/status`); break; } catch (error) { if (i > 120) throw error; await new Promise((done) => setTimeout(done, 500)); }
-  }
-  let made;
-  for (let i = 1; !made; i++) { // the first Safari of a new simulator can need longer than the driver waits
-    try { made = await ask("POST", "", { capabilities: { alwaysMatch: capabilities } }); } catch (error) { console.log(`attempt ${i}: ${error.message}`); if (i === 4) throw error; }
-  }
-  session = `/${made.sessionId}`;
-  console.log(`${made.capabilities.browserName} ${made.capabilities.browserVersion}, ${made.capabilities.platformName}`);
-  await ask("POST", "/timeouts", { script: 60_000 });
   await ask("POST", "/url", { url: address(59) });
   await run(`await state("ready");`);
   await show("start", 1000);
@@ -128,8 +102,7 @@ try {
   assert.deepEqual(empty, []);
   console.log(`PASS at ${width} pixels`);
 } finally {
-  if (session) await ask("DELETE", "").catch(() => {});
-  driver.kill();
+  await close();
   server.closeAllConnections();
   server.close();
 }

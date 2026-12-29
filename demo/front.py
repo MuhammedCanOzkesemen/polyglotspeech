@@ -8,6 +8,7 @@ one of the product, with another ``connection.js``.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Awaitable, Callable, Mapping, MutableMapping
 from typing import Any
 
@@ -28,6 +29,14 @@ OPEN = {
 HEARTBEAT = "/gradio_api/heartbeat/"
 # Hugging Face shows the demo in a frame of its own page.
 FRAMES = "frame-ancestors 'self' https://huggingface.co"
+
+
+def describe_refusal(error: Exception) -> str:
+    """Why ZeroGPU gave no GPU, for the log. Only numbers are taken from the sentence of the
+    library, so nothing about a visitor can get into the log with it."""
+    if found := re.search(r"\((\d+)s requested vs\. (-?\d+)s left\)", str(error)):
+        return f"{found[1]} s asked for, {found[2]} s left"
+    return "too many runs" if "runs limit" in str(error) else type(error).__name__
 
 
 class Front:

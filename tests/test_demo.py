@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from front import ASK, Front
+from front import ASK, Front, describe_refusal
 from polyglotspeech.web.server import PAGE_HEADERS, read_pages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,3 +107,19 @@ def test_the_demo_uses_the_pinned_models_of_the_product() -> None:
     assert lines == [(spec.repo_id, spec.revision) for spec in used]
     app = (ROOT / "demo/app.py").read_text("utf-8")
     assert "run_history=False" in app  # Gradio would keep recordings and texts in the browser
+
+
+@pytest.mark.parametrize(
+    ("message", "logged"),
+    [
+        (
+            "You have exceeded your free ZeroGPU quota (30s requested vs. 12s left). Try again in "
+            "3:20:11. 203.0.113.7 hf_secret",
+            "30 s asked for, 12 s left",
+        ),
+        ("You have exceeded your ZeroGPU runs limit. 203.0.113.7", "too many runs"),
+        ("203.0.113.7 hf_secret", "RuntimeError"),
+    ],
+)
+def test_the_log_takes_only_numbers_from_a_refusal(message: str, logged: str) -> None:
+    assert describe_refusal(RuntimeError(message)) == logged
