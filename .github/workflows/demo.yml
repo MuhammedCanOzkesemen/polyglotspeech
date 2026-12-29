@@ -13,6 +13,7 @@ on:
       - "requirements/**"
       - "tools/check-app.mjs"
       - "tools/check-demo.mjs"
+      - "tools/check-demo-queue.mjs"
       - "tools/prepared_demo.py"
       - ".github/workflows/demo.yml"
 
@@ -131,6 +132,9 @@ jobs:
           fi
           bash scripts/find-recordings.sh "$RUNNER_TEMP/started-again" "$PWD"
 
+      - name: Four visitors wait for the processor, one has GPU time
+        if: matrix.language == 'en' # the fastest one
+        run: node tools/check-demo-queue.mjs "$(command -v google-chrome)" http://localhost:7860/ files/speech.wav en
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -65,7 +65,8 @@ A recruiter should not need an account, so a visitor without free time is **not*
 - The Space may use **16 processors and 104 GB** (`cpu.max` and `memory.max`, read by the owner in its log on 29 December 2026). Hugging Face promises neither.
 - `demo/spare.py` starts the product itself, as in the container, in a process of its own that only the Space can reach. Same models, same checks; Turkish in CTranslate2, as in the product. It uses up to 12 processors.
 - It costs nothing: ZeroGPU has no price, and the hardware of the Space does not change.
-- One recording at a time. Others wait, and with more than four the page says that the server is busy.
+- One recording at a time. Others wait, and with more than four the page says that the server is busy. They do not take the two places of visitors with GPU time.
+- Whoever stops waiting and asks again waits for the first answer too, because a started one cannot be stopped.
 - If the processor cannot answer either, for example in the first minutes after a start, the visitor reads the old message about the free time.
 - [demo.yml](../.github/workflows/demo.yml) lets ZeroGPU refuse everything and uses the page like a visitor, with the real models in all three languages.
 

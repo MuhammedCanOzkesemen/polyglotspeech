@@ -5,8 +5,9 @@
 
 FOLDER is what scripts/build_demo.sh made. ORIGIN is a site that may show the demo in a frame, as
 Hugging Face does; every recording then gets a prepared answer. With "refused", every visitor has
-used up the free GPU time, so the real models answer on the processor (demo/spare.py). Everything
-else is the real demo: the page, Gradio and the protection before it.
+used up the free GPU time, so the real models answer on the processor (demo/spare.py). Only a
+recording below one second still gets a GPU, with a prepared answer. Everything else is the real
+demo: the page, Gradio and the protection before it.
 """
 
 from __future__ import annotations
@@ -37,7 +38,9 @@ def main() -> None:
         read_recording(recording)  # it has to arrive unharmed
         return Transcription("Evet.", language, 2.0, 0.8, 1, (), {"transcribe": 0.4})
 
-    def refuse(*_: Any) -> None:
+    def refuse(recording: bytes, _: Any) -> dict[str, Any]:
+        if len(recording) < 32_000:  # one second in 16 kHz
+            return {"text": "GPU"}
         raise ZeroGPUQuotaExceeded("... your ZeroGPU quota (30s requested vs. 12s left). ...")
 
     if origin == "refused":

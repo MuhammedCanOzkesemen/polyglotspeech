@@ -12,6 +12,7 @@ import os
 import sys
 import time
 from pathlib import Path
+from threading import BoundedSemaphore
 from typing import Any
 
 os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"  # read while Gradio is imported
@@ -39,7 +40,13 @@ from polyglotspeech.pipeline import (
     SileroDetector,
     SpeechPipeline,
 )
-from polyglotspeech.web.server import PAGE_HEADERS, SPARE_SECONDS, describe, read_pages
+from polyglotspeech.web.server import (
+    MAX_WAITING,
+    PAGE_HEADERS,
+    SPARE_SECONDS,
+    describe,
+    read_pages,
+)
 from spare import Spare
 
 # The free time of a visitor is counted in GPU seconds, and this much must be left. A minute of
@@ -47,6 +54,7 @@ from spare import Spare
 # GPUs it has now, so a visitor is refused as soon as less than 30 s are left.
 GPU_SECONDS = 20
 AT_ONCE = 2  # visitors with a GPU at the same time; the others wait in a queue
+GPU_PLACES = BoundedSemaphore(AT_ONCE)
 # A test on a computer with 16 GB can only load one of the two models.
 LANGUAGES = [Language(code) for code in os.environ.get("DEMO_LANGUAGES", "pl en tr").split()]
 
@@ -125,7 +133,8 @@ def transcribe(recording: str, language: str) -> dict[str, Any]:
         return failure("too_large", "The recording is too large")
     asked = time.monotonic()
     try:
-        result: dict[str, Any] = answer(sound, chosen)
+        with GPU_PLACES:
+            result: dict[str, Any] = answer(sound, chosen)
     except (ZeroGPUQuotaExceeded, ZeroGPUPendingCreditsExceeded) as error:
         log(f"No free time: {describe_refusal(error)}")
         refused = failure("quota", "The free GPU time is used up")
@@ -168,7 +177,8 @@ def build() -> Server:
         max_bytes=DEFAULT_LIMITS.max_bytes * 4 // 3 + 1024,
     )
     server = Server(middleware=[front], docs_url=None, redoc_url=None, openapi_url=None)
-    server.api(transcribe, name="transcribe", concurrency_limit=AT_ONCE)
+    # Those who wait for the processor must not take the places of visitors with GPU time.
+    server.api(transcribe, name="transcribe", concurrency_limit=AT_ONCE + MAX_WAITING)
     return server
 
 
