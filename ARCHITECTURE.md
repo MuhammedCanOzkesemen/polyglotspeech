@@ -1,163 +1,150 @@
-# PolyglotSpeech — Architecture
+# Architecture
 
-PolyglotSpeech is an end-to-end speech recognition (ASR) and natural language processing (NLP)
-system for **Polish**, **English** and **Turkish**. It transcribes speech, then extracts named
-entities, part-of-speech tags and keywords from the transcript.
+What the system is today, and why. Results are in the [README](README.md); history is in [docs](docs). Things that do not exist yet are only in section 9.
 
-The project is built to be measurable: every claim in the README is backed by a reproducible
-evaluation run.
+## 1. Purpose
 
----
+| Goal | How it is judged |
+|---|---|
+| A correct text for one spoken sentence or answer, up to 60 s, in Polish, English or Turkish | WER on data that the models were not tuned on here |
+| No text when nobody speaks | share of silent and noisy recordings that get a text |
+| The user notices mistakes | notes for suspicious texts, and always a request to check |
+| No personal data left behind | nothing is written to a disk or a log |
 
-## 1. Goals and non-goals
+**Not goals:** many users at once, stored transcripts, recognising who speaks, other languages.
 
-### Goals
-- Measure baseline Whisper-small accuracy (WER/CER) for Polish, English and Turkish.
-- Improve Polish ASR with LoRA fine-tuning and report the result honestly,
-  with a 95% bootstrap confidence interval.
-- Analyse errors (substitutions, deletions, insertions) and robustness to noise.
-- Serve the system through a secure FastAPI service and a live Gradio demo.
-- Compare inference speed: PyTorch FP16, CTranslate2 INT8 and whisper.cpp (C++).
+## 2. The path of a recording
 
-### Non-goals (explicitly out of scope)
-- Experiment tracking platforms (MLflow), summarisation, n-gram LM rescoring.
-- Additional datasets (e.g. Common Voice). FLEURS only.
-- Fine-tuning English or Turkish.
-
----
-
-## 2. Languages and model routing
-
-| Language | Code | FLEURS config | ASR model | NLP |
-|---|---|---|---|---|
-| Polish | `pl` | `pl_pl` | Whisper-small + LoRA (merged) | spaCy `pl_core_news_md` |
-| English | `en` | `en_us` | Whisper-small (original) | spaCy `en_core_web_sm` |
-| Turkish | `tr` | `tr_tr` | Whisper-small (original) | BERTurk NER + Stanza POS |
-
-English and Turkish share one instance of the original multilingual Whisper-small model.
-Polish uses its own fine-tuned model.
-
----
-
-## 3. Data flow
-
-```
-audio (upload / microphone)
-  → [1] validation     size, duration, file signature, decodable audio
-  → [2] preprocessing  decode in memory, mono, resample to 16 kHz, trim silence (VAD)
-  → [3] ASR            routed by language (see section 2)
-  → [4] normalisation  language-specific text normalisation
-  → [5] NLP            NER, POS tagging, keywords
-  → [6] response       JSON (FastAPI) or UI (Gradio)
+```mermaid
+flowchart TB
+  subgraph browser [Browser]
+    mic[Microphone, 16-bit WAV<br>browser processing off] ~~~ shown[Text, notes, times<br>earlier texts in memory only]
+  end
+  subgraph server [Server, one process]
+    entry[Host, size, type, language<br><i>web/server.py</i>] --> read[Signature, decode, mono, 16 kHz<br><i>pipeline/audio.py</i>]
+    read --> speech{Is somebody speaking?<br><i>pipeline/speech.py</i>}
+    speech -- "short speech, if switched on" --> sound{Speech or a cough?<br><i>pipeline/soundcheck.py</i>}
+    speech -- yes --> router[Model of the language<br><i>asr/router.py</i>]
+    sound -- speech --> router
+    router --> cohere[Cohere Transcribe 2<br>Polish, English]
+    router --> bitig[Bitig Large 1.0<br>Turkish]
+    cohere & bitig --> checks[Suspicious text? Notes<br><i>pipeline/checks.py</i>]
+  end
+  mic -- "POST api/transcribe" --> entry
+  checks -- JSON --> shown
+  speech -- no --> shown
+  sound -- no --> shown
 ```
 
-The same text normaliser (step 4) is used for evaluation, so baseline and fine-tuned models
-are always scored identically.
+`SpeechPipeline` ([core.py](src/polyglotspeech/pipeline/core.py)) is this path without a network. The page, the command line and the tests share it.
 
----
-
-## 4. Components
-
-| Package | Responsibility | Day |
-|---|---|---|
-| `polyglotspeech.languages` | Supported languages and their per-language settings | 1 |
-| `polyglotspeech.data` | FLEURS download (pinned revision) and sample iteration | 1 |
-| `polyglotspeech.text` | Language-specific text normalisation | 2 |
-| `polyglotspeech.eval` | WER/CER, S/D/I breakdown, bootstrap CI, noise analysis | 2, 4, 5 |
-| `polyglotspeech.asr` | Whisper inference, model routing | 2 |
-| `polyglotspeech.training` | LoRA fine-tuning (run on Kaggle T4) | 3 |
-| `polyglotspeech.nlp` | NER, POS, keywords per language | 6 |
-| `polyglotspeech.api` | FastAPI service with security controls | 7 |
-| `app/` | Gradio demo for Hugging Face ZeroGPU | 8 |
-| `cpp/` | C++ benchmark program around whisper.cpp | 9 |
-
-### Inference back-ends
-| Environment | Back-end | Precision |
-|---|---|---|
-| Hugging Face ZeroGPU (`@spaces.GPU`) | PyTorch (merged LoRA) | FP16 |
-| Docker on CPU | CTranslate2 (faster-whisper) | INT8 |
-| Benchmark | PyTorch, CTranslate2, whisper.cpp | FP16 / INT8 / quantised |
-
----
-
-## 5. Data
-
-- **Dataset:** `google/fleurs` (CC-BY-4.0), Parquet files, configs `pl_pl`, `en_us`, `tr_tr`.
-- **Revision pinned:** `70bb2e84b976b7e960aa89f1c648e09c59f894dd`. Changing it requires
-  re-running all evaluations.
-- **No remote code:** the Parquet files are read directly with `pyarrow`; no dataset loading
-  scripts are executed.
-- **Split policy:**
-  - `train`: fine-tuning only.
-  - `validation`: model selection, early stopping, hyper-parameter decisions.
-  - `test`: final evaluation only. Never used for any decision.
-
----
-
-## 6. Evaluation methodology
-
-- Metrics: WER and CER, computed after the shared normaliser.
-- Error breakdown: substitutions, deletions, insertions.
-- Significance: 95% paired cluster bootstrap confidence interval for the WER difference
-  (baseline vs fine-tuned), resampling FLEURS sentences with all their recordings; see
-  [docs/evaluation-plan.md](docs/evaluation-plan.md).
-- Noise robustness: additive noise at SNR 20, 10, 5 and 0 dB.
-- Reproducibility: fixed seeds, pinned dataset and model revisions, locked dependencies,
-  YAML training configs, and every result saved as JSON with its configuration.
-- Honest reporting: if fine-tuning does not improve WER, the README says so.
-
----
-
-## 7. Security
-
-| Control | Where |
+| Step | Behaviour |
 |---|---|
-| Upload size limit, decoded duration and memory limit | API, demo |
-| File signature check and real audio decode check | API, demo |
-| Concurrency limit, request timeout, rate limiting | API |
-| Audio and transcripts are never logged | everywhere |
-| In-memory processing; `tmpfs` in Docker; verified by tests | API, Docker |
-| Temporary-file behaviour verified separately on ZeroGPU | demo |
-| CORS allowlist | API |
-| `trust_remote_code=False` for all model and data loading | everywhere |
-| Docker runs as non-root with a read-only filesystem | Docker |
-| Secrets only from environment variables | everywhere |
-| Dependency scanning: `pip-audit` in CI, Dependabot | CI |
-| Tests with corrupt and malicious audio files | tests |
+| Speech detection | Silero VAD. Speech counts from 0.1 s. With less than 1.5 s of speech the model gets only the speech; otherwise the whole recording. Without speech no model is called |
+| Sound check | off by default, `--sound-check en`. Judges only speech under 1.5 s |
+| Recognition | one model at a time answers; requests take turns |
+| Checks | too few or too many words for the length, repetition, another alphabet, very short speech. A text is marked and never changed |
 
----
+## 3. Models
 
-## 8. Engineering standards
+| Language | Model | Engine | Why |
+|---|---|---|---|
+| Polish, English | Cohere Transcribe 2 | transformers, FP16 on a GPU | fewest errors in every condition measured; hardly invents text in silence and steady noise; gives a confidence |
+| Turkish | Bitig Large 1.0 | CTranslate2 | 3 points better than large-v3 on independent media recordings, 1.4 on FLEURS. This engine answered in 0.84 s instead of 1.47 s (median, measured with large-v3) |
 
-- Python 3.12 (ZeroGPU supports 3.10 and 3.12). PyTorch ≥ 2.8 when introduced.
-- `uv` with a committed lockfile; heavy dependencies (PyTorch, transformers) are added
-  only on the day they are needed.
-- `src/` layout, full type hints, `mypy --strict`, `ruff` lint and format.
-- `pytest` with ≥ 80% coverage; unit tests never touch the network.
-- CI on every push: lint, format check, type check, tests, dependency audit.
-- AI-assisted development follows the rules in `AGENTS.md`.
+Every model is pinned to a commit and loaded without remote code. The language is chosen by the user: one switch is more reliable than a guess for
+a short answer. Whisper models stay available for comparison.
 
----
+## 4. Decisions and their evidence
 
-## 9. Ten-day plan
+| Decision | Alternative | Evidence |
+|---|---|---|
+| Two model families | Whisper for everything, simpler to run | 2.36 points fewer errors in Polish; price: two code paths, 8.4 GB on the GPU for all three languages in the measured pair ([comparison](docs/cohere-comparison-plan.md#8-result)) |
+| The detector decides, but does not cut sentences | cut all silence | cutting cost up to 2.6 points in difficult English ([study](docs/voice-detection.md)) |
+| Short answers are cut out | whole recording | with 5 s of silence, Cohere wrote 11 of 40 Polish words correctly; cut out, 32 ([short answers](docs/short-answers.md)) |
+| No confidence on the page | show a percentage | 293 of 297 texts with one wrong word had 0.90 or more. The number would be trusted too much |
+| Transformers for Cohere | transcribe.cpp, five times as fast in Polish | it gives no confidence, which marks uncertain texts ([engines](docs/engine-comparison.md)) |
+| No fine-tuned model in use | the adapter of E1 | worse on audiobooks by 2.61 points ([analysis](docs/evaluation-results.md)) |
+| Server from the standard library | FastAPI | one page and two calls need no framework and no further dependency. To be revised for a public service |
+| Texts stay on the page, in memory | a history on the server | nobody loses a correction, and nothing has to be protected or deleted |
+| Page without a framework | React and a build | five small files, strict security headers, tested in a real browser |
 
-| Day | Work |
+## 5. Code
+
+| Package | Responsibility |
 |---|---|
-| 1 | Repository, tooling, CI, FLEURS loader, README skeleton |
-| 2 | Text normalisation, baseline WER/CER + S/D/I for 3 languages, evaluation CLI |
-| 3 | Polish LoRA fine-tuning on Kaggle T4 (fallback: Whisper-base) |
-| 4 | Fine-tuned results, bootstrap CI, error analysis |
-| 5 | Noise robustness analysis |
-| 6 | NLP layer for 3 languages |
-| 7 | FastAPI with security controls and malicious-input tests |
-| 8 | Docker (non-root, read-only, tmpfs), ZeroGPU demo |
-| 9 | CTranslate2 INT8 conversion, C++ benchmark, speed table |
-| 10 | README, model card, demo video, CV update |
+| `languages` | the languages and their settings, in one place |
+| `asr` | models, engines, confidence, one entrance for all languages |
+| `pipeline` | from an encoded recording to a checked text |
+| `web` | the page in three languages and its server |
+| `text` | normalisation for the evaluation |
+| `data` | readers for public data at pinned revisions |
+| `eval` | error counts, intervals, and the rules that choose models |
+| `train` | LoRA fine-tuning of Whisper |
+| `cli` | commands for all of it |
 
----
+The [container](Dockerfile) holds the package with the engines of all languages, but no model.
 
-## 10. Licences
+`scripts/` holds studies that ran once, `notebooks/` the GPU runs, `results/` their numbers, `tools/` the browser test and the recorder. Notebooks contain no
+logic of their own: they install a commit and call the package.
 
-- FLEURS: CC-BY-4.0 (attribution in README).
-- Whisper: code MIT; `openai/whisper-small` weights Apache-2.0.
-- Other model licences are recorded in the README when each model is introduced.
+**Dependencies.** The core needs no PyTorch. `--extra asr` adds the models, `--extra train` the fine-tuning, and
+[requirements/engines.txt](requirements/engines.txt) the faster engines. Everything is locked.
+
+## 6. Evaluation
+
+- **Data roles.** Training data never evaluate. Validation data choose. **The test split is used once, at the end**, and the program refuses it without `--final-test`.
+- **One normaliser** for the reference and all models. WER and CER are corpus values, counted with jiwer.
+- **Rules before results.** Limits are written down before a run. A result found afterwards is called a hypothesis and needs its own confirmation.
+- **Uncertainty.** 95% intervals from a paired bootstrap over sentences or speakers, not over single recordings.
+- **Same conditions.** Models are compared in one session on one GPU. A run counts only if its mechanical checks pass.
+- **Reproducible.** Commit, model and data revisions, seed, versions and hardware are stored with every result.
+
+Method in detail: [evaluation-plan.md](docs/evaluation-plan.md).
+
+## 7. Security and privacy
+
+A recording is untrusted input and personal data.
+
+| Control | State |
+|---|---|
+| Size (25 MB) and length (60 s), file signature before decoding | in place |
+| At most four requests read or wait at once, 64 connections, 120 s for a recording | in place |
+| Only known names of the server are answered, against foreign pages that point to this computer | in place |
+| Sound and text only in memory; neither requests nor addresses of visitors are logged; errors name only their type | in place |
+| Content-Security-Policy without foreign sources, no framing, no referrer, no caching | in place |
+| No remote code from model pages; pinned commits | in place |
+| Locked packages, vulnerability scan and secret scan in CI, Dependabot | in place |
+| Listens on 127.0.0.1 only | default |
+| **Login, encryption, limit per user** | **missing.** Needed in front of the server before any public address |
+| Container without root rights and capabilities, on a read-only file system | in place with `compose.yaml` |
+
+Findings and repairs: [security-review.md](docs/security-review.md). Operation: [deployment.md](docs/deployment.md).
+
+Recordings of our own voices are never uploaded and never committed. Datasets with a non-commercial licence are used to evaluate and never to train.
+
+## 8. Known limits
+
+- A distant microphone doubles the errors in English meetings. For Polish and Turkish it was only simulated.
+- Short sounds such as a cough can still become a word: 65 of 336 in English, 15 of 336 in Polish.
+- Single Polish words are the weakest case: 150 of 280 right on simulated microphones.
+- Wrong single words are not detected.
+- All Polish sentences measured so far are read aloud. Spontaneous Polish is not measured.
+- One request at a time is transcribed, so waiting times grow with the number of users.
+- The page was tested in Chrome only.
+- Without a GPU, Cohere needs up to 13.5 GB of memory.
+
+## 9. Not built yet
+
+Each of these is a proposal in its own pull request. None is part of the product.
+
+| Topic | State | Pull request |
+|---|---|---|
+| Live text in Polish | one setting is confirmed on new recordings; an option that is off by default; the running product met every limit on a GPU with one user | [#34](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/34), [#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42) |
+| Names, places and dates in the text | measured, **below the limit**: F1 0.62 in Polish and 0.66 in English against 0.70 | [#35](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/35), [#41](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/41) |
+| Repairs for short Polish commands (equal loudness, second attempt) | measured on 1,859 recordings, **rejected** and removed | [#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
+| Polish fine-tuning | feasible with the small Cohere model; a short GPU trial is prepared, no training yet | [#31](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/31), [#36](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/36), [#44](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/44) |
+| C++ ring buffer for live sound | works and is tested; no practical gain over Python was measured | [#30](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/30) |
+| Faster Turkish without a GPU | works as an option | [#26](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/26) |
+
+The first plan of this project named FastAPI, Gradio, spaCy and a Whisper model for all languages. Measurements led elsewhere; section 4 says where and why.
