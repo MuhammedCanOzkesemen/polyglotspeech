@@ -1,0 +1,332 @@
+{
+ "cut": {
+  "clips": 10,
+  "right": 10,
+  "rows": [
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.7638095230780836
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9210663017666487
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.5050866096737914
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8820358182621355
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8086996923855225
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.925650020203467
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9537887630768878
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8892911883515379
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9519924730950734
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9304499710476601
+   }
+  ]
+ },
+ "pause 0.3 s": {
+  "clips": 10,
+  "right": 9,
+  "rows": [
+   {
+    "word": "evet",
+    "text": "Evet hocam.",
+    "right": false,
+    "confidence": 0.915949788654835
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.927242136962517
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9238835223248186
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8875994382006924
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9051023157790252
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9712330862067993
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9792128285323475
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8527221927889701
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.807583199743452
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8677722410511262
+   }
+  ]
+ },
+ "pause 1 s": {
+  "clips": 10,
+  "right": 9,
+  "rows": [
+   {
+    "word": "evet",
+    "text": "Evet hocam.",
+    "right": false,
+    "confidence": 0.9215642533367661
+   },
+   {
+    "word": "evet",
+    "text": "Evet",
+    "right": true,
+    "confidence": 0.4863006659560765
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9126150178772473
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8062967556735545
+   },
+   {
+    "word": "evet",
+    "text": "evet",
+    "right": true,
+    "confidence": 0.7143733977503793
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9621752791357876
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8555313318873288
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.7340839084544126
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.6257193602460261
+   },
+   {
+    "word": "evet",
+    "text": "Evet",
+    "right": true,
+    "confidence": 0.518660586992831
+   }
+  ]
+ },
+ "pause 5 s": {
+  "clips": 10,
+  "right": 8,
+  "rows": [
+   {
+    "word": "evet",
+    "text": "Evet hocam.",
+    "right": false,
+    "confidence": 0.5640085805245422
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.7251153855900168
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.530408619276255
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8926752873353284
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8625854103383597
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8267492010175227
+   },
+   {
+    "word": "evet",
+    "text": "Bu konuda da bir şey yapmayacağız. Evet.",
+    "right": false,
+    "confidence": 0.25280831619673516
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.5708223660315334
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.4068519253931576
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.590981938355352
+   }
+  ]
+ },
+ "only the speech": {
+  "clips": 10,
+  "right": 9,
+  "rows": [
+   {
+    "word": "evet",
+    "text": "Evet hocam.",
+    "right": false,
+    "confidence": 0.9493684785669059
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9219117076889382
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9455853564204096
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8697529471471104
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9241804953475632
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9661041916688778
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.9624478454849081
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8832490653443482
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.7457474018478476
+   },
+   {
+    "word": "evet",
+    "text": "Evet.",
+    "right": true,
+    "confidence": 0.8669241185216386
+   }
+  ]
+ }
+}

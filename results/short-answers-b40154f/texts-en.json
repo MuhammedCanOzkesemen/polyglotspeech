@@ -1,0 +1,932 @@
+{
+ "cut": {
+  "clips": 30,
+  "right": 29,
+  "rows": [
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9556459188461304
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9811637997627258
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9970822334289551
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9997174143791199
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9900920987129211
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9980174899101257
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9133853316307068
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9627048969268799
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.97845059633255
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9747163653373718
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9992315769195557
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9661144614219666
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9996933341026306
+   },
+   {
+    "word": "okay",
+    "text": "Okay,",
+    "right": true,
+    "confidence": 0.8374100923538208
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9954791069030762
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9219168424606323
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9734640717506409
+   },
+   {
+    "word": "okay",
+    "text": "Okay,",
+    "right": true,
+    "confidence": 0.9635075330734253
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9880630970001221
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9913669228553772
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9049332737922668
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9093585014343262
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9990533590316772
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9137356281280518
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9396423101425171
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9717714190483093
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9928814172744751
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.8964992165565491
+   },
+   {
+    "word": "right",
+    "text": "Wait,",
+    "right": false,
+    "confidence": 0.6963794231414795
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9527491331100464
+   }
+  ]
+ },
+ "pause 0.3 s": {
+  "clips": 30,
+  "right": 28,
+  "rows": [
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9296650290489197
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9968170523643494
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9993374943733215
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9993255138397217
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9966524839401245
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9996429681777954
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.8891458511352539
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9902412295341492
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9949567317962646
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9996526837348938
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9994869232177734
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.994958758354187
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9997157454490662
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9990583658218384
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9995301961898804
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9997372031211853
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9694784879684448
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9919157028198242
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9483266472816467
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9992359280586243
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.986376941204071
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9996901750564575
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.999661922454834
+   },
+   {
+    "word": "right",
+    "text": "Right now.",
+    "right": false,
+    "confidence": 0.9840171337127686
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9346377849578857
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9630666971206665
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9999213218688965
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9989693760871887
+   },
+   {
+    "word": "right",
+    "text": "Wait.",
+    "right": false,
+    "confidence": 0.7401182651519775
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9874622821807861
+   }
+  ]
+ },
+ "pause 1 s": {
+  "clips": 30,
+  "right": 22,
+  "rows": [
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.8975982666015625
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9678234457969666
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.93376225233078
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.929526686668396
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9310361742973328
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9907862544059753
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.8188108205795288
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9771561622619629
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9869880080223083
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9993380308151245
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9831027388572693
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9386457800865173
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9253666400909424
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9501681923866272
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9941535592079163
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8452725410461426
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9803429245948792
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.992061972618103
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.8684170246124268
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.981116533279419
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.979326069355011
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.8620402216911316
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8882961869239807
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9768164157867432
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8488519191741943
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.7754203677177429
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8461260795593262
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.89683598279953
+   },
+   {
+    "word": "right",
+    "text": "What?",
+    "right": false,
+    "confidence": 0.9355279803276062
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9798269271850586
+   }
+  ]
+ },
+ "pause 5 s": {
+  "clips": 30,
+  "right": 11,
+  "rows": [
+   {
+    "word": "yes",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9784354567527771
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9852040410041809
+   },
+   {
+    "word": "yes",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9741170406341553
+   },
+   {
+    "word": "yes",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9847295880317688
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9763928055763245
+   },
+   {
+    "word": "yes",
+    "text": "-",
+    "right": false,
+    "confidence": 0.938713788986206
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.8082003593444824
+   },
+   {
+    "word": "yes",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8968372344970703
+   },
+   {
+    "word": "yes",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9977735877037048
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9866227507591248
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9777058362960815
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9973289370536804
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9938529133796692
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9638630151748657
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9718702435493469
+   },
+   {
+    "word": "okay",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9981321692466736
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9695085883140564
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9428670406341553
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9832766652107239
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9766586422920227
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9919863939285278
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.942397952079773
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.8950425982475281
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9991145730018616
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9995734691619873
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.999869167804718
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9554324746131897
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9995966553688049
+   },
+   {
+    "word": "right",
+    "text": "-",
+    "right": false,
+    "confidence": 0.9988006353378296
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.8931798934936523
+   }
+  ]
+ },
+ "only the speech": {
+  "clips": 30,
+  "right": 29,
+  "rows": [
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9653694033622742
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9965894222259521
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9995166063308716
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9994673728942871
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9961349964141846
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9994224309921265
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.8374811410903931
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9914597868919373
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9955856800079346
+   },
+   {
+    "word": "yes",
+    "text": "Yes.",
+    "right": true,
+    "confidence": 0.9996861815452576
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9995046854019165
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.997387170791626
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9996300935745239
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9981562495231628
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9996637105941772
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9995911121368408
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9499940872192383
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9940763115882874
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9419690370559692
+   },
+   {
+    "word": "okay",
+    "text": "Okay.",
+    "right": true,
+    "confidence": 0.9987180829048157
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.981570303440094
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9997682571411133
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9997435212135315
+   },
+   {
+    "word": "right",
+    "text": "Right now.",
+    "right": false,
+    "confidence": 0.9801406860351562
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9218284487724304
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9657406210899353
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9999099969863892
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9982064962387085
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.7562947869300842
+   },
+   {
+    "word": "right",
+    "text": "Right.",
+    "right": true,
+    "confidence": 0.9922178983688354
+   }
+  ]
+ }
+}

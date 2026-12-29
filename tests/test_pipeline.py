@@ -101,6 +101,14 @@ def test_warnings_of_all_pieces_are_combined_once_and_the_text_is_kept() -> None
     assert result.text == " ".join(texts)
 
 
+def test_a_short_answer_has_to_be_checked() -> None:
+    detector = FixedDetector((1, 1.8))
+    detector.settings = SpeechSettings(short_seconds=1.5)
+    pipeline = SpeechPipeline(ScriptedTranscriber(["Evet."]), detector)
+    result = pipeline.transcribe(encode_wav(3.0), TR)
+    assert (result.text, result.warnings) == ("Evet.", (OutputWarning.SHORT_SPEECH,))
+
+
 def test_batches_are_reduced_to_speech_and_joined_again() -> None:
     transcriber = RecordingTranscriber(["Dzień", "dobry.", "Do", "widzenia."])
     model = SpeechOnly(transcriber, FixedDetector((1, 3), (8, 9.5)))

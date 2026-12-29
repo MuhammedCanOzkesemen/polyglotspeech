@@ -86,12 +86,15 @@ class SpeechPipeline:
                 for piece, hypothesis in zip(pieces, hypotheses, strict=True)
                 for warning in check_output(hypothesis.text, piece.speech_seconds, language)
             }
+            speech_seconds = sum(piece.speech_seconds for piece in pieces)
+            if pieces and speech_seconds < self._detector.settings.short_seconds:
+                found.add(OutputWarning.SHORT_SPEECH)
         joined = join_hypotheses(hypotheses)
         return Transcription(
             text=joined.text,
             language=language,
             audio_seconds=audio.size / WHISPER_SAMPLE_RATE,
-            speech_seconds=sum(piece.speech_seconds for piece in pieces),
+            speech_seconds=speech_seconds,
             pieces=len(pieces),
             warnings=tuple(warning for warning in OutputWarning if warning in found),
             stage_seconds=stages,

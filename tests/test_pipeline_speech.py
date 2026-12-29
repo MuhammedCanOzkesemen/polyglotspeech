@@ -155,3 +155,15 @@ def test_the_gate_keeps_everything_or_nothing() -> None:
 def test_the_gate_cuts_a_recording_that_does_not_fit_into_one_piece() -> None:
     speech = ((1.0, 20.0), (25.0, 44.0))
     assert _found(DetectionMode.GATE, 45, *speech) == _found(DetectionMode.LEVELED, 45, *speech)
+
+
+def test_a_short_answer_is_heard_and_cut_out() -> None:
+    answer = (5.0, 5.2)
+    assert _found(DetectionMode.GATE, 10, answer) == []
+    (piece,) = _found(DetectionMode.ANSWERS, 10, answer)
+    assert 4.6 * RATE < piece.start < piece.end < 5.6 * RATE
+
+
+def test_a_sentence_is_not_cut() -> None:
+    sentence = (5.0, 8.0)
+    assert _found(DetectionMode.ANSWERS, 10, sentence) == _found(DetectionMode.GATE, 10, sentence)

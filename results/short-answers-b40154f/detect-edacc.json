@@ -1,0 +1,298 @@
+{
+ "cut": {
+  "clips": 200,
+  "median_seconds": 0.46,
+  "words_open_today": {
+   "yeah": [
+    23,
+    51
+   ],
+   "okay": [
+    4,
+    9
+   ],
+   "yes": [
+    2,
+    5
+   ],
+   "yeah yeah": [
+    5,
+    5
+   ],
+   "ah": [
+    3,
+    4
+   ],
+   "oh okay": [
+    2,
+    3
+   ],
+   "oh yeah": [
+    2,
+    2
+   ],
+   "and": [
+    0,
+    2
+   ]
+  },
+  "settings": [
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 145
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 198
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 200
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 150
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 198
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 200
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 152
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 199
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 200
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 156
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 183
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 189
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 159
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 187
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 194
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 172
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 195
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 196
+   }
+  ]
+ },
+ "waiting": {
+  "clips": 200,
+  "median_seconds": 0.46,
+  "words_open_today": {
+   "yeah": [
+    30,
+    51
+   ],
+   "okay": [
+    4,
+    9
+   ],
+   "yes": [
+    3,
+    5
+   ],
+   "yeah yeah": [
+    5,
+    5
+   ],
+   "ah": [
+    3,
+    4
+   ],
+   "oh okay": [
+    2,
+    3
+   ],
+   "oh yeah": [
+    2,
+    2
+   ],
+   "and": [
+    0,
+    2
+   ]
+  },
+  "settings": [
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 160
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 192
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 196
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 164
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 194
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 196
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 178
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 197
+   },
+   {
+    "added_silence": 0.0,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 198
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.25,
+    "open": 155
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.1,
+    "open": 181
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.5,
+    "shortest_speech": 0.03,
+    "open": 194
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.25,
+    "open": 159
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.1,
+    "open": 188
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.35,
+    "shortest_speech": 0.03,
+    "open": 196
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.25,
+    "open": 167
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.1,
+    "open": 193
+   },
+   {
+    "added_silence": 0.5,
+    "threshold": 0.2,
+    "shortest_speech": 0.03,
+    "open": 197
+   }
+  ]
+ }
+}
