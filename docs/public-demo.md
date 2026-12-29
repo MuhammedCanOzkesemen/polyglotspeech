@@ -49,7 +49,7 @@ Two things differ, and are said openly:
 
 ## 5. Deployment from GitHub
 
-[deploy-demo.yml](../.github/workflows/deploy-demo.yml) brings `main` to the Space. **It is switched off** until the owner has done this once, after the merges:
+[deploy-demo.yml](../.github/workflows/deploy-demo.yml) brings `main` to the Space. The owner switched it on once, on 29 December 2026:
 
 | | Where | What |
 |---|---|---|
@@ -59,10 +59,11 @@ Two things differ, and are said openly:
 
 - **Order matters:** without step 1, GitHub creates the environment itself, and nobody is asked.
 - After a merge that changes the demo or the program, GitHub collects the files, waits for the approval of the owner, uploads them and waits until the Space runs. *Run workflow* does the same by hand.
+- **While the Space is private**, the workflow cannot see whether it runs: the token reaches only the files. It ends with a warning, and the owner has to look.
 - **No token is stored.** Hugging Face checks which workflow asks and gives it a token for one hour and this one Space ([Trusted Publishers](https://huggingface.co/docs/hub/trusted-publishers)).
 - Only files are changed. Visibility and hardware stay as they are.
 - **To go back:** revert the merge on `main`. To switch it off: delete the variable.
-- Not tried yet: it can only run from `main`.
+- First run: 29 December 2026, commit `edd7d2a`. The upload worked. The run is red, because the step after it asked for the state of the private Space. Waiting for a public Space has not been tried.
 
 By hand, without GitHub: `bash scripts/build_demo.sh FOLDER COMMIT` collects nine files for *Files → Upload files*.
 
