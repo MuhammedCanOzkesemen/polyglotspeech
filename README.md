@@ -6,6 +6,10 @@
 Speech recognition for **Polish, English and Turkish**: speak into a web page or open a recording, get a checked text, correct it, copy or download it.
 The project measures before it decides. Every number here links to a stored run, and results that failed are reported too.
 
+### ▶ Live demo
+
+**Not public yet.** The address will be here. The demo runs in the browser without an account, on a computer or a phone. Until then, [start it yourself](#try-it).
+
 <p align="center"><img src="docs/web/page.png" width="640" alt="The page with a wave, a button to record, a button to open a file, and a transcribed Polish sentence"></p>
 
 > **Status:** version 0.1.0 is being prepared and not released. It is made for sentences. Two trials with a native Polish speaker **missed their limits**:
@@ -87,6 +91,7 @@ Design, reasons and limits: [ARCHITECTURE.md](ARCHITECTURE.md).
 With Docker and 16 GB of memory, for Polish and English:
 
 ```bash
+git clone https://github.com/MuhammedCanOzkesemen/polyglotspeech.git && cd polyglotspeech
 docker compose up        # then open http://localhost:8000/
 ```
 

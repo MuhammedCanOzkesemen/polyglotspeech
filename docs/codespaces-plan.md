@@ -19,7 +19,7 @@ that only the owner can open. It is a trial and not a public demo.
 
 | Setting | Value | Reason |
 |---|---|---|
-| Branch | `feat/web-app` (#22) | the product is not on `main` yet |
+| Branch | `main` | the product is there since 29 December 2026; before, it was `feat/web-app` (#22) |
 | Machine | 4 cores, 16 GB; the size is checked on the page that creates the codespace | same class as the CI machine on which the product ran |
 | Image | GitHub's default image, no own container, no prebuild | does not count as storage |
 | Models | one language at a time | system B needed 10.1 GB of main memory on Kaggle; both models without a GPU are not measured |
@@ -32,7 +32,7 @@ that only the owner can open. It is a trial and not a public demo.
 
 1. **Owner, before anything else:** open the billing page of the GitHub account. If a payment method is stored, set the Codespaces budget to 0 with usage
    stopping at the limit. Read how much of the quota is left.
-2. **Owner:** create the codespace from `feat/web-app` with 4 cores. If only smaller machines are offered or a price is shown, stop.
+2. **Owner:** create the codespace from `main` with 4 cores. If only smaller machines are offered or a price is shown, stop.
 3. Install the locked packages and the engines with the same commands as the CI job `product`.
 4. Start with **Polish** (`--route pl=cohere-transcribe-2`): the faster of the two in CI. First use a public recording, then the microphone.
 5. **Owner:** check that port 8000 is marked *Private*, and that its address asks for a login in a private browser window.
