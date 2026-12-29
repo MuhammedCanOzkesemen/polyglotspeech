@@ -28,6 +28,7 @@ from polyglotspeech.asr.engines import (
     CTranslate2Transcriber,
     TranscribeCppTranscriber,
 )
+from polyglotspeech.asr.router import LanguageRouter
 from polyglotspeech.asr.whisper import WHISPER_MODELS, Recognizer
 from polyglotspeech.cli import _load_transcriber
 from polyglotspeech.data import Split, download_split, iter_samples
@@ -54,11 +55,19 @@ VARIANTS = {
     "pl-transcribe-cpp-q8": Language.POLISH,
     "en-transformers-fp32": Language.ENGLISH,  # the product
     "en-transcribe-cpp-q8": Language.ENGLISH,
+    # What the public demo would hold in memory for all three languages when no GPU is free.
+    "tr-together-q8": Language.TURKISH,
+    "pl-together-q8": Language.POLISH,
+    "en-together-q8": Language.ENGLISH,
 }
 
 
 def load(variant: str) -> Recognizer:
     form = variant.split("-", 1)[1]
+    if form == "together-q8":
+        cohere, bitig = load("pl-transcribe-cpp-q8"), load("tr-ctranslate2-int8")
+        together = {Language.POLISH: cohere, Language.ENGLISH: cohere, Language.TURKISH: bitig}
+        return LanguageRouter(together)
     if form == "ctranslate2-int8":
         import ctranslate2
         from huggingface_hub import snapshot_download
