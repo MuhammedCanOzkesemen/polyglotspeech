@@ -1,6 +1,10 @@
 # The public demo
 
-The page and the models of the product on a free GPU of Hugging Face (*ZeroGPU*). It runs in a private Space and is **not public**: that needs the approval of the owner.
+The page and the models of the product on a free GPU of Hugging Face (*ZeroGPU*): **<https://muhammedozkesemen-polyglotspeech.hf.space>**
+
+The owner made it public on 29 December 2026, as a **preview**. It is not version 0.1.0, whose [criteria](acceptance-v0.1.0.md) are not measured yet.
+
+**Share this address and not the page on huggingface.co.** There, a box of Hugging Face covers the language of the page, the theme and the link to GitHub at the top right (seen in a window 1,211 pixels wide).
 
 ## 1. Why ZeroGPU
 
@@ -85,6 +89,20 @@ A recruiter should not need an account, so a visitor without free time is **not*
 A private Space sends its files only to a browser that shows a cookie, and Safari gives no cookies to a frame of another site. The page itself arrived, and everything else was answered with 404.
 Chrome shows the same broken page when these files are missing. A public Space asks for no cookie, and the demo uses none: Safari and Firefox run it in a frame of another site on every change of the demo, with a prepared answer (`tools/check-demo-frame.mjs`).
 Nobody has to change a privacy setting.
+
+### After it was made public
+
+29 December 2026, commit `7babd53`, everything without an account:
+
+| Checked | Result |
+|---|---|
+| Two sentences spoken by the voices of Windows | all words right on the processor, with "nine" written as 9: English in 3.15 s, Polish in 1.77 s. It shows that it works, and no accuracy |
+| The page as a visitor uses it (`tools/check-demo.mjs`) | asks before it sends, can stop waiting, and leaves only the language of the page in the browser |
+| Files of the Space and its six commits | no token, key or e-mail address; the files are those of the deployment |
+| 28 requests that should be refused, and one of 60 MB | 404 and 413. The server behind the demo cannot be reached from outside |
+| Chrome in a private window, and Safari | tried by the owner, worked |
+
+**Not tried by hand:** Firefox. It uses the demo on every change, with a prepared answer (`tools/check-demo-frame.mjs`).
 
 ## 5. Deployment from GitHub
 

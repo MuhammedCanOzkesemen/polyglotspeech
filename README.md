@@ -8,7 +8,8 @@ The project measures before it decides. Every number here links to a stored run,
 
 ### ▶ Live demo
 
-**Not public yet.** The address will be here. The demo runs in the browser without an account, on a computer or a phone. Until then, [start it yourself](#try-it).
+**[Open the demo](https://muhammedozkesemen-polyglotspeech.hf.space)**, a preview without an account, on a computer or a phone. Speak a sentence in Polish, English or Turkish.
+Recordings are sent to Hugging Face, transcribed in memory and not stored by the program ([privacy](docs/privacy.md)). Please say nothing personal.
 
 <p align="center"><img src="docs/web/page.png" width="640" alt="The page with a wave, a button to record, a button to open a file, and a transcribed Polish sentence"></p>
 
@@ -28,7 +29,7 @@ The two speech models are open models of [Cohere](https://huggingface.co/CohereL
 | **Search for a cause:** why short Polish answers were lost | with 5 s of silence around them, 32 instead of 11 of 40 words are right ([analysis](docs/short-answers.md)) |
 | **LoRA fine-tuning** of Whisper-small on a free GPU, with a diagnosis afterwards | better on its own kind of data, worse on audiobooks, so it was **rejected** ([diagnosis](docs/e1-diagnosis-plan.md)) |
 | **Product:** page in three languages, server, command line, container | used by real browsers with a recorded voice on every change ([page](docs/web-studio.md), [security review](docs/security-review.md)) |
-| **Demo** on a free GPU that goes on with the processor when the free time is used up | works in a private Space; every deployment waits for an approval, and no token is stored ([demo](docs/public-demo.md)) |
+| **Demo** on a free GPU that goes on with the processor when the free time is used up | public as a preview since 29 December 2026; every deployment waits for an approval, and no token is stored ([demo](docs/public-demo.md)) |
 
 ## Results in short
 
@@ -175,7 +176,7 @@ libraries; see [AGENTS.md](AGENTS.md).
 | How results are judged | [acceptance-v0.1.0.md](docs/acceptance-v0.1.0.md), [evaluation-plan.md](docs/evaluation-plan.md), [robustness-plan.md](docs/robustness-plan.md) |
 | Page, demo, operation | [web-studio.md](docs/web-studio.md), [demo.md](docs/demo.md), [deployment.md](docs/deployment.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md), [security-review.md](docs/security-review.md), [privacy.md](docs/privacy.md) |
-| A demo on Hugging Face, still private | [public-demo.md](docs/public-demo.md) |
+| The public demo on Hugging Face | [public-demo.md](docs/public-demo.md) |
 | Trials with people | [device-trial.md](docs/device-trial.md) (next), [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
 | Fine-tuning | [training-plan.md](docs/training-plan.md), [e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) |
 | What is left for version 0.1 | [release-plan.md](docs/release-plan.md) |

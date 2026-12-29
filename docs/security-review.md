@@ -28,7 +28,7 @@ Added: `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`; a warnin
 | The actions in the workflows were named by version | whoever takes over an action could change what runs here | pinned to a commit |
 | Finished studies ran again on changes | more code from others than needed | started only by hand |
 
-CodeQL reads the Python, the JavaScript and the workflows on every pull request. It has five findings, all in the test tools in `tools/`, none in the product or the demo (29 December 2026). Four are corrected: a phrase from the command line was used as a regular expression, and an answer of Chrome was called without a check that somebody waits for it. The fifth is what the tool is for: `check-app.mjs` sends a test recording to the server it was told to test.
+CodeQL reads the Python, the JavaScript and the workflows on every pull request. It has five findings, all in the test tools in `tools/`, none in the product or the demo (29 December 2026). Four are corrected: a phrase from the command line was used as a regular expression, and an answer of Chrome was called without a check that somebody waits for it. The fifth was looked at twice and closed as intended: `check-app.mjs` sends a test recording to the server it was told to test. File and address both come from the command line of the developer. In CI the address is `localhost` and the recording is public.
 
 ## Checked, nothing to do
 
@@ -42,7 +42,8 @@ CodeQL reads the Python, the JavaScript and the workflows on every pull request.
 
 | | |
 |---|---|
-| Anybody can use the public demo | wanted. Hugging Face provides the encryption and counts the GPU time of each visitor; there is no other limit |
+| Anybody can use the public demo | wanted. Hugging Face provides the encryption and counts the GPU time of each visitor. Two use a GPU at once and four the processor; everybody else waits or is told that the server is busy |
+| Another website can send recordings to the public demo | low risk. Gradio answers every origin. The demo has no login and stores nothing, so there is nothing to read; at worst it becomes slow for others |
 | **Pillow 13.0.0 in the demo**, CVE-2026-137940 | cannot be reached there; repaired in the next version, expected on 2 January 2027 ([below](#pillow-in-the-demo)) |
 | The demo runs on PyTorch 2.13, the product on 2.16 | ZeroGPU offers nothing newer. The job *Public demo* checks its packages for known vulnerabilities |
 | Login, encryption, limit for each user | belongs in front of the server and only matters for a public address ([deployment](deployment.md)) |
