@@ -1,14 +1,17 @@
 """A small web server for one team: it serves the page and transcribes recordings.
 
 It uses only the standard library. A recording stays in memory until its answer is sent. Neither
-audio nor text is written to a file or a log. There is no login, so it listens on this computer
-unless told otherwise; anything public needs a proxy with TLS and access control in front of it.
+audio nor text is written to a file or a log, and no address of a visitor. There is no login, so it
+listens on this computer unless told otherwise; anything public needs a proxy with TLS and access
+control in front of it.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping, Sequence
+import sys
+import time
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
@@ -31,6 +34,11 @@ from polyglotspeech.pipeline import (
 UNCERTAIN_BELOW = 0.9
 SPARE_SECONDS = 1.0  # the page stops this long before the limit, because its clock is not exact
 MAX_WAITING = 4  # requests that may be read, or wait for a model, at the same time
+MAX_CONNECTIONS = 64  # every one is a thread
+READ_SECONDS = 120.0  # for a whole recording: a minute of sound needs 0.4 Mbit/s
+_BLOCK = 64 * 1024
+# Another website can let its own name point to this computer, and then ask with that name.
+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 _FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
@@ -44,6 +52,8 @@ _HEADERS = {
         "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
         "media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     ),
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
     "Permissions-Policy": "microphone=(self)",
     "Referrer-Policy": "no-referrer",
     "X-Content-Type-Options": "nosniff",
@@ -62,8 +72,18 @@ class TranscriptionServer(ThreadingHTTPServer):
         languages: Sequence[Language],
         limits: AudioLimits = DEFAULT_LIMITS,
         models: Mapping[Language, str] | None = None,
+        hosts: Iterable[str] = (),
     ) -> None:
-        """``models`` are names for the page, which tells how a text was made."""
+        """Prepare the server; ``serve_forever`` starts it.
+
+        Args:
+            address: Where it listens.
+            pipeline: Transcribes the recordings.
+            languages: The languages that the pipeline has a model for.
+            limits: The largest recording.
+            models: Names for the page, which tells how a text was made.
+            hosts: Names under which the page may be opened, besides those of this computer.
+        """
         folder = resources.files("polyglotspeech.web")
         self.pages = {
             path: (folder.joinpath(name).read_bytes(), kind)
@@ -73,8 +93,32 @@ class TranscriptionServer(ThreadingHTTPServer):
         self.languages = tuple(languages)
         self.limits = limits
         self.models = dict(models or {})
+        self.hosts = LOCAL_HOSTS | {host.lower() for host in hosts}
         self.places = BoundedSemaphore(MAX_WAITING)
+        self.connections = BoundedSemaphore(MAX_CONNECTIONS)
         super().__init__(address, _Handler)
+
+    def process_request(self, request: Any, client_address: Any) -> None:
+        if not self.connections.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.connections.release()
+            raise
+
+    def process_request_thread(self, request: Any, client_address: Any) -> None:
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.connections.release()
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        """The base class would log a traceback with the address of the visitor."""
+        error = sys.exception()
+        if not isinstance(error, ConnectionError | TimeoutError):  # the visitor went away
+            print(f"A request failed: {type(error).__name__}", file=sys.stderr)
 
 
 def describe(result: Transcription, model: str | None = None) -> dict[str, Any]:
@@ -99,8 +143,12 @@ class _Handler(BaseHTTPRequestHandler):
     sys_version = ""
 
     def do_GET(self) -> None:
+        if not self._is_for_this_server():
+            return
         path = urlsplit(self.path).path
-        if path == "/api/settings":
+        if path == "/api/health":
+            self._send_json(HTTPStatus.OK, {"status": "ok"})
+        elif path == "/api/settings":
             settings = {
                 "languages": [language.value for language in self._languages],
                 "max_seconds": self.server.limits.max_seconds - SPARE_SECONDS,
@@ -112,6 +160,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._fail(HTTPStatus.NOT_FOUND, "not_found", "There is no such page")
 
     def do_POST(self) -> None:
+        if not self._is_for_this_server():
+            return
         address = urlsplit(self.path)
         if address.path != "/api/transcribe":
             self._fail(HTTPStatus.NOT_FOUND, "not_found", "There is no such page")
@@ -136,17 +186,48 @@ class _Handler(BaseHTTPRequestHandler):
             self._fail(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "too_large", message)
             return
         if not self.server.places.acquire(blocking=False):
+            # A browser that is still sending would not read the answer.
+            for _ in self._body(int(length)):
+                pass
             message = "The server is busy. Please try again."
             self._fail(HTTPStatus.SERVICE_UNAVAILABLE, "busy", message)
             return
         try:
-            self._transcribe(self.rfile.read(int(length)), language)
+            self._transcribe(b"".join(self._body(int(length))), language)
         finally:
             self.server.places.release()
 
     @property
     def _languages(self) -> tuple[Language, ...]:
         return self.server.languages
+
+    def _is_for_this_server(self) -> bool:
+        try:
+            host = urlsplit(f"//{self.headers.get('Host', '')}").hostname
+        except ValueError:
+            host = None
+        if host in self.server.hosts:
+            return True
+        message = "The page has another address; see --allow-host"
+        self._fail(HTTPStatus.MISDIRECTED_REQUEST, "host", message)
+        return False
+
+    def _body(self, length: int) -> Iterator[bytes]:
+        """The content of the request, for as long as somebody sends it in time.
+
+        Raises:
+            ConnectionError: If the browser stops sending.
+            TimeoutError: If it needs too long.
+        """
+        end = time.monotonic() + READ_SECONDS
+        while length:
+            block = self.rfile.read1(min(length, _BLOCK))
+            if not block:
+                raise ConnectionError
+            if time.monotonic() > end:
+                raise TimeoutError
+            length -= len(block)
+            yield block
 
     def _transcribe(self, recording: bytes, language: Language) -> None:
         try:
@@ -177,6 +258,15 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
+        """For requests that the base class cannot read. It would repeat them in answer and log."""
+        self.close_connection = True
+        self._fail(HTTPStatus(code), "request", HTTPStatus(code).phrase)
+
+    def log_message(self, format: str, *args: Any) -> None:
+        """Without the address of the visitor, which the base class adds."""
+        print(format % args, file=sys.stderr)
 
     def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
         """Requests are not logged: who spoke, when and in which language is personal data."""

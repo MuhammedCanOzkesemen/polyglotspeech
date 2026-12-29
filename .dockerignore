@@ -1,0 +1,10 @@
+# Only what the image needs. Data, recordings, results and secrets cannot get into it.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!requirements
+!src
+**/__pycache__

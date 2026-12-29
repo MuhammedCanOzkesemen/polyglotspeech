@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterator, Sequence
-from http.client import HTTPConnection
+import signal
+import socket
+import struct
+import sys
+import time
+from collections.abc import Callable, Iterator, Sequence
+from http.client import HTTPConnection, RemoteDisconnected
 from pathlib import Path
 from threading import Thread
 from typing import Any
@@ -24,7 +29,7 @@ from polyglotspeech.pipeline import (
     SpeechSettings,
 )
 from polyglotspeech.web import server
-from polyglotspeech.web.server import MAX_WAITING, TranscriptionServer
+from polyglotspeech.web.server import MAX_CONNECTIONS, MAX_WAITING, TranscriptionServer
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
 
@@ -108,7 +113,7 @@ def test_the_page_has_a_text_for_every_warning_and_error() -> None:
     codes = set(re.findall(r'_fail\(\s*HTTPStatus\.\w+, "(\w+)"', code))
     assert {"busy", "failed", "unusable", "too_large", "language"} < codes
     # A page of this server cannot cause the others; it has one sentence for them.
-    shown = codes - {"not_found", "type", "length"} | {"other"}
+    shown = codes - {"not_found", "type", "length", "host"} | {"other"}
     keys = [f"error_{code}" for code in shown] + [f"warning_{w.value}" for w in OutputWarning]
     keys += [f"speech_{language.value}" for language in Language]
     for key in keys:
@@ -238,4 +243,122 @@ def test_the_command_serves_the_models_of_the_route(
         cli.main(["serve", "--route", "tr=large-v3", "--sound-check", "tr"])
     assert served[0].languages == (Language.TURKISH,)
     assert served[0].server_address[0] == "127.0.0.1"
+    assert served[0].hosts == {"localhost", "127.0.0.1", "::1"}
     assert "Ready: http://127.0.0.1:" in capsys.readouterr().out
+
+
+def _wait(condition: Callable[[], bool]) -> None:
+    end = time.monotonic() + 5
+    while not condition():
+        assert time.monotonic() < end
+        time.sleep(0.01)
+
+
+def test_another_website_cannot_use_the_server_under_its_own_name(client: _Client) -> None:
+    for host in ("evil.example", "evil.example:8000", "", "[::1", "localhost.evil.example"):
+        for method, path in (("GET", "/"), ("POST", "/api/transcribe?language=pl")):
+            status, answer, _ = client.ask(method, path, None, WAV | {"Host": host})
+            assert (status, answer["code"]) == (421, "host")
+    for host in ("localhost:8000", "LOCALHOST", "[::1]:8000"):
+        assert client.ask("GET", "/api/health", None, {"Host": host})[1] == {"status": "ok"}
+    client.server.hosts |= {"speech.example"}
+    assert client.ask("GET", "/", None, {"Host": "speech.example"})[0] == 200
+
+
+def test_a_browser_that_is_still_sending_learns_that_the_server_is_busy(client: _Client) -> None:
+    for _ in range(MAX_WAITING):
+        client.server.places.acquire()
+    large = encode_wav(3.0) + bytes(8_000_000)
+    status, answer, _ = client.ask("POST", "/api/transcribe?language=pl", large)
+    assert (status, answer["code"]) == (503, "busy")
+
+
+def test_a_visitor_who_goes_away_leaves_no_trace(
+    client: _Client, capsys: pytest.CaptureFixture[str]
+) -> None:
+    head = b"POST /api/transcribe?language=pl HTTP/1.1\r\nHost: localhost\r\n"
+    head += b"Content-Type: audio/wav\r\nContent-Length: 1000\r\n\r\nRIFF"
+    before = client.server.connections._value
+    for abort in (False, True):
+        with socket.create_connection(("127.0.0.1", client.server.server_port)) as connection:
+            connection.sendall(head)
+            _wait(lambda: client.server.places._value == MAX_WAITING - 1)
+            if abort:  # closes with a reset instead of a goodbye
+                linger = struct.pack("hh" if sys.platform == "win32" else "ii", 1, 0)
+                connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, linger)
+        _wait(lambda: client.server.places._value == MAX_WAITING)
+    _wait(lambda: client.server.connections._value == before)
+    assert capsys.readouterr().err == ""
+
+
+def test_a_slow_recording_does_not_keep_its_place(
+    client: _Client, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(server, "READ_SECONDS", 0.0)
+    with pytest.raises((ConnectionError, RemoteDisconnected)):
+        client.ask("POST", "/api/transcribe?language=pl", encode_wav(1.0))
+    _wait(lambda: client.server.places._value == MAX_WAITING)
+    assert "127.0.0.1" not in capsys.readouterr().err
+
+
+def test_the_number_of_connections_is_limited(client: _Client) -> None:
+    for _ in range(MAX_CONNECTIONS):
+        client.server.connections.acquire()
+    with pytest.raises((ConnectionError, RemoteDisconnected)):
+        client.ask("GET", "/")
+    client.server.connections.release()
+    assert client.ask("GET", "/")[0] == 200
+
+
+def test_a_request_that_cannot_be_read_is_not_repeated(
+    client: _Client, capsys: pytest.CaptureFixture[str]
+) -> None:
+    status, answer, headers = client.ask("DELETE", "/secret")
+    assert (status, answer["code"]) == (501, "request")
+    assert "default-src 'none'" in headers["Content-Security-Policy"]
+    with socket.create_connection(("127.0.0.1", client.server.server_port)) as connection:
+        connection.sendall(b"GET /secret HTTP/secret\r\n\r\n")
+        answered = b"".join(iter(lambda: connection.recv(4096), b""))
+    assert b"secret" not in answered
+    assert capsys.readouterr().err == ""
+
+
+def test_the_command_reports_what_prevents_a_start(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def offline(*_: object) -> None:
+        raise OSError("no connection")
+
+    monkeypatch.setattr(cli, "_load_transcriber", offline)
+    route = ["serve", "--route", "tr=large-v3"]
+    assert cli.main([*route, "--port", "0"]) == cli.EXIT_DATA_ERROR
+    assert "a model cannot be loaded: no connection" in capsys.readouterr().err
+    with socket.create_server(("127.0.0.1", 0)) as taken:
+        assert cli.main([*route, "--port", str(taken.getsockname()[1])]) == cli.EXIT_USAGE_ERROR
+    assert "cannot listen on 127.0.0.1" in capsys.readouterr().err
+
+
+def test_a_container_and_a_codespace(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    served: list[TranscriptionServer] = []
+
+    def stop(server: TranscriptionServer) -> None:
+        served.append(server)
+        signal.raise_signal(signal.SIGTERM)
+
+    monkeypatch.setattr(cli, "_load_transcriber", lambda *_: ScriptedTranscriber([]))
+    monkeypatch.setattr(SileroDetector, "load", lambda _: _Detector())
+    monkeypatch.setattr(TranscriptionServer, "serve_forever", stop)
+    monkeypatch.setenv("CODESPACE_NAME", "Name")
+    monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    before = signal.getsignal(signal.SIGTERM)
+    try:
+        argv = ["serve", "--route", "tr=large-v3", "--host", "0.0.0.0", "--port", "0"]  # noqa: S104
+        assert cli.main([*argv, "--allow-host", "speech.example"]) == cli.EXIT_OK
+    finally:
+        signal.signal(signal.SIGTERM, before)
+    assert {"speech.example", "name-0.app.github.dev"} < served[0].hosts
+    captured = capsys.readouterr()
+    assert "no login" in captured.err
+    assert "Stopped" in captured.out

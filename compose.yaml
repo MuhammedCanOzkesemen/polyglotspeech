@@ -1,0 +1,25 @@
+# docker compose up      then open http://localhost:8000/
+#
+# Only this computer can open the page, because it has no login. The models (4 GB) are kept in a
+# volume. Turkish instead of Polish and English: see docs/deployment.md.
+services:
+  polyglotspeech:
+    build: .
+    image: polyglotspeech
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - models:/models
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 15g
+    logging:
+      options: { max-size: 1m, max-file: "2" }
+
+volumes:
+  models:
