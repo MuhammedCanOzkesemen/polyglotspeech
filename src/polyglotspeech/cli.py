@@ -1390,7 +1390,10 @@ def _serve(args: argparse.Namespace) -> int:
     pipeline = SpeechPipeline(router, detector, sound_check=sound_check)
     names = {language: choice.model.repo_id for language, choice in route.items()}
     hosts = [*args.allow_host, *_codespace_hosts(args.port)]
-    with TranscriptionServer(address, pipeline, list(route), models=names, hosts=hosts) as server:
+    device = _device_name(next(iter(models.values())).device) or "CPU"
+    with TranscriptionServer(
+        address, pipeline, list(route), models=names, hosts=hosts, device=device
+    ) as server:
         signal.signal(signal.SIGTERM, signal.default_int_handler)  # what a container sends
         print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
         try:

@@ -82,7 +82,9 @@ def client(transcriber: ScriptedTranscriber, detector: _Detector) -> Iterator[_C
     pipeline = SpeechPipeline(transcriber, detector)
     languages = [Language.POLISH, Language.TURKISH]
     models = {Language.POLISH: "owner/model"}
-    with TranscriptionServer(("127.0.0.1", 0), pipeline, languages, models=models) as server:
+    with TranscriptionServer(
+        ("127.0.0.1", 0), pipeline, languages, models=models, device="A device"
+    ) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         yield _Client(server)
         server.shutdown()
@@ -103,7 +105,36 @@ def test_the_page_offers_only_the_loaded_languages_and_stops_before_the_limit(
     client: _Client,
 ) -> None:
     _, settings, _ = client.ask("GET", "/api/settings")
-    assert settings == {"languages": ["pl", "tr"], "max_seconds": 59.0}
+    assert settings == {
+        "languages": ["pl", "tr"],
+        "max_seconds": 59.0,
+        "models": {"pl": "owner/model"},
+        "device": "A device",
+    }
+
+
+def test_every_file_that_the_page_needs_is_served(client: _Client) -> None:
+    folder = Path(server.__file__).parent
+    page = (folder / "index.html").read_text("utf-8")
+    needed = set(re.findall(r'(?:href|src)="(\w+\.\w+)"', page))
+    for script in folder.glob("*.js"):
+        needed |= set(re.findall(r'"(?:\./)?(\w+\.js)"', script.read_text("utf-8")))
+    assert needed == {file.name for file in folder.iterdir() if file.suffix in {".js", ".css"}}
+    for name in needed:
+        assert client.ask("GET", f"/{name}")[0] == 200
+
+
+def test_the_numbers_on_the_page_are_those_of_the_reports() -> None:
+    folder = Path(server.__file__).parent
+    style = (folder / "style.css").read_text("utf-8")
+    found = re.search(r"const RESULTS = (\[.*\]);", (folder / "app.js").read_text("utf-8"))
+    assert found
+    report = (Path(__file__).parents[1] / "docs" / "robustness-result.md").read_text("utf-8")
+    names = {"pl": "Polish, clean", "en": "English, clean", "tr": "Turkish FLEURS, clean"}
+    for place, (language, _, ours, reference) in enumerate(json.loads(found[1])):
+        assert f"{names[language]} | {ours:.2f} | {reference:.2f} |" in report
+        for bar, value in ((f".result{place}", ours), (f".ref{place}", reference)):  # 0 to 10%
+            assert f"{bar} {{ width: {value * 10:.4g}%; }}" in style
 
 
 def test_the_page_has_a_text_for_every_warning_and_error() -> None:
@@ -243,6 +274,7 @@ def test_the_command_serves_the_models_of_the_route(
         cli.main(["serve", "--route", "tr=large-v3", "--sound-check", "tr"])
     assert served[0].languages == (Language.TURKISH,)
     assert served[0].server_address[0] == "127.0.0.1"
+    assert served[0].device == "CPU"
     assert served[0].hosts == {"localhost", "127.0.0.1", "::1"}
     assert "Ready: http://127.0.0.1:" in capsys.readouterr().out
 

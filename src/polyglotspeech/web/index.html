@@ -2,64 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PolyglotSpeech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PolyglotSpeech • Studio</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="texts.js">
+<link rel="modulepreload" href="wave.js">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top">
-  <h1>PolyglotSpeech</h1>
-  <label><span data-text="page_language">Page</span>
-    <select id="page-language">
-      <option value="pl" lang="pl">Polski</option>
-      <option value="en" lang="en">English</option>
-      <option value="tr" lang="tr">Türkçe</option>
-    </select></label>
-</header>
+<noscript>This page needs JavaScript. / Ta strona wymaga JavaScriptu. / Bu sayfa JavaScript gerektirir.</noscript>
+<header><div class="shell row">
+  <a class="logo" href="#hero"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#57ebff"/><stop offset=".5" stop-color="#447cff"/><stop offset="1" stop-color="#b077ff"/></linearGradient></defs><path d="M3 16v5M10 10v17M17 3v30M24 8v17M31 13v6" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round"/></svg>PolyglotSpeech</a>
+  <nav><a href="#hero" class="active" data-text="studio"></a><a href="#bench" data-text="bench"></a><a href="#how" data-text="how"></a></nav>
+  <div class="tools">
+    <label class="lang"><i data-icon="globe"></i><select id="page-language" data-label="page_language"><option value="en" lang="en">EN</option><option value="pl" lang="pl">PL</option><option value="tr" lang="tr">TR</option></select><i data-icon="down"></i></label>
+    <button id="motion" type="button"></button>
+    <button id="theme" type="button" data-label="theme"></button>
+    <span class="sep"></span>
+    <a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech" target="_blank" rel="noopener" aria-label="GitHub" data-icon="git"></a>
+  </div>
+</div></header>
 
 <main id="app" data-state="loading">
-  <section class="card" aria-labelledby="speak-title">
-    <h2 id="speak-title" data-text="intro">Speak, and read what was understood.</h2>
-    <fieldset id="language"><legend data-text="you_speak">You speak</legend></fieldset>
+<section id="hero">
+  <div class="kicker"><i></i><span data-text="kicker"></span></div>
+  <h1 data-text="title"></h1>
+  <div class="tabs" id="languages">
+    <button type="button" data-language="pl" aria-pressed="true" data-text="speech_pl"></button>
+    <button type="button" data-language="en" aria-pressed="false" data-text="speech_en"></button>
+    <button type="button" data-language="tr" aria-pressed="false" data-text="speech_tr"></button>
+  </div>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="timer"><b id="time">00:00</b> <span id="limit"> / 00:59</span></div>
+  <div class="controls">
+    <button id="record" class="pill primary" type="button" disabled></button>
+    <button id="upload" class="pill secondary" type="button" data-icon="upload" disabled><span data-text="upload"></span></button>
+    <input id="file" type="file" accept=".wav,.mp3,.m4a,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a" hidden>
+  </div>
+  <div class="subline"><span id="formats">WAV · MP3 · M4A</span><span class="sep"></span><button id="sample" type="button"></button></div>
+  <div id="note"><span id="status" role="status"></span><span id="waited" aria-hidden="true"></span></div>
+</section>
 
-    <div class="speak">
-      <button id="record" type="button" disabled>Start speaking</button>
-      <div>
-        <p id="status" role="status">Loading…</p>
-        <p id="clock"></p>
-      </div>
-      <button id="cancel" class="plain" type="button" data-text="cancel" hidden>Stop waiting</button>
-      <button id="again" class="plain" type="button" data-text="again" hidden>Try again with this recording</button>
-    </div>
-    <canvas id="level" aria-hidden="true"></canvas>
-  </section>
-
-  <section id="result" class="card" hidden aria-labelledby="result-title">
-    <div class="title"><h2 id="result-title" data-text="your_text">Your text</h2><p id="origin" class="soft"></p></div>
-    <ul id="warnings"></ul>
-    <textarea id="text" rows="5" data-label="text_label" spellcheck="true"></textarea>
-    <p class="soft" data-text="hint">Mistakes also happen without a warning. Check names, numbers and word endings.</p>
+<div class="main">
+  <div class="editor">
     <div class="row">
-      <button id="copy" class="plain" type="button" data-text="copy">Copy</button>
-      <button id="download" class="plain" type="button" data-text="download">Download</button>
-      <audio id="playback" controls data-label="your_recording"></audio>
+      <h3><i data-icon="text"></i><span data-text="text"></span></h3>
+      <div class="editTools">
+        <button id="remove" type="button" data-icon="delete" data-label="remove" hidden></button>
+        <button id="copy" type="button" data-icon="copy" data-label="copy"><span data-text="copy"></span></button>
+        <button id="save" type="button" data-icon="save" data-label="download"><span>TXT</span></button>
+      </div>
     </div>
+    <textarea id="text" rows="2" spellcheck="false" data-label="text"></textarea>
+    <p id="warnings"></p>
+    <div class="playback" id="playback" hidden>
+      <audio id="audio" controls data-label="your_recording"></audio>
+      <a id="wav" download="PolyglotSpeech.wav" data-icon="save">WAV</a>
+      <button id="again" type="button" data-icon="again" hidden><span data-text="again"></span></button>
+    </div>
+    <div class="row meta"><b id="model"></b><div class="resultActions"><span id="count"></span><select id="history" data-label="session" hidden></select></div></div>
+    <details id="metrics" hidden><summary data-text="metrics"></summary><div id="stats"></div></details>
+  </div>
+
+  <section class="info" id="bench">
+    <div class="kicker" data-text="lab"></div>
+    <h2 data-text="bench_title"></h2>
+    <p data-text="bench_text"></p>
+    <div class="grid" id="results"></div>
+    <div class="small" data-text="caption"></div>
     <details>
-      <summary data-text="how">How this text was made</summary>
-      <dl id="how"></dl>
+      <summary data-text="research"></summary>
+      <div class="feature">
+        <div>
+          <div class="kicker" data-text="experiment"></div>
+          <h3 data-text="gain"></h3>
+          <div class="compare"><div><span data-text="before"></span><strong data-percent="16.76"></strong></div><div><span data-text="after"></span><strong data-percent="12.87"></strong></div></div>
+          <p data-text="gain_text"></p>
+        </div>
+        <div><div class="kicker" data-text="gpu"></div><h3 data-text="delay"></h3><p data-text="delay_text"></p></div>
+      </div>
     </details>
   </section>
 
-  <section id="earlier" class="card" hidden aria-labelledby="earlier-title">
-    <div class="title"><h2 id="earlier-title" data-text="earlier">Earlier texts</h2>
-      <button id="delete" class="plain" type="button" data-text="delete_all">Delete all</button></div>
-    <ul id="texts"></ul>
+  <section class="info" id="how">
+    <div class="kicker" data-text="how"></div>
+    <div class="stepsTitle"><h2 data-text="inside"></h2><a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech/blob/docs/readme-architecture/ARCHITECTURE.md" id="docs" data-text="docs" target="_blank" rel="noopener"></a></div>
+    <div id="steps"></div>
+    <p id="explain" aria-live="polite"></p>
+    <div class="chips" id="stack"></div>
   </section>
 
-  <p class="soft" data-text="privacy">Your recording is sent to this server, transcribed in memory, and not stored. Texts and recordings stay on this page until you close it.</p>
+  <footer><div class="row"><b>PolyglotSpeech</b><a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech" target="_blank" rel="noopener" data-icon="git">GitHub ↗</a></div></footer>
+</div>
 </main>
-<noscript>This page needs JavaScript to use the microphone.</noscript>
 </body>
 </html>

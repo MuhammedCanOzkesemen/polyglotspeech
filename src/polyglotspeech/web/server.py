@@ -42,7 +42,10 @@ LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 _FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/audio.js": ("audio.js", "text/javascript; charset=utf-8"),
+    "/icons.js": ("icons.js", "text/javascript; charset=utf-8"),
     "/texts.js": ("texts.js", "text/javascript; charset=utf-8"),
+    "/wave.js": ("wave.js", "text/javascript; charset=utf-8"),
     "/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
@@ -73,6 +76,7 @@ class TranscriptionServer(ThreadingHTTPServer):
         limits: AudioLimits = DEFAULT_LIMITS,
         models: Mapping[Language, str] | None = None,
         hosts: Iterable[str] = (),
+        device: str | None = None,
     ) -> None:
         """Prepare the server; ``serve_forever`` starts it.
 
@@ -83,6 +87,7 @@ class TranscriptionServer(ThreadingHTTPServer):
             limits: The largest recording.
             models: Names for the page, which tells how a text was made.
             hosts: Names under which the page may be opened, besides those of this computer.
+            device: What the models run on, for the page.
         """
         folder = resources.files("polyglotspeech.web")
         self.pages = {
@@ -93,6 +98,7 @@ class TranscriptionServer(ThreadingHTTPServer):
         self.languages = tuple(languages)
         self.limits = limits
         self.models = dict(models or {})
+        self.device = device
         self.hosts = LOCAL_HOSTS | {host.lower() for host in hosts}
         self.places = BoundedSemaphore(MAX_WAITING)
         self.connections = BoundedSemaphore(MAX_CONNECTIONS)
@@ -152,6 +158,8 @@ class _Handler(BaseHTTPRequestHandler):
             settings = {
                 "languages": [language.value for language in self._languages],
                 "max_seconds": self.server.limits.max_seconds - SPARE_SECONDS,
+                "models": self.server.models,
+                "device": self.server.device,
             }
             self._send_json(HTTPStatus.OK, settings)
         elif path in self.server.pages:

@@ -1,0 +1,62 @@
+# The page in Safari on a Mac and in Firefox, with prepared answers. Chrome with real models: pipeline-smoke.yml.
+name: Browsers
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/polyglotspeech/web/**"
+      - "tools/check-app.mjs"
+      - "tools/check-browsers.mjs"
+      - "tools/page-server.mjs"
+      - ".github/workflows/browsers.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # No simulated iPhone: it passed once, but mostly its Safari does not start on these machines (docs/web-studio.md).
+  # macOS 15: on macos-latest, Safari of a test machine draws no page at all, not even a plain heading.
+  page:
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: firefox, system: ubuntu-latest }
+          - { browser: safari, system: macos-15 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install an encoder on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg pulseaudio > /dev/null
+          pulseaudio --start --load="module-null-sink"  # without a sound card, Firefox plays and hears nothing
+
+      - name: Install an encoder on macOS
+        if: runner.os == 'macOS'
+        run: brew install --quiet ffmpeg && sudo safaridriver --enable
+
+      - name: Make a tone in every format
+        run: |
+          mkdir files
+          for format in wav mp3 m4a; do ffmpeg -loglevel error -f lavfi -i "sine=frequency=300:duration=2:sample_rate=44100" "files/tone.$format"; done
+
+      - name: Use the page
+        run: |
+          mkdir report
+          node tools/check-browsers.mjs ${{ matrix.browser }} files report
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: page-${{ matrix.browser }}
+          path: report
