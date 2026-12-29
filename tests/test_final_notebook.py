@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 import subprocess
 from functools import partial
 from pathlib import Path
@@ -53,7 +52,11 @@ class _Player:
         summary["metrics"]["num_utterances"] = args.limit or COUNTS[args.lang.value]
         args.output_dir.mkdir(parents=True)
         (args.output_dir / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
-        shutil.copy(stored / "utterances.jsonl", args.output_dir)
+        # Only as many as the notebook asks for: the comparison refuses too few of them.
+        lines = (stored / "utterances.jsonl").read_text("utf-8").split("\n")
+        (args.output_dir / "utterances.jsonl").write_text(
+            "\n".join(lines[: args.limit]), encoding="utf-8"
+        )
 
 
 @pytest.mark.parametrize("final", [False, True])
