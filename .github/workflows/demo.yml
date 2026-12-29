@@ -13,6 +13,7 @@ on:
       - "requirements/**"
       - "tools/check-app.mjs"
       - "tools/check-demo.mjs"
+      - "tools/prepared_demo.py"
       - ".github/workflows/demo.yml"
 
 permissions:
@@ -104,6 +105,31 @@ jobs:
           grep -q "Answered in" server.log
           # No file written since the start may contain a WAV recording, as it is or in base64.
           bash scripts/find-recordings.sh "$RUNNER_TEMP/started" "$PWD"
+          kill $server
+
+      # ZeroGPU refuses every request, and the product answers on the processor with its real models.
+      - name: Use it without free GPU time
+        env:
+          DEMO_LANGUAGES: ${{ matrix.languages }}
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          touch "$RUNNER_TEMP/started-again"
+          "$RUNNER_TEMP/venv/bin/python" tools/prepared_demo.py "$RUNNER_TEMP/demo" refused > spare.log 2>&1 &
+          for address in 7860 8765; do # the demo, and the product behind it
+            timeout 900 sh -c "until curl -sf http://localhost:$address/api/health > /dev/null; do sleep 2; done" || { cat spare.log; exit 1; }
+          done
+          node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
+            http://localhost:7860/ ${{ matrix.language }} "${{ matrix.expected }}" || { cat spare.log; exit 1; }
+          node tools/check-demo.mjs "$(command -v google-chrome)" http://localhost:7860/ files/speech.wav ${{ matrix.language }} || { cat spare.log; exit 1; }
+          cat spare.log
+          free -m
+          grep -q "No free time: 30 s asked for, 12 s left" spare.log
+          grep -q "Answered without a GPU in" spare.log
+          if grep -E "${{ matrix.expected }}|Answered in" spare.log; then echo "The log contains the text, or a GPU answered"; exit 1; fi
+          if grep -v "local URL" spare.log | grep -E '([0-9]{1,3}\.){3}[0-9]{1,3}|hf_[A-Za-z0-9]{10}|eyJ[A-Za-z0-9_-]{10}'; then
+            echo "The log contains an address or a token"; exit 1
+          fi
+          bash scripts/find-recordings.sh "$RUNNER_TEMP/started-again" "$PWD"
 
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

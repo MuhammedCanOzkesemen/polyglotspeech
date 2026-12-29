@@ -40,6 +40,7 @@ from polyglotspeech.pipeline import (
     SpeechPipeline,
 )
 from polyglotspeech.web.server import PAGE_HEADERS, SPARE_SECONDS, describe, read_pages
+from spare import Spare
 
 # The free time of a visitor is counted in GPU seconds, and this much must be left. A minute of
 # speech needed less than 10 s on a much slower GPU. ZeroGPU asks for 1.5 times as much on the
@@ -67,6 +68,7 @@ def load() -> tuple[SpeechPipeline, dict[Language, str]]:
 
 
 PIPELINE, NAMES = load()
+SPARE = Spare()
 
 
 def log(message: str) -> None:
@@ -84,6 +86,17 @@ def log_machine() -> None:
 def failure(code: str, message: str) -> dict[str, Any]:
     """The page has a sentence for every code, in its own language."""
     return {"error": message, "code": code}
+
+
+def without_gpu(recording: bytes, language: Language, refused: dict[str, Any]) -> dict[str, Any]:
+    """The answer of the processor, or the refusal if that cannot answer either."""
+    asked = time.monotonic()
+    result = SPARE.transcribe(recording, language)
+    if result is None:
+        log("The processor cannot answer")
+        return refused
+    log(f"Answered without a GPU in {time.monotonic() - asked:.1f} s")
+    return result
 
 
 @spaces.GPU(duration=GPU_SECONDS)
@@ -115,10 +128,11 @@ def transcribe(recording: str, language: str) -> dict[str, Any]:
         result: dict[str, Any] = answer(sound, chosen)
     except (ZeroGPUQuotaExceeded, ZeroGPUPendingCreditsExceeded) as error:
         log(f"No free time: {describe_refusal(error)}")
-        return failure("quota", "The free GPU time is used up")
+        refused = failure("quota", "The free GPU time is used up")
+        return without_gpu(sound, chosen, refused)
     except ZeroGPUException as error:
         log(f"No GPU: {describe_refusal(error)}")
-        return failure("busy", "No GPU was free")
+        return without_gpu(sound, chosen, failure("busy", "No GPU was free"))
     # The rest is the queue and, with a new GPU, moving the models to it. The latter is counted too.
     worked = sum(result.get("stage_seconds", {}).values())
     log(f"Answered in {time.monotonic() - asked:.1f} s, of which the models {worked:.1f} s")
@@ -160,5 +174,8 @@ def build() -> Server:
 
 if __name__ == "__main__":
     log_machine()
+    # Elsewhere nobody is refused, and a computer with 16 GB has no room for all models twice.
+    if os.environ.get("SPACES_ZERO_GPU") or os.environ.get("DEMO_SPARE"):
+        SPARE.start(LANGUAGES)
     # Without run_history=False, Gradio would keep every recording and text in the browser.
     build().launch(run_history=False, show_error=False, ssr_mode=False, enable_monitoring=False)

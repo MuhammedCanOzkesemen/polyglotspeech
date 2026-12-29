@@ -7,12 +7,16 @@ import json
 import re
 from collections.abc import MutableMapping
 from pathlib import Path
-from typing import Any
+from threading import Thread
+from typing import Any, cast
 
 import pytest
 
 from front import ASK, Front, describe_refusal
-from polyglotspeech.web.server import PAGE_HEADERS, read_pages
+from polyglotspeech.languages import Language
+from polyglotspeech.pipeline import AudioError, SpeechPipeline, Transcription
+from polyglotspeech.web.server import PAGE_HEADERS, TranscriptionServer, read_pages
+from spare import ROUTES, Spare
 
 ROOT = Path(__file__).resolve().parents[1]
 GRADIO = "answered by Gradio"
@@ -123,3 +127,34 @@ def test_the_demo_uses_the_pinned_models_of_the_product() -> None:
 )
 def test_the_log_takes_only_numbers_from_a_refusal(message: str, logged: str) -> None:
     assert describe_refusal(RuntimeError(message)) == logged
+
+
+class _Pipeline:
+    def transcribe(self, recording: bytes, language: Language) -> Transcription:
+        if recording != b"sound":
+            raise AudioError("not a recording")
+        return Transcription("Tak.", language, 1.0, 0.5, 1, (), {"transcribe": 0.2})
+
+
+def test_the_processor_answers_like_the_product() -> None:
+    pipeline = cast(SpeechPipeline, _Pipeline())
+    with TranscriptionServer(("127.0.0.1", 0), pipeline, [Language.POLISH]) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        spare = Spare(server.server_port)
+        answer = spare.transcribe(b"sound", Language.POLISH)
+        unusable = spare.transcribe(b"noise", Language.POLISH)
+        server.shutdown()
+    assert answer is not None
+    assert unusable is not None
+    assert (answer["text"], answer["device"]) == ("Tak.", "CPU")
+    assert unusable["code"] == "unusable"
+    # Without the server, the visitor gets the refusal of ZeroGPU.
+    assert spare.transcribe(b"sound", Language.POLISH) is None
+
+
+def test_the_processor_has_a_model_for_every_language() -> None:
+    from polyglotspeech.cli import _route
+
+    assert set(ROUTES) == set(Language)
+    for language, model in ROUTES.items():
+        assert _route(f"{language.value}={model}")[0] is language
