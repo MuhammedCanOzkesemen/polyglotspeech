@@ -58,6 +58,18 @@ Read on 29 December 2026 in the [documentation](https://huggingface.co/docs/hub/
 - Moving the models to a new GPU happens after the GPU was given, so it is counted. How long it takes was not known; the demo now writes the times to its log, without what was said.
 - People behind one internet address, such as an office, probably share the 2 minutes.
 
+### Without free time: the processor
+
+A recruiter should not need an account, so a visitor without free time is **not** sent away. The GPU stays the first choice. When ZeroGPU gives none, the processor of the same Space answers.
+
+- The Space may use **16 processors and 104 GB** (`cpu.max` and `memory.max`, read by the owner in its log on 29 December 2026). Hugging Face promises neither.
+- `demo/spare.py` starts the product itself, as in the container, in a process of its own that only the Space can reach. Same models, same checks; Turkish in CTranslate2, as in the product. It uses up to 12 processors.
+- It costs nothing: ZeroGPU has no price, and the hardware of the Space does not change.
+- One recording at a time. Others wait, and with more than four the page says that the server is busy. They do not take the two places of visitors with GPU time.
+- Whoever stops waiting and asks again waits for the first answer too, because a started one cannot be stopped.
+- If the processor cannot answer either, for example in the first minutes after a start, the visitor reads the old message about the free time.
+- [demo.yml](../.github/workflows/demo.yml) lets ZeroGPU refuse everything and uses the page like a visitor, with the real models in all three languages.
+
 **The private Space looks broken on an iPhone, and that is no fault of the page.** The owner saw a page without any style on 29 December 2026.
 A private Space sends its files only to a browser that shows a cookie, and Safari gives no cookies to a frame of another site. The page itself arrived, and everything else was answered with 404.
 Chrome shows the same broken page when these files are missing. A public Space asks for no cookie, and the demo uses none: Safari and Firefox run it in a frame of another site on every change of the demo, with a prepared answer (`tools/check-demo-frame.mjs`).
@@ -81,6 +93,6 @@ Nobody has to change a privacy setting.
 - **To go back:** revert the merge on `main`. To switch it off: delete the variable.
 - 29 December 2026: the first run (`edd7d2a`) uploaded the files, but is red, because the step after it asked for the state of the private Space. The second (`261bd72`) is green. Waiting for a public Space has not been tried.
 
-By hand, without GitHub: `bash scripts/build_demo.sh FOLDER COMMIT` collects nine files for *Files → Upload files*.
+By hand, without GitHub: `bash scripts/build_demo.sh FOLDER COMMIT` collects ten files for *Files → Upload files*.
 
 To take the demo offline: *Settings → Pause*, or set it to private.

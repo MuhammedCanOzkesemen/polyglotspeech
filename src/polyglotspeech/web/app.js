@@ -349,7 +349,7 @@ function describe() {
   if (!recording) return;
   const facts = [[t("duration"), `${number(length)} s`], [t("format"), `WAV · ${number(rate / 1000, rate % 1000 ? 1 : 0)} kHz`]];
   if (answer) {
-    facts.push([t("model"), answer.model ?? t("unknown")], [t("response"), `${number(response)} s`], [t("device"), settings.device ?? t("unknown")],
+    facts.push([t("model"), answer.model ?? t("unknown")], [t("response"), `${number(response)} s`], [t("device"), answer.device ?? settings.device ?? t("unknown")],
       [t("speech"), `${number(answer.speech_seconds)} s`],
       ...Object.entries(answer.stage_seconds).map(([stage, value]) => [words[`stage_${stage}`] ?? stage, `${number(value)} s`]));
   }

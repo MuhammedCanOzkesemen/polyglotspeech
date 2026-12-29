@@ -4,6 +4,13 @@ name: CPU speed study
 
 on:
   workflow_dispatch:
+    inputs:
+      variants:
+        description: "Variants as a JSON list"
+        default: '["tr-ctranslate2-fp32", "tr-ctranslate2-int8", "pl-transformers-fp32", "pl-transcribe-cpp-f16", "pl-transcribe-cpp-q8", "en-transformers-fp32", "en-transcribe-cpp-q8"]'
+      processors:
+        description: "Numbers of processors as a JSON list, up to 4"
+        default: "[4]"
 
 permissions:
   contents: read
@@ -19,14 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant:
-          - tr-ctranslate2-fp32
-          - tr-ctranslate2-int8
-          - pl-transformers-fp32
-          - pl-transcribe-cpp-f16
-          - pl-transcribe-cpp-q8
-          - en-transformers-fp32
-          - en-transcribe-cpp-q8
+        variant: ${{ fromJSON(inputs.variants) }}
+        processors: ${{ fromJSON(inputs.processors) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,9 +49,10 @@ jobs:
       - name: Measure
         run: |
           lscpu | grep -E "Model name|^CPU\(s\)|Thread"
-          uv run --no-sync python scripts/cpu_speed_study.py ${{ matrix.variant }} report/${{ matrix.variant }}.json
+          export OMP_NUM_THREADS=${{ matrix.processors }}
+          taskset -c "0-$(( ${{ matrix.processors }} - 1 ))" uv run --no-sync python scripts/cpu_speed_study.py ${{ matrix.variant }} report/${{ matrix.variant }}.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cpu-speed-${{ matrix.variant }}
+          name: cpu-speed-${{ matrix.variant }}-${{ matrix.processors }}
           path: report
