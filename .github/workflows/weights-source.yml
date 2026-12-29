@@ -1,0 +1,32 @@
+# Compares the files of the sound classifier with the published weights of its author.
+name: Source of the weights
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/weights_source.py"
+      - ".github/workflows/weights-source.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Compare every tensor
+        run: uv run --no-sync --with onnx==1.24.0 python scripts/weights_source.py

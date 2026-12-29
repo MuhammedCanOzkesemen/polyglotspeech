@@ -1,0 +1,60 @@
+# Whether a classifier of sounds separates short words from coughs and keys on every microphone.
+# Public data and no training.
+name: Speech gate study
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths:
+      - "scripts/microphone_study.py"
+      - ".github/workflows/speech-gate.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speech-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { size: base, language: en, microphones: "headset,laptop" }
+          - { size: base, language: en, microphones: "telephone,far" }
+          - { size: base, language: en, microphones: "ami-headset,ami-table,edacc" }
+          - { size: tiny, language: en, microphones: "headset,laptop" }
+          - { size: tiny, language: en, microphones: "telephone,far" }
+          - { size: tiny, language: en, microphones: "ami-headset,ami-table,edacc" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Classify the clips
+        run: >-
+          uv run --no-sync python scripts/microphone_study.py tag ${{ matrix.size }} ${{ matrix.language }} ${{ matrix.microphones }}
+          report/tags.jsonl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tags-${{ strategy.job-index }}
+          path: report

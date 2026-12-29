@@ -4,6 +4,7 @@ const STEADY_SECONDS = 0.2; // a browser can pause for 0.4 s after the first blo
 const TAIL_SECONDS = 0.3; // people press the button during their last word
 const MESSAGES = {
   no_text: "Speech was heard, but no words were recognised. Please try again.",
+  unconfirmed: "A short sound was heard, but no clear words. Please say it again.",
   short_speech: "Very short. Is this what you said?",
   repetition: "The text repeats itself. Some of it may be invented.",
   too_few_words: "Some words may be missing.",

@@ -136,8 +136,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { language: tr, expected: "müzedeki yapıları" }
-          - { language: pl, expected: "nowoczesne galerie handlowe" }
+          - { language: tr, option: "", expected: "müzedeki yapıları" }
+          - { language: pl, option: "", expected: "nowoczesne galerie handlowe" }
+          - { language: pl, option: "--sound-check en", expected: "nowoczesne galerie handlowe" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -164,7 +165,7 @@ jobs:
 
       - name: Speak to the real product
         run: |
-          bash scripts/trial.sh ${{ matrix.language }} > server.log 2>&1 & # as in a codespace
+          bash scripts/trial.sh ${{ matrix.option }} ${{ matrix.language }} > server.log 2>&1 & # as in a codespace
           timeout 600 sh -c "until grep -q '^Ready: http' server.log; do sleep 2; done" || { cat server.log; exit 1; }
           mkdir report
           node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
@@ -174,7 +175,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: product-${{ matrix.language }}
+          name: product-${{ matrix.language }}${{ matrix.option }}
           path: report
 
   # The public data of experiment C1 (8 GB) and its commands with real models.

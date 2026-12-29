@@ -8,6 +8,7 @@ from polyglotspeech.pipeline.audio import (
 )
 from polyglotspeech.pipeline.checks import OutputWarning, check_output
 from polyglotspeech.pipeline.core import SpeechOnly, SpeechPipeline, Transcription
+from polyglotspeech.pipeline.soundcheck import SoundCheck
 from polyglotspeech.pipeline.speech import (
     DETECTION_SETTINGS,
     DetectionMode,
@@ -26,6 +27,7 @@ __all__ = [
     "OutputWarning",
     "Segment",
     "SileroDetector",
+    "SoundCheck",
     "SpeechDetector",
     "SpeechOnly",
     "SpeechPipeline",

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -13,15 +14,19 @@ from polyglotspeech.asr.cohere import COHERE_MODELS
 from polyglotspeech.asr.whisper import WHISPER_MODELS, AdapterSpec, ModelSpec
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
+    DETECTION_SETTINGS,
     AudioError,
+    DetectionMode,
     OutputWarning,
     Segment,
     SileroDetector,
     SpeechOnly,
     SpeechPipeline,
     SpeechSettings,
+    Transcription,
     check_output,
 )
+from polyglotspeech.pipeline.speech import Piece
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
 
@@ -107,6 +112,84 @@ def test_a_short_answer_has_to_be_checked() -> None:
     pipeline = SpeechPipeline(ScriptedTranscriber(["Evet."]), detector)
     result = pipeline.transcribe(encode_wav(3.0), TR)
     assert (result.text, result.warnings) == ("Evet.", (OutputWarning.SHORT_SPEECH,))
+
+
+def _short_sound(
+    probability: float, *texts: str, confirm_below: float = 0.98
+) -> tuple[Transcription, RecordingTranscriber]:
+    detector = FixedDetector()
+    detector._segments = [Segment(RATE, 2 * RATE, probability)]
+    settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    detector.settings = replace(settings, confirm_below=confirm_below)
+    transcriber = RecordingTranscriber(texts)
+    return SpeechPipeline(transcriber, detector).transcribe(encode_wav(4.0), EN), transcriber
+
+
+def test_text_that_changes_with_the_second_look_is_withheld() -> None:
+    result, transcriber = _short_sound(0.7, "And.", "")
+    assert (result.text, result.warnings) == ("", (OutputWarning.UNCONFIRMED,))
+    assert (result.speech_found, result.confidence) == (True, None)
+    assert transcriber.seconds == (1.6,)  # 0.3 s more on both sides
+
+
+def test_an_unclear_answer_that_stays_the_same_is_kept() -> None:
+    result, transcriber = _short_sound(0.7, "Yes.", "yes")
+    assert (result.text, result.warnings) == ("Yes.", (OutputWarning.SHORT_SPEECH,))
+    assert len(transcriber.batches) == 2
+
+
+def test_a_clear_answer_is_transcribed_once() -> None:
+    result, transcriber = _short_sound(0.99, "Yes.")
+    assert result.text == "Yes."
+    assert len(transcriber.batches) == 1
+
+
+def test_without_the_option_unclear_speech_is_transcribed_once_and_shown() -> None:
+    preset = DETECTION_SETTINGS[DetectionMode.ANSWERS].confirm_below
+    result, transcriber = _short_sound(0.7, "Yes.", confirm_below=preset)
+    assert (result.text, result.warnings) == ("Yes.", (OutputWarning.SHORT_SPEECH,))
+    assert len(transcriber.batches) == 1
+
+
+class _Judge:
+    def __init__(self, answer: bool) -> None:
+        self.answer = answer
+        self.asked = 0
+
+    def is_speech(self, audio: npt.NDArray[np.float32], pieces: Sequence[Piece]) -> bool:
+        self.asked += 1
+        return self.answer
+
+
+def _judged(
+    judge: _Judge, language: Language = PL, seconds: float = 1.0
+) -> tuple[Transcription, RecordingTranscriber]:
+    detector = FixedDetector()
+    detector._segments = [Segment(RATE, round((1 + seconds) * RATE), 0.7)]
+    detector.settings = DETECTION_SETTINGS[DetectionMode.ANSWERS]
+    transcriber = RecordingTranscriber(["Tak."])
+    pipeline = SpeechPipeline(transcriber, detector, sound_check=judge)
+    return pipeline.transcribe(encode_wav(6.0), language), transcriber
+
+
+def test_the_sound_check_keeps_an_unclear_word_without_a_second_look() -> None:
+    result, transcriber = _judged(_Judge(True))
+    assert (result.text, result.warnings) == ("Tak.", (OutputWarning.SHORT_SPEECH,))
+    assert len(transcriber.batches) == 1
+
+
+def test_the_model_never_hears_a_sound_that_is_no_speech() -> None:
+    result, transcriber = _judged(_Judge(False))
+    assert (result.text, result.warnings) == ("", (OutputWarning.UNCONFIRMED,))
+    assert (result.speech_found, result.confidence) == (True, None)
+    assert transcriber.batches == []
+
+
+def test_the_sound_check_is_not_asked_about_sentences_or_turkish() -> None:
+    judge = _Judge(False)
+    assert _judged(judge, seconds=3.0)[0].text == "Tak."
+    assert _judged(judge, TR)[0].text == "Tak."
+    assert judge.asked == 0
 
 
 def test_batches_are_reduced_to_speech_and_joined_again() -> None:

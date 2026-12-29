@@ -7,3 +7,6 @@ ctranslate2==4.9.4
 # GitHub and checks its SHA-256.
 transcribe-cpp==0.6.0
 transcribe-cpp-native==0.6.0
+# Small Turkish models on a CPU (src/polyglotspeech/asr/small.py). Apache 2.0.
+sherpa-onnx==2.0.4
+sherpa-onnx-core==2.0.4

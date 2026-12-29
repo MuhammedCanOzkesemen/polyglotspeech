@@ -15,7 +15,15 @@ from polyglotspeech.asr.whisper import WHISPER_SAMPLE_RATE, Recognizer
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline.audio import DEFAULT_LIMITS, AudioLimits, read_recording
 from polyglotspeech.pipeline.checks import OutputWarning, check_output
-from polyglotspeech.pipeline.speech import SpeechDetector, find_speech
+from polyglotspeech.pipeline.speech import (
+    Piece,
+    SoundJudge,
+    SpeechDetector,
+    find_speech,
+    is_short,
+    needs_confirmation,
+)
+from polyglotspeech.text import normalize
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,10 +60,14 @@ class SpeechPipeline:
         recognizer: Recognizer,
         detector: SpeechDetector,
         limits: AudioLimits = DEFAULT_LIMITS,
+        sound_check: SoundJudge | None = None,
     ) -> None:
+        """``sound_check`` judges short speech before the model hears it, in
+        `SpeechSettings.confirm_languages`. It replaces a second transcription."""
         self._recognizer = recognizer
         self._detector = detector
         self._limits = limits
+        self._sound_check = sound_check
 
     def transcribe(self, recording: bytes, language: Language) -> Transcription:
         """Transcribe an encoded recording. Without speech the model is not called.
@@ -75,20 +87,29 @@ class SpeechPipeline:
             audio = read_recording(recording, self._limits)
         with stage("detect_speech"):
             pieces = find_speech(self._detector, audio)
+            confirmed = self._sounds_like_speech(audio, pieces, language)
         hypotheses: list[Hypothesis] = []
         with stage("transcribe"):
-            if pieces:
+            if pieces and confirmed:
                 clips = [audio[piece.start : piece.end] for piece in pieces]
                 hypotheses = self._recognizer.recognize(clips, language)
+                if self._sound_check is None and needs_confirmation(
+                    pieces, self._detector.settings, language
+                ):
+                    confirmed = self._confirm(hypotheses, audio, pieces, language)
         with stage("check"):
+            if not confirmed:
+                hypotheses = []
             found = {
                 warning
-                for piece, hypothesis in zip(pieces, hypotheses, strict=True)
+                for piece, hypothesis in zip(pieces, hypotheses, strict=confirmed)
                 for warning in check_output(hypothesis.text, piece.speech_seconds, language)
             }
             speech_seconds = sum(piece.speech_seconds for piece in pieces)
-            if pieces and speech_seconds < self._detector.settings.short_seconds:
+            if is_short(pieces, self._detector.settings):
                 found.add(OutputWarning.SHORT_SPEECH)
+            if not confirmed:
+                found = {OutputWarning.UNCONFIRMED}
         joined = join_hypotheses(hypotheses)
         return Transcription(
             text=joined.text,
@@ -100,6 +121,34 @@ class SpeechPipeline:
             stage_seconds=stages,
             confidence=joined.confidence,
         )
+
+    def _sounds_like_speech(
+        self, audio: npt.NDArray[np.float32], pieces: Sequence[Piece], language: Language
+    ) -> bool:
+        settings = self._detector.settings
+        if (
+            self._sound_check is None
+            or language not in settings.confirm_languages
+            or not is_short(pieces, settings)
+        ):
+            return True
+        return self._sound_check.is_speech(audio, pieces)
+
+    def _confirm(
+        self,
+        hypotheses: Sequence[Hypothesis],
+        audio: npt.NDArray[np.float32],
+        pieces: Sequence[Piece],
+        language: Language,
+    ) -> bool:
+        """Whether the model writes the same words with more of the recording around them."""
+        words = normalize(join_hypotheses(hypotheses).text, language)
+        if not words:
+            return True  # nothing was invented
+        more = round(self._detector.settings.confirm_padding_seconds * WHISPER_SAMPLE_RATE)
+        clips = [audio[max(0, piece.start - more) : piece.end + more] for piece in pieces]
+        again = join_hypotheses(self._recognizer.recognize(clips, language))
+        return normalize(again.text, language) == words
 
 
 class SpeechOnly:
