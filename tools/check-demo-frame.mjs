@@ -44,6 +44,7 @@ try {
       return { framed: window.top !== window, site: location.hostname, text: $("text").value, status: $("status").textContent,
         style: getComputedStyle(document.body).backgroundColor, cookies: document.cookie };
     })().then((value) => done({ value }), (error) => done({ error: String(error) }));` });
+  await ask("POST", "/frame", { id: null }); // Firefox takes no picture from inside a foreign frame
   writeFileSync(join(pictures, `${browser}-frame.png`), Buffer.from(await ask("GET", "/screenshot"), "base64"));
   assert.equal(error, undefined);
   assert.deepEqual(value, { framed: true, site: "localhost", text: "Evet.", status: EN.done, style: "rgb(9, 12, 21)", cookies: "" });
