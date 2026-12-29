@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterator, Sequence
 from http.client import HTTPConnection
+from pathlib import Path
 from threading import Thread
 from typing import Any
 
@@ -14,12 +16,14 @@ from polyglotspeech import cli
 from polyglotspeech.asr.confidence import Hypothesis
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
+    OutputWarning,
     Segment,
     SileroDetector,
     SoundCheck,
     SpeechPipeline,
     SpeechSettings,
 )
+from polyglotspeech.web import server
 from polyglotspeech.web.server import MAX_WAITING, TranscriptionServer
 from tests.conftest import encode_wav
 from tests.fakes import ScriptedTranscriber
@@ -72,14 +76,15 @@ def detector() -> _Detector:
 def client(transcriber: ScriptedTranscriber, detector: _Detector) -> Iterator[_Client]:
     pipeline = SpeechPipeline(transcriber, detector)
     languages = [Language.POLISH, Language.TURKISH]
-    with TranscriptionServer(("127.0.0.1", 0), pipeline, languages) as server:
+    models = {Language.POLISH: "owner/model"}
+    with TranscriptionServer(("127.0.0.1", 0), pipeline, languages, models=models) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         yield _Client(server)
         server.shutdown()
 
 
 def test_the_page_and_its_files_are_served_with_a_strict_policy(client: _Client) -> None:
-    for path, part in (("/", "<main>"), ("/app.js", "getUserMedia"), ("/capture.js", "capture")):
+    for path, part in (("/", "<main id="), ("/app.js", "getUserMedia"), ("/texts.js", "TEXTS")):
         status, content, headers = client.ask("GET", path)
         assert status == 200
         assert part in content
@@ -89,22 +94,41 @@ def test_the_page_and_its_files_are_served_with_a_strict_policy(client: _Client)
     assert client.ask("GET", "/../server.py")[0] == 404
 
 
-def test_the_page_offers_only_the_loaded_languages(client: _Client) -> None:
-    _, languages, _ = client.ask("GET", "/api/languages")
-    assert languages == [{"code": "pl", "name": "Polish"}, {"code": "tr", "name": "Turkish"}]
+def test_the_page_offers_only_the_loaded_languages_and_stops_before_the_limit(
+    client: _Client,
+) -> None:
+    _, settings, _ = client.ask("GET", "/api/settings")
+    assert settings == {"languages": ["pl", "tr"], "max_seconds": 59.0}
+
+
+def test_the_page_has_a_text_for_every_warning_and_error() -> None:
+    folder = Path(server.__file__).parent
+    texts = (folder / "texts.js").read_text("utf-8")
+    code = Path(server.__file__).read_text("utf-8")
+    codes = set(re.findall(r'_fail\(\s*HTTPStatus\.\w+, "(\w+)"', code))
+    assert {"busy", "failed", "unusable", "too_large", "language"} < codes
+    # A page of this server cannot cause the others; it has one sentence for them.
+    shown = codes - {"not_found", "type", "length"} | {"other"}
+    keys = [f"error_{code}" for code in shown] + [f"warning_{w.value}" for w in OutputWarning]
+    keys += [f"speech_{language.value}" for language in Language]
+    for key in keys:
+        assert texts.count(f"{key}: ") == 3, f"{key} needs a text in three languages"
 
 
 def test_a_recording_becomes_text(client: _Client, transcriber: ScriptedTranscriber) -> None:
     transcriber.confidence = 0.95
     status, answer, _ = client.ask("POST", "/api/transcribe?language=pl", encode_wav(3.0))
     assert status == 200
-    assert answer.pop("processing_seconds") >= 0
+    stages = answer.pop("stage_seconds")
+    assert list(stages) == ["read", "detect_speech", "transcribe", "check"]
     assert answer == {
         "text": "Dzień dobry, jak się masz?",
         "speech_found": True,
         "warnings": [],
         "uncertain": False,
+        "model": "owner/model",
         "audio_seconds": 3.0,
+        "speech_seconds": 2.0,
     }
     assert transcriber.batches == [(1, Language.POLISH)]
 
@@ -126,23 +150,34 @@ def test_silence_is_reported_and_not_transcribed(client: _Client, detector: _Det
 
 
 @pytest.mark.parametrize(
-    ("path", "body", "headers", "status"),
+    ("path", "body", "headers", "status", "code"),
     [
-        ("/api/transcribe?language=en", encode_wav(1.0), WAV, 400),  # no model for it
-        ("/api/transcribe", encode_wav(1.0), WAV, 400),
-        ("/api/transcribe?language=pl", b"no audio", WAV, 400),
-        ("/api/transcribe?language=pl", encode_wav(61.0), WAV, 400),
-        ("/api/transcribe?language=pl", b"{}", {"Content-Type": "text/plain"}, 415),
-        ("/api/transcribe?language=pl", None, WAV | {"Content-Length": "-1"}, 411),
-        ("/api/transcribe?language=pl", None, WAV | {"Content-Length": "99999999"}, 413),
-        ("/api/other", encode_wav(1.0), WAV, 404),
+        ("/api/transcribe?language=en", encode_wav(1.0), WAV, 400, "language"),  # no model for it
+        ("/api/transcribe", encode_wav(1.0), WAV, 400, "language"),
+        ("/api/transcribe?language=pl", b"no audio", WAV, 400, "unusable"),
+        ("/api/transcribe?language=pl", encode_wav(61.0), WAV, 400, "unusable"),
+        ("/api/transcribe?language=pl", b"{}", {"Content-Type": "text/plain"}, 415, "type"),
+        ("/api/transcribe?language=pl", None, WAV | {"Content-Length": "-1"}, 411, "length"),
+        (
+            "/api/transcribe?language=pl",
+            None,
+            WAV | {"Content-Length": "99999999"},
+            413,
+            "too_large",
+        ),
+        ("/api/other", encode_wav(1.0), WAV, 404, "not_found"),
     ],
 )
 def test_unusable_requests_are_refused(
-    client: _Client, path: str, body: bytes | None, headers: dict[str, str], status: int
+    client: _Client,
+    path: str,
+    body: bytes | None,
+    headers: dict[str, str],
+    status: int,
+    code: str,
 ) -> None:
     found, answer, _ = client.ask("POST", path, body, headers)
-    assert found == status
+    assert (found, answer["code"]) == (status, code)
     assert answer["error"]
 
 
@@ -164,7 +199,7 @@ def test_nothing_that_was_said_reaches_the_log(
 
     client.server.pipeline = SpeechPipeline(_Broken([]), detector)
     status, answer, _ = client.ask("POST", path, encode_wav(2.0))
-    assert (status, answer) == (500, {"error": "The transcription failed"})
+    assert (status, answer) == (500, {"error": "The transcription failed", "code": "failed"})
     log = capsys.readouterr().err
     assert "RuntimeError" in log
     assert "said" not in log

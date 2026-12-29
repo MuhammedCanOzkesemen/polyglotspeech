@@ -9,7 +9,7 @@ export async function startChrome(path, flags) {
   const chrome = spawn(path, ["--headless=new", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "--no-first-run", ...flags]);
   const endpoint = await new Promise((done, failed) => {
     let text = "";
-    setTimeout(() => failed(new Error(`Chrome did not start: ${text}`)), 20_000).unref();
+    setTimeout(() => failed(new Error(`Chrome did not start: ${text}`)), 60_000).unref();
     chrome.on("error", failed);
     chrome.stderr.on("data", (data) => { text += data; const found = /ws:\/\/\S+/.exec(text); if (found) done(found[0]); });
   });
@@ -25,8 +25,9 @@ export async function startChrome(path, flags) {
 
   /** Opens a page. The result runs code in it: `await evaluate("document.title")`. */
   async function open(url) {
-    const { result: { targetId } } = await send("Target.createTarget", { url });
+    const { result: { targetId } } = await send("Target.createTarget", { url: "about:blank" });
     const { result: { sessionId } } = await send("Target.attachToTarget", { targetId, flatten: true });
+    await send("Page.navigate", { url }, sessionId);
     for (let i = 0; i < 200; i++) { // code that runs during the navigation would get no answer
       const { result } = await send("Runtime.evaluate", { expression: "document.readyState + location.href" }, sessionId);
       if (result?.result.value === `complete${url}`) break;
@@ -38,7 +39,8 @@ export async function startChrome(path, flags) {
       return result.result.value;
     };
     const picture = async () => Buffer.from((await send("Page.captureScreenshot", { format: "png" }, sessionId)).result.data, "base64");
-    return { evaluate, picture };
+    const command = (method, params) => send(method, params, sessionId);
+    return { evaluate, picture, command };
   }
 
   async function close() {
@@ -47,5 +49,5 @@ export async function startChrome(path, flags) {
     await gone;
     rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
-  return { open, close };
+  return { open, close, command: send };
 }
