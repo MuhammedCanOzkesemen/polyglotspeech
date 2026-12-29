@@ -43,9 +43,24 @@ CodeQL reads the Python, the JavaScript and the workflows on every pull request.
 | | |
 |---|---|
 | Anybody can use the public demo | wanted. Hugging Face provides the encryption and counts the GPU time of each visitor; there is no other limit |
-| **Pillow 13.0.0 in the demo**, [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) | Gradio needs Pillow, and there is no repaired version yet. A prepared TIFF image can crash a program that divides it with `ImageMath`. The demo opens no images and closes the address for uploads, so this way does not exist in it. The check stays red until the owner accepts this reason or Pillow is repaired. The product itself does not contain Pillow |
+| **Pillow 13.0.0 in the demo**, CVE-2026-137940 | cannot be reached there; repaired in the next version, expected on 2 January 2027 ([below](#pillow-in-the-demo)) |
 | The demo runs on PyTorch 2.13, the product on 2.16 | ZeroGPU offers nothing newer. The job *Public demo* checks its packages for known vulnerabilities |
 | Settings of the repository | only the owner can change them ([list](release-plan.md#4-settings-of-the-repository)) |
 | Login, encryption, limit for each user | belongs in front of the server and only matters for a public address ([deployment](deployment.md)) |
 | A model that hangs keeps its place | not seen so far; a time limit would need a separate process |
 | Memory can hold a recording for a while after the answer | Python frees it, but does not overwrite it |
+
+## Pillow in the demo
+
+Judged on 29 December 2026. **Low risk: no reason to keep the demo offline, and no exception in the check.**
+
+| | |
+|---|---|
+| What it is | [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9): dividing a prepared image by -1 with `ImageMath` ends the program. It cannot read or change data |
+| Why it is there | Gradio needs Pillow. The product has no Pillow |
+| Can a visitor reach it? | **No way was found.** Somebody would have to give the demo an image *and* the demo would have to calculate with `ImageMath`. The demo takes only sound, and the address for uploads is closed ([test](../tests/test_demo.py)). The Python code of Gradio 6.34.0, its client, spaces 0.53.0, transformers 5.27.1, huggingface-hub 2.8.0 and silero-vad 6.3 does not contain the word `ImageMath` |
+| Worst case, if this is wrong | the demo stops and is started again. Nothing is stored that could be lost |
+| Repair | [merged](https://github.com/python-pillow/Pillow/pull/10641) and planned for Pillow 13.1.0, whose date is 2 January 2027. Gradio 6.34.0 allows it, because it asks for less than 14 |
+| What to do then | start *Public demo* again: *packages* has to become green without any change. Then deploy again, or choose *Factory rebuild* in the settings of the Space |
+
+Until then *packages* stays red, so that the finding is not forgotten.

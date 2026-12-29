@@ -150,7 +150,7 @@ libraries; see [AGENTS.md](AGENTS.md).
 | How results are judged | [acceptance-v0.1.0.md](docs/acceptance-v0.1.0.md), [evaluation-plan.md](docs/evaluation-plan.md), [robustness-plan.md](docs/robustness-plan.md) |
 | Page, demo, operation | [web-studio.md](docs/web-studio.md), [demo.md](docs/demo.md), [deployment.md](docs/deployment.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md), [security-review.md](docs/security-review.md), [privacy.md](docs/privacy.md) |
-| A public demo, prepared and not published | [public-demo.md](docs/public-demo.md) |
+| A demo on Hugging Face, still private | [public-demo.md](docs/public-demo.md) |
 | Trials with people | [device-trial.md](docs/device-trial.md) (next), [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
 | Fine-tuning | [training-plan.md](docs/training-plan.md), [e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) |
 | What is left for version 0.1 | [release-plan.md](docs/release-plan.md) |

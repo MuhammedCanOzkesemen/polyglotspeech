@@ -1,18 +1,22 @@
 # The way to version 0.1.0
 
-As of 28 December 2026. Nothing is merged, closed, released or published without the approval of the owner.
+As of 29 December 2026. Nothing is merged, closed, released or published without the approval of the owner.
 
 **Version 0.1.0 is the page for sentences in Polish, English and Turkish.** Single words are a known limit. What it has to reach: [acceptance-v0.1.0.md](acceptance-v0.1.0.md).
 
-## 1. What is left
+## 1. What is left, in this order
 
-| | Who | |
-|---|---|---|
-| Try the public demo in private, then decide about publishing it | owner | [public-demo.md](public-demo.md). It can come before the release, but is then called a **preview** |
-| K2 and K3: ten sentences for each language on an iPhone and a laptop | owner and a native Polish speaker | [step by step](device-trial.md), about 10 minutes for each of six combinations |
-| A native speaker reads the Polish texts of the page, also the new ones about the demo | owner | nobody who speaks Polish has read them |
-| K1: the final test | owner starts it after the approval | [notebook](../notebooks/final_test.ipynb): first the rehearsal, then once with `FINAL = True` |
-| Fill in the [release notes](release-notes-v0.1.0.md) and the README | | only with measured numbers |
+| | Step | Who | Why here |
+|---:|---|---|---|
+| 1 | **The nine merges** of section 2 | after the approval of the owner | the demo links to `main`, whose README is still an old one, and the deployment works only from `main` |
+| 2 | Settings of section 4, then the [deployment](public-demo.md#5-deployment-from-github) into the **private** Space | owner | tries it while nobody else is there, and brings the repaired links |
+| 3 | The private Space on an iPhone in Safari, and in Firefox | owner | visitors come with a phone |
+| 4 | A native speaker reads the Polish texts of the page, above all the question about the consent | owner | nobody who speaks Polish has read them, and a consent has to be understood |
+| 5 | Pillow 13.1.0, expected on 2 January 2027 | | [not a condition](security-review.md#pillow-in-the-demo) |
+| 6 | **Make the Space public, as a preview** | owner decides | K1 to K3 are not measured, so it is not called 0.1.0 |
+| 7 | K2 and K3: ten sentences for each language on an iPhone and a laptop | owner and a native Polish speaker | [step by step](device-trial.md), about 10 minutes for each of six combinations |
+| 8 | K1: the [final test](../notebooks/final_test.ipynb), first the rehearsal, then once with `FINAL = True` | owner starts it after the approval | last, because nothing may be changed for it afterwards |
+| 9 | [Release notes](release-notes-v0.1.0.md) and README with the measured numbers, tag `v0.1.0` | after the approval of the owner | only if all criteria are met |
 
 ## 2. Merges
 
