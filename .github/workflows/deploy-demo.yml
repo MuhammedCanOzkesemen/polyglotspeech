@@ -81,7 +81,13 @@ jobs:
       - name: Upload
         run: uv run --no-sync hf upload "$SPACE" space . --type space --delete "*" --commit-message "Deploy $GITHUB_SHA"
 
+      # The token of this job reaches the files, not the state of the Space. The state of a public one is open to all.
       - name: Wait until it runs
         run: |
+          code=$(curl --silent --show-error --retry 3 --output /dev/null --write-out '%{http_code}' "https://huggingface.co/api/spaces/$SPACE/runtime")
+          if [ "$code" = 401 ]; then
+            echo "::warning title=The Space is private::The files are uploaded. Only its owner can see whether it runs."
+            exit 0
+          fi
           sleep 30 # the Space needs a moment to notice the new files
-          uv run --no-sync hf spaces wait "$SPACE" --timeout 60m
+          env -u HF_OIDC_RESOURCE uv run --no-sync hf spaces wait "$SPACE" --timeout 60m
