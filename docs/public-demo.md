@@ -45,7 +45,23 @@ Two things differ, and are said openly:
 
 - The Space started, the page looks like the product, and all three languages ran on the GPU.
 - The time is what a visitor waits: sending, a place on the GPU, and the model. On a T4 of its own the product needs 0.7 to 0.9 s, so most of it is probably the way and the queue. That was not measured.
-- **Not tried yet:** many visitors, the end of the free time, a phone, Safari and Firefox inside the page of Hugging Face.
+- **A real iPhone**, the same day: Safari, the demo in a tab of its own, all three languages with its microphone. Turkish 3.37 s, English 10.21 s, once each.
+- **After a few recordings, the free time of the visitor was used up.** See [the free time](#the-free-time-of-a-visitor).
+- **Not tried yet:** many visitors.
+
+### The free time of a visitor
+
+Read on 29 December 2026 in the [documentation](https://huggingface.co/docs/hub/spaces-zerogpu) and in the source of `spaces` 0.53.0.
+
+- In a tab of its own, the demo gets no account from the page of Hugging Face. The visitor counts as unknown, with **2 minutes of GPU a day**, by the internet address. A PRO account has 40 minutes.
+- The time that is really used is counted, and not the 20 s of `GPU_SECONDS`. But that much has to be left, and `spaces` multiplies it by 1.5 on the present GPUs. **Whoever has less than 30 s left is refused, so only about 90 of the 120 s can be used.**
+- Moving the models to a new GPU happens after the GPU was given, so it is counted. How long it takes was not known; the demo now writes the times to its log, without what was said.
+- People behind one internet address, such as an office, probably share the 2 minutes.
+
+**The private Space looks broken on an iPhone, and that is no fault of the page.** The owner saw a page without any style on 29 December 2026.
+A private Space sends its files only to a browser that shows a cookie, and Safari gives no cookies to a frame of another site. The page itself arrived, and everything else was answered with 404.
+Chrome shows the same broken page when these files are missing. A public Space asks for no cookie, and the demo uses none: Safari and Firefox run it in a frame of another site on every change of the demo, with a prepared answer (`tools/check-demo-frame.mjs`).
+Nobody has to change a privacy setting.
 
 ## 5. Deployment from GitHub
 
@@ -63,7 +79,7 @@ Two things differ, and are said openly:
 - **No token is stored.** Hugging Face checks which workflow asks and gives it a token for one hour and this one Space ([Trusted Publishers](https://huggingface.co/docs/hub/trusted-publishers)).
 - Only files are changed. Visibility and hardware stay as they are.
 - **To go back:** revert the merge on `main`. To switch it off: delete the variable.
-- First run: 29 December 2026, commit `edd7d2a`. The upload worked. The run is red, because the step after it asked for the state of the private Space. Waiting for a public Space has not been tried.
+- 29 December 2026: the first run (`edd7d2a`) uploaded the files, but is red, because the step after it asked for the state of the private Space. The second (`261bd72`) is green. Waiting for a public Space has not been tried.
 
 By hand, without GitHub: `bash scripts/build_demo.sh FOLDER COMMIT` collects nine files for *Files → Upload files*.
 
