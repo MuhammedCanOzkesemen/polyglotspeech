@@ -1,7 +1,7 @@
 [project]
 name = "polyglotspeech"
 version = "0.1.0"
-description = "Polish, English and Turkish speech recognition with NLP analysis, built to be measured."
+description = "Polish, English and Turkish speech recognition, built to be measured."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
