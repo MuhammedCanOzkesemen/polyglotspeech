@@ -1,0 +1,260 @@
+half	number	group	speaker	word	licence	sha1	page
+cause	0	trial words	s01	nie	CC0	30af2a564ad37245a03e8fdb994ba88a933556c1	126034958
+cause	1	trial words	s01	tak	CC0	0ff8b8f346f3d1fddac776df0785a9d4c2ed95e0	125115014
+cause	2	other words	s01	kwiat	CC0	8a25df057a1fb8a47d7efdf096776bf693d754fd	125113527
+cause	3	other words	s01	ktoś	CC0	64ccacd580138f1fa1aa362eefce5d53e14d0035	125113878
+cause	4	other words	s01	trzeba	CC0	d75855c53ed8e9e41c42c18c2e747e01bf14a6b2	125083941
+cause	5	other words	s01	czas	CC0	eaf4e90e08231c7595d9df466165247e44979dbb	125115413
+cause	6	other words	s01	inteligentny	CC0	60049a2c6153d89637b3c8ee2cb9b57b2e0901b1	125115589
+cause	7	other words	s01	układ	CC0	8d6f6b37357a7aec433527669fded1d09d6d7fed	125081497
+cause	8	other words	s01	puszcza	CC0	a9923613ed55b943ffbc2df73df59850245aaaea	125082508
+cause	9	other words	s01	nowa	CC0	a3eed6d999d9582dc53db58f8baee53b8361148f	125113549
+cause	10	other words	s01	nauczyciel	CC0	5ed0d500b53dfe8745fc0698a66671267b2f1295	125115257
+cause	11	other words	s01	masaż	CC0	c90a0c499a7930d734bee965df16a46a0d0ee973	156665886
+cause	12	other words	s01	tlen	CC0	2a8bccee5f3dae4938a226b2cf64f978147e4177	125081516
+cause	13	other words	s01	stary	CC0	f4db3c9307bdfc7d205a38ea1c44ef4d256e0031	125082746
+cause	14	other words	s01	strona	CC0	462d95b1a055208a060f3ba35b71baf7f90be050	125082720
+cause	15	other words	s01	lipa	CC0	f2291d675a93caea862a90a4a6676764843ae3ac	125114090
+cause	16	other words	s01	prawnik	CC0	a26acac2ae0157ba0812f165255957e8fcd9284d	126035040
+cause	17	other words	s01	pieprz	CC0	154bea6156e8e768525db06ee108ee726ad2eb20	125115183
+cause	18	other words	s01	szlafrok	CC0	9be389e65646782e51f5864a5a60d6efdfe37dc4	125081502
+cause	19	other words	s01	to	CC0	cf3189b5f88bc4092e7b1692acee265f277e7894	125115061
+cause	20	other words	s01	fotel	CC0	5ad56630c675f0eee926146cd1324e6250cf2421	125115588
+cause	21	other words	s01	elegancko	CC0	2a9d07581558b3316e4cc50ce5ff4d6b0e22e016	125115076
+cause	22	other words	s01	państwo	CC0	bc66a83893aff702e06a27d9312ebe1acec4ca6b	125082509
+cause	23	other words	s01	niemal	CC0	cf828eef8a376683fd5e1ee9141c841ecd68a7ab	126035085
+cause	24	other words	s01	biały	CC0	59f2a240fd9b191e77840c1f1f9e5a7977af3c27	125082723
+cause	25	other words	s01	łatwo	CC0	4415d28c1c3198a582c1d6ec51cd64fdb38051dd	125115083
+cause	26	other words	s01	środek	CC0	2e93c9f9783a1df7642769fd9120a895d3ec3af9	125115159
+confirm	27	other words	s02	mało	CC BY-SA 4.0	8ca5c5c88453fed125b772ad46f3ca218c570726	114234976
+confirm	28	other words	s02	padło	CC BY-SA 4.0	63211d2f758181774c0232620662da2f7f324bbe	130188413
+confirm	29	other words	s02	posterunkowy	CC BY-SA 4.0	05419b26e7a47ba14428f90985d29c64a5b4509c	126519719
+confirm	30	other words	s02	kurcze	CC BY-SA 4.0	af6bb91a2cb2196a08c88d0285b0d4619806b557	131011861
+confirm	31	other words	s02	misje	CC BY-SA 4.0	6d87c52b88fab10963a2cfe83c4d26789ecf145c	130190435
+confirm	32	other words	s02	różowy	CC BY-SA 4.0	c1fc94f8b233d762b7ace5894e050e7f99fd162a	114234503
+confirm	33	other words	s02	portu	CC BY-SA 4.0	fda1f2d4ecdc01c60433fb60ab357254e91c5756	126519713
+confirm	34	other words	s02	czarnucha	CC BY-SA 4.0	286d74d23b5206304f58efa9a4006443216f575f	127714561
+confirm	35	other words	s02	pamiętać	CC BY-SA 4.0	66053eb8a1a8c836e3b60255317f597024363e1e	114235051
+confirm	36	other words	s02	brawa	CC BY-SA 4.0	f108ef997b9effb2306f9ba14b7e2cf61fe27863	119286706
+confirm	37	other words	s02	pamiętaj	CC BY-SA 4.0	dc7daec088be0b1bffb99d437fc79a19a61d6498	114235050
+confirm	38	other words	s02	uroczystości	CC BY-SA 4.0	18f2a73aaa3597907505a2d59e57fd5d82618b70	131388284
+confirm	39	other words	s02	kurt	CC BY-SA 4.0	582f02f3272b695b4d4a8e79f9c1298518c6d5a4	128207206
+confirm	40	other words	s02	genialny	CC BY-SA 4.0	03fd67f9cab28913b62280c9b0667d5a8e0a2ca9	182736021
+confirm	41	other words	s02	ameryka	CC BY-SA 4.0	ba1c1c3067f3ece8090c0acb8cbf1ad373193cba	127253883
+confirm	42	other words	s02	maleństwo	CC BY-SA 4.0	5d10e009e9450c4359ee87900387b316badc98b4	114234971
+confirm	43	other words	s02	róż	CC BY-SA 4.0	f39e6bbd53a8c5d483408bbf583ee4b7afd2b504	114234510
+confirm	44	other words	s02	firm	CC BY-SA 4.0	bacc6c8ad0d3f33c1a12ab93a99c03de40ba0e49	138903446
+confirm	45	other words	s02	marshall	CC BY-SA 4.0	84d3eb641d80fba9925108063e843ec2633af44a	128207288
+confirm	46	other words	s02	karaoke	CC BY-SA 4.0	38b3f8d5c8dbec411b7efe9dc8f5df05b5a85d6f	126378368
+confirm	47	other words	s02	bobo	CC BY-SA 4.0	257122a81c0742d502a08c53f66c935a4d33fb3a	138903457
+confirm	48	other words	s02	chemia	CC BY-SA 4.0	0aad352f98bd6d18d02eed1716e1afe202df6a46	182736125
+confirm	49	other words	s02	rozgryźć	CC BY-SA 4.0	38e732fa41aa8179dd1c7cd4a440f51e1381a353	123688826
+confirm	50	other words	s02	kable	CC BY-SA 4.0	a0496650180b6d17b084e701550dfff0743ba88d	130189473
+confirm	51	other words	s02	disco	CC BY-SA 4.0	72c110d9d4892d565f2730faf5e1dcdf02bbb360	138903435
+confirm	52	trial words	s03	dobrze	CC BY-SA 4.0	dd167446a071a09df7a0b47de0eebd7209607213	83354240
+confirm	53	trial words	s03	nie	CC BY-SA 4.0	e507aa680366853295ec8186087fa65c42571692	83354167
+confirm	54	trial words	s03	proszę	CC BY-SA 4.0	2a6c45a735cf0c0e5502c6fbdac13078f10516de	83354260
+confirm	55	trial words	s03	tak	CC BY-SA 4.0	bd825279abdd906308f69b997730706921a0dc34	83354175
+confirm	56	other words	s03	pan	CC BY-SA 4.0	c30104060e215a65bc98c2577e173d09afefb6c9	83354248
+confirm	57	other words	s03	ja	CC BY-SA 4.0	94f8c06c4a2874fc71ffa461dc455912ff8292c4	83354187
+confirm	58	other words	s03	wiem	CC BY-SA 4.0	a8da68950a45801f456469847f4599cca02146e3	83354231
+confirm	59	other words	s03	ten	CC BY-SA 4.0	b90010f18a966e7fa6e069872d7da4a6bfeddbb7	83354270
+confirm	60	other words	s03	być	CC BY-SA 4.0	c24c5edfe452947a2ca4834522df1d0ea0e152f6	83354249
+confirm	61	other words	s03	tego	CC BY-SA 4.0	f1f6d89737b1da5a49e0a4ba046afc83c6b8daab	83354188
+confirm	62	other words	s03	mam	CC BY-SA 4.0	6304334d9e5574bb3e5d01651a765234baa1ea56	83354215
+confirm	63	other words	s03	jestem	CC BY-SA 4.0	fc41a94d9ee00f2c638de157bac8681c4c8531a0	83354206
+confirm	64	other words	s03	ma	CC BY-SA 4.0	43656514d828e4f701ef439034c641f4050ed0e8	83354210
+confirm	65	other words	s03	dla	CC BY-SA 4.0	e04abf7a997899a2431c70354829d2a2f8a2015a	83354226
+confirm	66	other words	s03	mnie	CC BY-SA 4.0	1b57e03fd17494422dc0e854866c8176970e064f	83354183
+confirm	67	other words	s03	się	CC BY-SA 4.0	0aaa9a376a23f78767ea4fea2597cc839636848f	83354548
+confirm	68	other words	s03	bardzo	CC BY-SA 4.0	74d2c7a75d94185db7220b649c32789cab552ffc	83354280
+confirm	69	other words	s03	będzie	CC BY-SA 4.0	fa9c7aacde3ebecac16204e25106641b59033809	83354257
+confirm	70	other words	s03	ze	CC BY-SA 4.0	b1b6da612795fd05e11fb51f4f883af7e9473257	83354273
+confirm	71	other words	s03	jej	CC BY-SA 4.0	27839a46c2796889783d7a1f063202312547d286	83354266
+confirm	72	other words	s03	za	CC BY-SA 4.0	12a340c02ce6fe23c1e0f58922972fc9027a3bf1	83354186
+confirm	73	other words	s03	był	CC BY-SA 4.0	b2e5d226e0951fb9d468e03da42d46fd4dad2a63	83354279
+confirm	74	other words	s03	teraz	CC BY-SA 4.0	3a5aa510acc64cb4135e14b786c2bf172f8cd4d6	83354245
+confirm	75	other words	s03	że	CC BY-SA 4.0	001fb67f6a78e52975b6bc326d96f5ebb02a4000	83354172
+confirm	76	other words	s03	na	CC BY-SA 4.0	2156884d73968734de399b3291af3c93bc16f5fc	83354171
+confirm	77	other words	s03	już	CC BY-SA 4.0	e6cc0e25da426715cfa70002adcd7808ddb96730	83354222
+confirm	78	other words	s03	ale	CC BY-SA 4.0	50e25555e7e5ce316ae1d45e3e0192b4a49c33cf	83354180
+confirm	79	other words	s03	kiedy	CC BY-SA 4.0	1c2a21feb7311951f3031ed5441c232196df417e	83354272
+confirm	80	other words	s03	jego	CC BY-SA 4.0	06f464d5c7077ed59f4eab6a74b1a49f0805e68b	83354286
+cause	81	trial words	s04	nie	CC0	81dca5523fe489b24ca7c4e8be9b60213ef214f3	108039466
+cause	82	other words	s04	owo	CC0	7f1a71974f1dff2f7c288f3cd728f5ecb3ab9b2b	108039734
+cause	83	other words	s04	liza	CC0	4dd2b6252d2683b7d53c727a438ea040ccc50897	114317391
+cause	84	other words	s04	aż	CC0	8ff46014c6783db0e65b1f3dd1a2232c8664b882	114313504
+cause	85	other words	s04	two	CC0	863be9441c4437f5da9d7ecca1b03b62c0da4096	109764970
+cause	86	other words	s04	ów	CC0	2f9c18a2dfb27f34bb9e2e591c5d0e24a54d0882	101225861
+cause	87	other words	s04	letni	CC0	ac9651df142c429d159bc5ddbe2ba2ec407aa503	100058022
+cause	88	other words	s04	fan	CC0	b6c31ce042077e49d1724d4f403a731c52d5e090	114314489
+cause	89	other words	s04	any	CC0	fb4251271712bcf8cc53f9240f49567771976b91	108039733
+cause	90	other words	s04	ko	CC0	92a3dcc17a2e00f9d5df881f91a959114608b335	99654546
+cause	91	other words	s04	słów	CC0	3e5db45963efe43a89afb9ee65ee5fb38e29ff28	107098415
+cause	92	other words	s04	nia	CC0	8ffab523c493a50e73cc5f349758a8985d6c82f9	99743687
+cause	93	other words	s04	st	CC0	db9b28b9bec1a328246aaef831d1d2fda4af5d07	109991080
+cause	94	other words	s04	plan	CC0	438934c33859ae5b65e059104f5a739794a9bc7b	114319528
+cause	95	other words	s04	wieczny	CC0	9c98fbb888f8016f3e582d4d3684451ddb1492eb	104946925
+cause	96	other words	s04	us	CC0	cbc8b0a6f6eefa80db52ae304dc4b51aabbde85f	157625503
+cause	97	other words	s04	it	CC0	4a55043f73f289df3502b1d9d1d2b738e905ce9f	114316478
+cause	98	other words	s04	em	CC0	1937db144db9eed5cabfd81ed3803c7e2242b67a	116706769
+cause	99	other words	s04	mat	CC0	e2e45228c37797878d0f7daeac90c6eaff4e3b2a	101225859
+cause	100	other words	s04	owce	CC0	0be6321441c9804363b7d4ea4e5a83d4d91a3c80	104770949
+cause	101	other words	s04	got	CC0	9f2b86ed0c3c4d6ff5bcc84a92f6a1358538c3d9	105491307
+cause	102	other words	s04	ba	CC0	fa3fadf13c5e1c886b5e6661f67295506e5ff936	100577208
+cause	103	other words	s04	kot	CC0	faf582b14cbbf61f23d1b44996ec93501566e06c	106584706
+cause	104	other words	s04	man	CC0	cd9657c843ae99bc08b262c6ca2c4a05e39a7dc2	101163258
+cause	105	other words	s04	ta	CC0	4621b0a75c612906c51d0c7194e00e03fa1afaa0	109991083
+cause	106	other words	s04	ka	CC0	67fc0da918296f2b19b9dd4eb99869d998c04176	99653612
+confirm	107	trial words	s05	nie	CC0	d82186132861cecbda19b1ee5de725fb51f540a1	179096537
+confirm	108	other words	s05	przez	CC0	656e4bf44fbee5912aad03e568ecf424d9331534	179096565
+confirm	109	other words	s05	desperacko	CC0	bec801316b70b65635b632b92347fb9851028bc6	179096139
+confirm	110	other words	s05	zrobiliśmy	CC0	b7a4ce99d9ca090955c1ba0e75dc2744013d0875	179096436
+confirm	111	other words	s05	roku	CC0	6fcbe51ba8c92a5bf21e060840cae8f640fe37f3	179096563
+confirm	112	other words	s05	zrobiliście	CC0	848007877e00819f5dae2198db5d60ab7c28b3dc	179096435
+confirm	113	other words	s05	bracie	CC0	18e7e466f40b489055a54cc9280bd8e1cf30798f	179097618
+confirm	114	other words	s05	robiliście	CC0	2d3525e08f786afec3950caeeed55bb895dcaa75	179096444
+confirm	115	other words	s05	to	CC0	045250cd9e849f412b14fd3d3f268f7daaa3317a	179096542
+confirm	116	other words	s05	robiliśmy	CC0	c513f63c393e39e960dd54e1d41628538725503f	179096437
+confirm	117	other words	s05	tym	CC0	aabf602ddfe2401e5d91f8a3a76afb3eec3424f2	179096562
+confirm	118	other words	s05	sorry	CC0	adf4ee1c27e2158b3364e08933b9314830e2e8fa	179097727
+confirm	119	other words	s05	matematyka	CC0	86c0903a3c3af13c3b71ebf98f8a9bc1686e84a6	179096307
+confirm	120	other words	s05	muzyka	CC0	0c9a1ca42c4b468092099efb6170d69de875b3a9	179096305
+confirm	121	other words	s05	ale	CC0	085b32cd9b91c8c0d8d7026bc1420e84eaf1e69a	179096570
+confirm	122	other words	s05	że	CC0	07c410032646c406301ffa37987a813a32094f13	179096541
+confirm	123	other words	s05	dla	CC0	efa7585475fd2d385c3202565cf91b95e2624408	179096550
+confirm	124	other words	s05	są	CC0	352edea60f94bf3c4fb423fbf91472552e22c65f	179096567
+confirm	125	other words	s05	za	CC0	2c1a35c94889208a080be8558bc000c5e0a66fe5	179096556
+confirm	126	other words	s05	czy	CC0	a95c91314ba8782feeabe17d894a115eef095177	179096578
+confirm	127	other words	s05	do	CC0	a66a188b5f3b46a9744d25c3ebee7531848df7ab	179096540
+confirm	128	other words	s05	szkoła	CC0	7d701f7100f6fc5cc730dd8faa199f1b9f2ce6af	179096312
+confirm	129	other words	s05	się	CC0	8ab892cb051b1628a2c1c1de5ae5068328c781d8	179096533
+confirm	130	other words	s05	po	CC0	e9b6edb6ce7ca8574f9824e9ef7fd9bfd2b559dc	179096553
+confirm	131	other words	s05	na	CC0	6fbead0d895598a64aa8873aaa2d3183c8afbaa0	179096530
+confirm	132	other words	s05	tylko	CC0	36a1fcae224bc3632e05ce565e0a9eb6de7cf598	179096583
+cause	133	other words	s06	test	CC0	3e9e43b0c5d6d344c78e7b1c521d513f82d717f7	95748160
+cause	134	other words	s06	śmigłowiec	CC0	af92c25c6a03ad8c73621d599562fa618435b24c	87136452
+cause	135	other words	s06	ślepo	CC0	e404e66bfb91de9d1a25bb21d7ae3580379d6689	86498383
+cause	136	other words	s06	śpieszyć	CC0	94234b4479866d8dc5a61dec5c1e628548358767	87136647
+cause	137	other words	s06	śmiesznie	CC0	0450eebc0921f0382eb31284d0528eec14ff01c8	87136349
+cause	138	other words	s06	wirus	CC0	7931c46e7a5b90b8db0c5be53deb01ddf3bb51bb	95748214
+cause	139	other words	s06	śledztwo	CC0	f29a6adbaf031a57b7b836fbd017718264a93876	86498368
+cause	140	other words	s06	ściągnąć	CC0	3ed603b8b74b97e14f7f102c4b69c267dbdce73a	86498254
+cause	141	other words	s06	kamera	CC0	fb1377677dff7166bd3bca832320b9b36ad96eca	83960560
+cause	142	other words	s06	kij	CC0	d411adabe9947bf69efa1932597568f0ea067202	83960609
+cause	143	other words	s06	karta	CC0	6ef3228f2eb9665e98f24b53377491c82ee06f78	83960579
+cause	144	other words	s06	kilometr	CC0	bd530b82aac38951cbba001ee27b1807041ab9f4	83960615
+cause	145	other words	s06	ślicznie	CC0	48a5b512034e41ca4bebae379c1553565b1676de	87135919
+cause	146	other words	s06	śledczy	CC0	6e60869ed99bd968bdd6bd9c1c480835046239e2	86498274
+cause	147	other words	s06	śmiertelnie	CC0	4e09bd66eed37c984ff65de30c6e6c6eca132133	87136336
+cause	148	other words	s06	śmiecie	CC0	44e4f90f774c1465ea8c39c971c71d819607d18d	87136306
+cause	149	other words	s06	kelner	CC0	0110fec184cfc1b674de711040974653d9f64db9	83960595
+cause	150	other words	s06	infekcja	CC0	be16f643f52372a4a8819bc183192bcd4374dae9	95748157
+cause	151	other words	s06	żarcie	CC0	339bed20ce4994de7df86d4e87d2d3da38a6d28e	84042227
+cause	152	other words	s06	światła	CC0	109d163e459857ab4235c5eef32f507a873327ae	95724142
+confirm	153	trial words	s07	stop	CC BY 4.0	1e7a350966165d944a52d3e9782404c09a8b2569	202278507
+confirm	154	trial words	s07	stop	CC BY 4.0	25369665ec0b96922bcd4a794566b5394839d7f4	202278510
+confirm	155	other words	s07	słodkie	CC BY 4.0	7a0cf03d21239a27a8b7a6bfc94abb2ca7033e66	202278566
+confirm	156	other words	s07	spa	CC BY 4.0	6d4648a4578f7ee41b30974ebc7ecd2e973b78d2	202278554
+confirm	157	other words	s07	carmen	CC BY 4.0	3d11cfc70ae02ec1b82df9d4ab373a970b7129f5	202260401
+confirm	158	other words	s07	słysząc	CC BY 4.0	f7b539e747f094493468ca8360f94e808a143667	202278564
+confirm	159	other words	s07	stada	CC BY 4.0	53c63ec5bbda90aaacad810283e16dcadddd3c7f	202278523
+confirm	160	other words	s07	słyszę	CC BY 4.0	928f587a9458b39131a2b9905a2499d4e8d1dc51	202278563
+confirm	161	other words	s07	spóźniony	CC BY 4.0	162f122a22bf94def72a240b3b71c659b9fd1016	202278539
+confirm	162	other words	s07	strażnikiem	CC BY 4.0	017d51c35936de9af7ba8e83dfaf4ab5c6da5556	202278502
+confirm	163	other words	s07	sprzedała	CC BY 4.0	98a50a668890b5ec682d39051e3668d198639429	202278540
+confirm	164	other words	s07	studiu	CC BY 4.0	b352fd74f80ecbc7fd31ff399b43da34e9d47da2	202278494
+confirm	165	other words	s07	spotkaliśmy	CC BY 4.0	e8f6e0cfa3edd372bcea2c553d5337f6adf10bab	202278542
+confirm	166	other words	s07	staliśmy	CC BY 4.0	a068d45d6a6bf8cead406486ab947ae0aeb9d380	202278521
+confirm	167	other words	s07	sprzedawał	CC BY 4.0	b40c25a513e90bf1ef829cded2b48291606318f4	202278530
+confirm	168	other words	s07	śmiać	CC BY 4.0	48b72e121bd81bd433fd2e04f8810df5c06c8c11	202278561
+confirm	169	other words	s07	sprawiać	CC BY 4.0	8c6b49d41cdc3429763014f9bc5677aa413aa3f2	202278533
+cause	170	other words	s08	zgłosić	CC BY-SA 4.0	bd284d1b81ae9e33d8e68becbdd45f0e1406c13b	95748807
+cause	171	other words	s08	przestępstwo	CC BY-SA 4.0	8fc7ceebf73d8be2b1fb2bf202f9a1901e9d01a5	95748810
+cause	172	other words	s08	twierdzą	CC BY-SA 4.0	df676ce596d57053808468d8f2dd9a891aaad61d	95748815
+cause	173	other words	s08	tematu	CC BY-SA 4.0	aeb02b1a306b55ded442396858a4b02edde72f3f	95748877
+cause	174	other words	s08	butelki	CC BY-SA 4.0	3f6f34376ba3bdb93b70e5301fce76d6aff6ff0c	95748878
+cause	175	other words	s08	dochodzenie	CC BY-SA 4.0	807ba3c9c62134d69a7aa5c419efde8daa6d585b	95748824
+cause	176	other words	s08	przemyśleć	CC BY-SA 4.0	0f40515d64a7264faa8d2c46bf14162df3bb1fc2	95748822
+cause	177	other words	s08	zgody	CC BY-SA 4.0	bb9cf4458ebfe19e7c3d814a510e7994b5c6d920	95748804
+cause	178	other words	s08	zamknijcie	CC BY-SA 4.0	a3da348db4d8cd68a94b5f6f595aa9ef3b8feaf0	95748811
+cause	179	other words	s08	zapłaci	CC BY-SA 4.0	ebdc473c0fa4288acae677a78016951f1046c5c0	95748813
+cause	180	other words	s08	zniknąć	CC BY-SA 4.0	0143ed5c0dd4b72b6c41f4b1adbf74dfe576c1fb	95748803
+cause	181	other words	s08	przerażony	CC BY-SA 4.0	d606f0d7bb39e9e4b18f01d9609c257f9d4c4913	95748805
+cause	182	other words	s08	aresztowany	CC BY 4.0	e14b0b5d0be6d095c24459e7118fe3245a0b0670	158878653
+confirm	183	other words	s09	chcę	CC0	3eb66489f7cfabdbb9946de79de427a1489810dd	97850345
+confirm	184	other words	s09	czas	CC0	1902d1a1e74ce1e1b2d318276cdfe8eb2e8a4172	97850033
+confirm	185	other words	s09	bycie	CC0	63f2417f7f180d324f6f0cb0b8e64cea39a9d0cd	97850367
+confirm	186	other words	s09	całego	CC0	84b74bf88dd548a61cb8f0fcc327664d8d4a720a	97850283
+confirm	187	other words	s09	chronić	CC0	1ccf09980465a11505605907f5532ca8ea20098a	97850403
+confirm	188	other words	s09	czarny	CC0	07815bf35d8aac21f31855b48ed6195e65f947c0	97850357
+confirm	189	other words	s09	chciał	CC0	b2061d17a8af589458a56d00ea8ef0ed29624087	97850272
+confirm	190	other words	s09	być	CC0	99bef620ffaf8d25a5f76c4b3276dff153dcf09d	97850330
+confirm	191	other words	s09	ciągu	CC0	4dfd425f38010638552080b7136b34fe5d25fd2a	97850360
+confirm	192	other words	s09	byś	CC0	60dff80bfafc4c7f2bbf5f91ee89e8476f897075	97850395
+cause	193	trial words	s10	tak	CC0	de743a398950244ff5789d0346f199e595d534bc	100108762
+cause	194	trial words	s10	pięć	CC0	bdff900b7a7828ccf66b84aa74f67dd416c23681	97765037
+cause	195	trial words	s10	wstecz	CC0	591f67c980574ec850b83a08ee693e02c402ee34	99292023
+cause	196	trial words	s10	dobrze	CC0	082f6cb5760be0c74fa667998b6ddc9a5fd27711	97759099
+cause	197	trial words	s10	nie	CC0	8a20f01f58d852f710e2ef2d251cd41c855cd978	100108741
+cause	198	trial words	s10	dziękuję	CC0	fed24aa3e9a243a1bf5ea36c8f24cf2968b812b8	97765000
+cause	199	trial words	s10	halo	CC0	0beacfc22fb7cb8d1608c7d7689d5e3cae458c7c	97764315
+cause	200	trial words	s10	koniec	CC0	253535f17c62701c5e980b454fae4cb5718e1ff1	101186310
+confirm	201	other words	s11	budżet	CC0	a55330d8cb11ab94f7afb2e25b7021da32b7c067	163126938
+confirm	202	other words	s11	frytki	CC0	4e7065667f7113ac3cb3b2683ee367f8df48131d	163117613
+confirm	203	other words	s11	galerii	CC0	df37eecbe035b7db8d900ca75b0567e715d86561	163134276
+confirm	204	other words	s11	baterie	CC0	00425476966366afb8471436f19f9430218459c3	163134350
+confirm	205	other words	s11	ca	CC0	9bd4da1a80314c4709b30f648994766b38ed472c	163126946
+cause	206	trial words	s12	koniec	CC BY 4.0	9989a0474325def55947db1cb123ad793af403a4	202336766
+cause	207	other words	s12	odwyk	CC BY 4.0	03b572b9d7867398373e30639fb5ccb42a82adc6	202415521
+cause	208	other words	s12	mniejsza	CC BY 4.0	db4baab4b3b4d78a9e1dc0aa979607c46f9b7bb6	202414450
+cause	209	other words	s12	par	CC BY 4.0	3af0f59144d31845fa28e4ad40a4ef9db81bfda0	202414426
+cause	210	other words	s13	gram	CC0	2d1922fc40c868844b2984684c6c1e970aa99073	106612196
+cause	211	other words	s13	terapia	CC0	7acfadce5b25bcfd8cba9c73665864818a2d1059	99711641
+cause	212	other words	s13	metr	CC0	66766b50bd962d1d6c97a8a93067aa404ad6b286	104912293
+confirm	213	other words	s14	możliwe	CC0	56fe447d77494dc932be24172a5d495c7e9b2ed8	130754963
+confirm	214	other words	s14	czymś	CC0	f98f29d52e07c7818d0629982e49dcd8c2c1eb09	130754962
+confirm	215	other words	s14	uchronić	CC0	834f56f02bb52f8dbe65ae2fa1497e6561ce04e6	130755693
+confirm	216	other words	s15	układ	CC0	e8ddcd3a73947ab119d4617dc50412c0ed8b1141	125112409
+confirm	217	other words	s15	żółw	CC0	569feb64c33ed5d2e4b6fe9a829d9bdaff2cc4de	125112412
+confirm	218	other words	s15	trzydzieści	CC0	ed39e9cb81dcbb4384ef350ffb574e2f3f7600fc	125112404
+cause	219	other words	s16	abym	CC BY-SA 4.0	05399a606abeb1a3e7040cc5f966a64858a73a57	114267661
+cause	220	other words	s16	ale	CC BY-SA 4.0	55a239e9c4a2e0107b7f4259bb74fb52ecbc89bc	114240731
+cause	221	other words	s17	ogon	CC0	28e5228c5c952e26dfb2ee6cb3ed94ddc8655417	180460353
+cause	222	other words	s17	skrzydło	CC0	bf25483abf0b4185f6208792c85a61f868417674	180460355
+confirm	223	other words	s18	szary	CC BY-SA 4.0	401dcc66ed0935fff34d037b75e49375504436e8	125446733
+confirm	224	other words	s18	różowy	CC BY-SA 4.0	ce0e79f11bec8a6df68ba87dd6ab3fdb0b2005fa	125446732
+confirm	225	other words	s19	dong	CC0	edd4d1c87be7d630477578f3bbbab1667c4252aa	139360700
+confirm	226	other words	s19	podwiezienie	CC0	d539d2f3f94f79b609957c7a0836d18d65858bb4	139360726
+cause	227	other words	s20	line	CC BY-SA 4.0	2f98ad630a3627309893370b22f96093bd518597	138903872
+cause	228	other words	s21	ray	CC0	15359828ba8fd80ed1580ee06dc41de36df78bac	136945646
+confirm	229	other words	s22	owiec	CC BY-SA 4.0	be115a203a7ab4caa7f466f09727c6df759aff5d	114357330
+cause	230	other words	s23	wkroczyć	CC0	c0a8e289921ad494ff585347b88eff653e68d12f	158801659
+confirm	231	other words	s24	ale	CC BY-SA 4.0	d2e7dbc1801f89294f341f26eea8a87dd6ae1791	113738714
+cause	232	other words	s25	żółty	CC BY-SA 4.0	00747398a2c7d27ebfa35a552bf28a1e18559cb1	125706517
+confirm	233	other words	s26	show	CC BY 4.0	05296aa571865e09e9410558070a0ab2348cfe07	202414466
+cause	234	other words	s27	kultura	CC BY-SA 4.0	86512e4f59d33450aa94b000ef53de765584bbce	124774344
+confirm	235	other words	s28	up	CC BY-SA 4.0	f5bf9062f0dda69de4c8e80ce9e8e730e40cd8d7	125166833
+cause	236	other words	s29	niebieski	CC0	a12110088199efba75695a9787e000664163123f	163134076
+confirm	237	other words	s30	bar	CC BY-SA 4.0	88528f551514a094d49a280de6b048c98a7b7bdf	130423940
+cause	238	other words	s31	trzydzieści	CC0	08e9d360092d273064f3d8be3c24391cfc4366b6	124263888
+confirm	239	other words	s32	no	CC BY-SA 4.0	f07371320d70de550effc6f650666475e3ac8680	128804314
+cause	240	other words	s33	stanowisko	CC0	9a4d3e892b9e4fc1679ee2f9a6c58dbadcde7efa	179693292
+confirm	241	other words	s34	art	CC BY-SA 4.0	68ab10497eba4c02a38727d562b6e6d95e55e3b2	131365620
+cause	242	other words	s35	owiec	CC BY-SA 4.0	59ef4f64eee05975209423373342d8c539deb4c0	126892441
+confirm	243	other words	s36	piesek	CC0	e3b18a25a71c1e67facb1d742156f3d92696a5c5	152326624
+cause	244	other words	s37	zmarło	CC BY 4.0	93c21b077ef9daafe1d31d9ed55eb45ec2bdc3b2	193566916
+confirm	245	other words	s38	sex	CC BY-SA 4.0	e375d0acdef79d32bc79881f1c085c0a8ed67ddd	197617853
+cause	246	other words	s39	brzmi	CC0	e9543745f80dcfc58c5bb0525e92ac5a7989e73e	142343693
+confirm	247	other words	s40	aż	CC BY-SA 4.0	a6c49463a26f8c6c3bd664d3ea4eee1429f75eac	114574065
+cause	248	other words	s41	zdarzenie	CC0	a4cac1b8bc9d584b2702195a40a16e34a60b9d7e	172212451
+confirm	249	other words	s42	wzrokowy	CC BY-SA 4.0	d303117a08532dd7b445cc95eb60ecb0f0e09958	125214700
+cause	250	other words	s43	owiec	CC BY-SA 4.0	f140badae2b5ccfe7229d3828b51232fd4ef2b42	114479098
+confirm	251	other words	s44	warta	CC BY-SA 4.0	7c66089a5e06da78ca5db001cea810a037295017	95767025
+cause	252	other words	s45	owiec	CC BY-SA 4.0	e80520c43b86c2546b621d61635702fe48c85f4d	114357324
+confirm	253	other words	s46	owiec	CC0	60387abd341619caf68500ce7b869ad6fc4d1016	110762143
+cause	254	other words	s47	mały	CC0	e2606f89aa0f88626664b719d1e2e9d929d20413	158282763
+confirm	255	other words	s48	owiec	CC BY-SA 4.0	710b05f575c7c78a5d3562de4d018e6b5bf5c638	157854157
+cause	256	other words	s49	owi	CC BY-SA 4.0	aa6b8b7d11271e3d8e548629b9e2ba2235ba8ac4	75207116
+confirm	257	other words	s50	angażować	CC BY-SA 4.0	83d8086272fe792dd03916134296089e5adf963f	83582053
+cause	258	trial words	s51	start	CC0	20ec274f16fe24352a1f73a9b14dc8c772657f2b	99260368

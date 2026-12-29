@@ -1,0 +1,43 @@
+# The ends of Polish sentences, and the tongue twister of the trial (docs/short-words.md). No training.
+name: Sentence ends
+
+# The runs of 27 December 2026 are linked in the document.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentence-ends-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sentences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra asr --no-dev
+
+      - name: Install the engines
+        run: >-
+          uv pip install --constraint requirements/notebook-constraints.txt
+          --requirement requirements/engines.txt
+
+      - name: Transcribe the sentences
+        run: uv run --no-sync python scripts/sentence_ends_study.py report/summary.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sentence-ends
+          path: report
