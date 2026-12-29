@@ -28,6 +28,7 @@ from starlette.middleware import Middleware
 from polyglotspeech.asr.cohere import COHERE_MODELS, CohereTranscriber
 from polyglotspeech.asr.router import LanguageRouter
 from polyglotspeech.asr.whisper import WHISPER_MODELS, WhisperTranscriber
+from polyglotspeech.eval.run import installed_commit
 from polyglotspeech.languages import Language
 from polyglotspeech.pipeline import (
     DEFAULT_LIMITS,
@@ -110,7 +111,12 @@ def pages() -> dict[str, tuple[bytes, str]]:
     here = Path(__file__).parent
     kind = "text/javascript; charset=utf-8"
     ours = ("connection.js", "gradio.js")
-    return read_pages() | {f"/{name}": ((here / name).read_bytes(), kind) for name in ours}
+    files = read_pages() | {f"/{name}": ((here / name).read_bytes(), kind) for name in ours}
+    # The privacy page and the others have to be those of the code that runs, not of a later one.
+    if commit := installed_commit():
+        page, kind = files["/"]
+        files["/"] = (page.replace(b"/blob/main/", f"/blob/{commit}/".encode()), kind)
+    return files
 
 
 def build() -> Server:

@@ -27,6 +27,11 @@ try {
     const menu = document.querySelector("#page-language"); menu.value = "en"; menu.onchange({ target: menu });
     document.querySelector("[data-language=${language}]").click(); }`);
 
+  // The privacy page and the others exist, and belong to the code that runs.
+  const documents = await evaluate(`[...document.querySelectorAll("a[href*='/blob/']")].map(({ href }) => href)`);
+  assert.ok(documents.some((link) => /\/blob\/[0-9a-f]{40}\/docs\/privacy\.md$/.test(link)), String(documents));
+  for (const link of documents) assert.equal((await fetch(link)).status, 200, link);
+
   // The visitor is told where the voice goes, and can stop waiting. The recording is kept for another attempt.
   await openFile();
   await state("waiting");
