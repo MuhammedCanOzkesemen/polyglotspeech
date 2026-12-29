@@ -1,0 +1,87 @@
+# Brings the public demo on main to its Hugging Face Space. docs/public-demo.md says how to switch it on.
+#
+# - Off until the repository variable HF_SPACE names the Space, for example owner/PolyglotSpeech.
+# - No token is stored. The Space trusts this file on main, and Hugging Face gives the job a token for one hour.
+# - Only files are changed. Hardware, visibility and everything that could cost money stay as they are.
+name: Deploy demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &paths
+      - "demo/**"
+      - "scripts/build_demo.sh"
+      - "src/polyglotspeech/**"
+      - "requirements/notebook-constraints.txt"
+      - ".github/workflows/deploy-demo.yml"
+  pull_request: # only collects the files
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Collect the files
+        run: bash scripts/build_demo.sh "$RUNNER_TEMP/demo"
+
+      - name: The documents behind the links exist
+        run: |
+          grep -oE 'https://github.com/[^)]+/blob/[^)]+' "$RUNNER_TEMP/demo/README.md" | sort -u | tee links.txt
+          [ -s links.txt ]
+          xargs -n 1 curl --fail --silent --show-error --location --output /dev/null < links.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: space
+          path: ${{ runner.temp }}/demo
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.HF_SPACE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: huggingface # its rule asks the owner before every deployment
+    concurrency:
+      group: deploy-demo
+    permissions:
+      contents: read
+      id-token: write # proves to Hugging Face which workflow this is
+    env:
+      SPACE: ${{ vars.HF_SPACE }}
+      HF_OIDC_RESOURCE: spaces/${{ vars.HF_SPACE }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: space
+          path: space
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the locked command of Hugging Face
+        run: uv sync --quiet --locked --no-dev --no-install-project
+
+      - name: Upload
+        run: uv run --no-sync hf upload "$SPACE" space . --type space --delete "*" --commit-message "Deploy $GITHUB_SHA"
+
+      - name: Wait until it runs
+        run: |
+          sleep 30 # the Space needs a moment to notice the new files
+          uv run --no-sync hf spaces wait "$SPACE" --timeout 60m

@@ -1,0 +1,108 @@
+# Builds the public demo and uses it like a visitor: a real browser, a public recording, the real models.
+# There is no ZeroGPU here, so everything but the GPU is checked. Nothing is published.
+name: Public demo
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "demo/**"
+      - "scripts/build_demo.sh"
+      - "src/polyglotspeech/web/**"
+      - "src/polyglotspeech/pipeline/**"
+      - "requirements/**"
+      - "tools/check-app.mjs"
+      - "tools/check-demo.mjs"
+      - ".github/workflows/demo.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Gradio brings packages that the product does not have; ci.yml checks those of the product.
+  # A finding is judged in docs/security-review.md.
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Known vulnerabilities in the packages of the demo
+        run: |
+          bash scripts/build_demo.sh "$RUNNER_TEMP/demo"
+          { cat "$RUNNER_TEMP/demo/requirements.txt"; printf '%s\n' "gradio[oauth,mcp]==6.34.0" "spaces==0.53.0"; } > wanted.txt
+          uv pip compile --quiet --no-annotate --no-header wanted.txt | grep -v "^polyglotspeech" \
+            | sed -E 's/^(torch==[0-9.]+)\+cpu/\1/' > installed.txt # PyPI knows only the plain version
+          wc -l installed.txt
+          uv run pip-audit --strict --disable-pip --no-deps --requirement installed.txt
+
+  use:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: pl, languages: "pl en", expected: "nowoczesne galerie handlowe" }
+          - { language: en, languages: "pl en", expected: "thousands of miles away" }
+          - { language: tr, languages: "tr", expected: "müzedeki yapıları" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }} # the demo installs this commit from GitHub
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: bash scripts/build_demo.sh "$RUNNER_TEMP/demo"
+
+      # The same kind of command as Hugging Face uses. Only PyTorch comes without CUDA.
+      - name: Install as Hugging Face does
+        run: |
+          uv venv --seed "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --extra-index-url https://download.pytorch.org/whl/cpu \
+            -r "$RUNNER_TEMP/demo/requirements.txt" "gradio[oauth,mcp]==6.34.0" "uvicorn>=0.14.0" "websockets>=10.4" spaces==0.53.0
+          "$RUNNER_TEMP/venv/bin/pip" check
+          "$RUNNER_TEMP/venv/bin/pip" freeze | grep -i -E "^(torch|transformers|numpy|gradio|spaces|huggingface)"
+
+      - name: Prepare a public recording
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/smoke_microphone.py session ${{ matrix.language }}'
+
+      - name: Use it like a visitor
+        env:
+          DEMO_LANGUAGES: ${{ matrix.languages }}
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          touch "$RUNNER_TEMP/started"
+          (cd "$RUNNER_TEMP/demo" && exec "$RUNNER_TEMP/venv/bin/python" app.py) > server.log 2>&1 &
+          server=$!
+          timeout 900 sh -c "until curl -sf http://localhost:7860/api/health > /dev/null; do kill -0 $server && sleep 2 || exit 1; done" || { cat server.log; exit 1; }
+          mkdir report files
+          cp session/${{ matrix.language }}-sentence-01.laptop.wav files/speech.wav
+          node tools/check-app.mjs "$(command -v google-chrome)" session/${{ matrix.language }}-sentence-01.laptop.wav \
+            http://localhost:7860/ ${{ matrix.language }} "${{ matrix.expected }}" --picture report/page.png || { cat server.log; exit 1; }
+          node tools/check-demo.mjs "$(command -v google-chrome)" http://localhost:7860/ files/speech.wav ${{ matrix.language }} || { cat server.log; exit 1; }
+          cat server.log
+          if grep -q "${{ matrix.expected }}" server.log; then echo "The log contains the text"; exit 1; fi
+          # No file written since the start may contain a WAV recording, as it is or in base64.
+          bash scripts/find-recordings.sh "$RUNNER_TEMP/started" "$PWD"
+
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo-${{ matrix.language }}
+          path: report

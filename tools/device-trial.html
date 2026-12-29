@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The form for K2 and K3 of docs/acceptance-v0.1.0.md. It works offline, and stores and sends nothing. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>PolyglotSpeech: devices</title>
+<style>
+:root { --ink: #1c2430; --soft: #56616f; --line: #d5dbe4; --bg: #f5f6f8; --accent: #1f5f8b; --good: #1a6f3f; --bad: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+h1 { font-size: 26px; margin: 0; } h2 { font-size: 20px; margin: 0 0 8px; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 16px 0; }
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.soft { color: var(--soft); }
+.tabs { position: sticky; top: 0; background: var(--bg); display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+button { font: inherit; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); padding: 8px 12px; cursor: pointer; }
+.tabs button { color: var(--accent); }
+.tabs button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sentence { border-top: 1px solid var(--line); padding: 14px 0; }
+.words { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.words button { font-size: 19px; padding: 5px 9px; }
+.words button[aria-pressed=true] { background: #fde8e6; border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+input[type=number] { font: inherit; width: 64px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; }
+input[type=text] { font: inherit; flex: 1 1 260px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; border-top: 1px solid var(--line); padding: 7px 8px; }
+.good { color: var(--good); } .bad { color: var(--bad); }
+:focus-visible { outline: 3px solid #7fb4d6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1 data-t="title"></h1><button id="switch" type="button"></button></div>
+<p class="soft" data-t="intro"></p>
+<section><h2 data-t="before"></h2><ol id="steps"></ol></section>
+<div class="tabs" id="tabs"></div>
+<section><h2 id="name"></h2><p class="soft" data-t="how"></p><div id="sentences"></div></section>
+<section><h2 data-t="checks"></h2><div class="scroll"><table id="checks"></table></div></section>
+<section><h2 data-t="result"></h2><div class="scroll"><table id="result"></table></div><p id="verdict"></p><button id="copy" type="button" data-t="copy"></button></section>
+</main>
+<script>
+"use strict";
+const TEXT = {
+  tr: {
+    title: "iPhone ve laptop testi", other: "English", before: "Başlamadan", checks: "Kayıp ve cihaz kontrolü", result: "Sonuç", copy: "Sonucu kopyala", copied: "Kopyalandı",
+    intro: "Her dil ve cihaz ayrı sayılır: hatalı kelimeler en çok %10. Bu dosya internete bağlanmaz ve hiçbir şeyi saklamaz; sayfayı kapatınca işaretler silinir.",
+    steps: ["Lehçe cümleleri ana dili Lehçe olan konuşmacı okur. Önce sesin nereye gittiğini söyleyin ve onayını alın.", "Her cümleyi bir kez, normal hızda okuyun. İlk deneme sayılır.",
+      "Yalnızca yanlış okunduysa veya biri böldüyse tekrar edin. Buna metne bakmadan karar verin ve tekrar sayısını yazın.", "Laptopta Windows ses geliştirmelerini kendi ayarınızda bırakın; açık mı kapalı mı, not edin."],
+    how: "Metinde yanlış veya eksik olan kelimelere dokunun, fazladan yazılan kelimeleri sayın. Metni yapıştırırsanız form kendisi sayar. Büyük harf ve noktalama hata değildir.",
+    paste: "Metni yapıştır (isteğe bağlı)", extra: "Fazla kelime", repeats: "Tekrar", done: "Okundu", yes: "Evet", no: "Hayır", device: "Cihaz ve dil", wrong: "Hatalı", words: "Kelime", rate: "Hata oranı", open: "eksik",
+    pass: "K2 ve K3 karşılandı.", fail: "En az bir sınır kaçırıldı: v0.1.0 bu haliyle yayımlanmaz.", wait: "Henüz tamamlanmadı.",
+    lang: { pl: "Lehçe", en: "İngilizce", tr: "Türkçe" }, dev: { iphone: "iPhone", laptop: "Laptop" },
+    check: ["Hiçbir kayıt veya metin kaybolmadı", "10 saniyelik 3 sessiz kayıtta metin çıkmadı", "Mikrofon izni soruldu ve kayıt başladı", "Metni kopyalama ve TXT indirme çalıştı", "Dosya açma (M4A) çalıştı",
+      "iPhone: kayıt sırasında ekran kilitlenince kayıt korundu", "iPhone: gelen arama veya başka uygulama kaydı bozmadı", "iPhone: yatay ekranda her şey görünüyor"],
+  },
+  en: {
+    title: "Trial on an iPhone and a laptop", other: "Türkçe", before: "Before", checks: "Nothing lost, and the device", result: "Result", copy: "Copy the result", copied: "Copied",
+    intro: "Every language and device counts alone: at most 10% of the words wrong. This file does not use the internet and stores nothing; the marks are gone when the page is closed.",
+    steps: ["A native speaker reads the Polish sentences. Say first where the voice goes, and ask for a yes.", "Read every sentence once, at a normal speed. The first attempt counts.",
+      "Repeat only if it was misread or somebody interrupted. Decide that before looking at the text, and write down the number.", "Leave the sound effects of Windows as you use them, and note whether they are on."],
+    how: "Touch the words that are wrong or missing in the text, and count words that were added. Or paste the text, and the form counts. Capitals and punctuation are no mistakes.",
+    paste: "Paste the text (optional)", extra: "Added words", repeats: "Repeats", done: "Read", yes: "Yes", no: "No", device: "Device and language", wrong: "Wrong", words: "Words", rate: "Error rate", open: "open",
+    pass: "K2 and K3 are met.", fail: "At least one limit is missed: 0.1.0 is not released like this.", wait: "Not finished yet.",
+    lang: { pl: "Polish", en: "English", tr: "Turkish" }, dev: { iphone: "iPhone", laptop: "Laptop" },
+    check: ["No recording and no text was lost", "No text for 3 silent recordings of 10 seconds", "The page asked for the microphone and recorded", "Copying and downloading the text worked", "Opening a file (M4A) worked",
+      "iPhone: a locked screen during a recording lost nothing", "iPhone: a call or another app lost nothing", "iPhone: everything is visible in landscape"],
+  },
+};
+const SENTENCES = {
+  pl: ["Dzień dobry, czy mogę zarezerwować stolik na dzisiejszy wieczór?", "Pociąg do Gdańska odjeżdża z peronu po drugiej stronie dworca.", "Czy możesz kupić chleb, masło i świeże pomidory po pracy?",
+    "Wczoraj cały dzień padał deszcz, więc zostaliśmy w domu.", "Moja siostra mieszka we Wrocławiu i pracuje w szpitalu.", "Proszę przesłać mi dokumenty przed końcem tygodnia.", "Nie pamiętam, gdzie leżą klucze do samochodu.",
+    "Po obiedzie pójdziemy na spacer do parku nad rzeką.", "Ten film był ciekawy, ale zakończenie mnie rozczarowało.", "Jeśli pogoda dopisze, w weekend pojedziemy rowerami nad jezioro."],
+  en: ["Good morning, could I book a table for this evening?", "The train to Oxford leaves from the platform across the station.", "Can you buy bread, butter and fresh tomatoes after work?", "It rained all day yesterday, so we stayed at home.",
+    "My sister lives in Bristol and works at a hospital.", "Please send me the documents before the end of the week.", "I forgot where I put the car keys.", "After lunch we will walk to the park by the river.",
+    "The film was interesting, but the ending disappointed me.", "If the weather is nice, we will cycle to the lake."],
+  tr: ["Günaydın, bu akşam için bir masa ayırtabilir miyim?", "Ankara treni garın karşı tarafındaki perondan kalkıyor.", "İşten sonra ekmek, tereyağı ve taze domates alır mısın?", "Dün bütün gün yağmur yağdı, bu yüzden evde kaldık.",
+    "Kız kardeşim Bursa'da yaşıyor ve hastanede çalışıyor.", "Lütfen belgeleri hafta sonundan önce bana gönder.", "Arabanın anahtarlarını nereye koyduğumu hatırlamıyorum.", "Öğle yemeğinden sonra nehir kenarındaki parkta yürüyeceğiz.",
+    "Film ilginçti ama sonu beni hayal kırıklığına uğrattı.", "Hava güzel olursa hafta sonu bisikletle göle gideceğiz."],
+};
+const LIMIT = 0.1, ONLY_PHONE = 5; // the checks from this one on are for the phone
+const PARTS = ["iphone", "laptop"].flatMap((device) => ["pl", "en", "tr"].map((language) => ({ device, language,
+  sentences: SENTENCES[language].map((text) => ({ text, wrong: new Set(), extra: 0, pasted: null, repeats: 0, done: false })) })));
+const checks = { iphone: Array(8).fill(null), laptop: Array(ONLY_PHONE).fill(null) };
+let page = "tr", part = PARTS[0];
+
+const $ = (id) => document.getElementById(id);
+const t = () => TEXT[page];
+const make = (tag, properties = {}, ...children) => { const made = Object.assign(document.createElement(tag), properties); made.append(...children); return made; };
+
+/** Like src/polyglotspeech/text/normalize.py, without its rules for numbers: the sentences have none. */
+function normalize(text, language) {
+  let words = text.normalize("NFKC");
+  if (language === "tr") words = words.replace(/I/g, "ı").replace(/İ/g, "i");
+  return words.toLowerCase().replace(/['’‘ʼ`´]/g, "").replace(/[\p{P}\p{S}]/gu, " ").split(/\s+/).filter(Boolean);
+}
+
+/** The smallest number of wrong, missing and added words. */
+function distance(reference, found) {
+  let row = found.map((_, i) => i + 1);
+  row.unshift(0);
+  reference.forEach((word, i) => {
+    const next = [i + 1];
+    found.forEach((other, j) => next.push(Math.min(next[j] + 1, row[j + 1] + 1, row[j] + (word === other ? 0 : 1))));
+    row = next;
+  });
+  return row.at(-1);
+}
+
+const mistakes = (item) => item.pasted ?? item.wrong.size + item.extra;
+function count({ language, sentences }) {
+  const words = sentences.reduce((sum, { text }) => sum + normalize(text, language).length, 0);
+  const wrong = sentences.reduce((sum, item) => sum + mistakes(item), 0);
+  return { words, wrong, rate: wrong / words, done: sentences.every(({ done }) => done), repeats: sentences.reduce((sum, item) => sum + item.repeats, 0) };
+}
+const title = ({ device, language }) => `${t().dev[device]} · ${t().lang[language]}`;
+const percent = (value) => value.toLocaleString(page, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function showSentences() {
+  $("name").textContent = title(part);
+  $("sentences").replaceChildren(...part.sentences.map((item) => {
+    const sum = make("b"), done = make("input", { type: "checkbox", checked: item.done });
+    const words = item.text.split(" ").map((word, i) => {
+      const button = make("button", { type: "button", textContent: word, lang: part.language, onclick: () => {
+        item.pasted = null; pasted.value = "";
+        if (!item.wrong.delete(i)) item.wrong.add(i);
+        mark(); touch();
+      } });
+      return button;
+    });
+    const mark = () => words.forEach((button, i) => button.setAttribute("aria-pressed", String(item.pasted === null && item.wrong.has(i))));
+    const touch = () => { done.checked = item.done = true; update(); };
+    const update = () => { sum.textContent = `${t().wrong}: ${mistakes(item)}`; showResult(); };
+    const field = (label, key) => make("label", {}, `${label} `, make("input", { type: "number", min: 0, max: 50, value: item[key], oninput: ({ target }) => {
+      item[key] = Math.max(0, Math.trunc(Number(target.value)) || 0); touch(); } }));
+    const pasted = make("input", { type: "text", placeholder: t().paste, ariaLabel: t().paste, oninput: ({ target }) => { // only the number is kept
+      item.pasted = target.value.trim() ? distance(normalize(item.text, part.language), normalize(target.value, part.language)) : null;
+      mark(); touch(); } });
+    done.onchange = () => { item.done = done.checked; update(); };
+    mark();
+    sum.textContent = `${t().wrong}: ${mistakes(item)}`;
+    return make("div", { className: "sentence" }, make("div", { className: "words" }, ...words),
+      make("div", { className: "row" }, make("label", {}, done, ` ${t().done}`), field(t().extra, "extra"), field(t().repeats, "repeats"), pasted, sum));
+  }));
+}
+
+function showChecks() {
+  const choose = (device, i) => make("td", {}, ...(i in checks[device] ? [["yes", true], ["no", false]].map(([key, value]) => make("label", {},
+    make("input", { type: "radio", name: `${device}${i}`, checked: checks[device][i] === value, onchange: () => { checks[device][i] = value; showResult(); } }), ` ${t()[key]}  `)) : ["–"]));
+  $("checks").replaceChildren(make("tr", {}, make("th"), make("th", { textContent: "iPhone" }), make("th", { textContent: "Laptop" })),
+    ...t().check.map((text, i) => make("tr", {}, make("td", { textContent: text }), choose("iphone", i), choose("laptop", i))));
+}
+
+function verdict() {
+  const parts = PARTS.map(count), all = Object.values(checks).flat();
+  if (parts.some(({ rate, words, wrong }) => wrong > 0 && rate > LIMIT && words) || all.includes(false)) return "fail";
+  return parts.every(({ done }) => done) && !all.includes(null) ? "pass" : "wait";
+}
+
+function lines() {
+  return PARTS.map((one) => { const { words, wrong, rate, done, repeats } = count(one); return [title(one), done ? wrong : `${wrong} (${t().open})`, words, percent(rate), repeats, rate <= LIMIT]; });
+}
+
+function showResult() {
+  $("result").replaceChildren(make("tr", {}, ...["device", "wrong", "words", "rate", "repeats"].map((key) => make("th", { textContent: t()[key] }))),
+    ...lines().map(([name, wrong, words, rate, repeats, good]) => make("tr", {}, ...[name, wrong, words, make("b", { textContent: rate, className: good ? "good" : "bad" }), repeats].map((value) => make("td", {}, value)))));
+  const state = verdict();
+  $("verdict").replaceChildren(make("b", { textContent: t()[state], className: { pass: "good", fail: "bad" }[state] ?? "" }));
+}
+
+function show() {
+  document.documentElement.lang = page;
+  for (const item of document.querySelectorAll("[data-t]")) item.textContent = t()[item.dataset.t];
+  $("switch").textContent = t().other;
+  $("steps").replaceChildren(...t().steps.map((text) => make("li", { textContent: text })));
+  $("tabs").replaceChildren(...PARTS.map((one) => {
+    const button = make("button", { type: "button", textContent: title(one), onclick: () => { part = one; show(); } });
+    button.setAttribute("aria-pressed", String(one === part));
+    return button;
+  }));
+  showSentences(); showChecks(); showResult();
+}
+
+$("switch").onclick = () => { page = page === "tr" ? "en" : "tr"; show(); };
+$("copy").onclick = async () => {
+  const answers = t().check.map((text, i) => `${text}: iPhone ${say(checks.iphone[i])}, Laptop ${say(checks.laptop[i])}`);
+  await navigator.clipboard.writeText([...lines().map((line) => line.slice(0, 5).join(" | ")), ...answers, t()[verdict()]].join("\n"));
+  $("copy").textContent = t().copied;
+};
+const say = (value) => (value === undefined ? "–" : value === null ? t().open : value ? t().yes : t().no);
+addEventListener("beforeunload", (event) => { if (PARTS.some(({ sentences }) => sentences.some(({ done }) => done))) event.preventDefault(); });
+show();
+</script>
+</body>
+</html>

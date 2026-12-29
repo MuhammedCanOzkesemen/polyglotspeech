@@ -3,8 +3,9 @@
 Speech recognition for **Polish, English and Turkish**: speak into a web page or open a recording, get a checked text, correct it, copy or download it.
 The project measures before it decides. Every number here links to a stored run, and results that failed are reported too.
 
-> **Status:** version 0.1, work in progress. The page works and has been tried with a real microphone in English and Turkish; Polish follows
-> with a native speaker. The final test sets have not been opened yet.
+> **Status:** version 0.1.0 is being prepared and not released. It is made for sentences. Two trials with a native Polish speaker **missed their limits**:
+> 21 of 40 single words were right, and one of four sentences was incomplete ([trials](docs/short-words.md#10-the-second-trial)). The final test has not been opened yet
+> ([criteria](docs/acceptance-v0.1.0.md)).
 
 ## Results in short
 
@@ -34,6 +35,7 @@ All three models together use 8.3 GB of the GPU. With four users at once the med
 | Situation | Result | Source |
 |---|---|---|
 | English meeting, microphone on the table | 22.0% WER, against 10.4% with a headset | [robustness](docs/robustness-result.md) |
+| Single Polish words, native speaker, two real microphones | 21 of 40 right, in both trials | [trials](docs/short-words.md#10-the-second-trial) |
 | Single Polish words on four simulated microphones | 150 of 280 right (English 235) | [short sounds](docs/sound-check.md) |
 | Coughs, keys and other short sounds | text for 65 of 336 in English and 15 of 336 in Polish; an optional check lowers this to 17 and 6 | [short sounds](docs/sound-check.md) |
 | Short Polish commands of 103 people | 281 of 360 exactly right, 12.4% of the words wrong; 6.5% in 1,504 commands of four or more words | [short commands](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39) |
@@ -100,10 +102,11 @@ polyglotspeech transcribe recording.wav --lang pl
 | Does a second listening stop invented words? | Yes, but in a telephone band it lost more than half of the right Polish answers, 65 to 29. It was built, measured and switched off ([silence](docs/silence.md)) |
 | Which engine? | All keep the accuracy. transcribe.cpp is five times as fast in Polish, but gives no confidence ([engines](docs/engine-comparison.md)) |
 | Can names, places and dates be marked in the text? | **Not well enough.** F1 0.622 in Polish and 0.662 in English against a limit of 0.70. It is not in the product ([#35](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/35)) |
+| Does fine-tuning a small model help short Polish commands? | **Not enough.** 8.0% fewer wrong words against a limit of 10%, and more invented text. Three of eight criteria were missed ([#44](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/44)) |
 | Do louder sound and a second attempt help short Polish commands? | **Not shown.** On 1,859 other recordings 17 were repaired and 11 broken, and more sounds became text. Both were removed ([#39](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/39)) |
 
-Being worked on, **not part of the product**: live text in Polish, a C++ audio module. See the
-[open pull requests](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pulls).
+All experiments, also those outside the product: [docs/experiments.md](docs/experiments.md). The first candidate for the next version is live text in Polish
+([#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42)).
 
 ## Reproduce a result
 
@@ -116,6 +119,7 @@ GPU work runs in free Kaggle notebooks that install a pinned commit. Each run st
 | [engine_comparison](notebooks/engine_comparison.ipynb) | which engine, and the Turkish model |
 | [robustness](notebooks/robustness.ipynb), [voice_detection](notebooks/voice_detection.ipynb) | noise, rooms, accents, silence |
 | [train_e1](notebooks/train_e1.ipynb), [day4_eval](notebooks/day4_eval.ipynb) | fine-tuning and its comparison |
+| [final_test](notebooks/final_test.ipynb) | the final test, **not run yet** |
 
 All runs: [results/README.md](results/README.md). The test split is refused unless `--final-test` is given.
 
@@ -142,10 +146,12 @@ libraries; see [AGENTS.md](AGENTS.md).
 | | |
 |---|---|
 | Design | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| How results are judged | [evaluation-plan.md](docs/evaluation-plan.md), [robustness-plan.md](docs/robustness-plan.md) |
+| All experiments and their results | [experiments.md](docs/experiments.md) |
+| How results are judged | [acceptance-v0.1.0.md](docs/acceptance-v0.1.0.md), [evaluation-plan.md](docs/evaluation-plan.md), [robustness-plan.md](docs/robustness-plan.md) |
 | Page, demo, operation | [web-studio.md](docs/web-studio.md), [demo.md](docs/demo.md), [deployment.md](docs/deployment.md) |
-| Security and privacy | [security-review.md](docs/security-review.md) |
-| Trials with people | [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
+| Security and privacy | [SECURITY.md](SECURITY.md), [security-review.md](docs/security-review.md), [privacy.md](docs/privacy.md) |
+| A demo on Hugging Face, still private | [public-demo.md](docs/public-demo.md) |
+| Trials with people | [device-trial.md](docs/device-trial.md) (next), [voice-trial.md](docs/voice-trial.md), [polish-trial.md](docs/polish-trial.md) |
 | Fine-tuning | [training-plan.md](docs/training-plan.md), [e1-diagnosis-plan.md](docs/e1-diagnosis-plan.md) |
 | What is left for version 0.1 | [release-plan.md](docs/release-plan.md) |
 | What was planned at first | [quality-roadmap.md](docs/quality-roadmap.md) |
