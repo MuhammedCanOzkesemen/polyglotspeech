@@ -90,7 +90,7 @@ logic of their own: they install a commit and call the package.
 
 ### The demo on Hugging Face
 
-The same page and the same pipeline, in a Space that is still private ([details](docs/public-demo.md)):
+The same page and the same pipeline, in a [public Space](https://muhammedozkesemen-polyglotspeech.hf.space) ([details](docs/public-demo.md)):
 
 ```mermaid
 flowchart LR

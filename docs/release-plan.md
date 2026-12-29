@@ -8,20 +8,16 @@ As of 29 December 2026. Nothing is merged, closed, released or published without
 
 - The pull requests of version 0.1.0 are merged. Seventeen others are closed; their results are in [experiments.md](experiments.md), and their branches stay.
 - `main` changes only through pull requests with green tests. Dependabot alerts and private vulnerability reporting are on.
-- The demo runs in a **private** Space. The owner tried all three languages on an iPhone, also without free GPU time ([results](public-demo.md#without-free-time-the-processor)).
+- The [demo](https://muhammedozkesemen-polyglotspeech.hf.space) is **public as a preview** since 29 December 2026 ([checks](public-demo.md#after-it-was-made-public)). It is not called 0.1.0, because K1 to K3 are not measured.
 
-## 2. Before the preview
+If something is wrong with it: *Settings → Pause*, or set the Space to private.
 
-| | Step | Who | Why |
-|---:|---|---|---|
-| 1 | **A native speaker reads the Polish texts of the page**, above all the question about the consent | owner | nobody who speaks Polish has read them, and a consent has to be understood |
-| 2 | **Make the Space public, as a preview** | owner decides | K1 to K3 are not measured, so it is not called 0.1.0 |
-| 3 | Open it without an account in a private window, on a phone and in Firefox | owner | a private Space cannot show what a visitor without an account sees |
-| 4 | Address of the demo in *About* and in the README | after step 3 | |
+## 2. Open for the preview
 
-Pillow 13.1.0, expected on 2 January 2027, is [not a condition](security-review.md#pillow-in-the-demo).
-
-If something is wrong after step 2: *Settings → Pause*, or set the Space to private again.
+| Step | Who | Why |
+|---|---|---|
+| **A native speaker reads the Polish texts of the page**, above all the question about the consent | owner | postponed on 29 December 2026. Nobody who speaks Polish has read them, and a consent has to be understood |
+| Pillow 13.1.0, expected on 2 January 2027 | | [low risk](security-review.md#pillow-in-the-demo); needs a new deployment |
 
 ## 3. From the preview to version 0.1.0
 
