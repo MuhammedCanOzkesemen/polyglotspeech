@@ -28,7 +28,7 @@ Added: `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`; a warnin
 | The actions in the workflows were named by version | whoever takes over an action could change what runs here | pinned to a commit |
 | Finished studies ran again on changes | more code from others than needed | started only by hand |
 
-CodeQL reads the Python, the JavaScript and the workflows on every pull request. Its first run on 28 December 2026 had no finding.
+CodeQL reads the Python, the JavaScript and the workflows on every pull request. It has five findings, all in the test tools in `tools/`, none in the product or the demo (29 December 2026). Four are corrected: a phrase from the command line was used as a regular expression, and an answer of Chrome was called without a check that somebody waits for it. The fifth is what the tool is for: `check-app.mjs` sends a test recording to the server it was told to test.
 
 ## Checked, nothing to do
 

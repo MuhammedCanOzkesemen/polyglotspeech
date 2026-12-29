@@ -33,7 +33,11 @@ const endpoint = await new Promise((done, failed) => {
 const socket = new WebSocket(endpoint);
 await new Promise((done) => { socket.onopen = done; });
 const waiting = new Map();
-socket.onmessage = ({ data }) => { const answer = JSON.parse(data); waiting.get(answer.id)?.(answer); };
+socket.onmessage = ({ data }) => { // events have no id, and nobody waits for them
+  const answer = JSON.parse(data), done = waiting.get(answer.id);
+  waiting.delete(answer.id);
+  if (typeof done === "function") done(answer);
+};
 let last = 0;
 const send = (method, params = {}, sessionId = undefined) => new Promise((done) => {
   waiting.set(++last, done);
