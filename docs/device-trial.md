@@ -7,7 +7,7 @@ hardware and is tried separately.
 
 - [ ] Open the [form](../tools/device-trial.html) on the laptop. It works without the internet
 - [ ] Open the billing page of GitHub: is there quota left, and is the budget 0 if a payment method is stored?
-- [ ] Create a codespace from the branch `release/v0.1.0`, 4 cores and 16 GB. **Stop if a price is shown**
+- [ ] Create a codespace from the branch `main`, 4 cores and 16 GB. **Stop if a price is shown**
 - [ ] Polish and English: `bash scripts/trial.sh --sound-check en pl`. Turkish needs its own start afterwards: end the first with Ctrl+C, then `bash scripts/trial.sh tr`
 - [ ] *Ports*: 8000 stays **Private**
 
