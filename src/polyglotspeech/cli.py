@@ -265,7 +265,7 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _add_route_options(parser: argparse.ArgumentParser) -> None:
+def _add_models(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--route",
         type=_route,
@@ -275,6 +275,10 @@ def _add_route_options(parser: argparse.ArgumentParser) -> None:
         help="the model that transcribes a language; repeat it for every language",
     )
     parser.add_argument("--device", default=None, help="e.g. cuda or cpu (default: auto)")
+
+
+def _add_route_options(parser: argparse.ArgumentParser) -> None:
+    _add_models(parser)
     parser.add_argument("--output", type=Path, required=True, metavar="FILE")
 
 
@@ -506,6 +510,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="where the texts go. They are personal data; --output contains only numbers",
     )
 
+    serve = commands.add_parser(
+        "serve", help="a page with a microphone button on this computer (needs [asr])"
+    )
+    _add_models(serve)
+    serve.add_argument("--host", default="127.0.0.1", help="default: only this computer")
+    serve.add_argument("--port", type=int, default=8000)
+
     training = commands.add_parser(
         "train",
         help="LoRA fine-tuning on the train split, selected on validation (needs [train])",
@@ -593,7 +604,7 @@ def _usable_route(args: argparse.Namespace) -> dict[Language, Choice] | None:
         return None
     if not all(_is_usable(choice, language) for language, choice in route.items()):
         return None
-    if args.output.exists():
+    if "output" in args and args.output.exists():
         print(f"error: {args.output} already exists", file=sys.stderr)
         return None
     return route
@@ -1311,6 +1322,34 @@ def _microphone(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _serve(args: argparse.Namespace) -> int:
+    from polyglotspeech.pipeline import (
+        DETECTION_SETTINGS,
+        DetectionMode,
+        SileroDetector,
+        SpeechPipeline,
+    )
+    from polyglotspeech.web.server import TranscriptionServer
+
+    route = _usable_route(args)
+    if route is None:
+        return EXIT_USAGE_ERROR
+    models = {
+        choice: _load_transcriber(args.device, None, choice.model, None, choice.engine)
+        for choice in dict.fromkeys(route.values())
+    }
+    router = LanguageRouter({language: models[choice] for language, choice in route.items()})
+    detector = SileroDetector.load(DETECTION_SETTINGS[DetectionMode.ANSWERS])
+    pipeline = SpeechPipeline(router, detector)
+    with TranscriptionServer((args.host, args.port), pipeline, list(route)) as server:
+        print(f"Ready: http://{args.host}:{server.server_port}/  (Ctrl+C stops it)", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("Stopped")
+    return EXIT_OK
+
+
 def _nonspeech(args: argparse.Namespace) -> int:
     from polyglotspeech.eval.robustness import (
         non_speech_clips,
@@ -1434,6 +1473,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _wrong_language(args)
         if args.command == "microphone":
             return _microphone(args)
+        if args.command == "serve":
+            return _serve(args)
         if args.command == "train":
             return _train(args)
         return _data_info(args.lang, args.split, args.decode)

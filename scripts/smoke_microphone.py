@@ -2,7 +2,7 @@
 
 With it, the whole microphone test runs with a real model, and nobody has to upload a voice:
 
-    python scripts/smoke_microphone.py FOLDER
+    python scripts/smoke_microphone.py FOLDER [LANGUAGE]
     polyglotspeech microphone --route tr=bitig-large-v1@ctranslate2 --recordings FOLDER ...
 
 The "laptop" is the same recording 12 dB quieter, as in our first test. It is a functional check,
@@ -23,14 +23,13 @@ from polyglotspeech.languages import Language
 LEVELS = {"headset": 1.0, "laptop": 0.25}
 
 
-def main(folder: Path) -> None:
+def main(folder: Path, language: Language = Language.TURKISH) -> None:
     folder.mkdir(parents=True)
-    language = Language.TURKISH
     takes = []
     samples = iter_samples(download_split(language, Split.VALIDATION), language, limit=2)
     for number, sample in enumerate(samples, start=1):
         for device, level in LEVELS.items():
-            name = f"tr-sentence-{number:02d}"
+            name = f"{language.value}-sentence-{number:02d}"
             file = f"{name}.{device}.wav"
             request = Request.from_audio(sample.audio * level, language)
             (folder / file).write_bytes(request.recording)
@@ -50,4 +49,4 @@ def main(folder: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), *map(Language, sys.argv[2:3]))

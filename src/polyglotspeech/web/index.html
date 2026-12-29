@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyglotSpeech</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>PolyglotSpeech</h1>
+  <p class="intro">Speak, and read what was understood.</p>
+
+  <label for="language">You speak</label>
+  <select id="language"></select>
+
+  <button id="record" type="button" disabled>Start speaking</button>
+  <p id="status" role="status">Loading…</p>
+  <progress id="level" max="1" value="0" aria-hidden="true"></progress>
+
+  <section id="result" hidden aria-labelledby="result-title">
+    <h2 id="result-title">Your text</h2>
+    <ul id="warnings"></ul>
+    <textarea id="text" rows="5" aria-label="Your text, which you can correct"></textarea>
+    <p class="hint">Mistakes also happen without a warning. Check names, numbers and word endings.</p>
+    <div class="row">
+      <button id="copy" type="button">Copy</button>
+      <audio id="playback" controls aria-label="Your recording"></audio>
+    </div>
+    <p id="time" class="hint"></p>
+  </section>
+
+  <p class="privacy">Your recording is sent to this server, transcribed in memory, and not stored.
+    The page forgets it when you record again or close it.</p>
+</main>
+</body>
+</html>
