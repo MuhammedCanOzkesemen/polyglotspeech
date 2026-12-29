@@ -47,7 +47,7 @@ Two things differ, and are said openly:
 - The time is what a visitor waits: sending, a place on the GPU, and the model. On a T4 of its own the product needs 0.7 to 0.9 s, so most of it is probably the way and the queue. That was not measured.
 - **A real iPhone**, the same day: Safari, the demo in a tab of its own, all three languages with its microphone. Turkish 3.37 s, English 10.21 s, once each.
 - **After a few recordings, the free time of the visitor was used up.** See [the free time](#the-free-time-of-a-visitor).
-- **Not tried yet:** many visitors.
+- What happens then has changed since: [the processor answers](#without-free-time-the-processor).
 
 ### The free time of a visitor
 
@@ -67,6 +67,17 @@ A recruiter should not need an account, so a visitor without free time is **not*
 - It costs nothing: ZeroGPU has no price, and the hardware of the Space does not change.
 - One recording at a time. Others wait, and with more than four the page says that the server is busy. They do not take the two places of visitors with GPU time.
 - Whoever stops waiting and asks again waits for the first answer too, because a started one cannot be stopped.
+- **Tried in the private Space** by the owner on 29 December 2026, commit `7babd53`, one recording each:
+
+  | | Computed on | Response time |
+  |---|---|---:|
+  | Polish, iPhone without free time | processor | 2.68 s |
+  | English, iPhone without free time | processor | 2.92 s |
+  | Turkish, iPhone without free time | processor | 8.70 s |
+  | English, computer with a PRO account | ZeroGPU | 6.56 s |
+
+  All four gave a text, and a visitor with GPU time still got the GPU. **How many words were right was not noted, and the length of the recordings neither**, so the times do not say which of the two is faster. It does not count for K2.
+- **Not tried:** several visitors at once in the Space. On GitHub, four waited for the processor, and a fifth with GPU time was answered before all of them (`tools/check-demo-queue.mjs`, where the answer of the GPU is a prepared one).
 - If the processor cannot answer either, for example in the first minutes after a start, the visitor reads the old message about the free time.
 - [demo.yml](../.github/workflows/demo.yml) lets ZeroGPU refuse everything and uses the page like a visitor, with the real models in all three languages.
 
