@@ -3,7 +3,7 @@
 //   node tools/check-app.mjs CHROME RECORDING.wav [ADDRESS LANGUAGE [EXPECTED]] [--picture FILE.png] [--files FOLDER]
 //
 // Chrome's fake microphone plays the recording. ADDRESS is a running `polyglotspeech serve`. Without it, this script
-// serves the page with prepared answers, which needs no model. EXPECTED is a regular expression for the text.
+// serves the page with prepared answers, which needs no model. The text has to contain EXPECTED.
 // --picture also writes the page on a phone and in the light theme, as FILE-phone.png and FILE-light.png.
 // --files opens every file of the folder on the page as well: the same speech as WAV, MP3 and M4A.
 import assert from "node:assert/strict";
@@ -16,7 +16,7 @@ import { ANSWER, NEVER, readTexts, readWeb, servePage, toneWav } from "./page-se
 const args = process.argv.slice(2);
 const option = (name) => { const at = args.indexOf(name); return at < 0 ? undefined : args.splice(at, 2)[1]; };
 const picture = option("--picture"), folder = option("--files");
-const [chromePath, recording, givenAddress, language = "tr", expected = "."] = args;
+const [chromePath, recording, givenAddress, language = "tr", expected = ""] = args;
 const wav = readFileSync(recording);
 const seconds = (wav.length - 44) / wav.readUInt32LE(28);
 const TEXTS = await readTexts(), EN = TEXTS.en;
@@ -349,7 +349,7 @@ async function realProduct() {
   assert.ok(first.player, first.status);
   await page.evaluate(`document.querySelector("#metrics").open = false`);
   if (picture) await takePictures(page);
-  assert.match(first.text, new RegExp(expected));
+  assert.ok(first.text && first.text.includes(expected), first.text);
   if (!folder) return;
   const direct = await (await fetch(`${givenAddress}api/transcribe?language=${language}`,
     { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav })).json();
@@ -357,7 +357,7 @@ async function realProduct() {
   for (const name of readdirSync(folder)) {
     const opened = await page.choose([name, readFileSync(join(folder, name))]);
     console.log(`${name}: ${opened.text}`);
-    assert.match(opened.text, new RegExp(expected), name);
+    assert.ok(opened.text && opened.text.includes(expected), `${name}: ${opened.text}`);
     if (name.endsWith(".wav")) assert.equal(opened.text, direct.text, "the page changes the text of a WAV file");
   }
 }
