@@ -34,11 +34,14 @@ The two speech models are open models of [Cohere](https://huggingface.co/CohereL
 
 Word error rate (WER) on FLEURS validation, read sentences, one Tesla T4:
 
-| | First baseline (Whisper-small) | large-v3 | **In the product** | Model |
-|---|---:|---:|---:|---|
-| Polish | 17.27% | 5.12% | **2.76%** | [Cohere Transcribe 2](docs/cohere-comparison-plan.md#8-result) |
-| English | 7.00% | 4.79% | **4.08%** | the same model |
-| Turkish | 16.06% | 7.29% | **5.90%** | [Bitig Large 1.0](docs/engine-comparison.md) |
+| | First baseline (Whisper-small) | large-v3 | **In the product** | Points against large-v3, 95% interval | Model |
+|---|---:|---:|---:|---|---|
+| Polish | 17.27% | 5.12% | **2.76%** | -2.36 (-3.12 to -1.65) | [Cohere Transcribe 2](docs/cohere-comparison-plan.md#8-result) |
+| English | 7.00% | 4.79% | **4.08%** | -0.70 (-1.24 to -0.19) | the same model |
+| Turkish | 16.06% | 7.29% | **5.90%** | -1.39 (-2.22 to -0.62) | [Bitig Large 1.0](docs/engine-comparison.md#2-accuracy) |
+
+338 recordings in Polish, 394 in English and 337 in Turkish. The intervals are a paired bootstrap over whole sentences, because several people read the same one.
+The first Turkish baseline also had one recording of more than 30 s; without it, it is 16.09%.
 
 Validation data chose these models, so the numbers are slightly optimistic. The models may have seen public data in their own training; Bitig
 was trained on the training part of FLEURS. On independent Turkish media recordings it has 14.69%, against 17.75% for large-v3.
@@ -158,7 +161,7 @@ uv run pip-audit                 # known vulnerabilities
 bash scripts/check-secrets.sh    # before every push
 ```
 
-All of this runs in GitHub Actions on every pull request, together with a real Chrome that uses the page with a recorded voice
+On 29 December 2026 there were 764 tests, and they ran 98.8% of the code of the package. All of this runs in GitHub Actions on every pull request, together with a real Chrome that uses the page with a recorded voice
 ([check-app.mjs](tools/check-app.mjs)). The [container](.github/workflows/container.yml) is built and used in the same way. `requirements/notebook-constraints.txt` is generated from `uv.lock`; after a dependency update run
 `bash scripts/export-notebook-constraints.sh`. On the maintainer's Windows machine no Python is run, because Smart App Control blocks unsigned
 libraries; see [AGENTS.md](AGENTS.md).
