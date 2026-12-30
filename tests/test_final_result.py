@@ -53,7 +53,7 @@ def test_the_readme_shows_the_numbers_of_the_run(language: str) -> None:
     )
     row = (
         f"| {NAMES[language]} | {COUNTS[language]} | {small:.2f}% | {large:.2f}% "
-        f"| **{ours[0]:.2f}%** ({ours[1]:.2f} to {ours[2]:.2f}) "
-        f"| {points[0]:.2f} ({points[1]:.2f} to {points[2]:.2f}) |"
+        f"| **{ours[0]:.2f}%**<br>{ours[1]:.2f} to {ours[2]:.2f} "
+        f"| {points[0]:.2f}<br>{points[1]:.2f} to {points[2]:.2f} |"
     )
     assert row in (ROOT / "README.md").read_text(encoding="utf-8")

@@ -43,13 +43,13 @@ The two speech models are open models of [Cohere](https://huggingface.co/CohereL
 ## Results
 
 Word error rate (WER) on the **FLEURS test set**, read sentences, one Tesla T4. The set was used once, on 29 December 2026, after the models, the settings
-and the [limit](docs/acceptance-v0.1.0.md) had been fixed. Lower is better, and brackets hold 95% intervals:
+and the [limit](docs/acceptance-v0.1.0.md) had been fixed. Lower is better, and the second lines are 95% intervals:
 
 | | Recordings | Whisper-small, first baseline | Whisper large-v3 | **In the product** | Points against large-v3 | Model |
 |---|---:|---:|---:|---:|---:|---|
-| Polish | 758 | 16.74% | 4.53% | **2.83%** (2.28 to 3.49) | -1.71 (-2.16 to -1.26) | [Cohere Transcribe 2](docs/cohere-comparison-plan.md#8-result) |
-| English | 647 | 7.00% | 4.66% | **3.67%** (3.17 to 4.19) | -0.98 (-1.31 to -0.67) | the same model |
-| Turkish | 743 | 14.26% | 5.44% | **4.55%** (3.91 to 5.23) | -0.89 (-1.38 to -0.43) | [Bitig Large 1.0](docs/engine-comparison.md#2-accuracy) |
+| Polish | 758 | 16.74% | 4.53% | **2.83%**<br>2.28 to 3.49 | -1.71<br>-2.16 to -1.26 | [Cohere Transcribe 2](docs/cohere-comparison-plan.md#8-result) |
+| English | 647 | 7.00% | 4.66% | **3.67%**<br>3.17 to 4.19 | -0.98<br>-1.31 to -0.67 | the same model |
+| Turkish | 743 | 14.26% | 5.44% | **4.55%**<br>3.91 to 5.23 | -0.89<br>-1.38 to -0.43 | [Bitig Large 1.0](docs/engine-comparison.md#2-accuracy) |
 
 The product makes fewer mistakes than large-v3 in all three languages, and no interval of the difference includes zero. The intervals are a paired bootstrap
 over whole sentences, because several people read the same one. All transcripts and counts: [stored run](results/final-test-da5dfc805eea).
