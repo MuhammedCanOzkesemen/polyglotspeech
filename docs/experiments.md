@@ -1,7 +1,19 @@
 # What was tried
 
 Every experiment of the project with its question, its number and what followed. Limits were fixed before a run, and results that missed them are here as well.
-WER is the share of wrong words. Unless something else is written, the data is FLEURS validation. The final test has not been opened.
+WER is the share of wrong words. Unless something else is written, the data is FLEURS validation.
+
+## The final test
+
+FLEURS test set, used once on 29 December 2026, after everything was fixed ([criteria](acceptance-v0.1.0.md), [run](../results/final-test-da5dfc805eea)):
+
+| | Product | Whisper large-v3 | Difference in points, 95% interval |
+|---|---:|---:|---|
+| Polish | 2.83% | 4.53% | -1.71 (-2.16 to -1.26) |
+| English | 3.67% | 4.66% | -0.98 (-1.31 to -0.67) |
+| Turkish | 4.55% | 5.44% | -0.89 (-1.38 to -0.43) |
+
+The limit was met in each language. In Polish and Turkish the lead is smaller than on validation (2.36 and 1.39 points), in English larger (0.70).
 
 ## In the product
 

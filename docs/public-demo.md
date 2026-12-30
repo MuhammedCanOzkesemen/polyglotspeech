@@ -2,7 +2,7 @@
 
 The page and the models of the product on a free GPU of Hugging Face (*ZeroGPU*): **<https://muhammedozkesemen-polyglotspeech.hf.space>**
 
-The owner made it public on 29 December 2026, as a **preview**. It is not version 0.1.0, whose [criteria](acceptance-v0.1.0.md) are not measured yet.
+The owner made it public on 29 December 2026, as a **preview**. It is not version 0.1.0, because two of its [criteria](acceptance-v0.1.0.md#state) are not measured yet.
 
 **Share this address and not the page on huggingface.co.** There, a box of Hugging Face covers the language of the page, the theme and the link to GitHub at the top right (seen in a window 1,211 pixels wide).
 

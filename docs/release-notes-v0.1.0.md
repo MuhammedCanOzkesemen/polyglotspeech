@@ -12,9 +12,9 @@ Speech recognition for Polish, English and Turkish in the browser. Speak for up 
 
 | Wrong words | Product | Whisper large-v3 | Whisper-small (start of the project) |
 |---|---:|---:|---:|
-| Polish, FLEURS test | TO FILL | TO FILL | TO FILL |
-| English, FLEURS test | TO FILL | TO FILL | TO FILL |
-| Turkish, FLEURS test | TO FILL | TO FILL | TO FILL |
+| Polish, FLEURS test | 2.83% | 4.53% | 16.74% |
+| English, FLEURS test | 3.67% | 4.66% | 7.00% |
+| Turkish, FLEURS test | 4.55% | 5.44% | 14.26% |
 
 | Ten sentences, real microphones | iPhone | Laptop |
 |---|---:|---:|

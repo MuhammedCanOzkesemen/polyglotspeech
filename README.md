@@ -1,21 +1,30 @@
-# PolyglotSpeech
+<h1 align="center">PolyglotSpeech</h1>
 
-[![CI](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml)
+<p align="center">Speech recognition for <b>Polish, English and Turkish</b> in the browser</p>
 
-Speech recognition for **Polish, English and Turkish**: speak into a web page or open a recording, get a checked text, correct it, copy or download it.
-The project measures before it decides. Every number here links to a stored run, and results that failed are reported too.
+<p align="center">
+  <a href="https://muhammedozkesemen-polyglotspeech.hf.space"><b>Live demo</b></a> &nbsp;·&nbsp;
+  <a href="docs/media/polyglotspeech-demo.mp4"><b>Video, 60 seconds</b></a> &nbsp;·&nbsp;
+  <a href="#results"><b>Results</b></a> &nbsp;·&nbsp;
+  <a href="ARCHITECTURE.md"><b>Architecture</b></a>
+</p>
 
-### ▶ Live demo
+<p align="center"><a href="docs/media/polyglotspeech-demo.mp4"><img src="docs/media/video-cover.png" width="760" alt="Watch the video: PolyglotSpeech, speech to text in three languages"></a></p>
 
-**[Open the demo](https://muhammedozkesemen-polyglotspeech.hf.space)**, a preview without an account, on a computer or a phone. Speak a sentence in Polish, English or Turkish.
-Recordings are sent to Hugging Face, transcribed in memory and not stored by the program ([privacy](docs/privacy.md)). Please say nothing personal.
+<p align="center">
+  <a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml"><img src="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml"><img src="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml/badge.svg?branch=main" alt="CodeQL"></a>
+</p>
 
-<p align="center"><img src="docs/web/page.png" width="640" alt="The page with a wave, a button to record, a button to open a file, and a transcribed Polish sentence"></p>
+Speak into a web page or open a recording, get a checked text, correct it, copy or download it. The project measures before it decides: every number
+here links to a stored run, and results that failed are reported too.
 
-> **Status:** version 0.1.0 is being prepared and not released. It is made for sentences. Two trials with a native Polish speaker **missed their limits**:
-> 21 of 40 single words were right, and one of four sentences was incomplete ([trials](docs/short-words.md#10-the-second-trial)). The final test has not been opened yet
-> ([criteria](docs/acceptance-v0.1.0.md)).
+The demo needs no account and works on a computer or a phone. Recordings are sent to Hugging Face, transcribed in memory and not stored by the program
+([privacy](docs/privacy.md)). Please say nothing personal.
+
+> **Status: public preview.** Version 0.1.0 is not released, because its trials with everyday sentences on real devices are postponed
+> ([criteria](docs/acceptance-v0.1.0.md)). It is made for sentences. Two trials with a native Polish speaker **missed their limits**:
+> 21 of 40 single words were right, and one of four sentences was incomplete ([trials](docs/short-words.md#10-the-second-trial)).
 
 ## What was built here
 
@@ -31,21 +40,24 @@ The two speech models are open models of [Cohere](https://huggingface.co/CohereL
 | **Product:** page in three languages, server, command line, container | used by real browsers with a recorded voice on every change ([page](docs/web-studio.md), [security review](docs/security-review.md)) |
 | **Demo** on a free GPU that goes on with the processor when the free time is used up | public as a preview since 29 December 2026; every deployment waits for an approval, and no token is stored ([demo](docs/public-demo.md)) |
 
-## Results in short
+## Results
 
-Word error rate (WER) on FLEURS validation, read sentences, one Tesla T4:
+Word error rate (WER) on the **FLEURS test set**, read sentences, one Tesla T4. The set was used once, on 29 December 2026, after the models, the settings
+and the [limit](docs/acceptance-v0.1.0.md) had been fixed. Lower is better, and brackets hold 95% intervals:
 
-| | First baseline (Whisper-small) | large-v3 | **In the product** | Points against large-v3, 95% interval | Model |
-|---|---:|---:|---:|---|---|
-| Polish | 17.27% | 5.12% | **2.76%** | -2.36 (-3.12 to -1.65) | [Cohere Transcribe 2](docs/cohere-comparison-plan.md#8-result) |
-| English | 7.00% | 4.79% | **4.08%** | -0.70 (-1.24 to -0.19) | the same model |
-| Turkish | 16.06% | 7.29% | **5.90%** | -1.39 (-2.22 to -0.62) | [Bitig Large 1.0](docs/engine-comparison.md#2-accuracy) |
+| | Recordings | Whisper-small, first baseline | Whisper large-v3 | **In the product** | Points against large-v3 | Model |
+|---|---:|---:|---:|---:|---:|---|
+| Polish | 758 | 16.74% | 4.53% | **2.83%** (2.28 to 3.49) | -1.71 (-2.16 to -1.26) | [Cohere Transcribe 2](docs/cohere-comparison-plan.md#8-result) |
+| English | 647 | 7.00% | 4.66% | **3.67%** (3.17 to 4.19) | -0.98 (-1.31 to -0.67) | the same model |
+| Turkish | 743 | 14.26% | 5.44% | **4.55%** (3.91 to 5.23) | -0.89 (-1.38 to -0.43) | [Bitig Large 1.0](docs/engine-comparison.md#2-accuracy) |
 
-338 recordings in Polish, 394 in English and 337 in Turkish. The intervals are a paired bootstrap over whole sentences, because several people read the same one.
-The first Turkish baseline also had one recording of more than 30 s; without it, it is 16.09%.
+The product makes fewer mistakes than large-v3 in all three languages, and no interval of the difference includes zero. The intervals are a paired bootstrap
+over whole sentences, because several people read the same one. All transcripts and counts: [stored run](results/final-test-da5dfc805eea).
 
-Validation data chose these models, so the numbers are slightly optimistic. The models may have seen public data in their own training; Bitig
-was trained on the training part of FLEURS. On independent Turkish media recordings it has 14.69%, against 17.75% for large-v3.
+- **These are read sentences and no promise for everyday speech.** See the weaknesses below.
+- FLEURS is public, so the models may have seen parts of it in their own training. Bitig was trained on the training part of FLEURS. On independent Turkish
+  media recordings it has 14.69%, against 17.75% for large-v3.
+- Validation data had chosen the models, with 2.76%, 4.08% and 5.90%. The lead over large-v3 there was 2.36 points in Polish, 0.70 in English and 1.39 in Turkish.
 
 **Time** from the recording to the checked text, all models loaded, one user, seconds ([source](docs/robustness-result.md#7-time-and-memory)):
 
@@ -123,7 +135,7 @@ polyglotspeech transcribe recording.wav --lang pl
 | Question | Answer |
 |---|---|
 | Does fine-tuning Whisper-small on 9 hours help Polish? | **No.** Better on the same kind of data (not significant), **worse** on audiobooks: +2.61 points (1.77 to 3.52). The model was rejected ([analysis](docs/evaluation-results.md)) |
-| Which model? | Cohere beats large-v3 by 2.36 points in Polish (1.65 to 3.12), and by 20 points with other people talking ([comparison](docs/cohere-comparison-plan.md#8-result)) |
+| Which model? | On validation data, Cohere beat large-v3 by 2.36 points in Polish (1.65 to 3.12), and by 20 points with other people talking ([comparison](docs/cohere-comparison-plan.md#8-result)) |
 | Does cutting silence help? | It cost up to 2.6 points in difficult English. The detector now only decides and cuts nothing from sentences ([study](docs/voice-detection.md)) |
 | Does a second listening stop invented words? | Yes, but in a telephone band it lost more than half of the right Polish answers, 65 to 29. It was built, measured and switched off ([silence](docs/silence.md)) |
 | Which engine? | All keep the accuracy. transcribe.cpp is five times as fast in Polish, but gives no confidence ([engines](docs/engine-comparison.md)) |
@@ -145,7 +157,7 @@ GPU work runs in free Kaggle notebooks that install a pinned commit. Each run st
 | [engine_comparison](notebooks/engine_comparison.ipynb) | which engine, and the Turkish model |
 | [robustness](notebooks/robustness.ipynb), [voice_detection](notebooks/voice_detection.ipynb) | noise, rooms, accents, silence |
 | [train_e1](notebooks/train_e1.ipynb), [day4_eval](notebooks/day4_eval.ipynb) | fine-tuning and its comparison |
-| [final_test](notebooks/final_test.ipynb) | the final test, **not run yet** |
+| [final_test](notebooks/final_test.ipynb) | the final test, run once |
 
 All runs: [results/README.md](results/README.md). The test split is refused unless `--final-test` is given.
 
@@ -183,13 +195,19 @@ libraries; see [AGENTS.md](AGENTS.md).
 | What was planned at first | [quality-roadmap.md](docs/quality-roadmap.md) |
 | Rules for AI-assisted development | [AGENTS.md](AGENTS.md) |
 
+## Video
+
+The [video](docs/media/polyglotspeech-demo.mp4) shows the public demo, filmed on 29 December 2026 without an account. Its texts and response times are real answers of the
+demo, all computed on the processor. The waiting time is shortened in English and Turkish, and the picture says so. The sentences are recordings from FLEURS that were known to be
+transcribed correctly, so they show how the product works and not how accurate it is. [English subtitles](docs/media/polyglotspeech-demo.srt).
+
 ## Licences
 
 The code is MIT ([LICENSE](LICENSE)). Models and data are downloaded from pinned sources and are not in this repository.
 
 | Data | Licence | Used for |
 |---|---|---|
-| [FLEURS](https://huggingface.co/datasets/google/fleurs) (Conneau et al., 2022) | CC BY 4.0 | evaluation, training of E1 |
+| [FLEURS](https://huggingface.co/datasets/google/fleurs) (Conneau et al., 2022) | CC BY 4.0 | evaluation, training of E1, voices in the video (volume changed, silence cut) |
 | [MLS](https://huggingface.co/datasets/facebook/multilingual_librispeech) (Pratap et al., 2020) | CC BY 4.0 | Polish audiobooks, evaluation |
 | [MediaSpeech](https://www.openslr.org/108/) (Kolobov et al., 2021) | CC BY 4.0 | Turkish, evaluation |
 | [AMI](https://huggingface.co/datasets/edinburghcstr/ami), [EdAcc](https://huggingface.co/datasets/edinburghcstr/edacc) | CC BY 4.0, CC BY-SA 4.0 | English meetings and accents, evaluation |
