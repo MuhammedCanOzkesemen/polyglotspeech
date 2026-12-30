@@ -1,0 +1,52 @@
+1
+00:00:00,800 --> 00:00:04,600
+PolyglotSpeech: speech recognition for Polish, English and Turkish.
+
+2
+00:00:06,920 --> 00:00:11,200
+[In Polish] Inland waterways can be
+a good idea for a holiday.
+
+3
+00:00:14,216 --> 00:00:19,050
+The text appears about two seconds later,
+in real time and without a GPU.
+
+4
+00:00:19,650 --> 00:00:23,510
+Inland waterways can be a good theme
+to base a holiday around.
+
+5
+00:00:24,950 --> 00:00:29,650
+[In Turkish] Inland waterways can be
+a good main theme for a holiday.
+
+6
+00:00:32,250 --> 00:00:33,700
+Silence produces no text.
+
+7
+00:00:34,200 --> 00:00:36,800
+Speech detection decides
+before any model runs.
+
+8
+00:00:37,100 --> 00:00:40,000
+Without free GPU time,
+the CPU takes over.
+
+9
+00:00:40,600 --> 00:00:46,400
+Pretrained models, selected by word error rate
+and compared with Whisper large-v3.
+
+10
+00:00:46,800 --> 00:00:52,800
+The engineering around them: evaluation,
+pipeline, product and tests.
+
+11
+00:00:53,800 --> 00:00:59,700
+Public preview by Muhammed Can Özkesemen.
+Try the demo or read the code.
