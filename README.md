@@ -4,12 +4,12 @@
 
 <p align="center">
   <a href="https://muhammedozkesemen-polyglotspeech.hf.space"><b>Live demo</b></a> &nbsp;·&nbsp;
-  <a href="docs/media/polyglotspeech-demo.mp4"><b>Video, 60 seconds</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/user-attachments/assets/c2258c93-4f4e-4873-91e0-d5c89a9f13e8"><b>Video, 60 seconds</b></a> &nbsp;·&nbsp;
   <a href="#results"><b>Results</b></a> &nbsp;·&nbsp;
   <a href="ARCHITECTURE.md"><b>Architecture</b></a>
 </p>
 
-<p align="center"><a href="docs/media/polyglotspeech-demo.mp4"><img src="docs/media/video-cover.png" width="760" alt="Watch the video: PolyglotSpeech, speech to text in three languages"></a></p>
+<p align="center"><a href="https://github.com/user-attachments/assets/c2258c93-4f4e-4873-91e0-d5c89a9f13e8"><img src="docs/media/video-cover.png" width="760" alt="Watch the video: PolyglotSpeech, speech to text in three languages"></a></p>
 
 <p align="center">
   <a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml"><img src="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -197,7 +197,7 @@ libraries; see [AGENTS.md](AGENTS.md).
 
 ## Video
 
-The [video](docs/media/polyglotspeech-demo.mp4) shows the public demo, filmed on 29 December 2026 without an account. Its texts and response times are real answers of the
+The [video](https://github.com/user-attachments/assets/c2258c93-4f4e-4873-91e0-d5c89a9f13e8) ([file](docs/media/polyglotspeech-demo.mp4)) shows the public demo, filmed on 29 December 2026 without an account. Its texts and response times are real answers of the
 demo, all computed on the processor. The waiting time is shortened in English and Turkish, and the picture says so. The sentences are recordings from FLEURS that were known to be
 transcribed correctly, so they show how the product works and not how accurate it is. [English subtitles](docs/media/polyglotspeech-demo.srt).
 
