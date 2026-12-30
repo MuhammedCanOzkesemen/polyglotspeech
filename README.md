@@ -9,9 +9,9 @@
   <a href="ARCHITECTURE.md"><b>Architecture</b></a>
 </p>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/c2258c93-4f4e-4873-91e0-d5c89a9f13e8"><img src="docs/media/video-cover.png" width="760" alt="Watch the video: PolyglotSpeech, speech to text in three languages"></a></p>
-
+<!-- The cover shares its paragraph with the badges: GitHub turns a video link that stands alone into a player and drops the cover. -->
 <p align="center">
+  <a href="https://github.com/user-attachments/assets/c2258c93-4f4e-4873-91e0-d5c89a9f13e8"><img src="docs/media/video-cover.png" width="760" alt="Watch the video: PolyglotSpeech, speech to text in three languages"></a><br><br>
   <a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml"><img src="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml"><img src="https://github.com/MuhammedCanOzkesemen/polyglotspeech/actions/workflows/codeql.yml/badge.svg?branch=main" alt="CodeQL"></a>
 </p>
