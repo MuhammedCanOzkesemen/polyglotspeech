@@ -142,6 +142,17 @@ model received only the detected speech. Files as above, plus:
 
 Reading and limits: [docs/robustness-result.md](../docs/robustness-result.md).
 
+## The final test
+
+Produced by [notebooks/final_test.ipynb](../notebooks/final_test.ipynb), run once with `FINAL = True` on the **test split** of FLEURS, in one session on one Tesla T4:
+the product, large-v3 and Whisper-small in three languages. Files as in the model comparisons; `result.json` has the mechanical checks and the criterion K1.
+
+| Run | K1 | Code commit |
+|---|---|---|
+| `final-test-da5dfc805eea` | met in Polish, English and Turkish | `da5dfc8` |
+
+Limit, fixed before the run: [docs/acceptance-v0.1.0.md](../docs/acceptance-v0.1.0.md#how-k1-is-counted).
+
 ## Settings of the voice detection
 
 Produced by [scripts/vad_study.py](../scripts/vad_study.py) in GitHub Actions with commit `5443fdc`. `voice-detection-study-5443fdc2ec87` has one file per set: missed speech

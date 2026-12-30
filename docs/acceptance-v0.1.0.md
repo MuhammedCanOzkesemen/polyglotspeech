@@ -19,6 +19,15 @@ The first gate was the [trial in Polish](polish-trial.md). It was missed twice, 
 
 The product is released only if all five are met. If one is missed, the result is published, and the owner decides about a smaller claim, for example without one language. A missed combination is never averaged with a good one.
 
+## State
+
+| | |
+|---|---|
+| **K1** | **Met** on 29 December 2026 in all three languages: 406 instead of 651 wrong words in Polish, 531 instead of 673 in English, 587 instead of 702 in Turkish ([run](../results/final-test-da5dfc805eea), [table](../README.md#results)) |
+| **K2, K3** | Not measured. Postponed by the owner on 29 December 2026 |
+
+Until then there is no version 0.1.0, only the public preview.
+
 ## How K1 is counted
 
 - **Three systems, the same recordings, one GPU:** the product, large-v3, and Whisper-small, which was our first baseline.

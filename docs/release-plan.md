@@ -1,6 +1,6 @@
 # The way to version 0.1.0
 
-As of 29 December 2026. Nothing is merged, closed, released or published without the approval of the owner.
+As of 30 December 2026. Nothing is merged, closed, released or published without the approval of the owner.
 
 **Version 0.1.0 is the page for sentences in Polish, English and Turkish.** Single words are a known limit. What it has to reach: [acceptance-v0.1.0.md](acceptance-v0.1.0.md).
 
@@ -8,7 +8,8 @@ As of 29 December 2026. Nothing is merged, closed, released or published without
 
 - The pull requests of version 0.1.0 are merged. Seventeen others are closed; their results are in [experiments.md](experiments.md), and their branches stay.
 - `main` changes only through pull requests with green tests. Dependabot alerts and private vulnerability reporting are on.
-- The [demo](https://muhammedozkesemen-polyglotspeech.hf.space) is **public as a preview** since 29 December 2026 ([checks](public-demo.md#after-it-was-made-public)). It is not called 0.1.0, because K1 to K3 are not measured.
+- The [demo](https://muhammedozkesemen-polyglotspeech.hf.space) is **public as a preview** since 29 December 2026 ([checks](public-demo.md#after-it-was-made-public)). It is not called 0.1.0, because K2 and K3 are not measured.
+- **K1 is met:** the final test ran once on 29 December 2026 ([result](acceptance-v0.1.0.md#state)).
 
 If something is wrong with it: *Settings → Pause*, or set the Space to private.
 
@@ -23,15 +24,14 @@ If something is wrong with it: *Settings → Pause*, or set the Space to private
 
 | | Step | Who | Why here |
 |---:|---|---|---|
-| 1 | K2 and K3: ten sentences for each language on an iPhone and a laptop | owner and a native Polish speaker | [step by step](device-trial.md), about 10 minutes for each of six combinations |
-| 2 | K1: the [final test](../notebooks/final_test.ipynb), first the rehearsal, then once with `FINAL = True` | owner starts it after the approval | last, because nothing may be changed for it afterwards |
-| 3 | [Release notes](release-notes-v0.1.0.md) and README with the measured numbers, tag `v0.1.0` | after the approval of the owner | only if all criteria are met |
+| 1 | K2 and K3: ten sentences for each language on an iPhone and a laptop | owner and a native Polish speaker | postponed on 29 December 2026. [Step by step](device-trial.md), about 10 minutes for each of six combinations |
+| 2 | [Release notes](release-notes-v0.1.0.md) and README with the measured numbers, tag `v0.1.0` | after the approval of the owner | only if all criteria are met |
 
 Afterwards, live text ([#42](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/42)) is the first candidate. Its page has to be written again for the new design. The update of CTranslate2 ([#48](https://github.com/MuhammedCanOzkesemen/polyglotspeech/pull/48)) waits as well, so that the engine for Turkish does not change shortly before.
 
 ## 4. To be said openly
 
-- **All published numbers come from validation data**, which also chose the models, until K1 has been measured.
+- The final numbers are read sentences from FLEURS. The other studies used validation data, some of which also chose the models.
 - The two trials with a Polish speaker missed their limits.
 - One user at one computer: no login and no encryption, on purpose ([operation](deployment.md)).
 - Until K2: tried on a real iPhone, but its accuracy there is not measured ([what was tested](web-studio.md#4-what-was-tested)).

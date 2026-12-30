@@ -1,0 +1,33 @@
+{
+  "final": true,
+  "commit": "da5dfc805eea49f2379958b93947b4f23c3501a8",
+  "checks": {
+    "every run is complete": true,
+    "every run used the right split": true,
+    "every run used the pinned code": true,
+    "one GPU for all": true,
+    "only the product detects speech": true
+  },
+  "wer": {
+    "pl": {
+      "product": 0.028255271765606514,
+      "large-v3": 0.045305866796575965,
+      "small": 0.16744380263066325
+    },
+    "en": {
+      "product": 0.03674231940215887,
+      "large-v3": 0.04656794907279269,
+      "small": 0.069955715471907
+    },
+    "tr": {
+      "product": 0.04550387596899225,
+      "large-v3": 0.05441860465116279,
+      "small": 0.14255813953488372
+    }
+  },
+  "k1": {
+    "pl": true,
+    "en": true,
+    "tr": true
+  }
+}

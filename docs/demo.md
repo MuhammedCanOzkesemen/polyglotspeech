@@ -32,7 +32,7 @@ For a person who has never seen it, on the presenter's own computer. No account 
 | Question | Answer |
 |---|---|
 | Did you train the model? | No, it is Cohere Transcribe 2, chosen by measurement. Our own fine-tuning of Whisper-small was worse on audiobooks and was rejected ([analysis](evaluation-results.md)) |
-| How good is it? | 2.76% of the words wrong in Polish read sentences, 12.4% in short commands. The final test sets are not opened yet |
+| How good is it? | 2.83% of the words wrong in Polish read sentences (FLEURS test set), against 4.53% for Whisper large-v3. In short commands 12.4% |
 | What is your own work? | the way from the microphone to the checked text, the detection of short answers, the measurements that made the decisions, and the tests with a real browser and real models |
 | Why does it miss some answers? | see the table of weaknesses in the [README](../README.md) |
 
