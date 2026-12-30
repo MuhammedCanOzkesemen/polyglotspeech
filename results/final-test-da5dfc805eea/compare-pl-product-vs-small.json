@@ -1,0 +1,596 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "test",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": false,
+    "detection_mode": null,
+    "word_replacements": null
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "test",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": true,
+    "detection_mode": "answers",
+    "word_replacements": null
+  },
+  "environment_differences": {
+    "voice_detection": [
+      false,
+      true
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "chunks cut at quiet points"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.16744380263066325,
+      "low": 0.15570147753605,
+      "high": 0.1791272092778038
+    },
+    "candidate": {
+      "estimate": 0.028255271765606514,
+      "low": 0.022837129202891618,
+      "high": 0.034917265757165604
+    },
+    "difference": {
+      "estimate": -0.13918853086505673,
+      "low": -0.14975364225356283,
+      "high": -0.12862742151794368
+    },
+    "relative_change": {
+      "estimate": -0.8312551953449709,
+      "low": -0.8602829506982764,
+      "high": -0.7953861327817622
+    },
+    "conclusion": "better",
+    "clusters": 330,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.049685213544325334,
+      "low": 0.044805637237053546,
+      "high": 0.054985487550231305
+    },
+    "candidate": {
+      "estimate": 0.011350328799207278,
+      "low": 0.007492880275460457,
+      "high": 0.017406536310755293
+    },
+    "difference": {
+      "estimate": -0.03833488474511806,
+      "low": -0.04271942257243019,
+      "high": -0.03369037876202687
+    },
+    "relative_change": {
+      "estimate": -0.7715551974214343,
+      "low": -0.8416761539424986,
+      "high": -0.6691788165290721
+    },
+    "conclusion": "better",
+    "clusters": 330,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.16744380263066325,
+      "cer": 0.049685213544325334,
+      "substitution_rate": 0.13459530934650984,
+      "deletion_rate": 0.014545201475398428,
+      "insertion_rate": 0.018303291808754958,
+      "substitution_categories": {
+        "number": 73,
+        "diacritics": 34,
+        "ending": 395,
+        "similar": 693,
+        "other": 739
+      },
+      "word_boundary_errors": 81,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [
+          257
+        ],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "hokej",
+          "hypothesis": "hockey",
+          "count": 6
+        },
+        {
+          "reference": "epoka",
+          "hypothesis": "epocha",
+          "count": 5
+        },
+        {
+          "reference": "prace",
+          "hypothesis": "pracę",
+          "count": 5
+        },
+        {
+          "reference": "dwadzieścia",
+          "hypothesis": "20",
+          "count": 4
+        },
+        {
+          "reference": "gdy",
+          "hypothesis": "kiedy",
+          "count": 4
+        },
+        {
+          "reference": "ok",
+          "hypothesis": "około",
+          "count": 4
+        },
+        {
+          "reference": "r",
+          "hypothesis": "roku",
+          "count": 4
+        },
+        {
+          "reference": "to",
+          "hypothesis": "do",
+          "count": 4
+        },
+        {
+          "reference": "wcześnie",
+          "hypothesis": "wcześniej",
+          "count": 4
+        },
+        {
+          "reference": "ze",
+          "hypothesis": "z",
+          "count": 4
+        },
+        {
+          "reference": "10000",
+          "hypothesis": "tysięcy",
+          "count": 3
+        },
+        {
+          "reference": "casablanca",
+          "hypothesis": "blanka",
+          "count": 3
+        },
+        {
+          "reference": "czasu",
+          "hypothesis": "u",
+          "count": 3
+        },
+        {
+          "reference": "darwinek",
+          "hypothesis": "tarwinek",
+          "count": 3
+        },
+        {
+          "reference": "dwanaście",
+          "hypothesis": "12",
+          "count": 3
+        },
+        {
+          "reference": "dziewiętnastu",
+          "hypothesis": "19",
+          "count": 3
+        },
+        {
+          "reference": "e",
+          "hypothesis": "erą",
+          "count": 3
+        },
+        {
+          "reference": "in",
+          "hypothesis": "innymi",
+          "count": 3
+        },
+        {
+          "reference": "itp",
+          "hypothesis": "podobne",
+          "count": 3
+        },
+        {
+          "reference": "jak",
+          "hypothesis": "jako",
+          "count": 3
+        },
+        {
+          "reference": "jedenaste",
+          "hypothesis": "11",
+          "count": 3
+        },
+        {
+          "reference": "jedna",
+          "hypothesis": "1",
+          "count": 3
+        },
+        {
+          "reference": "jętki",
+          "hypothesis": "jędki",
+          "count": 3
+        },
+        {
+          "reference": "lód",
+          "hypothesis": "lud",
+          "count": 3
+        },
+        {
+          "reference": "m",
+          "hypothesis": "między",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.028255271765606514,
+      "cer": 0.011350328799207278,
+      "substitution_rate": 0.021713410814948847,
+      "deletion_rate": 0.004523627253114343,
+      "insertion_rate": 0.0020182336975433225,
+      "substitution_categories": {
+        "number": 22,
+        "diacritics": 14,
+        "ending": 47,
+        "similar": 120,
+        "other": 109
+      },
+      "word_boundary_errors": 7,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "e",
+          "hypothesis": "ery",
+          "count": 4
+        },
+        {
+          "reference": "n",
+          "hypothesis": "naszej",
+          "count": 4
+        },
+        {
+          "reference": "ok",
+          "hypothesis": "około",
+          "count": 4
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 3
+        },
+        {
+          "reference": "ds",
+          "hypothesis": "spraw",
+          "count": 3
+        },
+        {
+          "reference": "duvall",
+          "hypothesis": "duval",
+          "count": 3
+        },
+        {
+          "reference": "im",
+          "hypothesis": "imienia",
+          "count": 3
+        },
+        {
+          "reference": "jak",
+          "hypothesis": "jako",
+          "count": 3
+        },
+        {
+          "reference": "koulun",
+          "hypothesis": "kowloon",
+          "count": 3
+        },
+        {
+          "reference": "nyiragongo",
+          "hypothesis": "niragongo",
+          "count": 3
+        },
+        {
+          "reference": "pageta",
+          "hypothesis": "pagetta",
+          "count": 3
+        },
+        {
+          "reference": "passę",
+          "hypothesis": "pasę",
+          "count": 3
+        },
+        {
+          "reference": "r",
+          "hypothesis": "rok",
+          "count": 3
+        },
+        {
+          "reference": "radia",
+          "hypothesis": "radio",
+          "count": 3
+        },
+        {
+          "reference": "refleksje",
+          "hypothesis": "refleksję",
+          "count": 3
+        },
+        {
+          "reference": "rossbiego",
+          "hypothesis": "rozbiegu",
+          "count": 3
+        },
+        {
+          "reference": "s",
+          "hypothesis": "strona",
+          "count": 3
+        },
+        {
+          "reference": "szanse",
+          "hypothesis": "szansę",
+          "count": 3
+        },
+        {
+          "reference": "tzn",
+          "hypothesis": "znaczy",
+          "count": 3
+        },
+        {
+          "reference": "w",
+          "hypothesis": "wieku",
+          "count": 3
+        },
+        {
+          "reference": "wg",
+          "hypothesis": "według",
+          "count": 3
+        },
+        {
+          "reference": "100",
+          "hypothesis": "stu",
+          "count": 2
+        },
+        {
+          "reference": "10000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "12",
+          "hypothesis": "dwunastej",
+          "count": 2
+        },
+        {
+          "reference": "6",
+          "hypothesis": "sześć",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 261,
+          "reference_words": 3439,
+          "baseline_wer": 0.20034893864495493,
+          "candidate_wer": 0.028496656004652517
+        },
+        "8-15 s": {
+          "utterances": 442,
+          "reference_words": 9171,
+          "baseline_wer": 0.15745284047541164,
+          "candidate_wer": 0.024970014175117218
+        },
+        "over 15 s": {
+          "utterances": 55,
+          "reference_words": 1759,
+          "baseline_wer": 0.15520181921546333,
+          "candidate_wer": 0.044911881750994885
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 132,
+          "reference_words": 2900,
+          "baseline_wer": 0.18586206896551724,
+          "candidate_wer": 0.04758620689655172
+        },
+        "without digits": {
+          "utterances": 626,
+          "reference_words": 11469,
+          "baseline_wer": 0.1627866422530299,
+          "candidate_wer": 0.023367338041677566
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 617,
+      "utterances_worse": 5,
+      "utterances_unchanged": 136,
+      "largest_improvements": [
+        {
+          "row_index": 671,
+          "baseline_errors": 15,
+          "candidate_errors": 1,
+          "reference": "australijczyk mitchell gourley zajął jedenaste miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik oldrich jelinek był szesnasty w supergigancie mężczyzn w kategorii siedzącej",
+          "baseline": "w australii czy w michel gurley zajęły 11 miejsce w supergi gandzie mężczyzn w kategorii stojącej czeski zawodnik old dichielinek był 16 w supergi gandzie mężczyzn w kategorii siedzącej",
+          "candidate": "australijczyk mitchell hurley zajął jedenaste miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik oldrich jelinek był szesnasty w supergigancie mężczyzn w kategorii siedzącej"
+        },
+        {
+          "row_index": 269,
+          "baseline_errors": 13,
+          "candidate_errors": 2,
+          "reference": "australijczyk mitchell gourley zajął jedenaste miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik oldrich jelinek był szesnasty w supergigancie mężczyzn w kategorii siedzącej",
+          "baseline": "australiciek michel gorly zajęł 11 miejsce w super gigantzie mężczyzn w kategorii stojącej czeski zawodnich ultrich jelinek był jeszcze 16 w super gigantzie mężczyzn w kategorii siedzącej",
+          "candidate": "australijczyk mitchell gorley zajął jedenaste miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik ollrych jelinek był szesnasty w supergigancie mężczyzn w kategorii siedzącej"
+        },
+        {
+          "row_index": 470,
+          "baseline_errors": 11,
+          "candidate_errors": 0,
+          "reference": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km h zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grad ludzie panikują wrzeszczą i uciekają przewracając się nawzajem",
+          "baseline": "5 minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km na godzinę zaczyna padać silny zacinający deszcz ostre jak igły zatknięciu ze skórą a za chwilę z nieba sypiesią grad ludzie panikują wreszczą nie uciekają przewzacając się nawzajem",
+          "candidate": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km h zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grad ludzie panikują wrzeszczą i uciekają przewracając się nawzajem"
+        },
+        {
+          "row_index": 668,
+          "baseline_errors": 14,
+          "candidate_errors": 3,
+          "reference": "naukowcy z uniwersytetu princeton w stanach zjednoczonych i uniwersytetu w uppsali w szwecji ogłosili że nowy gatunek powstał w ciągu zaledwie dwóch pokoleń chociaż uważano że ten proces trwa zdecydowanie dłużej na podstawie rozmnażania zięb darwina darwinek czarnych darwinek kaktusowych i darwinek grubodziobych",
+          "baseline": "naukowcy z uniwersytetu princeton w stanach zjednoczonych uniwersytetów opłali w szwecji ogłosili że nowy gatunek powstał w ciągu zaledwie dwóch pokoleń chociaż uważano że ten proces trwa zdecydowanie dłużej na podstawie rozmarzania się darwinach czarnych i darwinach krakosowych i darwinach klubo dziopych",
+          "candidate": "naukowcy z uniwersytetu princeton w stanach zjednoczonych i uniwersytetu w uppsali w szwecji ogłosili że nowy gatunek powstał w ciągu zaledwie dwóch pokoleń chociaż uważano że ten proces trwa zdecydowanie dłużej na podstawie rozmnażania się darwinek czarnych darwinek kaktusowych i darwinek gruboziopych"
+        },
+        {
+          "row_index": 62,
+          "baseline_errors": 10,
+          "candidate_errors": 0,
+          "reference": "od roku 1988 urny wyborcze muszą być przezroczyste aby wyborcy i obserwatorzy nie mieli wątpliwości że w momencie otwarcia lokalu wyborczego w urnie nie ma żadnych kopert i że nie są do niej wrzucane żadne koperty z wyjątkiem kopert należycie policzonych i upoważnionych wyborców",
+          "baseline": "od roku 1988 urnę wyborczą muszą być przezroczyste aby wyborcze i obserwatorzy nie mieli wątpliwości w tym momencie o wsadcie lokalu wyborczego w urnie nie ma żadnych kopert i czy nie są do nich wrzucone żadne koperty z wyjątkiem kopert należycie policzonych i upoważnionych wyborców",
+          "candidate": "od roku 1988 urny wyborcze muszą być przezroczyste aby wyborcy i obserwatorzy nie mieli wątpliwości że w momencie otwarcia lokalu wyborczego w urnie nie ma żadnych kopert i że nie są do niej wrzucane żadne koperty z wyjątkiem kopert należycie policzonych i upoważnionych wyborców"
+        },
+        {
+          "row_index": 190,
+          "baseline_errors": 10,
+          "candidate_errors": 0,
+          "reference": "o późnej porze w niedzielę prezydent stanów zjednoczonych donald trump w oświadczeniu wydanym przez swojego sekretarza prasowego ogłosił iż oddziały amerykańskie opuszczą syrię",
+          "baseline": "o później pożrewniciele prezydenstw stanów sjednoczonych donald trump w oświadczeniu wydanym przez swojego sekretarza brasowego ogłosił iż oddział amerykański opuszcza syrię",
+          "candidate": "o późnej porze w niedzielę prezydent stanów zjednoczonych donald trump w oświadczeniu wydanym przez swojego sekretarza prasowego ogłosił iż oddziały amerykańskie opuszczą syrię"
+        },
+        {
+          "row_index": 229,
+          "baseline_errors": 11,
+          "candidate_errors": 1,
+          "reference": "perry oznajmił że wróci do teksasu by ocenić wyniki wewnątrzpartyjnych nominacji z dzisiejszego wieczoru i sprawdzić czy ma szanse w tym wyścigu ale później dodał że nie ustąpi i weźmie udział w prawyborach w południowej karolinie 21 stycznia",
+          "baseline": "periu o znajmiu że wróci do texasu by ocenić wyniki wewnątrz szpartejnych nominacji z dzisiejszego wieczoru i sprawdzić czy ma szansę w tym wyścigu ale później dodał że nie ustąpi weźmie udział w prawej wyborach w południowej karolinii 21 stycznia",
+          "candidate": "perry oznajmił że wróci do teksasu by ocenić wyniki wewnątrzpartyjnych nominacji z dzisiejszego wieczoru i sprawdzić czy ma szansę w tym wyścigu ale później dodał że nie ustąpi i weźmie udział w prawyborach w południowej karolinie 21 stycznia"
+        },
+        {
+          "row_index": 33,
+          "baseline_errors": 9,
+          "candidate_errors": 0,
+          "reference": "główna władza kościelna znajduje się w rzymie od ponad tysiąca lat a taka koncentracja władzy i pieniędzy każe zadać sobie pytanie czy ta doktryna jest przestrzegana",
+          "baseline": "główna władza kościelna znajduje się w rzymianu po 1000 lat a taka koncentracja władzy i pieniądze każe zadać sobie pytanie czy to to które jest przestrzegane",
+          "candidate": "główna władza kościelna znajduje się w rzymie od ponad tysiąca lat a taka koncentracja władzy i pieniędzy każe zadać sobie pytanie czy ta doktryna jest przestrzegana"
+        },
+        {
+          "row_index": 49,
+          "baseline_errors": 9,
+          "candidate_errors": 0,
+          "reference": "cztery narciarki w grupie zawodniczek siedzących nie ukończyły biegu a 45 ze 117 narciarzy uczestniczących w slalomie gigancie nie zostało sklasyfikowanych",
+          "baseline": "4 narciarki w grupie zawodniczych siedzących nie ukończyły biegu a czy dla 15 z 17 narciarzy uczestniczących w selenomie gigancie nie zostało spasifikowanych",
+          "candidate": "cztery narciarki w grupie zawodniczek siedzących nie ukończyły biegu a 45 ze 117 narciarzy uczestniczących w slalomie gigancie nie zostało sklasyfikowanych"
+        },
+        {
+          "row_index": 67,
+          "baseline_errors": 9,
+          "candidate_errors": 0,
+          "reference": "nie ma liczyć na płatność kartą przebywając na najdalej wysuniętych wyspach choć waluta brytyjska i amerykańska może być akceptowana najlepiej z wyprzedzeniem zapytać właścicieli o formę płatności",
+          "baseline": "nie ma liczyć na podność kartą przepływając na najdalej wysunie tych wyspach choć waluta brytyjska i merykańska może być akceptowana najlepiej jest wyprzedniemy zapytać właścicieli o formę w podności",
+          "candidate": "nie ma liczyć na płatność kartą przebywając na najdalej wysuniętych wyspach choć waluta brytyjska i amerykańska może być akceptowana najlepiej z wyprzedzeniem zapytać właścicieli o formę płatności"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 739,
+          "baseline_errors": 6,
+          "candidate_errors": 16,
+          "reference": "według przecieku dokument będzie dotyczył spornych granic które palestyna chce przywrócić do stanu sprzed wojny sześciodniowej według przecieku dokument będzie dotyczył spornych granic które palestyna chce przywrócić do stanu sprzed wojny sześciodniowej w 1967 roku",
+          "baseline": "według przecieku dokument będzie dotyczył spornych granic które palisthenia chce przywrócić do stanów zprzed wojny sześciodniowej według przecieku dokument będzie dotyczył spornych granic które palisthenia chce przywrócić do stanów zprzed wojny sześciodniowej w 1967 roku",
+          "candidate": "według przecieku dokument będzie dotyczył spornych granic które palestyna chce przywrócić do stanu sprzed wojny sześciodniowej w 1967 roku"
+        },
+        {
+          "row_index": 337,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "wykonywał również ryty banknotów dla wielu krajów ostatnio portrety premierów na awersach nowych kanadyjskich banknotów 5 i 100 dolarowych",
+          "baseline": "wykonywał również rytmy banknotów dla wielu krajów ostatnio pozdręcy premierów na awesach nowych kanadyjskich banknotów 5 i 100 dolarowych",
+          "candidate": "wykonywał również renty banknotów dla wielu krajów ostatnio postery premierów na adresach nowych kanadyjskich banknotów pięciu i stu dolarowych"
+        },
+        {
+          "row_index": 404,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "wciąż żyje wielu mężczyzn i wiele kobiet którzy przeżyli pobyt tutaj oraz jeszcze więcej tych których bliscy zostali tam zamordowani lub zamęczeni na śmierć zarówno żydów jak i nie żydów",
+          "baseline": "wciąż żyje wielu mężczyzn i wiele kobiet którzy przeżyli pobyt tutaj oraz jeszcze więcej tych których bliscy zostali tam zamordowani lub zamęczeni na śmierć zarówno żydów jak i nie żydów",
+          "candidate": "wciąż żyje wielu mężczyzn i wiele kobiet którzy przeżyli pobyt tutaj oraz jeszcze więcej tych których bliscy zostali tam zamordowani lub zamęczeni na śmierć zarówno żydów jak i nieżydów"
+        },
+        {
+          "row_index": 533,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "wciąż żyje wielu mężczyzn i wiele kobiet którzy przeżyli pobyt tutaj oraz jeszcze więcej tych których bliscy zostali tam zamordowani lub zamęczeni na śmierć zarówno żydów jak i nie żydów",
+          "baseline": "wciąż żyje wielu mężczyzn i wiele kobiet którzy przeżyli pobyt tutaj oraz jeszcze więcej tych których bliscy zostali tam zamordowani lub zamęczeni na śmierć zarówno żydów jak i nie żydów",
+          "candidate": "wciąż żyje wielu mężczyzn i wiele kobiet którzy przeżyli pobyt tutaj oraz jeszcze więcej tych których bliscy zostali tam zamordowani lub zamęczeni na śmierć zarówno żydów jak i nieżydów"
+        },
+        {
+          "row_index": 147,
+          "baseline_errors": 2,
+          "candidate_errors": 3,
+          "reference": "25 wciąż istniejących bulw dunlapów to najstarsze kopie dokumentu jakie się zachowały odręczny oryginał nie przetrwał",
+          "baseline": "25 wciąż istniejących ból w dunlapów to najstarsze kopie dokumentu jakie się zachowały odręczny oryginał nie przetrwał",
+          "candidate": "dwadzieścia pięć wciąż istniejących bólów dunlapów to najstarsze kopie dokumentu jakie się zachowały odręczny oryginał nie przetrwał"
+        }
+      ]
+    }
+  }
+}

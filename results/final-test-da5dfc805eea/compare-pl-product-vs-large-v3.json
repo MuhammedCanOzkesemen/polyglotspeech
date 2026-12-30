@@ -1,0 +1,634 @@
+{
+  "baseline": {
+    "language": "pl",
+    "split": "test",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": false,
+    "detection_mode": null,
+    "word_replacements": null
+  },
+  "candidate": {
+    "language": "pl",
+    "split": "test",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": true,
+    "detection_mode": "answers",
+    "word_replacements": null
+  },
+  "environment_differences": {
+    "voice_detection": [
+      false,
+      true
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "chunks cut at quiet points"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.045305866796575965,
+      "low": 0.038778421290037585,
+      "high": 0.05284691411807012
+    },
+    "candidate": {
+      "estimate": 0.028255271765606514,
+      "low": 0.022837129202891618,
+      "high": 0.034917265757165604
+    },
+    "difference": {
+      "estimate": -0.017050595030969447,
+      "low": -0.02159164392989026,
+      "high": -0.012618500759199356
+    },
+    "relative_change": {
+      "estimate": -0.3763440860215054,
+      "low": -0.4581315053251957,
+      "high": -0.28875144925265567
+    },
+    "conclusion": "better",
+    "clusters": 330,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.017275720906024482,
+      "low": 0.012870174819324743,
+      "high": 0.023626505092604413
+    },
+    "candidate": {
+      "estimate": 0.011350328799207278,
+      "low": 0.007492880275460457,
+      "high": 0.017406536310755293
+    },
+    "difference": {
+      "estimate": -0.005925392106817203,
+      "low": -0.008241965598660512,
+      "high": -0.0037960587301950894
+    },
+    "relative_change": {
+      "estimate": -0.342989571263036,
+      "low": -0.4826412310430186,
+      "high": -0.21435951705770773
+    },
+    "conclusion": "better",
+    "clusters": 330,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.045305866796575965,
+      "cer": 0.017275720906024482,
+      "substitution_rate": 0.03577145243231958,
+      "deletion_rate": 0.0061242953580624955,
+      "insertion_rate": 0.0034101190061938897,
+      "substitution_categories": {
+        "number": 35,
+        "diacritics": 19,
+        "ending": 99,
+        "similar": 214,
+        "other": 147
+      },
+      "word_boundary_errors": 12,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "ok",
+          "hypothesis": "około",
+          "count": 4
+        },
+        {
+          "reference": "10000",
+          "hypothesis": "tysięcy",
+          "count": 3
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 3
+        },
+        {
+          "reference": "ds",
+          "hypothesis": "spraw",
+          "count": 3
+        },
+        {
+          "reference": "dwanaście",
+          "hypothesis": "12",
+          "count": 3
+        },
+        {
+          "reference": "dwudzieste",
+          "hypothesis": "xx",
+          "count": 3
+        },
+        {
+          "reference": "dziewiętnastu",
+          "hypothesis": "19",
+          "count": 3
+        },
+        {
+          "reference": "goryli",
+          "hypothesis": "goreli",
+          "count": 3
+        },
+        {
+          "reference": "jedenaste",
+          "hypothesis": "11",
+          "count": 3
+        },
+        {
+          "reference": "jedna",
+          "hypothesis": "1",
+          "count": 3
+        },
+        {
+          "reference": "pageta",
+          "hypothesis": "pagetta",
+          "count": 3
+        },
+        {
+          "reference": "pięć",
+          "hypothesis": "5",
+          "count": 3
+        },
+        {
+          "reference": "r",
+          "hypothesis": "rok",
+          "count": 3
+        },
+        {
+          "reference": "refleksje",
+          "hypothesis": "refleksję",
+          "count": 3
+        },
+        {
+          "reference": "szanse",
+          "hypothesis": "szansę",
+          "count": 3
+        },
+        {
+          "reference": "szesnasty",
+          "hypothesis": "16",
+          "count": 3
+        },
+        {
+          "reference": "trzynaście",
+          "hypothesis": "13",
+          "count": 3
+        },
+        {
+          "reference": "wg",
+          "hypothesis": "według",
+          "count": 3
+        },
+        {
+          "reference": "badya",
+          "hypothesis": "badia",
+          "count": 2
+        },
+        {
+          "reference": "był",
+          "hypothesis": "była",
+          "count": 2
+        },
+        {
+          "reference": "cez",
+          "hypothesis": "ces",
+          "count": 2
+        },
+        {
+          "reference": "cochamó",
+          "hypothesis": "cochamo",
+          "count": 2
+        },
+        {
+          "reference": "cuomo",
+          "hypothesis": "kuomo",
+          "count": 2
+        },
+        {
+          "reference": "dla",
+          "hypothesis": "do",
+          "count": 2
+        },
+        {
+          "reference": "duvall",
+          "hypothesis": "duval",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.028255271765606514,
+      "cer": 0.011350328799207278,
+      "substitution_rate": 0.021713410814948847,
+      "deletion_rate": 0.004523627253114343,
+      "insertion_rate": 0.0020182336975433225,
+      "substitution_categories": {
+        "number": 22,
+        "diacritics": 14,
+        "ending": 47,
+        "similar": 120,
+        "other": 109
+      },
+      "word_boundary_errors": 7,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "e",
+          "hypothesis": "ery",
+          "count": 4
+        },
+        {
+          "reference": "n",
+          "hypothesis": "naszej",
+          "count": 4
+        },
+        {
+          "reference": "ok",
+          "hypothesis": "około",
+          "count": 4
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 3
+        },
+        {
+          "reference": "ds",
+          "hypothesis": "spraw",
+          "count": 3
+        },
+        {
+          "reference": "duvall",
+          "hypothesis": "duval",
+          "count": 3
+        },
+        {
+          "reference": "im",
+          "hypothesis": "imienia",
+          "count": 3
+        },
+        {
+          "reference": "jak",
+          "hypothesis": "jako",
+          "count": 3
+        },
+        {
+          "reference": "koulun",
+          "hypothesis": "kowloon",
+          "count": 3
+        },
+        {
+          "reference": "nyiragongo",
+          "hypothesis": "niragongo",
+          "count": 3
+        },
+        {
+          "reference": "pageta",
+          "hypothesis": "pagetta",
+          "count": 3
+        },
+        {
+          "reference": "passę",
+          "hypothesis": "pasę",
+          "count": 3
+        },
+        {
+          "reference": "r",
+          "hypothesis": "rok",
+          "count": 3
+        },
+        {
+          "reference": "radia",
+          "hypothesis": "radio",
+          "count": 3
+        },
+        {
+          "reference": "refleksje",
+          "hypothesis": "refleksję",
+          "count": 3
+        },
+        {
+          "reference": "rossbiego",
+          "hypothesis": "rozbiegu",
+          "count": 3
+        },
+        {
+          "reference": "s",
+          "hypothesis": "strona",
+          "count": 3
+        },
+        {
+          "reference": "szanse",
+          "hypothesis": "szansę",
+          "count": 3
+        },
+        {
+          "reference": "tzn",
+          "hypothesis": "znaczy",
+          "count": 3
+        },
+        {
+          "reference": "w",
+          "hypothesis": "wieku",
+          "count": 3
+        },
+        {
+          "reference": "wg",
+          "hypothesis": "według",
+          "count": 3
+        },
+        {
+          "reference": "100",
+          "hypothesis": "stu",
+          "count": 2
+        },
+        {
+          "reference": "10000",
+          "hypothesis": "tysięcy",
+          "count": 2
+        },
+        {
+          "reference": "12",
+          "hypothesis": "dwunastej",
+          "count": 2
+        },
+        {
+          "reference": "6",
+          "hypothesis": "sześć",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 261,
+          "reference_words": 3439,
+          "baseline_wer": 0.0555394009886595,
+          "candidate_wer": 0.028496656004652517
+        },
+        "8-15 s": {
+          "utterances": 442,
+          "reference_words": 9171,
+          "baseline_wer": 0.040344564387743975,
+          "candidate_wer": 0.024970014175117218
+        },
+        "over 15 s": {
+          "utterances": 55,
+          "reference_words": 1759,
+          "baseline_wer": 0.051165434906196704,
+          "candidate_wer": 0.044911881750994885
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 132,
+          "reference_words": 2900,
+          "baseline_wer": 0.06689655172413793,
+          "candidate_wer": 0.04758620689655172
+        },
+        "without digits": {
+          "utterances": 626,
+          "reference_words": 11469,
+          "baseline_wer": 0.03984654285465167,
+          "candidate_wer": 0.023367338041677566
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 230,
+      "utterances_worse": 56,
+      "utterances_unchanged": 472,
+      "largest_improvements": [
+        {
+          "row_index": 166,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "powierzchnię księżyca pokrywają skały i pył zewnętrzna warstwa planety zwana jest skorupą",
+          "baseline": "powierzchnie księżyca pokrywają skały i pył zewnętrzne władztwo planety zwane jest krupą",
+          "candidate": "powierzchnię księżyca pokrywają skały i pył zewnętrzna warstwa planety zwana jest skorupą"
+        },
+        {
+          "row_index": 49,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "cztery narciarki w grupie zawodniczek siedzących nie ukończyły biegu a 45 ze 117 narciarzy uczestniczących w slalomie gigancie nie zostało sklasyfikowanych",
+          "baseline": "cztery nartelki w grupie zawodniczych siedzących nie ukończyły biegu a 45 ze 117 nartyciarzy uczestniczących w slalomie gigancie nie zostało spacyfikowanych",
+          "candidate": "cztery narciarki w grupie zawodniczek siedzących nie ukończyły biegu a 45 ze 117 narciarzy uczestniczących w slalomie gigancie nie zostało sklasyfikowanych"
+        },
+        {
+          "row_index": 119,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "australijczyk mitchell gourley zajął jedenaste miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik oldrich jelinek był szesnasty w supergigancie mężczyzn w kategorii siedzącej",
+          "baseline": "australijczyk mitchell curley zajął 11 miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik odrich jelinek był 16 w supergigencie mężczyzn w kategorii siedzącej",
+          "candidate": "australijczyk mitchell hurley zajął jedenaste miejsce w supergigancie mężczyzn w kategorii stojącej czeski zawodnik oldrich jelinek był szesnasty w supergigancie mężczyzn w kategorii siedzącej"
+        },
+        {
+          "row_index": 134,
+          "baseline_errors": 6,
+          "candidate_errors": 2,
+          "reference": "wydarzenia te należą do epoki powszechnie nazywanej późnym średniowieczem które obejmowało xi xii i xiii wiek w dziejach europy 1000 1300 n e",
+          "baseline": "wydarzenia te należą do epoki powszechnie nazywanej późnym średniowieczem która obejmowała xi xii i xiii wiek w dziejach europy",
+          "candidate": "wydarzenia te należą do epoki powszechnie nazywanej późnym średniowieczem które obejmowało xi xii i xiii wiek w dziejach europy 1000 1300 naszej ery"
+        },
+        {
+          "row_index": 204,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "tak samo posiadając wizę schengen nie trzeba składać oddzielnego wniosku o wizę do każdego z krajów członkowskich schengen co pozwala zaoszczędzić czas i pieniądze oraz ograniczyć formalności",
+          "baseline": "tak samo posiadając wizzę z schengen nie trzeba składać oddzielnego wniosku o wizę do każdego z krajów członkowskich schengen co pozwala zaoszczędzić czasy pieniądze oraz ograniczyć wolmaności",
+          "candidate": "tak samo posiadając wizę z schengen nie trzeba składać oddzielnego wniosku o wizę do każdego z krajów członkowskich schengen co pozwala zaoszczędzić czas i pieniądze oraz ograniczyć formalności"
+        },
+        {
+          "row_index": 328,
+          "baseline_errors": 5,
+          "candidate_errors": 1,
+          "reference": "arnold schwarzenegger gubernator stanu kalifornia wprowadził ustawę zakazującą sprzedaży i wypożyczania brutalnych gier wideo osobom niepełnoletnim",
+          "baseline": "arnold schwarzenegger gubernator stanu kalifornia wprowadził ustawę zakazującą sprzedażę i wypożyczenie brutalnej kier widoo osobom niepełnoletnim",
+          "candidate": "arnold schwarzenegger gubernator stanu kalifornia wprowadził ustawę zakazującą sprzedaży i wypożyczenia brutalnych gier wideo osobom niepełnoletnim"
+        },
+        {
+          "row_index": 470,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km h zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grad ludzie panikują wrzeszczą i uciekają przewracając się nawzajem",
+          "baseline": "5 minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km na godzinę zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grat ludzie panikują wrzeszczą i uciekają przewracając się nawzajem",
+          "candidate": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km h zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grad ludzie panikują wrzeszczą i uciekają przewracając się nawzajem"
+        },
+        {
+          "row_index": 659,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km h zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grad ludzie panikują wrzeszczą i uciekają przewracając się nawzajem",
+          "baseline": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km na godzinę zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grat ludzie panikują wrzeszczą i uciekają przewracając się zamzajem",
+          "candidate": "pięć minut po rozpoczęciu pokazu zrywa się wiatr minutę później wieje już z prędkością 70 km h zaczyna padać silny zacinający deszcz ostry jak igły w zetknięciu ze skórą a za chwilę z nieba sypie się grad ludzie panikują wrzeszczą i uciekają przewracając się nawzajem"
+        },
+        {
+          "row_index": 673,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "rozumie się samo przez się że znając jakikolwiek język romański łatwiej nauczysz się portugalskiego",
+          "baseline": "rozumie się samą przesię że znając jakikolwiek język romański łatwiej nauczy się portugalskiego",
+          "candidate": "rozumie się samo przez się że znając jakikolwiek język romański łatwiej nauczysz się portugalskiego"
+        },
+        {
+          "row_index": 691,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "udomowienie kóz nastąpiło prawdopodobnie w irańskich górach zagros około 10000 lat temu",
+          "baseline": "udomowienie kóz nastąpiło prawdopodobnie w irańskich górach za gros około 10 tysięcy lat temu",
+          "candidate": "udomowienie kóz nastąpiło prawdopodobnie w irańskich górach zagros około 10000 lat temu"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 56,
+          "baseline_errors": 0,
+          "candidate_errors": 5,
+          "reference": "został przywitany przez wong kan senga wicepremiera singapuru a następnie spotkał się z premierem lee hsien loongiem aby porozmawiać o sprawach związanych z handlem i terroryzmem",
+          "baseline": "został przywitany przez wong kan senga wicepremiera singapuru a następnie spotkał się z premierem lee hsien loongiem aby porozmawiać o sprawach związanych z handlem i terroryzmem",
+          "candidate": "został przywitany przez won khan senga wicepremiera singapuru a następnie spotkał się z premierem nixon lungiem aby porozmawiać o sprawach związanych z handlem i terroryzmem"
+        },
+        {
+          "row_index": 337,
+          "baseline_errors": 1,
+          "candidate_errors": 5,
+          "reference": "wykonywał również ryty banknotów dla wielu krajów ostatnio portrety premierów na awersach nowych kanadyjskich banknotów 5 i 100 dolarowych",
+          "baseline": "wykonywał również ryty banknotów dla wielu krajów ostatnio pozdrowił premierów na awersach nowych kanadyjskich banknotów 5 i 100 dolarowych",
+          "candidate": "wykonywał również renty banknotów dla wielu krajów ostatnio postery premierów na adresach nowych kanadyjskich banknotów pięciu i stu dolarowych"
+        },
+        {
+          "row_index": 121,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "zmieszaj dwa suche proszki po czym czystymi mokrymi rękami ściśnij je tworząc kulkę",
+          "baseline": "zmieszaj dwa suche proszki po czym czystymi mokrymi rękami ściśnij je tworząc kulkę",
+          "candidate": "zmieszaj dwa suche proszki poczem czystemi mokrymi rękami ściśnij je tworząc kulkę"
+        },
+        {
+          "row_index": 137,
+          "baseline_errors": 3,
+          "candidate_errors": 6,
+          "reference": "jednak odsetek xdr tb w grupie ludzi z gruźlicą wciąż wydaje się niski w każdej chwili w rpa jest 6000 z 330000 zakażonych",
+          "baseline": "jednak odsetek xdr tb w grupie ludzi z gruźlicą wciąż wydaje się niski w każdej chwili w rpa jest 6330000 zakażonych",
+          "candidate": "jednak odsetek xdr tb w grupie ludzi z gruźlicą wciąż wydaje się niski w każdej chwili wyrabiają 6 tysięcy z 330 tysięcy zakażonych"
+        },
+        {
+          "row_index": 152,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "został przywitany przez wong kan senga wicepremiera singapuru a następnie spotkał się z premierem lee hsien loongiem aby porozmawiać o sprawach związanych z handlem i terroryzmem",
+          "baseline": "został przywitany przez wong kan senga wicepremiera singapuru a następnie spotkał się z premierem lee hsien loongiem aby porozmawiać o sprawach związanych z handlem i terroryzmem",
+          "candidate": "został przywitany przez von kanseonga wicepremiera singapuru a następnie spotkał się z premierem lee hsien loongiem aby porozmawiać o sprawach związanych z handlem i terroryzmem"
+        },
+        {
+          "row_index": 437,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "można korzystać z taksówek motocyklowych tzw boda boda aby poruszać się po gomie standardowa lokalna cena za krótki kurs wykosi ok 500 franków kongijskich",
+          "baseline": "można korzystać z taksówek motocyklowych tzw boda boda aby poruszać się po gomie standardowa lokalna cena za krótki kurs wynosi około 500 franków kongijskich",
+          "candidate": "można korzystać z taksówek motocyklowych tak zwane boda boda aby poruszać się po głomie standardowa lokalna cena za krótki kurs wynosi około 500 franków kongijskich"
+        },
+        {
+          "row_index": 462,
+          "baseline_errors": 1,
+          "candidate_errors": 4,
+          "reference": "prosta popularna kolacja zwłaszcza w lecie to pa amb oli chleb z oliwą z oliwek pomidorem i dowolnymi dostępnymi dodatkami np z serem tuńczykiem itp",
+          "baseline": "prosta popularna kolacja zwłaszcza w lecie to pa amb oli chleb z oliwą z oliwek pomidorem i dowolnymi dostępnymi dodatkami np serem tuńczykiem itp",
+          "candidate": "prosta popularna kolacja zwłaszcza w lecie to paembeoli chleb z oliwą z oliwek pomidorem i dowolnymi dostępnymi dodatkami np serem tuńczykiem itp"
+        },
+        {
+          "row_index": 471,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "naukowcy z uniwersytetu princeton w stanach zjednoczonych i uniwersytetu w uppsali w szwecji ogłosili że nowy gatunek powstał w ciągu zaledwie dwóch pokoleń chociaż uważano że ten proces trwa zdecydowanie dłużej na podstawie rozmnażania zięb darwina darwinek czarnych darwinek kaktusowych i darwinek grubodziobych",
+          "baseline": "naukowcy z uniwersytetu princeton w stanach zjednoczonych i uniwersytetu w uppsali w szwecji ogłosili że nowy gatunek powstał w ciągu zaledwie dwóch pokoleń chociaż uważano że ten proces trwa zdecydowanie dłużej na podstawie rozmnażania ziem darwina darwinek czarnych darwinek kaktusowych i darwinek grobodziowych",
+          "candidate": "naukowcy z uniwersytetu princeton w stanach zjednoczonych i uniwersytetu w uppsali w szwecji ogłosili że nowy gatunek powstał w ciągu zaledwie dwóch pokoleń chociaż uważano że ten proces trwa zdecydowanie dłużej na podstawie rozmnażania ziem drwina darwinek czarnych drawinek kaktusowych i drawinek grobodziowych"
+        },
+        {
+          "row_index": 606,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "przebywając w tropikach zaledwie kilka stopni na północ od równika musisz radzić sobie zarówno z upałem zawsze i silnym słońcem gdy niebo jest bezchmurne rzadziej",
+          "baseline": "przebywając w tropikach zaledwie kilka stopni na północ od równika musisz radzić sobie zarówno z upałem zawsze i silnym słońcem gdy niebo jest bezchmurne rzadziej",
+          "candidate": "przebywając w tropikach zaledwie kilka stopni na północ od równika musisz radzić sobie zarówno z upałem zawsze i silnym słońcem gdy niebo jest bez chmur najrzadziej"
+        },
+        {
+          "row_index": 40,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "wielka piramida zbudowana w iii w p n e jest jedną z wielu dużych piramid wzniesionych ku czci zmarłego faraona",
+          "baseline": "wielka piramida zbudowana w iii w p n e jest jedną z wielu dużych piramid wzniesionych ku czci zmarłego faraona",
+          "candidate": "wielka piramida zbudowana w iii wieku p n erą jest jedną z wielu dużych piramid wzniesionych ku czci zmarłego faraona"
+        }
+      ]
+    }
+  }
+}

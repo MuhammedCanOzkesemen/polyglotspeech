@@ -1,0 +1,638 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "test",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": false,
+    "detection_mode": null,
+    "word_replacements": null
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "test",
+    "model": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "not supported"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "ctranslate2",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": true,
+    "detection_mode": "answers",
+    "word_replacements": null
+  },
+  "environment_differences": {
+    "engine": [
+      "transformers",
+      "ctranslate2"
+    ],
+    "voice_detection": [
+      false,
+      true
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "not supported"
+    ],
+    "recordings": 1
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.05441860465116279,
+      "low": 0.046883068656548295,
+      "high": 0.06245611063239952
+    },
+    "candidate": {
+      "estimate": 0.04550387596899225,
+      "low": 0.03909953844515015,
+      "high": 0.05229918842365561
+    },
+    "difference": {
+      "estimate": -0.008914728682170543,
+      "low": -0.013809292643185488,
+      "high": -0.0043229099138152455
+    },
+    "relative_change": {
+      "estimate": -0.16381766381766383,
+      "low": -0.24043934904172445,
+      "high": -0.08487534741103263
+    },
+    "conclusion": "better",
+    "clusters": 329,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.01565117852125501,
+      "low": 0.012896215382077438,
+      "high": 0.0186958044493168
+    },
+    "candidate": {
+      "estimate": 0.014173474166189708,
+      "low": 0.011507756377696252,
+      "high": 0.017103770297050673
+    },
+    "difference": {
+      "estimate": -0.0014777043550653,
+      "low": -0.003443644347051968,
+      "high": 0.0004780734108501194
+    },
+    "relative_change": {
+      "estimate": -0.09441489361702127,
+      "low": -0.2096547596913637,
+      "high": 0.03172828606504072
+    },
+    "conclusion": "inconclusive",
+    "clusters": 329,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.05441860465116279,
+      "cer": 0.01565117852125501,
+      "substitution_rate": 0.041550387596899226,
+      "deletion_rate": 0.004728682170542635,
+      "insertion_rate": 0.00813953488372093,
+      "substitution_categories": {
+        "number": 84,
+        "diacritics": 20,
+        "ending": 75,
+        "similar": 219,
+        "other": 138
+      },
+      "word_boundary_errors": 52,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 7
+        },
+        {
+          "reference": "bir",
+          "hypothesis": "1",
+          "count": 6
+        },
+        {
+          "reference": "yedi",
+          "hypothesis": "7",
+          "count": 6
+        },
+        {
+          "reference": "tabii",
+          "hypothesis": "tabi",
+          "count": 5
+        },
+        {
+          "reference": "hâlâ",
+          "hypothesis": "hala",
+          "count": 4
+        },
+        {
+          "reference": "ms",
+          "hypothesis": "s",
+          "count": 4
+        },
+        {
+          "reference": "30000",
+          "hypothesis": "bin",
+          "count": 3
+        },
+        {
+          "reference": "addenbrooke",
+          "hypothesis": "edinburgh",
+          "count": 3
+        },
+        {
+          "reference": "altı",
+          "hypothesis": "6",
+          "count": 3
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 3
+        },
+        {
+          "reference": "bireylerarası",
+          "hypothesis": "arası",
+          "count": 3
+        },
+        {
+          "reference": "bushs",
+          "hypothesis": "bush",
+          "count": 3
+        },
+        {
+          "reference": "dragoon",
+          "hypothesis": "dragon",
+          "count": 3
+        },
+        {
+          "reference": "iyodin",
+          "hypothesis": "iodin",
+          "count": 3
+        },
+        {
+          "reference": "kazablanka",
+          "hypothesis": "casablanca",
+          "count": 3
+        },
+        {
+          "reference": "kefalin",
+          "hypothesis": "kefalinde",
+          "count": 3
+        },
+        {
+          "reference": "köri",
+          "hypothesis": "curry",
+          "count": 3
+        },
+        {
+          "reference": "lee",
+          "hypothesis": "le",
+          "count": 3
+        },
+        {
+          "reference": "martelly",
+          "hypothesis": "martelli",
+          "count": 3
+        },
+        {
+          "reference": "meşheddeki",
+          "hypothesis": "meşetteki",
+          "count": 3
+        },
+        {
+          "reference": "nyiragongo",
+          "hypothesis": "gongo",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "17",
+          "count": 3
+        },
+        {
+          "reference": "onuncu",
+          "hypothesis": "10",
+          "count": 3
+        },
+        {
+          "reference": "otuz",
+          "hypothesis": "30",
+          "count": 3
+        },
+        {
+          "reference": "resmî",
+          "hypothesis": "resmi",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.04550387596899225,
+      "cer": 0.014173474166189708,
+      "substitution_rate": 0.033643410852713176,
+      "deletion_rate": 0.007596899224806201,
+      "insertion_rate": 0.004263565891472868,
+      "substitution_categories": {
+        "number": 59,
+        "diacritics": 24,
+        "ending": 56,
+        "similar": 185,
+        "other": 110
+      },
+      "word_boundary_errors": 44,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "hristiyanlık",
+          "hypothesis": "hıristiyanlık",
+          "count": 4
+        },
+        {
+          "reference": "hâlâ",
+          "hypothesis": "hala",
+          "count": 4
+        },
+        {
+          "reference": "100",
+          "hypothesis": "yüzyıldan",
+          "count": 3
+        },
+        {
+          "reference": "20si",
+          "hypothesis": "yirmisi",
+          "count": 3
+        },
+        {
+          "reference": "7",
+          "hypothesis": "yedi",
+          "count": 3
+        },
+        {
+          "reference": "70ten",
+          "hypothesis": "yetmişten",
+          "count": 3
+        },
+        {
+          "reference": "addenbrooke",
+          "hypothesis": "edinburgh",
+          "count": 3
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 3
+        },
+        {
+          "reference": "dragoon",
+          "hypothesis": "dragon",
+          "count": 3
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 3
+        },
+        {
+          "reference": "iyodin",
+          "hypothesis": "iodin",
+          "count": 3
+        },
+        {
+          "reference": "izoledir",
+          "hypothesis": "izoladır",
+          "count": 3
+        },
+        {
+          "reference": "kurşun",
+          "hypothesis": "kurşunkalem",
+          "count": 3
+        },
+        {
+          "reference": "köri",
+          "hypothesis": "curry",
+          "count": 3
+        },
+        {
+          "reference": "lee",
+          "hypothesis": "le",
+          "count": 3
+        },
+        {
+          "reference": "martelly",
+          "hypothesis": "martelli",
+          "count": 3
+        },
+        {
+          "reference": "meşheddeki",
+          "hypothesis": "meshetteki",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "17",
+          "count": 3
+        },
+        {
+          "reference": "prematüre",
+          "hypothesis": "premature",
+          "count": 3
+        },
+        {
+          "reference": "resmî",
+          "hypothesis": "resmi",
+          "count": 3
+        },
+        {
+          "reference": "siluetini",
+          "hypothesis": "silüetini",
+          "count": 3
+        },
+        {
+          "reference": "st",
+          "hypothesis": "saint",
+          "count": 3
+        },
+        {
+          "reference": "sualtı",
+          "hypothesis": "altı",
+          "count": 3
+        },
+        {
+          "reference": "yerkabuğu",
+          "hypothesis": "kabuğu",
+          "count": 3
+        },
+        {
+          "reference": "yirminci",
+          "hypothesis": "20",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 80,
+          "reference_words": 840,
+          "baseline_wer": 0.04404761904761905,
+          "candidate_wer": 0.039285714285714285
+        },
+        "8-15 s": {
+          "utterances": 480,
+          "reference_words": 7545,
+          "baseline_wer": 0.05500331345261763,
+          "candidate_wer": 0.045990722332670646
+        },
+        "over 15 s": {
+          "utterances": 183,
+          "reference_words": 4515,
+          "baseline_wer": 0.05537098560354374,
+          "candidate_wer": 0.04584717607973422
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 134,
+          "reference_words": 2452,
+          "baseline_wer": 0.07626427406199021,
+          "candidate_wer": 0.06606851549755302
+        },
+        "without digits": {
+          "utterances": 609,
+          "reference_words": 10448,
+          "baseline_wer": 0.04929173047473201,
+          "candidate_wer": 0.040677641653905056
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 147,
+      "utterances_worse": 71,
+      "utterances_unchanged": 525,
+      "largest_improvements": [
+        {
+          "row_index": 41,
+          "baseline_errors": 6,
+          "candidate_errors": 1,
+          "reference": "dr malar malasubramanian 29 cincinnatinin yaklaşık 15 mil kuzeyindeki bir banliyö olan blue ash ohioda yol kenarında üzerinde bir tişört ve iç çamaşırıyla ağır ilaç etkisi altında görünür biçimde yatarken bulundu",
+          "baseline": "dr malhar malasub ramanyan 29 cincinnatinin yaklaşık 15 milik yüzeyindeki bir banlıyor olan blue ash ohioda yol kenarında üzerinde bir tişört ve iç çamaşırıyla ağır ilaç etkisi altında görünür biçimde yatarken bulundu",
+          "candidate": "dr malhar malasubramanian 29 cincinnatinin yaklaşık 15 mil kuzeyindeki bir banliyö olan blue ash ohioda yol kenarında üzerinde bir tişört ve iç çamaşırıyla ağır ilaç etkisi altında görünür biçimde yatarken bulundu"
+        },
+        {
+          "row_index": 139,
+          "baseline_errors": 6,
+          "candidate_errors": 1,
+          "reference": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330000 kişiden 6000ine güney afrikada belirli bir zamanda bulaştı",
+          "baseline": "ancak tüberkülozlu insanlar grubunun tamamındaki xdrtb oranı hala düşük düzeyde toplam 330 bin kişiden 6 binine güney afrikada belirli bir zamanda bulaştı",
+          "candidate": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330000 kişiden 6000le güney afrikada belirli bir zamanda bulaştı"
+        },
+        {
+          "row_index": 442,
+          "baseline_errors": 5,
+          "candidate_errors": 0,
+          "reference": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur",
+          "baseline": "aslan sürüleri 30 civarında dişi ve yavru ile birlikte 1 ila 3 arasında değişen yetişkin akraba erkekten oluşur",
+          "candidate": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur"
+        },
+        {
+          "row_index": 256,
+          "baseline_errors": 4,
+          "candidate_errors": 0,
+          "reference": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330000 kişiden 6000ine güney afrikada belirli bir zamanda bulaştı",
+          "baseline": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330 bin kişiden 6 binine güney afrikada belirli bir zamanda bulaştı",
+          "candidate": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330000 kişiden 6000ine güney afrikada belirli bir zamanda bulaştı"
+        },
+        {
+          "row_index": 549,
+          "baseline_errors": 6,
+          "candidate_errors": 2,
+          "reference": "takımada yarımadanın 120 km kuzeyinde bulunmaktadır en büyüğü villa las estrellas yerleşiminin bulunduğu king george adasıdır",
+          "baseline": "takımada yarım adamın 120 kilometre kuzeyinde bulunmaktadır en büyük villa las estelas yerleşiminin bulunduğu king jones adasıdır",
+          "candidate": "takımada yarımadanın 120 km kuzeyinde bulunmaktadır en büyük villa las estelas yerleşiminin bulunduğu king george adasıdır"
+        },
+        {
+          "row_index": 113,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "blog yazma işbirliğine kapı aralayan ve öğrencilerin öğrenmeyi geleneksel okul müfredatının çok ötesine taşımaya teşvik eden bir araçtır",
+          "baseline": "blok yazma iş birliğine kapı aralayan ve öğrencilerin öğrenmeyi geneleksel okul müfredatının çok ötesine taşımaya teşvik eden bir araçtır",
+          "candidate": "blok yazma işbirliğine kapı aralayan ve öğrencilerin öğrenmeyi geleneksel okul müfredatının çok ötesine taşımaya teşvik eden bir araçtır"
+        },
+        {
+          "row_index": 118,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur",
+          "baseline": "aslan sürüleri 30 civarında dişi ve yavruyla birlikte 1 ila 3 arasında değişen yetişkin akraba erkekten oluşur",
+          "candidate": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur"
+        },
+        {
+          "row_index": 132,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur",
+          "baseline": "aslan sürüleri 30 civarında dişi ve yavruyla birlikte 1 ila 3 arasında değişen yetişkin akraba erkekten oluşur",
+          "candidate": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur"
+        },
+        {
+          "row_index": 373,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "dundee üniversitesinden profesör pamela ferguson gazeteciler şüphelilerin fotoğraflarını vb yayınlıyorlarsa tehlikeli bir çizgide yürüyor gibi görünüyorlar diyor",
+          "baseline": "dundee üniversitesinden prof pamela ferguson gazeteciler şüphelilerin fotoğraflarını ve benzeri yayınlıyorsa tehlikeli bir çizgide yürüyor gibi görünüyorlar diyor",
+          "candidate": "dundee üniversitesinden profesör pamela ferguson gazeteciler şüphelilerin fotoğraflarını vb yayınlıyorsa tehlikeli bir çizgide yürüyor gibi görünüyorlar diyor"
+        },
+        {
+          "row_index": 472,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "403 numaralı scotturb otobüsü oldukça sık bir şekilde cabo da rocada durarak sintraya gider",
+          "baseline": "403 numaralı scott truck otobüsü oldukça sık bir şekilde cabo da roca da durarak sintraya gider",
+          "candidate": "403 numaralı scottru otobüsü oldukça sık bir şekilde cabo da rocada durarak sintraya gider"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 488,
+          "baseline_errors": 1,
+          "candidate_errors": 5,
+          "reference": "uyku kesintisi normal uyku sırasında bilinçli olarak uyanma ve kısa bir süre sonra 10 60 dakika kadar tekrar uykuya dalma sürecidir",
+          "baseline": "uyku kesintisi normal uyku sırasında bilinçli olarak uyanma kısa bir süre sonra 10 60 dakika kadar tekrar uykuya dalma sürecidir",
+          "candidate": "uyku kesintisi normal uyku sırasında bilinçli olarak uyanma kısa bir süre sonra tekrar uykuya dalma sürecidir"
+        },
+        {
+          "row_index": 593,
+          "baseline_errors": 1,
+          "candidate_errors": 5,
+          "reference": "mısır ölüler vadisindeki giza platosu veya giza nekropolü birkaç tane piramit büyük piramit en büyüğüdür birkaç tane küçük mezar birkaç ibadethane ve büyük sfenksi içerir",
+          "baseline": "mısır ölüler vadisindeki giza platosu veya giza nekropolu birkaç tane piramit büyük piramit en büyüğüdür birkaç tane küçük mezar birkaç ibadethane ve büyük sfenksi içerir",
+          "candidate": "mısır ölüler vadisindeki giza platosu veya giza nekropolu birkaç tane piramit birkaç tane küçük mezar birkaç ibadethane ve büyük sfenksi içerir"
+        },
+        {
+          "row_index": 123,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "gomada gezinmek için boda boda motosiklet taksi kullanabilirsiniz normal yerel fiyat kısa mesafe için yaklaşık 500 kongo frangıdır",
+          "baseline": "gomada gezinmek için boda boda motosiklet taksi kullanabilirsiniz normal yerel fiyat kısa mesafe için yaklaşık 500 kongo frangıdır",
+          "candidate": "gomada gezinmek için bodaboda motosiklet taksi kullanabilirsiniz normal fiyat kısa mesafe için yaklaşık 500 kongo frangıdır"
+        },
+        {
+          "row_index": 255,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "medeniyet birlikte yaşayan ve çalışan önemli ölçüde büyük bir grup insan yani bir toplum tarafından paylaşılan tekil bir kültürdür",
+          "baseline": "medeniyet birlikte yaşayan ve çalışan önemli ölçüde büyük bir grup insan yani bir toplum tarafından paylaşılan tekil bir kültürdür",
+          "candidate": "medeniyet birlikte yaşayan ve çalışan önemli ölçüde büyük bir grup insan tarafından paylaşılan tekil bir kültürdür"
+        },
+        {
+          "row_index": 453,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "baseline": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "candidate": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar yirmi beş ila otuz yıl geriden gelebiliyordu"
+        },
+        {
+          "row_index": 637,
+          "baseline_errors": 0,
+          "candidate_errors": 3,
+          "reference": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "baseline": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "candidate": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar yirmi beş ila otuz yıl geriden gelebiliyordu"
+        },
+        {
+          "row_index": 66,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "kısacası kurşun kalem ilk çıktığında pek çok insan için iyi bir arkadaş oldu",
+          "baseline": "kısacası kurşun kalem ilk çıktığımda pek çok insan için iyi bir arkadaş oldu",
+          "candidate": "kısacası kurşunkalem ilk çıktığımda pek çok insan için iyi bir arkadaş oldu"
+        },
+        {
+          "row_index": 71,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "yirminci yüzyılda gerçekleştirilen araştırmalar iki farklı genetik varyasyon havuzu olduğunu göstermiştir gizli ve dışa vurulan",
+          "baseline": "20 yüzyılda gerçekleştirilen araştırmalar iki farklı genetik varyasyon havuzu olduğunu göstermiştir gizli ve dışa vurulan",
+          "candidate": "20 yüzyılda gerçekleştirilen araştırmalar iki farklı genetik varyasyon havuzu olduğunu göstermiştir gizli ve dışavurulan"
+        },
+        {
+          "row_index": 81,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "orta çağın sonlarına doğru batı avrupa kendi tarzını oluşturmaya başladı haçlı seferlerinin son bulmasıyla dönemin en büyük ilerlemelerinden biri halkın kıyafetlerini iliklemek için düğme kullanmaya başlamasıydı",
+          "baseline": "orta çağın sonlarına doğru batı avrupa kendi tarzını oluşturmaya başladı haçlı seferlerinin son bulmasıyla dönemin en büyük ilerlemelerinden biri halkın kıyafetlerini iliklemek için düğme kullanmaya başlamasıydı",
+          "candidate": "ortaçağın sonlarına doğru batı avrupa kendi tarzını oluşturmaya başladı haçlı seferlerinin son bulmasıyla dönemin en büyük ilerlemelerinden biri halkın kıyafetlerini iliklemek için düğme kullanmaya başlamasıydı"
+        },
+        {
+          "row_index": 83,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "orta çağın sonlarına doğru batı avrupa kendi tarzını oluşturmaya başladı haçlı seferlerinin son bulmasıyla dönemin en büyük ilerlemelerinden biri halkın kıyafetlerini iliklemek için düğme kullanmaya başlamasıydı",
+          "baseline": "orta çağın sonlarına doğru batı avrupa kendi tarzını oluşturmaya başladı haçlı seferlerinin son bulmasıyla dönemin en büyük ilerlemelerinden biri halkın kıyafetlerini iliklemek için düğme kullanmaya başlamasıydı",
+          "candidate": "ortaçağın sonlarına doğru batı avrupa kendi tarzını oluşturmaya başladı haçlı seferlerinin son bulmasıyla dönemin en büyük ilerlemelerinden biri halkın kıyafetlerini iliklemek için düğme kullanmaya başlamasıydı"
+        }
+      ]
+    }
+  }
+}

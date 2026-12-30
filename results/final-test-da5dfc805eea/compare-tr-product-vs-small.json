@@ -1,0 +1,638 @@
+{
+  "baseline": {
+    "language": "tr",
+    "split": "test",
+    "model": {
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": false,
+    "detection_mode": null,
+    "word_replacements": null
+  },
+  "candidate": {
+    "language": "tr",
+    "split": "test",
+    "model": {
+      "repo_id": "turkish-sa-asr/bitig-large-v1.0",
+      "revision": "6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "not supported"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "ctranslate2",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": true,
+    "detection_mode": "answers",
+    "word_replacements": null
+  },
+  "environment_differences": {
+    "engine": [
+      "transformers",
+      "ctranslate2"
+    ],
+    "voice_detection": [
+      false,
+      true
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "not supported"
+    ],
+    "recordings": 1
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.14255813953488372,
+      "low": 0.13115170684358168,
+      "high": 0.1546042946026376
+    },
+    "candidate": {
+      "estimate": 0.04550387596899225,
+      "low": 0.03909953844515015,
+      "high": 0.05229918842365561
+    },
+    "difference": {
+      "estimate": -0.09705426356589147,
+      "low": -0.10622521584920336,
+      "high": -0.08812251052691476
+    },
+    "relative_change": {
+      "estimate": -0.6808047852093528,
+      "low": -0.7162725049722962,
+      "high": -0.645
+    },
+    "conclusion": "better",
+    "clusters": 329,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.03670326239658671,
+      "low": 0.032944515810443775,
+      "high": 0.040873367004231685
+    },
+    "candidate": {
+      "estimate": 0.014173474166189708,
+      "low": 0.011507756377696252,
+      "high": 0.017103770297050673
+    },
+    "difference": {
+      "estimate": -0.022529788230397002,
+      "low": -0.02561822193615422,
+      "high": -0.019515198579979073
+    },
+    "relative_change": {
+      "estimate": -0.6138361213495889,
+      "low": -0.6700642085353771,
+      "high": -0.5554918999539104
+    },
+    "conclusion": "better",
+    "clusters": 329,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.14255813953488372,
+      "cer": 0.03670326239658671,
+      "substitution_rate": 0.1172093023255814,
+      "deletion_rate": 0.008294573643410852,
+      "insertion_rate": 0.017054263565891473,
+      "substitution_categories": {
+        "number": 89,
+        "diacritics": 34,
+        "ending": 264,
+        "similar": 662,
+        "other": 463
+      },
+      "word_boundary_errors": 76,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 7
+        },
+        {
+          "reference": "km",
+          "hypothesis": "kilometre",
+          "count": 6
+        },
+        {
+          "reference": "singapur",
+          "hypothesis": "singapore",
+          "count": 6
+        },
+        {
+          "reference": "tabii",
+          "hypothesis": "tabi",
+          "count": 6
+        },
+        {
+          "reference": "bir",
+          "hypothesis": "1",
+          "count": 5
+        },
+        {
+          "reference": "belgenin",
+          "hypothesis": "belginin",
+          "count": 4
+        },
+        {
+          "reference": "birçok",
+          "hypothesis": "çok",
+          "count": 4
+        },
+        {
+          "reference": "büyüğüdür",
+          "hypothesis": "büyüdür",
+          "count": 4
+        },
+        {
+          "reference": "dinozor",
+          "hypothesis": "dinazor",
+          "count": 4
+        },
+        {
+          "reference": "ms",
+          "hypothesis": "sonra",
+          "count": 4
+        },
+        {
+          "reference": "piramit",
+          "hypothesis": "piramid",
+          "count": 4
+        },
+        {
+          "reference": "super",
+          "hypothesis": "süperciyi",
+          "count": 4
+        },
+        {
+          "reference": "üç",
+          "hypothesis": "3",
+          "count": 4
+        },
+        {
+          "reference": "1963te",
+          "hypothesis": "1963de",
+          "count": 3
+        },
+        {
+          "reference": "30000",
+          "hypothesis": "bin",
+          "count": 3
+        },
+        {
+          "reference": "70ten",
+          "hypothesis": "70den",
+          "count": 3
+        },
+        {
+          "reference": "aşina",
+          "hypothesis": "aşına",
+          "count": 3
+        },
+        {
+          "reference": "bireylerarası",
+          "hypothesis": "arası",
+          "count": 3
+        },
+        {
+          "reference": "blog",
+          "hypothesis": "block",
+          "count": 3
+        },
+        {
+          "reference": "bushs",
+          "hypothesis": "bush",
+          "count": 3
+        },
+        {
+          "reference": "böcek",
+          "hypothesis": "boject",
+          "count": 3
+        },
+        {
+          "reference": "dağ",
+          "hypothesis": "daha",
+          "count": 3
+        },
+        {
+          "reference": "de",
+          "hypothesis": "ve",
+          "count": 3
+        },
+        {
+          "reference": "geleneksel",
+          "hypothesis": "gelineksel",
+          "count": 3
+        },
+        {
+          "reference": "güvenle",
+          "hypothesis": "güvenli",
+          "count": 3
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.04550387596899225,
+      "cer": 0.014173474166189708,
+      "substitution_rate": 0.033643410852713176,
+      "deletion_rate": 0.007596899224806201,
+      "insertion_rate": 0.004263565891472868,
+      "substitution_categories": {
+        "number": 59,
+        "diacritics": 24,
+        "ending": 56,
+        "similar": 185,
+        "other": 110
+      },
+      "word_boundary_errors": 44,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "hristiyanlık",
+          "hypothesis": "hıristiyanlık",
+          "count": 4
+        },
+        {
+          "reference": "hâlâ",
+          "hypothesis": "hala",
+          "count": 4
+        },
+        {
+          "reference": "100",
+          "hypothesis": "yüzyıldan",
+          "count": 3
+        },
+        {
+          "reference": "20si",
+          "hypothesis": "yirmisi",
+          "count": 3
+        },
+        {
+          "reference": "7",
+          "hypothesis": "yedi",
+          "count": 3
+        },
+        {
+          "reference": "70ten",
+          "hypothesis": "yetmişten",
+          "count": 3
+        },
+        {
+          "reference": "addenbrooke",
+          "hypothesis": "edinburgh",
+          "count": 3
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 3
+        },
+        {
+          "reference": "dragoon",
+          "hypothesis": "dragon",
+          "count": 3
+        },
+        {
+          "reference": "iki",
+          "hypothesis": "2",
+          "count": 3
+        },
+        {
+          "reference": "iyodin",
+          "hypothesis": "iodin",
+          "count": 3
+        },
+        {
+          "reference": "izoledir",
+          "hypothesis": "izoladır",
+          "count": 3
+        },
+        {
+          "reference": "kurşun",
+          "hypothesis": "kurşunkalem",
+          "count": 3
+        },
+        {
+          "reference": "köri",
+          "hypothesis": "curry",
+          "count": 3
+        },
+        {
+          "reference": "lee",
+          "hypothesis": "le",
+          "count": 3
+        },
+        {
+          "reference": "martelly",
+          "hypothesis": "martelli",
+          "count": 3
+        },
+        {
+          "reference": "meşheddeki",
+          "hypothesis": "meshetteki",
+          "count": 3
+        },
+        {
+          "reference": "on",
+          "hypothesis": "17",
+          "count": 3
+        },
+        {
+          "reference": "prematüre",
+          "hypothesis": "premature",
+          "count": 3
+        },
+        {
+          "reference": "resmî",
+          "hypothesis": "resmi",
+          "count": 3
+        },
+        {
+          "reference": "siluetini",
+          "hypothesis": "silüetini",
+          "count": 3
+        },
+        {
+          "reference": "st",
+          "hypothesis": "saint",
+          "count": 3
+        },
+        {
+          "reference": "sualtı",
+          "hypothesis": "altı",
+          "count": 3
+        },
+        {
+          "reference": "yerkabuğu",
+          "hypothesis": "kabuğu",
+          "count": 3
+        },
+        {
+          "reference": "yirminci",
+          "hypothesis": "20",
+          "count": 3
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 80,
+          "reference_words": 840,
+          "baseline_wer": 0.15714285714285714,
+          "candidate_wer": 0.039285714285714285
+        },
+        "8-15 s": {
+          "utterances": 480,
+          "reference_words": 7545,
+          "baseline_wer": 0.14777998674618953,
+          "candidate_wer": 0.045990722332670646
+        },
+        "over 15 s": {
+          "utterances": 183,
+          "reference_words": 4515,
+          "baseline_wer": 0.13111849390919159,
+          "candidate_wer": 0.04584717607973422
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 134,
+          "reference_words": 2452,
+          "baseline_wer": 0.17414355628058728,
+          "candidate_wer": 0.06606851549755302
+        },
+        "without digits": {
+          "utterances": 609,
+          "reference_words": 10448,
+          "baseline_wer": 0.13514548238897398,
+          "candidate_wer": 0.040677641653905056
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 529,
+      "utterances_worse": 23,
+      "utterances_unchanged": 191,
+      "largest_improvements": [
+        {
+          "row_index": 633,
+          "baseline_errors": 18,
+          "candidate_errors": 8,
+          "reference": "erkekler ayakta super g yi avustralyalı mitchell gourley on birinci sırada bitirdi çek yarışmacı oldrich jelinek erkekler oturarak super g de on altıncı bitirdi",
+          "baseline": "erkekler ayakta süperciyi avustralyanın michel gorley 11 sırada bitirildi çek yarışmacı old rich celle neck erkekler oturarak süperciyi de 16 bitirildi",
+          "candidate": "erkekler ayakta super gyi avustralyalı mitchell gorley on birinci sırada bitirdi çek yarışmacı auschwitz gelenegg erkekler oturarak super gde on altıncı bitirildi"
+        },
+        {
+          "row_index": 139,
+          "baseline_errors": 9,
+          "candidate_errors": 1,
+          "reference": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330000 kişiden 6000ine güney afrikada belirli bir zamanda bulaştı",
+          "baseline": "ancak tuberkilozlu insanlar grupün tamamındaki x d r t b oranı hala düşük düzeyde toplam 330000 kişiden 6000le güney afrikada bilirli bir zamanda bulaştı",
+          "candidate": "ancak tüberkülozlu insanlar grubunun tamamındaki xdr tb oranı hala düşük düzeyde toplam 330000 kişiden 6000le güney afrikada belirli bir zamanda bulaştı"
+        },
+        {
+          "row_index": 460,
+          "baseline_errors": 9,
+          "candidate_errors": 1,
+          "reference": "hiçbir tsunami uyarısı yapılmadı ve cakarta jeofizik ajansına göre sarsıntı 6 5 büyüklüğü koşulunu karşılamadığından tsunami uyarısı yapılmayacak",
+          "baseline": "hiçbir tusunum evi uyurası yapılmadı ve jakarta geofizik ajanasına göre sarsıntı 6 5 büyüklüğü koşulunu karşılamadığından tusunum evi uyurası yapılmayacak",
+          "candidate": "hiçbir tsunami uyarısı yapılmadı ve jakarta jeofizik ajansına göre sarsıntı 6 5 büyüklüğü koşulunu karşılamadığından tsunami uyarısı yapılmayacak"
+        },
+        {
+          "row_index": 575,
+          "baseline_errors": 8,
+          "candidate_errors": 0,
+          "reference": "buna rağmen yetkili makamlara danışın bütün işaretlere uyun ve güvenlik uyarılarına oldukça dikkat gösterin",
+          "baseline": "bunlar da hemen yetkileyim akamları da taşın bütün işaretleri uyun ve güvenlik uyarılarına oldukça dikkat gösterin",
+          "candidate": "buna rağmen yetkili makamlara danışın bütün işaretlere uyun ve güvenlik uyarılarına oldukça dikkat gösterin"
+        },
+        {
+          "row_index": 663,
+          "baseline_errors": 12,
+          "candidate_errors": 4,
+          "reference": "futbol ​​basketbol ​​voleybol sutopu eskrim ragbi bisiklete binme buz hokeyi patenli hokey ve f1 motorlu araç yarışları popüler sporlardandır",
+          "baseline": "futbol basketbol volaybol su topu s cream rag b bısıkletebim ve buzokey patelneokey ve f1 motorlu araç yarışları popüler sporlardandır",
+          "candidate": "futbol basketbol voleybol su topu eskrim ragbi bisiklete binme buz hokeyi patenli hokey ve f1 motorlu araç yarışları popüler sporlardandır"
+        },
+        {
+          "row_index": 41,
+          "baseline_errors": 8,
+          "candidate_errors": 1,
+          "reference": "dr malar malasubramanian 29 cincinnatinin yaklaşık 15 mil kuzeyindeki bir banliyö olan blue ash ohioda yol kenarında üzerinde bir tişört ve iç çamaşırıyla ağır ilaç etkisi altında görünür biçimde yatarken bulundu",
+          "baseline": "doktor malar malasup ramayyan 29 cincinnatinin yaklaşık 15 milik düzeyindeki bir balonluğu olan blue ash ohioda yol kenarında üzerinde bir t shirt ve iç çamaşırıyla ağır ilaç etkisi altında görünür biçimde yatarken bulundu",
+          "candidate": "dr malhar malasubramanian 29 cincinnatinin yaklaşık 15 mil kuzeyindeki bir banliyö olan blue ash ohioda yol kenarında üzerinde bir tişört ve iç çamaşırıyla ağır ilaç etkisi altında görünür biçimde yatarken bulundu"
+        },
+        {
+          "row_index": 118,
+          "baseline_errors": 7,
+          "candidate_errors": 0,
+          "reference": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur",
+          "baseline": "aslan sürüleri 30 civarında deşi ve yavru ile birlikte 1 ila 3 arasında değişen yetişkin akraba erkektan oluşur",
+          "candidate": "aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur"
+        },
+        {
+          "row_index": 301,
+          "baseline_errors": 8,
+          "candidate_errors": 1,
+          "reference": "ağır vergilendirmeye tabi ülkelere seyahat eden yolcular özellikle alkollü içeceklerden ve tütün mamullerinden bazen önemli ölçüde tasarruf edebilir",
+          "baseline": "oğur vergilendirmeye tabi ülkelere seyahat eden yolcular özellikle alkolli iç içeklerden ve tütün mavmullerinden benzer önemli ölçü de tasarruf edebilir",
+          "candidate": "ağır vergilendirmeye tabi ülkelere seyahat eden yolcular özellikle alkollü içeceklerden ve tütün mamullerinden benzer önemli ölçüde tasarruf edebilir"
+        },
+        {
+          "row_index": 309,
+          "baseline_errors": 7,
+          "candidate_errors": 0,
+          "reference": "kalsiyum ve potasyum gibi elementler metal olarak kabul edilir tabii ki gümüş ve altın gibi metaller de vardır",
+          "baseline": "kalp su ve potat su gibi elementler metal olarak kabul edilir tabi ki yumuş ve altın gibi meterler de vardır",
+          "candidate": "kalsiyum ve potasyum gibi elementler metal olarak kabul edilir tabii ki gümüş ve altın gibi metaller de vardır"
+        },
+        {
+          "row_index": 348,
+          "baseline_errors": 8,
+          "candidate_errors": 1,
+          "reference": "grönland seyrek yerleşime sahiptir iskandinav destanlarında kızıl erikin cinayet sebebiyle izlandadan sürüldüğü ve batıya seyahat ederken grönlandı bulup ona grönland adını verdiği anlatılmaktadır",
+          "baseline": "gronland seyrek yerleşime sahiptir iskandinav destanlarında kızıl erikin cinayet sebebi ile izlandadan sörüldüğü ve batıya senet ederken gronlandı bulup ona gronland adını verdiği anlatılmakları",
+          "candidate": "grönland seyrek yerleşime sahiptir iskandinav destanlarında kızıl erişin cinayet sebebiyle izlandadan sürüldüğü ve batıya seyahat ederken grönlandı bulup ona grönland adını verdiği anlatılmaktadır"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 66,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "kısacası kurşun kalem ilk çıktığında pek çok insan için iyi bir arkadaş oldu",
+          "baseline": "kısacası kursun kalem ilk çıktığında pek çok insan için iyi bir arkadaş oldu",
+          "candidate": "kısacası kurşunkalem ilk çıktığımda pek çok insan için iyi bir arkadaş oldu"
+        },
+        {
+          "row_index": 123,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "gomada gezinmek için boda boda motosiklet taksi kullanabilirsiniz normal yerel fiyat kısa mesafe için yaklaşık 500 kongo frangıdır",
+          "baseline": "gomada gezinmek için boda boda motosiklet taksi kullanabilirsiniz normal yerel fiyat kısa mesafe için yaklaşık 500 kongo fırangıdır",
+          "candidate": "gomada gezinmek için bodaboda motosiklet taksi kullanabilirsiniz normal fiyat kısa mesafe için yaklaşık 500 kongo frangıdır"
+        },
+        {
+          "row_index": 255,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "medeniyet birlikte yaşayan ve çalışan önemli ölçüde büyük bir grup insan yani bir toplum tarafından paylaşılan tekil bir kültürdür",
+          "baseline": "meleniyet birlikte yaşayan ve çalışan önemli ölçüde büyük bir grup insan yani bir toplum tarafından paylaşılan tekil bir kültürdür",
+          "candidate": "medeniyet birlikte yaşayan ve çalışan önemli ölçüde büyük bir grup insan tarafından paylaşılan tekil bir kültürdür"
+        },
+        {
+          "row_index": 283,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "kısacası kurşun kalem ilk çıktığında pek çok insan için iyi bir arkadaş oldu",
+          "baseline": "kısacası kurşun kalem ilk çıktığında pek çok insan için iyi bir arkadaş oldu",
+          "candidate": "kısacası kurşunkalem ilk çıktığında pek çok insan için iyi bir arkadaş oldu"
+        },
+        {
+          "row_index": 453,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "baseline": "ancak iletişim kanallarının yavaş olmasının nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "candidate": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar yirmi beş ila otuz yıl geriden gelebiliyordu"
+        },
+        {
+          "row_index": 488,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "uyku kesintisi normal uyku sırasında bilinçli olarak uyanma ve kısa bir süre sonra 10 60 dakika kadar tekrar uykuya dalma sürecidir",
+          "baseline": "uyku kesintisi normal uyku sırasında bilinçli olarak uyanma kısa bir süre sonra 10 60 dk kadar tekrar uykuya damla sürecidir",
+          "candidate": "uyku kesintisi normal uyku sırasında bilinçli olarak uyanma kısa bir süre sonra tekrar uykuya dalma sürecidir"
+        },
+        {
+          "row_index": 560,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "antik çin farklı zaman dönemlerini göstermek konusunda özgün bir yol izlemiştir çinin her dönemi veya iktidardaki her aile ayrı bir hanedanlıktır",
+          "baseline": "antik çin farklı zaman dönemlerini göstermek konusunda özgün bir yol izlemiştir çinin her dönemi veya iktidardaki her aile ayrı bir hanedanlıktır",
+          "candidate": "antik çin farklı zaman dönemlerini göstermek konusunda özgün bir yol izlemiştir çinin her dönemi veya iktidardaki her ay ile ayrı bir hanedanlıktır"
+        },
+        {
+          "row_index": 562,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "orta doğunun sıcak ikliminde ev o kadar da önemli değildi",
+          "baseline": "orta doğunun sıcak ikliminde ev o kadar da önemli değildi",
+          "candidate": "ortadoğunun sıcak ikliminde ev o kadar da önemli değildi"
+        },
+        {
+          "row_index": 637,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "baseline": "ancak iletişim kanallarının yavaş olmasına nedeniyle batıdaki tarzlar 25 ila 30 yıl geriden gelebiliyordu",
+          "candidate": "ancak iletişim kanallarının yavaş olması nedeniyle batıdaki tarzlar yirmi beş ila otuz yıl geriden gelebiliyordu"
+        },
+        {
+          "row_index": 737,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "mevcut dönem senatörü ve aynı zamanda arjantinin first ladysi olan cristina fernandez de kirchner dün akşam buenos airese 50 kilometre 31 mil uzaklıktaki bir şehir olan la platada başkanlığa aday olduğunu duyurdu",
+          "baseline": "mevcut dönem senatörü ve aynı zamanda arjantinin first ladysi olan cristina fernandez de kirchner dün akşam buenos ari airese 50 kilometre 31 mil uzaklıktaki bir şehir olan la platada başkanlığa aday olduğunu duyurdu",
+          "candidate": "mevcut dönem senatörü ve aynı zamanda arjantinin first ladysi olan cristina fernandez de kirchner dün akşam buenos airese 50 km uzaklıktaki bir şehir olan la platada başkanlığa aday olduğunu duyurdu"
+        }
+      ]
+    }
+  }
+}

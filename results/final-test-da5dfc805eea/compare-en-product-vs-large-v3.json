@@ -1,0 +1,634 @@
+{
+  "baseline": {
+    "language": "en",
+    "split": "test",
+    "model": {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "sequential"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": false,
+    "detection_mode": null,
+    "word_replacements": null
+  },
+  "candidate": {
+    "language": "en",
+    "split": "test",
+    "model": {
+      "repo_id": "CohereLabs/cohere-transcribe-2.0",
+      "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201"
+    },
+    "adapter": null,
+    "decoding": {
+      "num_beams": 1,
+      "max_new_tokens": 440,
+      "long_form": "chunks cut at quiet points"
+    },
+    "batch_size": 16,
+    "limit": null,
+    "dataset": {
+      "repo_id": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+    },
+    "normalizer_version": "2",
+    "babble_snr_db": null,
+    "precision": "fp16",
+    "engine": "transformers",
+    "max_seconds": null,
+    "condition": null,
+    "voice_detection": true,
+    "detection_mode": "answers",
+    "word_replacements": null
+  },
+  "environment_differences": {
+    "voice_detection": [
+      false,
+      true
+    ]
+  },
+  "long_audio_difference": {
+    "long_form": [
+      "sequential",
+      "chunks cut at quiet points"
+    ],
+    "recordings": 0
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence": 0.95,
+    "seed": 20261221
+  },
+  "wer": {
+    "baseline": {
+      "estimate": 0.04656794907279269,
+      "low": 0.040896975017410325,
+      "high": 0.05236981428972568
+    },
+    "candidate": {
+      "estimate": 0.03674231940215887,
+      "low": 0.03171652777270353,
+      "high": 0.041893728213095435
+    },
+    "difference": {
+      "estimate": -0.009825629670633822,
+      "low": -0.013050520388966156,
+      "high": -0.0067080908847358765
+    },
+    "relative_change": {
+      "estimate": -0.2109955423476969,
+      "low": -0.27188974898018853,
+      "high": -0.15078164649706577
+    },
+    "conclusion": "better",
+    "clusters": 350,
+    "strata": 1
+  },
+  "cer": {
+    "baseline": {
+      "estimate": 0.020518758131706793,
+      "low": 0.017536166767816868,
+      "high": 0.023650766648246245
+    },
+    "candidate": {
+      "estimate": 0.016639411771727324,
+      "low": 0.013907206976937338,
+      "high": 0.01954151792232216
+    },
+    "difference": {
+      "estimate": -0.0038793463599794695,
+      "low": -0.005751991987044968,
+      "high": -0.002146883969545214
+    },
+    "relative_change": {
+      "estimate": -0.1890634089586969,
+      "low": -0.26927773854541587,
+      "high": -0.11056503468486172
+    },
+    "conclusion": "better",
+    "clusters": 350,
+    "strata": 1
+  },
+  "wer_by_block_segments": {},
+  "conclusion_robust_to_block_length": null,
+  "errors": {
+    "note": "Approximate: simple string rules, not a linguistic analysis. Use the counts to compare systems and to find examples, not as exact numbers of inflection or spelling errors.",
+    "baseline": {
+      "wer": 0.04656794907279269,
+      "cer": 0.020518758131706793,
+      "substitution_rate": 0.033628563520619985,
+      "deletion_rate": 0.007680597841129256,
+      "insertion_rate": 0.005258787711043454,
+      "substitution_categories": {
+        "number": 54,
+        "diacritics": 5,
+        "ending": 84,
+        "similar": 133,
+        "other": 210
+      },
+      "word_boundary_errors": 39,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 9
+        },
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 7
+        },
+        {
+          "reference": "km",
+          "hypothesis": "kilometers",
+          "count": 6
+        },
+        {
+          "reference": "a",
+          "hypothesis": "the",
+          "count": 5
+        },
+        {
+          "reference": "and",
+          "hypothesis": "in",
+          "count": 5
+        },
+        {
+          "reference": "a",
+          "hypothesis": "ad",
+          "count": 4
+        },
+        {
+          "reference": "had",
+          "hypothesis": "has",
+          "count": 4
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 4
+        },
+        {
+          "reference": "thirty",
+          "hypothesis": "30",
+          "count": 4
+        },
+        {
+          "reference": "travelling",
+          "hypothesis": "traveling",
+          "count": 4
+        },
+        {
+          "reference": "it",
+          "hypothesis": "its",
+          "count": 3
+        },
+        {
+          "reference": "others",
+          "hypothesis": "other",
+          "count": 3
+        },
+        {
+          "reference": "pm",
+          "hypothesis": "m",
+          "count": 3
+        },
+        {
+          "reference": "schengen",
+          "hypothesis": "shenzhen",
+          "count": 3
+        },
+        {
+          "reference": "the",
+          "hypothesis": "that",
+          "count": 3
+        },
+        {
+          "reference": "theatre",
+          "hypothesis": "theater",
+          "count": 3
+        },
+        {
+          "reference": "00",
+          "hypothesis": "to",
+          "count": 2
+        },
+        {
+          "reference": "11",
+          "hypothesis": "11.35",
+          "count": 2
+        },
+        {
+          "reference": "35",
+          "hypothesis": "p",
+          "count": 2
+        },
+        {
+          "reference": "6",
+          "hypothesis": "six",
+          "count": 2
+        },
+        {
+          "reference": "70km",
+          "hypothesis": "per",
+          "count": 2
+        },
+        {
+          "reference": "ad",
+          "hypothesis": "d",
+          "count": 2
+        },
+        {
+          "reference": "behaviour",
+          "hypothesis": "behavior",
+          "count": 2
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 2
+        },
+        {
+          "reference": "caesium",
+          "hypothesis": "casein",
+          "count": 2
+        }
+      ]
+    },
+    "candidate": {
+      "wer": 0.03674231940215887,
+      "cer": 0.016639411771727324,
+      "substitution_rate": 0.02484085247716579,
+      "deletion_rate": 0.006089122612787158,
+      "insertion_rate": 0.005812344312205923,
+      "substitution_categories": {
+        "number": 40,
+        "diacritics": 8,
+        "ending": 64,
+        "similar": 112,
+        "other": 135
+      },
+      "word_boundary_errors": 32,
+      "decoding_failures": {
+        "empty": [],
+        "truncated": [],
+        "overlong": [],
+        "repetition": []
+      },
+      "frequent_substitutions": [
+        {
+          "reference": "travellers",
+          "hypothesis": "travelers",
+          "count": 7
+        },
+        {
+          "reference": "a",
+          "hypothesis": "the",
+          "count": 6
+        },
+        {
+          "reference": "a",
+          "hypothesis": "ad",
+          "count": 4
+        },
+        {
+          "reference": "had",
+          "hypothesis": "has",
+          "count": 4
+        },
+        {
+          "reference": "the",
+          "hypothesis": "a",
+          "count": 4
+        },
+        {
+          "reference": "travelling",
+          "hypothesis": "traveling",
+          "count": 4
+        },
+        {
+          "reference": "in",
+          "hypothesis": "and",
+          "count": 3
+        },
+        {
+          "reference": "pm",
+          "hypothesis": "m",
+          "count": 3
+        },
+        {
+          "reference": "savanna",
+          "hypothesis": "savannah",
+          "count": 3
+        },
+        {
+          "reference": "schengen",
+          "hypothesis": "shenzhen",
+          "count": 3
+        },
+        {
+          "reference": "theatre",
+          "hypothesis": "theater",
+          "count": 3
+        },
+        {
+          "reference": "00",
+          "hypothesis": "to",
+          "count": 2
+        },
+        {
+          "reference": "20s",
+          "hypothesis": "twenties",
+          "count": 2
+        },
+        {
+          "reference": "7",
+          "hypothesis": "seven",
+          "count": 2
+        },
+        {
+          "reference": "70km",
+          "hypothesis": "per",
+          "count": 2
+        },
+        {
+          "reference": "asunción",
+          "hypothesis": "asuncion",
+          "count": 2
+        },
+        {
+          "reference": "behaviour",
+          "hypothesis": "behavior",
+          "count": 2
+        },
+        {
+          "reference": "bennet",
+          "hypothesis": "bennett",
+          "count": 2
+        },
+        {
+          "reference": "cancelled",
+          "hypothesis": "canceled",
+          "count": 2
+        },
+        {
+          "reference": "capital",
+          "hypothesis": "capitol",
+          "count": 2
+        },
+        {
+          "reference": "centre",
+          "hypothesis": "center",
+          "count": 2
+        },
+        {
+          "reference": "chişinău",
+          "hypothesis": "chisinau",
+          "count": 2
+        },
+        {
+          "reference": "citys",
+          "hypothesis": "city",
+          "count": 2
+        },
+        {
+          "reference": "co",
+          "hypothesis": "cooperatively",
+          "count": 2
+        },
+        {
+          "reference": "colonisers",
+          "hypothesis": "colonizers",
+          "count": 2
+        }
+      ]
+    },
+    "groups": {
+      "duration": {
+        "0-8 s": {
+          "utterances": 220,
+          "reference_words": 3633,
+          "baseline_wer": 0.04459124690338563,
+          "candidate_wer": 0.028075970272502065
+        },
+        "8-15 s": {
+          "utterances": 374,
+          "reference_words": 8905,
+          "baseline_wer": 0.046153846153846156,
+          "candidate_wer": 0.03717012914093206
+        },
+        "over 15 s": {
+          "utterances": 53,
+          "reference_words": 1914,
+          "baseline_wer": 0.0522466039707419,
+          "candidate_wer": 0.051201671891327065
+        }
+      },
+      "numbers": {
+        "with digits": {
+          "utterances": 122,
+          "reference_words": 3008,
+          "baseline_wer": 0.06482712765957446,
+          "candidate_wer": 0.0538563829787234
+        },
+        "without digits": {
+          "utterances": 525,
+          "reference_words": 11444,
+          "baseline_wer": 0.04176861237329605,
+          "candidate_wer": 0.03224397063963649
+        }
+      }
+    },
+    "changes": {
+      "utterances_better": 132,
+      "utterances_worse": 42,
+      "utterances_unchanged": 473,
+      "largest_improvements": [
+        {
+          "row_index": 8,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "the aspect ratio of this format dividing by twelve to obtain the simplest whole number ratio is therefore said to be 3 2",
+          "baseline": "the aspect ratio of this format dividing by 12 to obtain the simplest whole number ratio is therefore set to be free to two",
+          "candidate": "the aspect ratio of this format dividing by 12 to obtain the simplest whole number ratio is therefore said to be 3 to 2"
+        },
+        {
+          "row_index": 30,
+          "baseline_errors": 4,
+          "candidate_errors": 1,
+          "reference": "virtual teams are held to the same standards of excellence as conventional teams but there are subtle differences",
+          "baseline": "ritual teens are held to the same standard of excellence as conventional teens but there are subtle differences",
+          "candidate": "virtual teams are held to the same standard of excellence as conventional teams but there are subtle differences"
+        },
+        {
+          "row_index": 65,
+          "baseline_errors": 5,
+          "candidate_errors": 2,
+          "reference": "the ruling party south west africa peoples organisation swapo also retained a majority in the parliamentary elections",
+          "baseline": "the ruling partys southwest africa peoples organization also retained a majority in the parliamentary elections",
+          "candidate": "the ruling party south west africa peoples organization also retained a majority in the parliamentary elections"
+        },
+        {
+          "row_index": 129,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "the governors office said nineteen of the injured were police officers",
+          "baseline": "the governors office sent 19 of the injured with police officers",
+          "candidate": "the governors office said nineteen of the injured were police officers"
+        },
+        {
+          "row_index": 206,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "prides are made up of one to three related adult males along with as many as thirty females and cubs",
+          "baseline": "prides are made up of 1 to 3 related adult males along with as many as 30 females and cubs",
+          "candidate": "prides are made up of one to three related adult males along with as many as thirty females and cubs"
+        },
+        {
+          "row_index": 220,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "the archipelago lies 120 km north of the peninsula the largest is king george island with the settlement of villa las estrellas",
+          "baseline": "the archipelago lies 120 kilometers north of the peninsula the largest is king george island with the settlement of villa los astrellas",
+          "candidate": "the archipelago lies 120 km north of the peninsula the largest is king george island with the settlement of villa las estrellas"
+        },
+        {
+          "row_index": 306,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "the archipelago lies 120 km north of the peninsula the largest is king george island with the settlement of villa las estrellas",
+          "baseline": "the archipelago lies 120 kilometers north of peninsular the largest is king george island with the settlement of villa las estrellas",
+          "candidate": "the archipelago lies 120 km north of the peninsula the largest is king george island with the settlement of villa las estrellas"
+        },
+        {
+          "row_index": 328,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "these are sometimes crowded family beaches with a good range of shops lining the shore swimming is safe",
+          "baseline": "these are sometimes crowded family beaches with a good range of shops lining the shore so many are safe",
+          "candidate": "these are sometimes crowded family beaches with a good range of shops lining the shore swimming is safe"
+        },
+        {
+          "row_index": 389,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "middle order batsmen sachin tendulkar and rahul dravid performed well and made a hundred run partnership",
+          "baseline": "middle order batsmen sachin tadukar and rakul dravid performed well and made a 100 run partnership",
+          "candidate": "middle order batsmen sachin tendulkar and rahul dravid performed well and made a hundred run partnership"
+        },
+        {
+          "row_index": 392,
+          "baseline_errors": 3,
+          "candidate_errors": 0,
+          "reference": "prides are made up of one to three related adult males along with as many as thirty females and cubs",
+          "baseline": "prides are made up of 1 to 3 related adult males along with as many as 30 females and cubs",
+          "candidate": "prides are made up of one to three related adult males along with as many as thirty females and cubs"
+        }
+      ],
+      "largest_regressions": [
+        {
+          "row_index": 325,
+          "baseline_errors": 0,
+          "candidate_errors": 4,
+          "reference": "the 802.11n standard operates on both the 2.4ghz and 5.0ghz frequencies",
+          "baseline": "the 802.11n standard operates on both the 2.4ghz and 5.0ghz frequencies",
+          "candidate": "the 802.11n standard operates on both the 2.4 ghz and 5.0 ghz frequencies"
+        },
+        {
+          "row_index": 371,
+          "baseline_errors": 2,
+          "candidate_errors": 5,
+          "reference": "greenland was settled sparsely in the norse sagas they say that erik the red was exiled from iceland for murder and when travelling further west found greenland and named it greenland",
+          "baseline": "greenland was settled sparsely in the norse saga they say that erik the red was exiled from iceland for murder and when traveling further west found greenland and named it greenland",
+          "candidate": "greenland was settled sparsely and the norse saga states that that erik the red was exiled from iceland for murder and when traveling further west found greenland and named it greenland"
+        },
+        {
+          "row_index": 632,
+          "baseline_errors": 3,
+          "candidate_errors": 6,
+          "reference": "towards the end of the middle ages western europe began to develop their own style one of the biggest developments of the time as a result of the crusades people began to use buttons to fasten clothing",
+          "baseline": "towards the end of the middle ages western europe began to develop their own style one of the biggest developments of that time as a result of the crusades people began to use buttons to fasten their clothes",
+          "candidate": "towards the end of the middle ages western europe began to develop their own style one of the biggest developments of that time uh as a result of the crusades began to people began to use buttons to fasten their clothes"
+        },
+        {
+          "row_index": 191,
+          "baseline_errors": 1,
+          "candidate_errors": 3,
+          "reference": "he was greeted by singapores deputy prime minister wong kan seng and discussed trade and terrorism issues with the singapore prime minister lee hsien loong",
+          "baseline": "he was greeted by singapores deputy prime minister wong kyn seng and discussed trade and terrorism issues with the singapore prime minister lee hsien loong",
+          "candidate": "he was greeted by singapores deputy prime minister wang kain sang and discussed trade and terrorism issues with the singapore prime minister lee hsien loong"
+        },
+        {
+          "row_index": 283,
+          "baseline_errors": 2,
+          "candidate_errors": 4,
+          "reference": "there are of course christian theological explanations for this tradition but it may well be a pre christian spring and fertility ritual",
+          "baseline": "there are coarse christian theological explanations for this tradition but it may well be a pre christian spring and fertility ritual",
+          "candidate": "there are coarse christian theological explanations for this tradition but it may be a well be a pre christian spring and fertility ritual"
+        },
+        {
+          "row_index": 519,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "madagascar is by far the biggest and a continent on its own when it comes to wildlife",
+          "baseline": "madagascar is by far the biggest and a continent on its own when it comes to wildlife",
+          "candidate": "madagascar is by far the biggest continent on its own when it comes to wildlife"
+        },
+        {
+          "row_index": 594,
+          "baseline_errors": 3,
+          "candidate_errors": 5,
+          "reference": "fire rescue crews eventually doused the fire by 11 35 pm",
+          "baseline": "fire rescue crews eventually doused the fire by 11.35 p m",
+          "candidate": "fire rescue crews eventually doused the fire by eleven thirty five p m"
+        },
+        {
+          "row_index": 603,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "first among its 78 recommendations is that a new diplomatic initiative should be taken before the end of this year to secure iraqs borders against hostile interventions and to re establish diplomatic relations with its neighbors",
+          "baseline": "first among its 78 recommendations is that a new diplomatic initiative should be taken before the end of this year to secure iraqs borders against hostile interventions and to re establish diplomatic relations with its neighbors",
+          "candidate": "first among its 78 recommendations is that a new diplomatic initiative should be taken before the end of this year to secure iraqs borders against hostile interventions and to reestablish diplomatic relations with its neighbors"
+        },
+        {
+          "row_index": 622,
+          "baseline_errors": 0,
+          "candidate_errors": 2,
+          "reference": "first among its 78 recommendations is that a new diplomatic initiative should be taken before the end of this year to secure iraqs borders against hostile interventions and to re establish diplomatic relations with its neighbors",
+          "baseline": "first among its 78 recommendations is that a new diplomatic initiative should be taken before the end of this year to secure iraqs borders against hostile interventions and to re establish diplomatic relations with its neighbors",
+          "candidate": "first among its 78 recommendations is that a new diplomatic initiative should be taken before the end of this year to secure iraqs borders against hostile interventions and to reestablish diplomatic relations with its neighbors"
+        },
+        {
+          "row_index": 10,
+          "baseline_errors": 0,
+          "candidate_errors": 1,
+          "reference": "through the night between 150 and 200 copies were made now known as dunlap broadsides",
+          "baseline": "through the night between 150 and 200 copies were made now known as dunlap broadsides",
+          "candidate": "for the night between 150 and 200 copies were made now known as dunlap broadsides"
+        }
+      ]
+    }
+  }
+}
